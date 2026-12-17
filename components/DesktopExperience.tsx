@@ -748,8 +748,6 @@ export function DesktopExperience() {
                 <span>ORLANDO, FL</span>
                 <span aria-hidden="true">·</span>
                 <span>PRODUCT &amp; UI/UX</span>
-                <span aria-hidden="true">·</span>
-                <span>FULL SAIL &apos;27</span>
               </p>
               <p className="studio-headline">
                 I build the <span className="studio-headline-accent">smaller thing</span> that fixes the flow.
@@ -761,9 +759,6 @@ export function DesktopExperience() {
             </div>
             <div className="bento-hero-footer">
               <div className="bento-hero-actions">
-                <button type="button" className="bento-primary-btn" onClick={openContact}>
-                  Start a brief
-                </button>
                 <button type="button" className="bento-secondary-btn" onClick={() => openNote("about")}>
                   Read my story
                 </button>
@@ -871,7 +866,6 @@ export function DesktopExperience() {
           <aside className="bento-card bento-notes" aria-label="Serrano Signal founding offer">
             <div className="bento-card-head">
               <span className="studio-note-kicker">
-                <span className="studio-note-dot" aria-hidden="true" />
                 <span>Serrano Signal · Founding offer</span>
               </span>
               <span className="studio-note-count tabular-nums">First {offerCopy.spots}</span>

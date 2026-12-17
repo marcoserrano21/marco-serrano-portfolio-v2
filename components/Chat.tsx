@@ -341,7 +341,7 @@ export function Chat({
 
   return (
     <div className={`gon-chat relative flex h-full min-h-0 flex-col overflow-hidden ${desktopFrame ? "" : "mesh"}`}>
-      <header className="gon-header flex h-14 shrink-0 items-center justify-between border-b px-4">
+      <header className="gon-header flex min-h-14 shrink-0 items-center justify-between border-b px-4">
         <div className="flex items-center gap-3">
           <span className="gon-avatar" aria-hidden="true">
             G
@@ -350,7 +350,7 @@ export function Chat({
             {desktopFrame ? (
               <strong className="block text-sm font-semibold leading-tight">Gon</strong>
             ) : (
-              <h1 className="block text-sm font-semibold leading-tight">Marco Serrano · Gon</h1>
+              <h1 className="block text-sm font-semibold leading-snug">Marco Serrano · Gon</h1>
             )}
             <span className="text-xs text-[var(--app-muted)]">
               {desktopFrame ? "Online · portfolio answers only" : "Serrano Signal · Orlando + remote"}

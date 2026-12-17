@@ -90,21 +90,21 @@ export default async function CaseStudy({ params }: { params: Promise<{ slug: st
   };
 
   return (
-    <main className="mesh min-h-screen pb-20">
+    <main className="case-route mesh min-h-screen pb-20">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
       />
       <ReadingProgress slug={project.slug} />
       <nav className="glass sticky top-0 z-30">
-        <div className="mx-auto flex min-h-[72px] max-w-5xl items-center justify-between px-4">
+        <div className="mx-auto flex min-h-[72px] max-w-[1160px] items-center justify-between px-5">
           <Link href="/" className="min-h-11 py-3 font-semibold">
             ‹ Back to portfolio
           </Link>
           <span className="text-sm text-[var(--muted)]">Case study</span>
         </div>
       </nav>
-      <article className="mx-auto max-w-[760px] px-5 pt-16">
+      <article className="mx-auto max-w-[1120px] px-5 pt-14">
         <CaseStudyView project={project} heading="h1" />
         <Link href="/" className="mt-8 inline-flex min-h-11 items-center font-semibold">
           Back to portfolio

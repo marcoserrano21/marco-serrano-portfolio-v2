@@ -1,8 +1,14 @@
 "use client";
 
+import { useEffect } from "react";
 import { resume } from "@/content/resume";
+import { initPalette } from "@/lib/theme";
 
 export function ResumeView() {
+  useEffect(() => {
+    initPalette();
+  }, []);
+
   return (
     <article className="resume-view">
       <header className="resume-header">

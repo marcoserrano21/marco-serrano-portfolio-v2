@@ -1,6 +1,20 @@
 import { conversation, type NodeId } from "@/content/conversation";
+import {
+  audienceAnswer,
+  availabilityAnswer,
+  bookingAnswer,
+  emailAnswer,
+  foundingAnswer,
+  gonFacts,
+  paymentAnswer,
+  pricingAnswer,
+  revisionsAnswer,
+  servicesAnswer,
+  sprintAnswer,
+  timelineAnswer,
+  type GonAnswer,
+} from "@/content/gonKnowledge";
 import { COURSEWORK_DRIVE_URL } from "@/content/resume";
-import { gonFacts, servicesAnswer, type GonAnswer } from "@/content/gonKnowledge";
 
 export type { GonAnswer };
 
@@ -18,6 +32,8 @@ function fromNode(id: NodeId, openResumeWindow = false): GonAnswer {
   };
 }
 
+// Order matters: specific offer prompts match before the general pricing,
+// services, project, and contact rules below them.
 const rules: Rule[] = [
   {
     id: "theme",
@@ -26,20 +42,107 @@ const rules: Rule[] = [
       triggerTheme: true,
       messages: [{ kind: "text", text: "Switched the theme. Both Light and Dark stay high contrast so the type stays readable." }],
       choices: [
+        { label: "See pricing", next: "services" },
         { label: "See shipped work", next: "work" },
-        { label: "Send a brief", next: "contact" },
+      ],
+    }),
+  },
+  {
+    id: "founding",
+    patterns: [/\bfounding\b/i, /\bfirst (3|three)\b/i, /\bfounding (price|offer|client|spot)/i],
+    build: () => foundingAnswer(),
+  },
+  {
+    id: "discovery",
+    patterns: [/\bdiscovery\b/i],
+    build: () => sprintAnswer("discovery"),
+  },
+  {
+    id: "design-sprint",
+    patterns: [/\bdesign (sprint|package|price|cost)\b/i, /\b2500\b/, /\$2,500\b/],
+    build: () => sprintAnswer("design"),
+  },
+  {
+    id: "launch-sprint",
+    patterns: [/\blaunch (sprint|package|price|cost)\b/i, /\b1500\b/, /\$1,500\b/],
+    build: () => sprintAnswer("launch"),
+  },
+  {
+    id: "payment",
+    patterns: [/\b(payment|pay|deposit|upfront|invoice|installments?|how do i pay)\b/i],
+    build: () => paymentAnswer(),
+  },
+  {
+    id: "revisions",
+    patterns: [/\b(revisions?|bug[- ]?fix|fixes|support after|warranty)\b/i],
+    build: () => revisionsAnswer(),
+  },
+  {
+    id: "availability",
+    patterns: [
+      /\b(availability|available|when can|office hours|response time|reply|async|call times?)\b/i,
+    ],
+    build: () => availabilityAnswer(),
+  },
+  {
+    id: "book",
+    patterns: [/\b(book|calendly|schedule|30[- ]?min|call with|talk live)\b/i],
+    build: () => bookingAnswer(),
+  },
+  {
+    id: "email",
+    patterns: [/\b(email|e-mail|mail him|write to)\b/i],
+    build: () => emailAnswer(),
+  },
+  {
+    id: "who-for",
+    patterns: [
+      /\b(who (is|are) (this|it|serrano signal) for|who do you work with|startups?|creators?|small business)/i,
+    ],
+    build: () => audienceAnswer(),
+  },
+  {
+    id: "timeline",
+    patterns: [/\b(timeline|how long|turnaround|how fast|when.*(done|ready|ship))\b/i],
+    build: () => timelineAnswer(),
+  },
+  {
+    id: "pricing",
+    patterns: [/\b(price|pricing|cost|rate|budget|quote|how much|charge|750|500)\b/i],
+    build: () => pricingAnswer(),
+  },
+  {
+    id: "services",
+    patterns: [/\b(serrano signal|services?|freelance|hire|offer|sprints?|website|redesign|mvp)\b/i],
+    build: () => servicesAnswer(),
+  },
+  {
+    id: "virtual-office",
+    patterns: [/\bvirtual office\b/i, /\bops dashboard\b/i, /\bdashboard\b/i],
+    build: () => ({
+      nodeId: "virtual-office",
+      messages: [
+        {
+          kind: "text",
+          text: "Virtual Office is the private Serrano Signal operations dashboard for clients, projects, and daily work. The public demo runs on sample data and the code is public on GitHub.",
+        },
+        { kind: "card", slug: "virtual-office" },
+      ],
+      choices: [
+        { label: "See another project", next: "work" },
+        { label: "See pricing", next: "services" },
       ],
     }),
   },
   {
     id: "demo",
-    patterns: [/\bdemo drive\b/i, /\bwhiteboard\b/i, /\b147\b/, /\bdouble[- ]?book/i, /\bbooking\b/i],
+    patterns: [/\bdemo drive\b/i, /\bwhiteboard\b/i, /\bdouble[- ]?book/i, /\b57\b/],
     build: () => ({
       nodeId: "demo-drive-hub",
       messages: [
         {
           kind: "text",
-          text: "Demo Drive Hub replaced a floor whiteboard with one shared booking screen across three Orlando locations. Check-ins fell from 3 to 5 minutes to under a minute: 147 drives, 12 advisors, zero double-bookings.",
+          text: "Demo Drive Hub replaced a floor whiteboard with one shared booking screen, piloted at one Orlando location and presented to two more. Booking fell from 3 to 5 minutes to 30 to 60 seconds, about a 50% cut in admin time: 147 drives in about 6 weeks, 12 advisors onboarded in 2 weeks, zero reported double-bookings. Drives actually averaged 57 minutes vs the assumed 30.",
         },
         { kind: "card", slug: "demo-drive-hub" },
       ],
@@ -51,13 +154,13 @@ const rules: Rule[] = [
   },
   {
     id: "realcost",
-    patterns: [/\brealcost\b/i, /\bhourly (pay|wage)\b/i, /\bprice tag\b/i],
+    patterns: [/\brealcost\b/i, /\bhourly (pay|wage)\b/i, /\bprice tag\b/i, /\bshare link\b/i],
     build: () => ({
       nodeId: "realcost",
       messages: [
         {
           kind: "text",
-          text: "RealCost turns a price into hours of your own work. Your pay rate stays on your device and never rides in a share link.",
+          text: "RealCost turns a price into hours of your own work. Your exact wage stays on your device. Share links carry the price plus an approximate hours band, limited allowlisted usage events go to first-party analytics, and there is no account.",
         },
         { kind: "card", slug: "realcost" },
       ],
@@ -105,13 +208,15 @@ const rules: Rule[] = [
   },
   {
     id: "coursework",
-    patterns: [/\bcoursework\b/i, /\bfull sail\b/i, /\ba\/b\b/i, /\bseo\b/i, /\bdegree\b/i, /\bschool\b/i],
+    patterns: [
+      /\b(coursework|full sail|a\/b|seo|degree|school|imk444|mar239|affiliate|personas?)\b/i,
+    ],
     build: () => ({
       nodeId: "coursework",
       messages: [
         {
           kind: "text",
-          text: `${gonFacts.name} is earning a Digital Marketing degree at Full Sail, expected 2027, after a Business Certificate in 2025. The shared folder includes a retail pricing experiment and a study that scores AI assistants the same way each time.`,
+          text: `${gonFacts.name} is earning a Digital Marketing degree at Full Sail, expected 2027, after a Business Certificate in 2025. Named academic work includes a retail A/B pricing experiment, an AI assistant evaluation study, an affiliate marketing business plan (IMK444), a psychological audit of five AI SaaS landing pages, and a Vans Defect Capture App proposal (MAR239).`,
         },
         { kind: "card", slug: "coursework" },
         { kind: "link", label: "Open coursework folder", href: COURSEWORK_DRIVE_URL },
@@ -123,54 +228,13 @@ const rules: Rule[] = [
     }),
   },
   {
-    id: "pricing",
-    patterns: [/\b(price|pricing|cost|rate|budget|quote|how much|charge)\b/i],
-    build: () => servicesAnswer(),
-  },
-  {
-    id: "services",
-    patterns: [/\b(service|services|path a|path b|path c|website|audit|freelance|hire|mvp|redesign)\b/i],
-    build: () => servicesAnswer(),
-  },
-  {
-    id: "timeline",
-    patterns: [/\b(timeline|how long|turnaround|weeks)\b/i],
-    build: () => ({
-      messages: [
-        {
-          kind: "text",
-          text: "A website refresh is about 4 weeks. A focused web tool is about 6 weeks. A short audit is about 2 weeks. Dates assume feedback within two days of each review.",
-        },
-      ],
-      choices: [
-        { label: "Send a brief", next: "contact" },
-        { label: "See shipped work", next: "work" },
-      ],
-    }),
-  },
-  {
     id: "process",
-    patterns: [/\b(process|how (do you|does he|does marco) work|approach|revision)\b/i],
-    build: () => ({
-      messages: [
-        {
-          kind: "text",
-          text: "Marco starts by watching the current workflow, then designs in Figma with two revision rounds, builds on a staging link you can try, tests, and fixes defects for 30 days inside the agreed scope.",
-        },
-        {
-          kind: "text",
-          text: "Accounts stay in your name. He does not promise a sales lift he has not measured.",
-        },
-      ],
-      choices: [
-        { label: "See Demo Drive Hub", next: "demo-drive-hub" },
-        { label: "Send a brief", next: "contact" },
-      ],
-    }),
+    patterns: [/\b(process|how (do you|does he|does marco) work|approach|next steps?|get started|start a project)\b/i],
+    build: () => servicesAnswer(),
   },
   {
     id: "resume",
-    patterns: [/\b(resume|cv|experience|career|jobs?)\b/i],
+    patterns: [/\b(resume|cv|experience|career|jobs?|certifications?|cs50p|cybersecurity)\b/i],
     build: () => fromNode("resume", true),
   },
   {
@@ -180,7 +244,7 @@ const rules: Rule[] = [
       messages: [
         {
           kind: "text",
-          text: "Demo Drive Hub logged 147 drives across three locations, cut check-ins under a minute, and hit zero double-bookings. Earlier roles cut lab reporting about 20%, sped document retrieval about 30%, and helped lift repeat retail clients about 25%.",
+          text: "Demo Drive Hub logged 147 drives in about 6 weeks at its pilot location, cut booking from 3 to 5 minutes to 30 to 60 seconds, and hit zero reported double-bookings with 12 advisors onboarded in 2 weeks. Earlier roles cut lab reporting about 20%, sped document retrieval about 30%, and helped lift repeat retail clients about 25%.",
         },
         { kind: "card", slug: "demo-drive-hub" },
       ],
@@ -197,40 +261,24 @@ const rules: Rule[] = [
       messages: [
         {
           kind: "text",
-          text: "Marco is in Orlando, Florida, and works with local or remote teams. He moved from California in 2021 and grew up with time in the Philippines as well.",
+          text: "Marco is in Orlando, Florida. Serrano Signal works in Orlando and remote, so local clients can meet in person where it helps and everyone else works async. He moved from California in 2021.",
         },
       ],
       choices: [
+        { label: "See pricing", next: "services" },
         { label: "View resume", next: "resume" },
-        { label: "Read the backstory", next: "about" },
       ],
     }),
   },
   {
     id: "contact",
-    patterns: [/\b(contact|email|calendly|call|message|brief|book)\b/i],
+    patterns: [/\b(contact|message|brief|reach|get in touch)\b/i],
     build: () => fromNode("contact"),
   },
   {
     id: "personal",
     patterns: [/\b(lakers|49ers|valorant|anime|hunter|dog|cat|filipino|hobbies)\b/i],
     build: () => fromNode("personal"),
-  },
-  {
-    id: "music",
-    patterns: [/\b(music|spotify|playlist|song)\b/i],
-    build: () => ({
-      messages: [
-        {
-          kind: "text",
-          text: "There is a five-track rotation in the top bar: The Marías, Malcolm Todd and Omar Apollo, A$AP Rocky, keshi, and Travis Scott. Open the track title up top to listen while you look around.",
-        },
-      ],
-      choices: [
-        { label: "See shipped work", next: "work" },
-        { label: "More personal context", next: "personal" },
-      ],
-    }),
   },
   {
     id: "projects",
@@ -249,12 +297,12 @@ const rules: Rule[] = [
       messages: [
         {
           kind: "text",
-          text: "Hey. I can walk you through the projects, the freelance paths, the resume, or the Full Sail coursework. What do you want first?",
+          text: "Hey. I can walk you through Serrano Signal pricing, the shipped work, the resume, or the Full Sail coursework. What do you want first?",
         },
       ],
       choices: [
+        { label: "See pricing", next: "services" },
         { label: "See shipped work", next: "work" },
-        { label: "Freelance paths", next: "about" },
         { label: "Send a brief", next: "contact" },
       ],
     }),

@@ -1,4 +1,5 @@
 import type { Choice, Message, NodeId } from "./conversation";
+import { founding, getSprint, offer, offerTermsLine, pricingLine, type SprintId } from "./offer";
 import { COURSEWORK_DRIVE_URL } from "./resume";
 
 export type GonAnswer = {
@@ -11,35 +12,159 @@ export type GonAnswer = {
   triggerTheme?: boolean;
 };
 
-const workChoices: Choice[] = [
-  { label: "See shipped work", next: "work" },
+const briefChoices: Choice[] = [
   { label: "Send a brief", next: "contact" },
+  { label: "See shipped work", next: "work" },
 ];
+
+const text = (value: string): Message => ({ kind: "text", text: value });
 
 export const gonFacts = {
   name: "Marco Serrano",
   place: "Orlando, Florida",
   school: "Full Sail University, Digital Marketing BS expected 2027, Business Certificate May 2025",
-  calendly: "https://calendly.com/mserran15/30min",
-  email: "mserran15@gmail.com",
+  brand: offer.brand,
+  calendly: offer.calendlyUrl,
+  email: offer.email,
   coursework: COURSEWORK_DRIVE_URL,
 };
 
 export function servicesAnswer(): GonAnswer {
   return {
+    nodeId: "services",
     messages: [
-      {
-        kind: "text",
-        text: "Freelance work is three paths. Path A is a website refresh in about 4 weeks. Path B is one focused web tool in about 6 weeks. Path C is a 2-week audit that often leads to A or B.",
-      },
-      {
-        kind: "text",
-        text: "I do not publish a standing price. Send the problem, the timeline, and a budget range if you have one, and I reply with a written scope. I do not promise a sales number I have not measured.",
-      },
+      text(offer.oneLiner),
+      text(
+        `Three sprints, priced in the open. ${pricingLine} Discovery is the recommended starting point.`,
+      ),
+      text(offerTermsLine),
+    ],
+    choices: briefChoices,
+  };
+}
+
+export function pricingAnswer(): GonAnswer {
+  return {
+    nodeId: "services",
+    messages: [
+      text(`Here is the full price list. ${pricingLine}`),
+      text(`${offer.terms.paymentSummary} ${founding.summary}`),
+    ],
+    choices: briefChoices,
+  };
+}
+
+export function foundingAnswer(): GonAnswer {
+  return {
+    nodeId: "services",
+    messages: [
+      text(founding.summary),
+      text(
+        `Discovery is the recommended starting point for Serrano Signal work. ${offer.terms.paymentSummary} ${offer.terms.revisionLabel}, plus ${offer.terms.bugFixLabel.toLowerCase()}.`,
+      ),
+    ],
+    choices: briefChoices,
+  };
+}
+
+export function sprintAnswer(id: SprintId): GonAnswer {
+  const sprint = getSprint(id);
+  const foundingNote =
+    id === "discovery" ? ` Founding price is ${founding.priceLabel} for the first ${founding.spots} clients.` : "";
+  const creditNote =
+    id === "design" ? ` Discovery carries the ${offer.terms.upgradeCreditLabel.toLowerCase()}.` : "";
+  return {
+    nodeId: "services",
+    messages: [
+      text(
+        `${sprint.name} is ${sprint.priceLabel} over ${sprint.timelineLabel}.${foundingNote} ${sprint.summary}${creditNote}`,
+      ),
+      text(
+        `${offer.terms.paymentSummary} ${offer.terms.revisionLabel}, plus ${offer.terms.bugFixLabel.toLowerCase()}.`,
+      ),
+    ],
+    choices: briefChoices,
+  };
+}
+
+export function timelineAnswer(): GonAnswer {
+  return {
+    nodeId: "services",
+    messages: [
+      text(
+        "Discovery runs 7 to 10 days. Design runs 14 to 21 days. Launch runs 14 days. Exact dates are confirmed after kickoff.",
+      ),
+    ],
+    choices: briefChoices,
+  };
+}
+
+export function revisionsAnswer(): GonAnswer {
+  return {
+    nodeId: "services",
+    messages: [
+      text(
+        `Every sprint includes ${offer.terms.revisionLabel.toLowerCase()} and ${offer.terms.bugFixLabel.toLowerCase()}. One consolidated round keeps feedback in one place instead of scattered across threads.`,
+      ),
+    ],
+    choices: briefChoices,
+  };
+}
+
+export function availabilityAnswer(): GonAnswer {
+  return {
+    nodeId: "services",
+    messages: [text(offer.availability.summary)],
+    choices: briefChoices,
+  };
+}
+
+export function bookingAnswer(): GonAnswer {
+  return {
+    messages: [
+      text(`Book 30 minutes here. ${offer.availability.callsLabel}.`),
+      { kind: "link", label: "Book a 30-min call", href: offer.calendlyUrl },
+    ],
+    choices: [
+      { label: "Send a brief instead", next: "contact" },
+      { label: "See pricing", next: "services" },
+    ],
+  };
+}
+
+export function emailAnswer(): GonAnswer {
+  return {
+    messages: [
+      text(`Email Marco at ${offer.email}. ${offer.availability.asyncLabel}.`),
+      { kind: "link", label: offer.email, href: offer.emailHref },
     ],
     choices: [
       { label: "Send a brief", next: "contact" },
-      { label: "See shipped work", next: "work" },
+      { label: "See pricing", next: "services" },
     ],
+  };
+}
+
+export function audienceAnswer(): GonAnswer {
+  return {
+    nodeId: "services",
+    messages: [
+      text(
+        `Serrano Signal is built for ${offer.audience}. ${offer.disciplines}, from Orlando and remote. If you are not sure where to start, Discovery is the recommended starting point at ${founding.priceLabel} for the first ${founding.spots} founding clients.`,
+      ),
+    ],
+    choices: briefChoices,
+  };
+}
+
+export function paymentAnswer(): GonAnswer {
+  return {
+    nodeId: "services",
+    messages: [
+      text(
+        `${offer.terms.paymentSummary} ${pricingLine} Discovery also carries the ${offer.terms.upgradeCreditLabel.toLowerCase()}.`,
+      ),
+    ],
+    choices: briefChoices,
   };
 }

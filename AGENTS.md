@@ -44,7 +44,8 @@ After merge, verify within 15 minutes: production deploy commit SHA equals the m
 - `components/Chat.tsx` - Scripted Gon guide (used inside Desktop OS and as the mobile shell)
 - `components/CaseStudyView.tsx` - Shared editorial case study layout with live project links
 - `components/ResumeView.tsx` - Shared printable resume layout
-- `components/ContactForm.tsx` - Formspree brief form with automatic direct-email and Calendly fallback
+- `components/ContactForm.tsx` - Netlify Forms brief form (`serrano-brief`, honeypot `bot-field`, hidden static detection form in `app/layout.tsx`); Formspree only when its env ID is set; direct-email and Calendly fallback on failure. `brief_submit` fires only after the server accepts the brief.
+- `app/teardown/page.tsx` - Sample Discovery teardown for a fictional business, labeled sample throughout, no invented client results. Linked from the founding offer tile, Services note, and Gon.
 - `components/Icons.tsx` - Single source of truth for app and social SVG glyphs
 - `content/projects.ts` - Project metadata, live URLs, and structured case studies. Selected order: Demo Drive Hub, Virtual Office, RealCost, Locked-In, AI Anxiety, Coursework. Gon is an archive route.
 - `content/conversation.ts` - Gon script nodes, desktop copy, Notes content, and social URLs
@@ -76,6 +77,6 @@ The music player and playlist stay, per Marco: no file deletions. `components/Mu
 
 ## Environment variables
 
-- `NEXT_PUBLIC_FORMSPREE_ID` (optional) - Enables the inline contact form. When omitted, the form falls back to direct email and Calendly links.
+- `NEXT_PUBLIC_FORMSPREE_ID` (optional) - When set, briefs post to Formspree instead of Netlify Forms. When omitted, Netlify Forms capture is the default; direct email and Calendly stay as fallback.
 - `NEXT_PUBLIC_GOATCOUNTER_CODE` (optional) - Enables privacy-first analytics. When omitted, no analytics script loads.
 - Both are public values baked in at build time. Set them per Netlify context, production and deploy previews separately, and redeploy that context after any change. See `.env.example`.

@@ -33,6 +33,16 @@ function offerChunks(): GonChunk[] {
       ...brief,
     },
     {
+      id: "offer-teardown",
+      topic: "services",
+      title: "Sample Discovery teardown",
+      text: `A sample Discovery teardown for a fictional home-cleaning business lives at /teardown/ on this site, labeled as a sample the whole way through. It shows the bottleneck, the evidence to check, the fix, the deliverables in ${founding.timelineLabel}, and what to measure, with no invented client results. Discovery is ${founding.priceLabel} for the first ${founding.spots} founding clients, ${founding.regularPriceLabel} after.`,
+      keywords: ["teardown", "sample", "example", "audit", "deliverable", "discovery"],
+      facets: ["price"],
+      href: "/teardown/",
+      hrefLabel: "See the sample teardown",
+    },
+    {
       id: "offer-timeline",
       topic: "services",
       title: "Sprint timelines",

@@ -267,7 +267,8 @@ export const uiCopy = {
   close: "Close",
   composerPlaceholder: "Ask about pricing, projects, availability, or the resume",
   send: "Send",
-  privacy: "Anonymous page views and choices may be counted. No cookies or personal information.",
+  privacy:
+    "This site uses Google Analytics 4 to count page views and actions like pricing views and brief submissions. No personal information is sent in analytics events, nothing is sold, and Do Not Track or Global Privacy Control turns analytics off entirely.",
   suggestionsLabel: "Try asking",
   headerSubtitle: `${offer.brand} · ${offer.locationLabel}`,
   pricingLabel: "Pricing",
@@ -401,6 +402,10 @@ export const desktopNotes: DesktopNote[] = [
       {
         kind: "paragraph",
         text: `${offer.availability.summary} Email ${offer.email} or book at ${offer.calendlyLabel}.`,
+      },
+      {
+        kind: "paragraph",
+        text: "Want to see the deliverable first? A sample Discovery teardown for a fictional business lives at /teardown/ on this site, labeled as a sample the whole way through, with no invented client results.",
       },
       {
         kind: "paragraph",

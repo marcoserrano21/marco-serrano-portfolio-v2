@@ -12,12 +12,14 @@ const inter = Inter({
   display: "swap",
 });
 
-// Mono is an accent face. Do not preload it ahead of the primary font.
+// Mono labels sit all over the first screen (stage meta, stats, clock).
+// It preloads with Inter: leaving it unpreloaded made the fallback swap
+// shift the whole bento stage (desktop CLS 0.174, almost all of it this).
 const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
   variable: "--font-mono",
   display: "swap",
-  preload: false,
+  preload: true,
 });
 
 export const metadata: Metadata = {
@@ -120,10 +122,22 @@ const gaInitScript = `
     window.gtag = function(){ window.dataLayer.push(arguments); };
     window.gtag("js", new Date());
     window.gtag("config", "${GA_MEASUREMENT_ID}", { send_page_view: false });
-    var s = document.createElement("script");
-    s.async = true;
-    s.src = "https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}";
-    document.head.appendChild(s);
+    // Queue events immediately, load gtag.js at idle so analytics never
+    // competes with first paint or hydration. Queued page_view and
+    // action events flush when the tag arrives.
+    var load = function(){
+      var s = document.createElement("script");
+      s.async = true;
+      s.src = "https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}";
+      document.head.appendChild(s);
+    };
+    if ("requestIdleCallback" in window) {
+      window.requestIdleCallback(load, { timeout: 3000 });
+    } else if (document.readyState === "complete") {
+      window.setTimeout(load, 0);
+    } else {
+      window.addEventListener("load", function(){ window.setTimeout(load, 0); }, { once: true });
+    }
   } catch (e) {}
 })();
 `;
@@ -136,6 +150,27 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <script dangerouslySetInnerHTML={{ __html: gaInitScript }} />
       </head>
       <body>
+        {/* Netlify Forms detection: Netlify scans the static HTML at deploy
+            time, so this hidden form registers "serrano-brief" with the
+            exact field names components/ContactForm.tsx posts. Keep the
+            field names in sync with that form. */}
+        <form
+          name="serrano-brief"
+          method="POST"
+          data-netlify="true"
+          {...{ "netlify-honeypot": "bot-field" }}
+          hidden
+          aria-hidden="true"
+        >
+          <input type="hidden" name="form-name" value="serrano-brief" />
+          <input type="text" name="name" />
+          <input type="email" name="email" />
+          <input type="text" name="starting_point" />
+          <input type="text" name="timeline" />
+          <input type="url" name="link" />
+          <textarea name="message" />
+          <input type="text" name="bot-field" />
+        </form>
         {children}
         <Analytics />
         {goatCode ? (

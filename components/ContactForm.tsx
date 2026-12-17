@@ -166,37 +166,56 @@ export function ContactForm({ onSuccess }: { onSuccess?: () => void }) {
       return;
     }
     track("form_submit");
-    track("brief_submit");
-    if (!endpoint) {
-      // No form backend connected: keep every word typed and offer the
-      // prefilled email instead of pretending the brief was sent.
-      setStatus("error");
-      return;
-    }
     setStatus("sending");
     try {
-      const data = new FormData();
-      data.set("name", fields.name.trim());
-      data.set("email", fields.email.trim());
-      data.set("starting_point", startingPointLabels[fields.startingPoint] ?? fields.startingPoint);
-      data.set("timeline", fields.timeline.trim());
-      if (fields.link.trim()) data.set("link", fields.link.trim());
-      data.set("message", fields.problem.trim());
-      data.set("_gotcha", "");
-      data.set("_subject", `Serrano Signal brief: ${startingPointLabels[fields.startingPoint] ?? "New project"}`);
-      const response = await fetch(`https://formspree.io/f/${endpoint}`, {
-        method: "POST",
-        body: data,
-        headers: { Accept: "application/json" },
-      });
-      if (!response.ok) throw new Error();
+      if (endpoint) {
+        // Formspree path, kept for when NEXT_PUBLIC_FORMSPREE_ID is set.
+        const data = new FormData();
+        data.set("name", fields.name.trim());
+        data.set("email", fields.email.trim());
+        data.set("starting_point", startingPointLabels[fields.startingPoint] ?? fields.startingPoint);
+        data.set("timeline", fields.timeline.trim());
+        if (fields.link.trim()) data.set("link", fields.link.trim());
+        data.set("message", fields.problem.trim());
+        data.set("_gotcha", "");
+        data.set("_subject", `Serrano Signal brief: ${startingPointLabels[fields.startingPoint] ?? "New project"}`);
+        const response = await fetch(`https://formspree.io/f/${endpoint}`, {
+          method: "POST",
+          body: data,
+          headers: { Accept: "application/json" },
+        });
+        if (!response.ok) throw new Error();
+      } else {
+        // Netlify Forms capture. The hidden static form in app/layout.tsx
+        // registers "serrano-brief" at deploy time; this posts the same
+        // fields urlencoded to the site root, per Netlify's AJAX pattern.
+        const body = new URLSearchParams();
+        body.set("form-name", "serrano-brief");
+        body.set("name", fields.name.trim());
+        body.set("email", fields.email.trim());
+        body.set("starting_point", startingPointLabels[fields.startingPoint] ?? fields.startingPoint);
+        body.set("timeline", fields.timeline.trim());
+        if (fields.link.trim()) body.set("link", fields.link.trim());
+        body.set("message", fields.problem.trim());
+        body.set("bot-field", "");
+        const response = await fetch("/", {
+          method: "POST",
+          body: body.toString(),
+          headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        });
+        if (!response.ok) throw new Error();
+      }
       setFields(emptyFields);
       setErrors({});
       setStatus("success");
+      // brief_submit means a brief actually landed, so it fires only
+      // after the server accepted the submission, never on attempt.
+      track("brief_submit");
       track("form_success");
       onSuccess?.();
     } catch {
-      // Fields stay exactly as typed so nothing has to be rewritten.
+      // Fields stay exactly as typed so nothing has to be rewritten, and
+      // the error state offers a prefilled email with the same text.
       setStatus("error");
     }
   }
@@ -212,7 +231,18 @@ export function ContactForm({ onSuccess }: { onSuccess?: () => void }) {
     ) : null;
 
   return (
-    <form onSubmit={submit} onFocus={markStarted} className="lime-form" aria-label="Message Marco" noValidate>
+    <form
+      onSubmit={submit}
+      onFocus={markStarted}
+      className="lime-form"
+      aria-label="Message Marco"
+      noValidate
+      name="serrano-brief"
+      method="POST"
+      data-netlify="true"
+      {...{ "netlify-honeypot": "bot-field" }}
+    >
+      <input type="hidden" name="form-name" value="serrano-brief" />
       <div className="lime-form-callout">
         <div>
           <p className="lime-form-eyebrow">{uiCopy.form.skipForm}</p>
@@ -330,8 +360,8 @@ export function ContactForm({ onSuccess }: { onSuccess?: () => void }) {
       </label>
 
       <label className="hidden" aria-hidden="true">
-        Company
-        <input name="_gotcha" tabIndex={-1} autoComplete="off" />
+        Do not fill this out if you are human
+        <input name="bot-field" tabIndex={-1} autoComplete="off" />
       </label>
 
       <p className="lime-form-hint">
@@ -339,7 +369,7 @@ export function ContactForm({ onSuccess }: { onSuccess?: () => void }) {
         <a className="underline" href={`mailto:${contactEmail}`}>
           {contactEmail}
         </a>
-        {!endpoint ? " The form is not connected yet, so sending opens a prefilled email instead." : null}
+        {" Sending delivers this brief to Marco directly."}
       </p>
 
       {status === "error" && (

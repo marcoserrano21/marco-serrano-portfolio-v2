@@ -2668,3 +2668,97 @@ html[data-palette="bone"] .lime-field [aria-invalid="true"] {
     display: none;
   }
 }
+
+/* Proof visuals, sample teardown, and layout-shift reserves.
+   Added with the proof-and-performance pass: figures reserve their
+   aspect ratio before the lazy image arrives, the music pill and
+   clock hold fixed space, and stage tiles keep a floor height so
+   font or player arrival cannot move the bento grid. */
+.case-visuals {
+  display: grid;
+  gap: 20px;
+}
+.case-visual {
+  margin: 0;
+  display: grid;
+  gap: 8px;
+}
+.case-visual img {
+  width: 100%;
+  height: auto;
+  max-height: 560px;
+  object-fit: contain;
+  border: 1px solid var(--app-border);
+  border-radius: 16px;
+  background: var(--app-panel);
+}
+.case-visual.is-portrait img {
+  max-width: 390px;
+  margin-inline: auto;
+}
+.case-visual figcaption {
+  color: var(--app-muted);
+  font-size: 12.5px;
+  line-height: 1.55;
+}
+.teardown-brief {
+  margin-top: 16px;
+}
+.bento-offer-sample {
+  color: var(--desk-muted);
+  font-size: 12px;
+  line-height: 1.55;
+}
+.bento-offer-sample a {
+  color: var(--accent-text);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.shell-placeholder {
+  min-height: 100dvh;
+}
+.window-placeholder {
+  min-height: 240px;
+}
+.menubar-music-placeholder {
+  display: inline-block;
+  width: 138px;
+  height: 26px;
+  border-radius: 999px;
+  background: var(--desk-ctrl-bg);
+}
+.music-placeholder {
+  min-height: 300px;
+}
+.menubar-music {
+  min-width: 138px;
+  min-height: 26px;
+}
+.menubar-music-pill {
+  min-width: 138px;
+}
+.menubar-music-thumb {
+  aspect-ratio: 1;
+  flex: none;
+}
+.music-cover {
+  aspect-ratio: 1;
+  flex: none;
+}
+.menu-clock {
+  min-width: 68px;
+  text-align: right;
+}
+.studio-meta {
+  min-height: 16px;
+}
+@media (min-width: 961px) {
+  .bento-card {
+    min-height: 292px;
+  }
+  .bento-stage {
+    min-height: 598px;
+    align-content: center;
+  }
+}

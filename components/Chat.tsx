@@ -5,22 +5,35 @@ import Link from "next/link";
 import { FormEvent, useEffect, useReducer, useRef, useState } from "react";
 import { composerSuggestions, conversation, type Choice, type Message, type NodeId, socialLinks, uiCopy } from "@/content/conversation";
 import { getProject, type Project } from "@/content/projects";
-import { matchGonQuery, type GonAnswer } from "@/lib/gonMatcher";
-import {
-  checkOnDevice,
-  enableOnDevice,
-  enhanceOnDevice,
-  type OnDeviceStatus,
-} from "@/lib/gonOnDevice";
+import type { GonAnswer } from "@/lib/gonMatcher";
+import type { OnDeviceStatus } from "@/lib/gonOnDevice";
 import { useTheme } from "@/lib/theme";
 import { track } from "@/lib/tracking";
 import * as offerModule from "@/content/offer";
-import { ContactForm } from "./ContactForm";
 import { SocialIcon } from "./Icons";
-import { ResumeView } from "./ResumeView";
 
-// Music player kept per Marco; lazy-loaded so it stays out of the home bundle.
-const MusicPlayer = dynamic(() => import("./MusicPlayer").then((m) => m.MusicPlayer));
+// Brief form and resume load when a visitor actually reaches them.
+const ContactForm = dynamic(() => import("./ContactForm").then((m) => m.ContactForm), {
+  loading: () => <div className="window-placeholder" aria-hidden="true" />,
+});
+const ResumeView = dynamic(() => import("./ResumeView").then((m) => m.ResumeView), {
+  loading: () => <div className="window-placeholder" aria-hidden="true" />,
+});
+
+// Music player kept per Marco; lazy-loaded so it stays out of the home
+// bundle, with reserved space so the cover art cannot shift the shell.
+const MusicPlayer = dynamic(() => import("./MusicPlayer").then((m) => m.MusicPlayer), {
+  ssr: false,
+  loading: () => <div className="music-placeholder" aria-hidden="true" />,
+});
+
+// Gon retrieval brain and corpus load on first chat interaction (composer
+// focus or first question), not with the shell.
+let gonMatcherPromise: Promise<typeof import("@/lib/gonMatcher")> | null = null;
+function loadGonMatcher() {
+  gonMatcherPromise ??= import("@/lib/gonMatcher");
+  return gonMatcherPromise;
+}
 
 type TranscriptTurn = {
   key: string;
@@ -212,9 +225,11 @@ export function Chat({
   // Availability check only. No session, no model download on load.
   useEffect(() => {
     let live = true;
-    checkOnDevice().then((status) => {
-      if (live) setAiStatus(status);
-    });
+    import("@/lib/gonOnDevice").then(({ checkOnDevice }) =>
+      checkOnDevice().then((status) => {
+        if (live) setAiStatus(status);
+      }),
+    );
     return () => {
       live = false;
     };
@@ -222,6 +237,7 @@ export function Chat({
 
   async function enableAi() {
     setAiStatus("downloading");
+    const { enableOnDevice } = await import("@/lib/gonOnDevice");
     const ok = await enableOnDevice((loaded) => setAiProgress(Math.round(loaded * 100)));
     setAiProgress(null);
     setAiStatus(ok ? "enabled" : "unavailable");
@@ -348,11 +364,12 @@ export function Chat({
     if (/pricing/i.test(next)) track("pricing_view");
   }
 
-  function send(event: FormEvent) {
+  async function send(event: FormEvent) {
     event.preventDefault();
     const trimmed = text.trim();
     if (!trimmed) return;
     setText("");
+    const { matchGonQuery } = await loadGonMatcher();
     const answer = matchGonQuery(trimmed, lastTopic.current);
     if (answer.topic) lastTopic.current = answer.topic;
     pushAnswer(trimmed, answer, 680);
@@ -364,6 +381,7 @@ export function Chat({
       const key = `turn-${turnCount.current - 1}`;
       const facts = answer.groundedFacts;
       void (async () => {
+        const { enableOnDevice, enhanceOnDevice } = await import("@/lib/gonOnDevice");
         if (aiStatus === "available") {
           const ok = await enableOnDevice();
           if (!ok) return;
@@ -634,6 +652,7 @@ export function Chat({
             <input
               id="composer"
               value={text}
+              onFocus={() => void loadGonMatcher()}
               onChange={(e) => setText(e.target.value)}
               placeholder={uiCopy.composerPlaceholder}
               className="min-h-11 min-w-0 flex-1 rounded-full border-0 bg-transparent px-3.5 text-sm outline-none"

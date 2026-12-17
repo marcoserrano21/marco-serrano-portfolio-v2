@@ -1,0 +1,108 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { offer } from "@/content/offer";
+import { ogImage, siteUrl, studioName } from "@/lib/site";
+
+const title = "Privacy note | Serrano Signal";
+const description =
+  "How Serrano Signal handles analytics and briefs: Google Analytics 4 only with your consent, no personal information in analytics events, nothing sold, Do Not Track and Global Privacy Control respected.";
+const url = `${siteUrl}/privacy/`;
+
+export const metadata: Metadata = {
+  title: { absolute: title },
+  description,
+  alternates: { canonical: url },
+  openGraph: {
+    title,
+    description,
+    url,
+    siteName: studioName,
+    type: "website",
+    locale: "en_US",
+    images: [
+      {
+        url: ogImage.url,
+        width: ogImage.width,
+        height: ogImage.height,
+        type: ogImage.type,
+        alt: ogImage.alt,
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title,
+    description,
+    images: [{ url: ogImage.url, alt: ogImage.alt }],
+  },
+};
+
+export default function PrivacyPage() {
+  return (
+    <main className="mesh min-h-screen pb-20">
+      <nav className="glass sticky top-0 z-30">
+        <div className="mx-auto flex min-h-[72px] max-w-5xl items-center justify-between px-4">
+          <Link href="/" className="min-h-11 py-3 font-semibold">
+            ‹ Back to portfolio
+          </Link>
+          <span className="text-sm text-[var(--muted)]">Privacy note</span>
+        </div>
+      </nav>
+
+      <article className="case-study mx-auto max-w-[760px] px-5 pt-16">
+        <header className="case-header">
+          <p className="case-kicker">Privacy note</p>
+          <h1>Analytics only with your say-so</h1>
+          <p className="case-lede">
+            Plain version: this site asks before it measures anything, and no is a complete answer.
+          </p>
+        </header>
+
+        <section>
+          <h2>Google Analytics 4, consent first</h2>
+          <p>
+            If you accept analytics, Google Analytics 4 counts page views and actions like pricing
+            views, case study views, and brief submissions, so Marco can tell which pages earn
+            their keep. Google Analytics uses cookies to do that counting. No personal information
+            is sent in analytics events: no names, no emails, no form contents, no raw questions
+            typed to Gon. Nothing is sold.
+          </p>
+          <p>
+            If you decline, the analytics tag never loads. The same goes if your browser sends Do
+            Not Track or Global Privacy Control: no banner, no tag, no events. Your choice is
+            stored in your browser on this device, and clearing site data resets it.
+          </p>
+        </section>
+
+        <section>
+          <h2>Briefs and email</h2>
+          <p>
+            The brief form delivers what you type to Marco so he can reply. That is the whole job
+            of the form. Prefer plain email? Write to{" "}
+            <a className="underline" href={offer.emailHref}>
+              {offer.email}
+            </a>{" "}
+            instead, or book 30 minutes on Calendly and skip writing entirely.
+          </p>
+        </section>
+
+        <section>
+          <h2>Questions</h2>
+          <p>
+            Ask Marco directly at{" "}
+            <a className="underline" href={offer.emailHref}>
+              {offer.email}
+            </a>
+            . {offer.availability.asyncLabel}.
+          </p>
+        </section>
+
+        <div className="case-actions">
+          <Link href="/" className="case-secondary-btn">
+            Back to portfolio
+          </Link>
+        </div>
+      </article>
+    </main>
+  );
+}

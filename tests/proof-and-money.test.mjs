@@ -119,9 +119,10 @@ test("brief_submit fires only after the server accepts the brief", () => {
 test("privacy copy describes GA4 accurately, no cookie denial", () => {
   const conversation = read("content/conversation.ts");
   assert.match(conversation, /Google Analytics 4/);
-  assert.match(conversation, /Do Not Track or Global Privacy Control/);
+  assert.match(conversation, /Do Not Track, or Global Privacy Control/);
   assert.match(conversation, /No personal information is sent in analytics events/);
   assert.match(conversation, /nothing is sold/);
+  assert.match(conversation, /only after you accept analytics/);
   assert.ok(!/no cookies/i.test(allSource), "must not claim no cookies while GA4 runs");
   assert.ok(!/anonymous page views/i.test(allSource), "must not claim anonymous page views");
   assert.ok(!/cross-site tracking/i.test(allSource) || /Do Not Track/.test(allSource));

@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import { Inter, JetBrains_Mono } from "next/font/google";
-import Script from "next/script";
 import { Analytics } from "@/components/Analytics";
-import { GA_MEASUREMENT_ID } from "@/lib/tracking";
+import { ConsentBanner } from "@/components/ConsentBanner";
 import { contactEmail, ogImage, siteDescription, siteName, siteTitle, siteUrl, studioName } from "@/lib/site";
 import "./globals.css";
 
@@ -84,8 +83,6 @@ export const metadata: Metadata = {
   other: { "contact:email": contactEmail },
 };
 
-const goatCode = process.env.NEXT_PUBLIC_GOATCOUNTER_CODE;
-
 // Theme order: ?theme=dark or ?theme=ios query override, then the saved
 // toggle choice, then the OS preference. The query override is not saved.
 const themeInitScript = `
@@ -111,43 +108,14 @@ const themeInitScript = `
 `;
 
 
-// GA4 Google tag, loaded once. Do Not Track / Global Privacy Control
-// visitors never load gtag.js and never send data. send_page_view is off
-// because components/Analytics.tsx sends page_view per App Router route.
-const gaInitScript = `
-(function(){
-  try {
-    if (navigator.doNotTrack === "1" || navigator.globalPrivacyControl) return;
-    window.dataLayer = window.dataLayer || [];
-    window.gtag = function(){ window.dataLayer.push(arguments); };
-    window.gtag("js", new Date());
-    window.gtag("config", "${GA_MEASUREMENT_ID}", { send_page_view: false });
-    // Queue events immediately, load gtag.js at idle so analytics never
-    // competes with first paint or hydration. Queued page_view and
-    // action events flush when the tag arrives.
-    var load = function(){
-      var s = document.createElement("script");
-      s.async = true;
-      s.src = "https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}";
-      document.head.appendChild(s);
-    };
-    if ("requestIdleCallback" in window) {
-      window.requestIdleCallback(load, { timeout: 3000 });
-    } else if (document.readyState === "complete") {
-      window.setTimeout(load, 0);
-    } else {
-      window.addEventListener("load", function(){ window.setTimeout(load, 0); }, { once: true });
-    }
-  } catch (e) {}
-})();
-`;
-
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" className={`${inter.variable} ${jetbrainsMono.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
-        <script dangerouslySetInnerHTML={{ __html: gaInitScript }} />
+        {/* No analytics script in the initial HTML. GA4 loads only after
+            the visitor accepts in ConsentBanner; decline, Do Not Track,
+            or Global Privacy Control means it never loads. */}
       </head>
       <body>
         {/* Netlify Forms detection: Netlify scans the static HTML at deploy
@@ -173,13 +141,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         </form>
         {children}
         <Analytics />
-        {goatCode ? (
-          <Script
-            data-goatcounter={`https://${goatCode}.goatcounter.com/count`}
-            src="https://gc.zgo.at/count.js"
-            strategy="lazyOnload"
-          />
-        ) : null}
+        <ConsentBanner />
       </body>
     </html>
   );

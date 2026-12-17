@@ -2762,3 +2762,80 @@ html[data-palette="bone"] .lime-field [aria-invalid="true"] {
     align-content: center;
   }
 }
+
+/* Analytics consent banner: fixed overlay, zero layout shift, lime UI. */
+.consent-banner {
+  position: fixed;
+  z-index: 120;
+  left: 50%;
+  bottom: calc(14px + env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
+  width: min(680px, calc(100vw - 24px));
+  padding: 14px 16px;
+  border: 1px solid var(--desk-edge);
+  border-radius: 18px;
+  background: var(--glass-fill-strong);
+  color: var(--desk-text);
+  box-shadow: var(--glass-shadow);
+  backdrop-filter: blur(22px) saturate(160%);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+}
+.consent-banner-note {
+  flex: 1 1 300px;
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--desk-muted);
+}
+.consent-banner-note a {
+  color: var(--accent-text);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.consent-banner-actions {
+  display: flex;
+  gap: 8px;
+  margin-left: auto;
+}
+.consent-banner-accept,
+.consent-banner-decline {
+  min-height: 40px;
+  padding: 0 16px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+}
+.consent-banner-accept {
+  color: var(--accent-ink);
+  background: var(--accent-bg);
+  border: 1px solid transparent;
+}
+.consent-banner-decline {
+  color: var(--desk-text);
+  background: var(--desk-ctrl-bg);
+  border: 1px solid var(--desk-edge);
+}
+@media (max-width: 560px) {
+  .consent-banner-actions {
+    width: 100%;
+    margin-left: 0;
+  }
+  .consent-banner-accept,
+  .consent-banner-decline {
+    flex: 1;
+  }
+}
+
+/* Mobile never paints the desktop stage: PortfolioShell swaps to the
+   chat shell after mount, and laying out the bento stage first was the
+   largest mobile main-thread cost. Body background holds the frame. */
+@media (max-width: 767px) {
+  .desktop {
+    display: none;
+  }
+}

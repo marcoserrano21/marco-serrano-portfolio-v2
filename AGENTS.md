@@ -52,7 +52,7 @@ After merge, verify within 15 minutes: production deploy commit SHA equals the m
 - `content/resume.ts` - Resume data
 - `lib/site.ts` - Site identity, contact pair, offer prices, selected slugs, OG image constants. Visible copy and JSON-LD must match these values. If an offer content file lands, consolidate to one source.
 - `lib/theme.ts` - Light and Dark theme persistence and sync hook
-- `lib/tracking.ts` - Single analytics module: GA4 measurement ID G-8X7WRBTH53 plus optional GoatCounter. `components/Analytics.tsx` sends SPA page_view and delegated click events. Respects Do Not Track and Global Privacy Control: tag never loads, no events sent. Never pass personal data as props, and never raw Gon question text, topics only.
+- `lib/tracking.ts` - Single analytics module: GA4 measurement ID G-8X7WRBTH53 plus optional GoatCounter, consent-gated by `components/ConsentBanner.tsx` (localStorage `serrano-analytics-consent`). No analytics script in initial HTML; GA4 loads only after Accept, decline/DNT/GPC means never, pre-consent events are dropped. `components/Analytics.tsx` sends SPA page_view and delegated click events. Never pass personal data as props, and never raw Gon question text, topics only. Privacy note at `/privacy/`.
 - `public/_headers` - Netlify CSP and security headers. Cache rules for hashed assets and static files live in `netlify.toml`.
 - `tests/` - Node test gates. Keep them dependency-free.
 - `.github/workflows/ci.yml` - Banned phrase gate, typecheck, tests, build, export file assertions, bundle size report, optional Lighthouse job.

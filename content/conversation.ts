@@ -268,7 +268,7 @@ export const uiCopy = {
   composerPlaceholder: "Ask about pricing, projects, availability, or the resume",
   send: "Send",
   privacy:
-    "This site uses Google Analytics 4 to count page views and actions like pricing views and brief submissions. No personal information is sent in analytics events, nothing is sold, and Do Not Track or Global Privacy Control turns analytics off entirely.",
+    "This site uses Google Analytics 4 to count page views and actions like pricing views and brief submissions, only after you accept analytics. No personal information is sent in analytics events, nothing is sold, and declining, Do Not Track, or Global Privacy Control means analytics never loads.",
   suggestionsLabel: "Try asking",
   headerSubtitle: `${offer.brand} · ${offer.locationLabel}`,
   pricingLabel: "Pricing",

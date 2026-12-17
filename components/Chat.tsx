@@ -7,9 +7,9 @@ import { getProject, type Project } from "@/content/projects";
 import { matchGonQuery, type GonAnswer } from "@/lib/gonMatcher";
 import { useTheme } from "@/lib/theme";
 import { track } from "@/lib/tracking";
+import * as offerModule from "@/content/offer";
 import { ContactForm } from "./ContactForm";
 import { SocialIcon } from "./Icons";
-import { MusicPlayer } from "./MusicPlayer";
 import { ResumeView } from "./ResumeView";
 
 type TranscriptTurn = {
@@ -32,6 +32,75 @@ type State = {
 };
 
 const storageKey = "marco-portfolio-v1";
+
+// Founding offer, single-sourced from content/offer.ts (either a
+// `foundingOffer` or an `offer` export; prices may be numbers or strings).
+type OfferData = {
+  foundingPrice?: string | number;
+  discoveryPrice?: string | number;
+  designPrice?: string | number;
+  launchPrice?: string | number;
+  foundingSpots?: string | number;
+  discoveryTimeline?: string;
+  email?: string;
+  contactEmail?: string;
+  studioEmail?: string;
+  calendly?: string;
+  calendlyUrl?: string;
+  bookingUrl?: string;
+};
+const offerRecord = offerModule as unknown as Record<string, unknown>;
+// Merge every shape content/offer.ts may export: `offer` (brand, email,
+// calendlyUrl), `foundingOffer` (priceLabel, regularPriceLabel,
+// timelineLabel), `founding` (spots, price), and `sprints` (Design and
+// Launch prices). The flat contract fields (foundingPrice, discoveryPrice,
+// designPrice, launchPrice, foundingSpots, discoveryTimeline) win when
+// present, so this stays correct if the content shape is simplified later.
+const offerMerged = {
+  ...((offerRecord.offer as Record<string, unknown> | undefined) ?? {}),
+  ...((offerRecord.founding as Record<string, unknown> | undefined) ?? {}),
+  ...((offerRecord.foundingOffer as Record<string, unknown> | undefined) ?? {}),
+  ...((offerRecord.default as Record<string, unknown> | undefined) ?? {}),
+} as Record<string, unknown>;
+const sprintPrice = (id: string) =>
+  (offerRecord.sprints as { id: string; priceLabel?: string; price?: number }[] | undefined)?.find(
+    (sprint) => sprint.id === id,
+  )?.priceLabel;
+const foundingOffer: OfferData = {
+  foundingPrice:
+    (offerMerged.foundingPrice as string | number | undefined) ??
+    (offerMerged.priceLabel as string | undefined) ??
+    (offerMerged.price as number | undefined),
+  discoveryPrice:
+    (offerMerged.discoveryPrice as string | number | undefined) ??
+    (offerMerged.regularPriceLabel as string | undefined) ??
+    (offerMerged.regularPrice as number | undefined),
+  designPrice: (offerMerged.designPrice as string | number | undefined) ?? sprintPrice("design"),
+  launchPrice: (offerMerged.launchPrice as string | number | undefined) ?? sprintPrice("launch"),
+  foundingSpots:
+    (offerMerged.foundingSpots as string | number | undefined) ?? (offerMerged.spots as number | undefined),
+  discoveryTimeline:
+    (offerMerged.discoveryTimeline as string | undefined) ?? (offerMerged.timelineLabel as string | undefined),
+  email: offerMerged.email as string | undefined,
+  contactEmail: offerMerged.contactEmail as string | undefined,
+  studioEmail: offerMerged.studioEmail as string | undefined,
+  calendly: offerMerged.calendly as string | undefined,
+  calendlyUrl: offerMerged.calendlyUrl as string | undefined,
+  bookingUrl: offerMerged.bookingUrl as string | undefined,
+};
+function formatPrice(value: string | number | undefined, fallback: string): string {
+  if (value === undefined || value === null || value === "") return fallback;
+  if (typeof value === "number") return `$${value.toLocaleString("en-US")}`;
+  const trimmed = value.trim();
+  return trimmed.startsWith("$") ? trimmed : `$${trimmed}`;
+}
+const offerBubble = `Serrano Signal is now booking Discovery: ${formatPrice(foundingOffer.foundingPrice, "$500")} founding (regular ${formatPrice(foundingOffer.discoveryPrice, "$750")}), ${foundingOffer.discoveryTimeline ?? "7-10 days"}, for the first ${foundingOffer.foundingSpots ?? 3} clients. Design ${formatPrice(foundingOffer.designPrice, "$2,500")} and Launch ${formatPrice(foundingOffer.launchPrice, "$1,500")} after that.`;
+
+// Pricing lives in its own Gon node when content provides one; fall back to
+// the services node, then the brief, so the choice never dead-ends.
+const pricingNodeId = (["pricing", "services", "contact"] as const).find(
+  (id) => id in conversation,
+) as NodeId;
 
 function turnFromNode(id: NodeId, key: string, userPrompt?: string): TranscriptTurn {
   const node = conversation[id];
@@ -165,7 +234,8 @@ export function Chat({
 
   function scrollToLatestTurn() {
     requestAnimationFrame(() => {
-      latestTurnRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      latestTurnRef.current?.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
     });
   }
 
@@ -207,7 +277,7 @@ export function Chat({
 
   function visit(next: NodeId, userPrompt?: string) {
     if (next === "resume" && onOpenResume) onOpenResume();
-    const node = conversation[next];
+    const node = conversation[next] ?? conversation.contact;
     pushAnswer(
       userPrompt,
       {
@@ -234,6 +304,7 @@ export function Chat({
   }
 
   const navLinks: [string, NodeId][] = [
+    ["Pricing", pricingNodeId],
     ["About me", "about"],
     ["Projects", "work"],
     ["Resume", "resume"],
@@ -241,6 +312,32 @@ export function Chat({
   ];
 
   const showSuggestions = !text.trim();
+
+  // Mobile first screen, no typing or scrolling: the founding offer in the
+  // start bubbles and a Pricing choice above the composer. Desktop Gon is
+  // unchanged. Skipped when the start node already carries the offer.
+  const displayTurns = state.turns.map((turn, index) => {
+    if (desktopFrame || index !== 0 || turn.nodeId !== "start") return turn;
+    const hasOffer = turn.messages.some(
+      (message) => message.kind === "text" && /serrano signal|founding/i.test(message.text),
+    );
+    const hasPricing = turn.choices.some((choice) => /pricing/i.test(choice.label));
+    return {
+      ...turn,
+      messages: hasOffer ? turn.messages : [...turn.messages, { kind: "text" as const, text: offerBubble }],
+      choices: hasPricing
+        ? turn.choices
+        : [{ label: "Pricing", next: pricingNodeId }, ...turn.choices],
+    };
+  });
+
+  const latestTurn = state.turns[state.turns.length - 1];
+  const announcement = latestTurn?.typing
+    ? "Gon is typing"
+    : (latestTurn?.messages
+        .filter((message): message is Extract<Message, { kind: "text" }> => message.kind === "text")
+        .map((message) => message.text)
+        .join(" ") ?? "");
 
   return (
     <div className={`gon-chat relative flex h-full min-h-0 flex-col overflow-hidden ${desktopFrame ? "" : "mesh"}`}>
@@ -255,7 +352,9 @@ export function Chat({
             ) : (
               <h1 className="block text-sm font-semibold leading-tight">Marco Serrano · Gon</h1>
             )}
-            <span className="text-xs text-[var(--app-muted)]">Online · portfolio answers only</span>
+            <span className="text-xs text-[var(--app-muted)]">
+              {desktopFrame ? "Online · portfolio answers only" : "Serrano Signal · Orlando + remote"}
+            </span>
           </div>
         </div>
         <div className="flex items-center gap-2">
@@ -285,17 +384,20 @@ export function Chat({
         </div>
       </header>
 
+      <p className="sr-only" role="status" aria-live="polite">
+        {announcement}
+      </p>
       <section
         ref={scrollRef}
         className="chat-scroll chat-column mx-auto flex min-h-0 w-full flex-1 flex-col gap-3 overflow-y-auto px-4 py-5 lg:px-6"
-        aria-live="polite"
+        aria-label="Conversation with Gon"
       >
-        {state.turns.map((turn, index) => {
-          const isLatest = index === state.turns.length - 1;
+        {displayTurns.map((turn, index) => {
+          const isLatest = index === displayTurns.length - 1;
           return (
             <div
               key={turn.key}
-              ref={isLatest && state.turns.length > 1 ? latestTurnRef : undefined}
+              ref={isLatest && displayTurns.length > 1 ? latestTurnRef : undefined}
               className="chat-turn flex flex-col gap-2"
             >
               {turn.userPrompt ? <p className="bubble outgoing">{turn.userPrompt}</p> : null}
@@ -403,15 +505,12 @@ export function Chat({
 
       <footer className="composer-dock safe-bottom shrink-0 border-t px-3 py-3">
         <div className="chat-column mx-auto">
-          {!desktopFrame && (
-            <details className="music-mobile">
-              <summary>On rotation</summary>
-              <MusicPlayer />
-            </details>
-          )}
           {showSuggestions && (
             <div className="suggest-row flex gap-2 overflow-x-auto pb-1" aria-label={uiCopy.suggestionsLabel}>
-              {composerSuggestions.map((item) => (
+              {[
+                { label: "Pricing", next: pricingNodeId },
+                ...composerSuggestions.filter((item) => !/pricing/i.test(item.label)),
+              ].map((item) => (
                 <button
                   key={item.label}
                   type="button"

@@ -1,8 +1,8 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
-import { desktopCopy, desktopNotes, fieldNotes, socialLinks } from "@/content/conversation";
-import { playlist } from "@/content/playlist";
+import { useEffect, useMemo, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type MouseEvent as ReactMouseEvent } from "react";
+import { desktopCopy, desktopNotes, socialLinks } from "@/content/conversation";
+import * as offerModule from "@/content/offer";
 import { getProject, projects, type Project } from "@/content/projects";
 import { useTheme } from "@/lib/theme";
 import { track } from "@/lib/tracking";
@@ -11,7 +11,6 @@ import { Chat } from "./Chat";
 import { ContactForm } from "./ContactForm";
 import { DesktopWindow, type WindowRect } from "./DesktopWindow";
 import { AppIcon, SocialIcon, type AppIconName } from "./Icons";
-import { MusicPlayer, requestPlayTrack } from "./MusicPlayer";
 import { ResumeView } from "./ResumeView";
 
 type AppName = AppIconName;
@@ -36,7 +35,80 @@ const windowSizes: Record<WindowApp, { w: number; h: number }> = {
 };
 
 const flagshipProject = getProject("demo-drive-hub")!;
-const moreShippedSlugs: Project["slug"][] = ["realcost", "locked-in", "the-shape-of-ai-anxiety"];
+const moreShippedSlugs = ["virtual-office", "realcost", "locked-in"] as const;
+
+// Founding offer, single-sourced from content/offer.ts. Read defensively so
+// either a `foundingOffer` or an `offer` export (or a default export) works;
+// prices may be numbers (500) or strings ("$500"). Contract fields:
+// foundingPrice, discoveryPrice, designPrice, launchPrice, foundingSpots,
+// discoveryTimeline.
+type OfferData = {
+  foundingPrice?: string | number;
+  discoveryPrice?: string | number;
+  designPrice?: string | number;
+  launchPrice?: string | number;
+  foundingSpots?: string | number;
+  discoveryTimeline?: string;
+  email?: string;
+  contactEmail?: string;
+  studioEmail?: string;
+  calendly?: string;
+  calendlyUrl?: string;
+  bookingUrl?: string;
+};
+const offerRecord = offerModule as unknown as Record<string, unknown>;
+// Merge every shape content/offer.ts may export: `offer` (brand, email,
+// calendlyUrl), `foundingOffer` (priceLabel, regularPriceLabel,
+// timelineLabel), `founding` (spots, price), and `sprints` (Design and
+// Launch prices). The flat contract fields (foundingPrice, discoveryPrice,
+// designPrice, launchPrice, foundingSpots, discoveryTimeline) win when
+// present, so this stays correct if the content shape is simplified later.
+const offerMerged = {
+  ...((offerRecord.offer as Record<string, unknown> | undefined) ?? {}),
+  ...((offerRecord.founding as Record<string, unknown> | undefined) ?? {}),
+  ...((offerRecord.foundingOffer as Record<string, unknown> | undefined) ?? {}),
+  ...((offerRecord.default as Record<string, unknown> | undefined) ?? {}),
+} as Record<string, unknown>;
+const sprintPrice = (id: string) =>
+  (offerRecord.sprints as { id: string; priceLabel?: string; price?: number }[] | undefined)?.find(
+    (sprint) => sprint.id === id,
+  )?.priceLabel;
+const foundingOffer: OfferData = {
+  foundingPrice:
+    (offerMerged.foundingPrice as string | number | undefined) ??
+    (offerMerged.priceLabel as string | undefined) ??
+    (offerMerged.price as number | undefined),
+  discoveryPrice:
+    (offerMerged.discoveryPrice as string | number | undefined) ??
+    (offerMerged.regularPriceLabel as string | undefined) ??
+    (offerMerged.regularPrice as number | undefined),
+  designPrice: (offerMerged.designPrice as string | number | undefined) ?? sprintPrice("design"),
+  launchPrice: (offerMerged.launchPrice as string | number | undefined) ?? sprintPrice("launch"),
+  foundingSpots:
+    (offerMerged.foundingSpots as string | number | undefined) ?? (offerMerged.spots as number | undefined),
+  discoveryTimeline:
+    (offerMerged.discoveryTimeline as string | undefined) ?? (offerMerged.timelineLabel as string | undefined),
+  email: offerMerged.email as string | undefined,
+  contactEmail: offerMerged.contactEmail as string | undefined,
+  studioEmail: offerMerged.studioEmail as string | undefined,
+  calendly: offerMerged.calendly as string | undefined,
+  calendlyUrl: offerMerged.calendlyUrl as string | undefined,
+  bookingUrl: offerMerged.bookingUrl as string | undefined,
+};
+function formatPrice(value: string | number | undefined, fallback: string): string {
+  if (value === undefined || value === null || value === "") return fallback;
+  if (typeof value === "number") return `$${value.toLocaleString("en-US")}`;
+  const trimmed = value.trim();
+  return trimmed.startsWith("$") ? trimmed : `$${trimmed}`;
+}
+const offerCopy = {
+  founding: formatPrice(foundingOffer.foundingPrice, "$500"),
+  discovery: formatPrice(foundingOffer.discoveryPrice, "$750"),
+  design: formatPrice(foundingOffer.designPrice, "$2,500"),
+  launch: formatPrice(foundingOffer.launchPrice, "$1,500"),
+  spots: foundingOffer.foundingSpots ?? 3,
+  timeline: foundingOffer.discoveryTimeline ?? "7-10 days",
+};
 
 function centeredRect(id: WindowApp, cascade = 0): WindowRect {
   const { w, h } = windowSizes[id];
@@ -54,23 +126,45 @@ function centeredRect(id: WindowApp, cascade = 0): WindowRect {
 
 function NotesApp({ activeId, onChange }: { activeId: string; onChange: (id: string) => void }) {
   const note = desktopNotes.find((item) => item.id === activeId) ?? desktopNotes[0];
+  const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
+
+  function onTabKeyDown(event: ReactKeyboardEvent, index: number) {
+    const last = desktopNotes.length - 1;
+    let next: number | null = null;
+    if (event.key === "ArrowDown" || event.key === "ArrowRight") next = index === last ? 0 : index + 1;
+    else if (event.key === "ArrowUp" || event.key === "ArrowLeft") next = index === 0 ? last : index - 1;
+    else if (event.key === "Home") next = 0;
+    else if (event.key === "End") next = last;
+    if (next === null) return;
+    event.preventDefault();
+    onChange(desktopNotes[next].id);
+    tabRefs.current[next]?.focus();
+  }
+
   return (
     <div className="notes-app">
       <div className="notes-sidebar" role="tablist" aria-label={desktopCopy.notesLabel}>
-        {desktopNotes.map((item) => (
+        {desktopNotes.map((item, index) => (
           <button
             key={item.id}
+            ref={(el) => {
+              tabRefs.current[index] = el;
+            }}
+            id={`note-tab-${item.id}`}
             type="button"
             role="tab"
             aria-selected={item.id === note.id}
+            aria-controls="note-panel"
+            tabIndex={item.id === note.id ? 0 : -1}
             className={`note-tab ${item.id === note.id ? "is-active" : ""}`}
             onClick={() => onChange(item.id)}
+            onKeyDown={(event) => onTabKeyDown(event, index)}
           >
             {item.title}
           </button>
         ))}
       </div>
-      <article className="note-paper" role="tabpanel">
+      <article className="note-paper" role="tabpanel" id="note-panel" aria-labelledby={`note-tab-${note.id}`}>
         <div className="note-meta">
           <p className="note-date">{desktopCopy.notesLabel}</p>
           {note.readTime ? <span className="note-read-time tabular-nums">· {note.readTime}</span> : null}
@@ -175,7 +269,7 @@ function ContactApp() {
 
 type CommandEntry = {
   id: string;
-  group: "Case Studies" | "Notes & Apps" | "On Rotation" | "Appearance";
+  group: "Case Studies" | "Notes & Apps" | "Appearance";
   label: string;
   hint: string;
   run: () => void;
@@ -192,12 +286,22 @@ function CommandPalette({
 }) {
   const [query, setQuery] = useState("");
   const inputRef = useRef<HTMLInputElement>(null);
+  const returnFocusRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
     if (!open) {
       setQuery("");
+      const target = returnFocusRef.current;
+      returnFocusRef.current = null;
+      // Hand focus back to the trigger, unless a command already moved it
+      // into a window (then activeElement is not the body).
+      if (target && document.contains(target) && document.activeElement === document.body) {
+        target.focus({ preventScroll: true });
+      }
       return;
     }
+    const active = document.activeElement as HTMLElement | null;
+    if (active && active !== document.body) returnFocusRef.current = active;
     const timer = window.setTimeout(() => inputRef.current?.focus(), 10);
     const onKey = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
@@ -251,7 +355,7 @@ function CommandPalette({
             type="text"
             value={query}
             onChange={(event) => setQuery(event.target.value)}
-            placeholder="Jump to a project, note, song, or theme..."
+            placeholder="Jump to a project, note, or theme..."
             aria-label="Search portfolio commands"
           />
           <button type="button" className="cmd-esc tabular-nums" onClick={onClose}>
@@ -261,7 +365,7 @@ function CommandPalette({
         <div className="cmd-list">
           {grouped.length === 0 ? (
             <p className="cmd-empty">
-              No matching command. Try &ldquo;Demo Drive&rdquo;, &ldquo;About&rdquo;, or &ldquo;Bleed&rdquo;.
+              No matching command. Try &ldquo;Demo Drive&rdquo;, &ldquo;About&rdquo;, or &ldquo;Resume&rdquo;.
             </p>
           ) : (
             grouped.map(([group, items]) => (
@@ -307,7 +411,6 @@ export function DesktopExperience() {
   const [zTop, setZTop] = useState(10);
   const [selectedProject, setSelectedProject] = useState<Project["slug"] | null>(null);
   const [activeNote, setActiveNote] = useState<string>(desktopNotes[0].id);
-  const [fieldNoteIndex, setFieldNoteIndex] = useState(0);
   const [stageHidden, setStageHidden] = useState(false);
   const [cmdOpen, setCmdOpen] = useState(false);
   const [time, setTime] = useState("");
@@ -500,13 +603,13 @@ export function DesktopExperience() {
         hint: "Freelance brief or 30-min call",
         run: () => openContact(),
       },
-      ...playlist.map((trackItem, idx) => ({
-        id: `track-${trackItem.id}`,
-        group: "On Rotation" as const,
-        label: `Play "${trackItem.title}"`,
-        hint: trackItem.artist,
-        run: () => requestPlayTrack(idx),
-      })),
+      {
+        id: "app-pricing",
+        group: "Notes & Apps",
+        label: "Serrano Signal pricing",
+        hint: `Founding Discovery ${offerCopy.founding}, regular ${offerCopy.discovery}`,
+        run: () => openNote("services"),
+      },
       {
         id: "theme-toggle",
         group: "Appearance",
@@ -535,20 +638,31 @@ export function DesktopExperience() {
     },
   ];
 
-  const moreShippedProjects = moreShippedSlugs.map((slug) => getProject(slug)!);
+  const moreShippedProjects = moreShippedSlugs
+    .map((slug) => getProject(slug))
+    .filter((project): project is Project => Boolean(project));
   const activeTitle = focused ? desktopCopy.apps[focused] : null;
-  const currentFieldNote = fieldNotes[fieldNoteIndex];
+  const stageInert = Boolean(focused) || stageHidden;
+
+  function onDesktopClick(event: ReactMouseEvent) {
+    if (!focused) return;
+    const target = event.target as HTMLElement;
+    if (target.closest(".desk-window, .dock, .mac-menu, .cmd-backdrop, .stage-toggle-wrap")) return;
+    returnToStage();
+  }
 
   return (
-    <main className="desktop" id="main">
+    <main className="desktop" id="main" onClick={onDesktopClick}>
       <header className="mac-menu">
         <div className="menu-left">
-          <button type="button" className="menu-home-btn" onClick={returnToStage} aria-label="Show studio stage">
-            <span className="menu-glyph" aria-hidden="true">
-              M
-            </span>
-            <h1 className="menu-brand">Marco Serrano</h1>
-          </button>
+          <h1 className="menu-brand-wrap">
+            <button type="button" className="menu-home-btn" onClick={returnToStage} aria-label="Marco Serrano, show studio stage">
+              <span className="menu-glyph" aria-hidden="true">
+                M
+              </span>
+              <span className="menu-brand">Marco Serrano</span>
+            </button>
+          </h1>
           {activeTitle ? (
             <>
               <span className="menu-sep" aria-hidden="true">
@@ -559,7 +673,6 @@ export function DesktopExperience() {
           ) : null}
         </div>
         <div className="menu-right">
-          <MusicPlayer variant="menubar" />
           <button
             type="button"
             className="menu-cmd-btn"
@@ -571,7 +684,7 @@ export function DesktopExperience() {
           </button>
           <button type="button" className="menu-status-btn" onClick={openContact}>
             <span className="status-dot" aria-hidden="true" />
-            <span>Available</span>
+            <span>Now booking Discovery</span>
           </button>
           <span className="menu-clock tabular-nums">{time}</span>
         </div>
@@ -621,7 +734,8 @@ export function DesktopExperience() {
         id="studio-stage-wall"
         className={`studio-wall ${focused ? "is-receded" : ""} ${stageHidden ? "is-hidden" : ""}`}
         aria-label="Studio stage"
-        aria-hidden={stageHidden}
+        aria-hidden={stageInert || undefined}
+        inert={stageInert || undefined}
         onClick={focused ? returnToStage : undefined}
       >
         <div className="bento-stage" onClick={(event) => { if (!focused) event.stopPropagation(); }}>
@@ -629,6 +743,8 @@ export function DesktopExperience() {
           <article className="bento-card bento-hero">
             <div className="bento-hero-top">
               <p className="studio-meta tabular-nums">
+                <span>SERRANO SIGNAL</span>
+                <span aria-hidden="true">·</span>
                 <span>ORLANDO, FL</span>
                 <span aria-hidden="true">·</span>
                 <span>PRODUCT &amp; UI/UX</span>
@@ -687,7 +803,7 @@ export function DesktopExperience() {
             </div>
             <div className="bento-proof-copy">
               <h2>{flagshipProject.title}</h2>
-              <p>Replaced a manual floor whiteboard with a 30 to 60 second shared booking flow across three Orlando locations.</p>
+              <p>Replaced a manual floor whiteboard with a 30 to 60 second shared booking flow. Piloted at one Orlando location, presented to two more.</p>
             </div>
             <div className="bento-proof-stats" aria-label="Measured outcomes">
               <div>
@@ -714,11 +830,11 @@ export function DesktopExperience() {
           </article>
 
           {/* Tile 3 (7 col): Remaining 3 Shipped Live Products */}
-          <article className="bento-card bento-shipped">
+          <article className="bento-card bento-shipped" id="work">
             <div className="bento-card-head">
               <span className="bento-kicker">More shipped work</span>
               <button type="button" className="bento-ghost-link" onClick={() => openWork(null)}>
-                All 6 →
+                All work →
               </button>
             </div>
             <div className="bento-shipped-list">
@@ -741,7 +857,7 @@ export function DesktopExperience() {
                       target="_blank"
                       rel="noopener noreferrer"
                       className="bento-shipped-live"
-                      aria-label={`Open live project: ${project.title}`}
+                      aria-label={project.hrefLabel ? `${project.hrefLabel}: ${project.title}` : `Open live project: ${project.title}`}
                     >
                       ↗
                     </a>
@@ -751,25 +867,33 @@ export function DesktopExperience() {
             </div>
           </article>
 
-          {/* Tile 4 (5 col): Rotating Field Notes (Pure Wit Engine) */}
-          <aside className="bento-card bento-notes" aria-label="Rotating field notes">
+          {/* Tile 4 (5 col): Serrano Signal Founding Offer */}
+          <aside className="bento-card bento-notes" aria-label="Serrano Signal founding offer">
             <div className="bento-card-head">
               <span className="studio-note-kicker">
                 <span className="studio-note-dot" aria-hidden="true" />
-                <span>{currentFieldNote.tag}</span>
+                <span>Serrano Signal · Founding offer</span>
               </span>
-              <span className="studio-note-count tabular-nums">
-                0{fieldNoteIndex + 1} / 0{fieldNotes.length}
-              </span>
+              <span className="studio-note-count tabular-nums">First {offerCopy.spots}</span>
             </div>
-            <p className="bento-note-quote">{currentFieldNote.text}</p>
-            <div className="bento-note-actions">
-              <button
-                type="button"
-                className="studio-note-next"
-                onClick={() => setFieldNoteIndex((idx) => (idx + 1) % fieldNotes.length)}
-              >
-                Next note →
+            <div className="bento-offer-copy">
+              <p className="bento-offer-price">
+                <strong className="tabular-nums">{offerCopy.founding}</strong>
+                <span>
+                  founding Discovery, regular {offerCopy.discovery}, {offerCopy.timeline}
+                </span>
+              </p>
+              <p className="bento-note-quote">
+                Name the bottleneck and the fix first. Design {offerCopy.design} and Launch {offerCopy.launch} if
+                we keep going.
+              </p>
+            </div>
+            <div className="bento-note-actions bento-offer-actions">
+              <button type="button" className="studio-note-next" onClick={() => openNote("services")}>
+                See pricing and process
+              </button>
+              <button type="button" className="bento-primary-btn bento-offer-cta" onClick={openContact}>
+                Start a brief
               </button>
             </div>
           </aside>

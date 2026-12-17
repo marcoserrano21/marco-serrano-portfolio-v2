@@ -1,5 +1,23 @@
+"use client";
+
+import { useEffect } from "react";
 import type { Project } from "@/content/projects";
-import { uiCopy } from "@/content/conversation";
+import * as offerModule from "@/content/offer";
+import { initPalette } from "@/lib/theme";
+
+// Canonical Serrano Signal inbox from content/offer.ts, with the known
+// address as fallback if the field is absent.
+const offerRecord = offerModule as unknown as Record<string, unknown>;
+const offerMerged = {
+  ...((offerRecord.offer as Record<string, unknown> | undefined) ?? {}),
+  ...((offerRecord.foundingOffer as Record<string, unknown> | undefined) ?? {}),
+  ...((offerRecord.default as Record<string, unknown> | undefined) ?? {}),
+} as Record<string, unknown>;
+const contactEmail =
+  (offerMerged.email as string | undefined) ??
+  (offerMerged.contactEmail as string | undefined) ??
+  (offerMerged.studioEmail as string | undefined) ??
+  "hello@serranosignal.com";
 
 export function CaseStudyView({
   project,
@@ -14,6 +32,11 @@ export function CaseStudyView({
 }) {
   const { story } = project;
   const Title = heading;
+  const Subheading = heading === "h1" ? "h2" : "h3";
+
+  useEffect(() => {
+    initPalette();
+  }, []);
 
   return (
     <article className="case-study">
@@ -34,7 +57,7 @@ export function CaseStudyView({
             ))}
           </div>
           {project.href ? (
-            <a className="case-live-btn" href={project.href} target="_blank" rel="noopener noreferrer">
+            <a className="case-live-btn" href={project.href} target="_blank" rel="noopener noreferrer" aria-label={`${project.hrefLabel ?? "View live project"}: ${project.title}`}>
               {project.hrefLabel ?? "View live project"} ↗
             </a>
           ) : null}
@@ -53,17 +76,17 @@ export function CaseStudyView({
       ) : null}
 
       <section>
-        <h3>The friction</h3>
+        <Subheading>The friction</Subheading>
         <p>{story.friction}</p>
       </section>
 
       <section>
-        <h3>What shipped</h3>
+        <Subheading>What shipped</Subheading>
         <p>{story.shipped}</p>
       </section>
 
       <section className="case-wide">
-        <h3>Key decisions</h3>
+        <Subheading>Key decisions</Subheading>
         <div className="case-decisions">
           {story.decisions.map((item) => (
             <div key={item.title} className="case-decision">
@@ -75,27 +98,30 @@ export function CaseStudyView({
       </section>
 
       <section>
-        <h3>Outcome</h3>
+        <Subheading>Outcome</Subheading>
         <p>{story.changed}</p>
       </section>
 
       <section>
-        <h3>What is next</h3>
+        <Subheading>What is next</Subheading>
         <p>{story.next}</p>
       </section>
 
       <div className="case-actions">
         {onContact ? (
           <button type="button" className="lime-chip-btn" onClick={onContact}>
-            Message me
+            Start a brief
           </button>
         ) : (
-          <a className="lime-chip-btn inline-flex items-center justify-center" href={`mailto:${uiCopy.email}`}>
-            Message me
+          <a
+            className="lime-chip-btn inline-flex items-center justify-center"
+            href={`mailto:${contactEmail}?subject=${encodeURIComponent(`Serrano Signal brief: ${project.title}`)}`}
+          >
+            Start a brief
           </a>
         )}
         {project.href ? (
-          <a className="case-secondary-btn" href={project.href} target="_blank" rel="noopener noreferrer">
+          <a className="case-secondary-btn" href={project.href} target="_blank" rel="noopener noreferrer" aria-label={`${project.hrefLabel ?? "Open live app"}: ${project.title}`}>
             {project.hrefLabel ?? "Open live app"} ↗
           </a>
         ) : null}

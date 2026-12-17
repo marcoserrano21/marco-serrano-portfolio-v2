@@ -10,6 +10,10 @@ export type GonAnswer = {
   showResume?: boolean;
   openResumeWindow?: boolean;
   triggerTheme?: boolean;
+  /** Retrieval topic, carried into the next question for follow-ups. */
+  topic?: string;
+  /** Facts the answer is grounded in, for on-device rephrasing. */
+  groundedFacts?: string;
 };
 
 const briefChoices: Choice[] = [

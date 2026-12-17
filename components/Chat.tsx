@@ -5,6 +5,12 @@ import { FormEvent, useEffect, useReducer, useRef, useState } from "react";
 import { composerSuggestions, conversation, type Choice, type Message, type NodeId, socialLinks, uiCopy } from "@/content/conversation";
 import { getProject, type Project } from "@/content/projects";
 import { matchGonQuery, type GonAnswer } from "@/lib/gonMatcher";
+import {
+  checkOnDevice,
+  enableOnDevice,
+  enhanceOnDevice,
+  type OnDeviceStatus,
+} from "@/lib/gonOnDevice";
 import { useTheme } from "@/lib/theme";
 import { track } from "@/lib/tracking";
 import * as offerModule from "@/content/offer";
@@ -21,6 +27,7 @@ type TranscriptTurn = {
   choices: Choice[];
   followUps?: Choice[];
   showResume?: boolean;
+  aiLabel?: boolean;
 };
 
 type State = {
@@ -124,10 +131,29 @@ const initial: State = {
 type Action =
   | { type: "load"; state: Partial<State> }
   | { type: "append"; turn: TranscriptTurn }
-  | { type: "resolve"; key: string; answer: GonAnswer };
+  | { type: "resolve"; key: string; answer: GonAnswer }
+  | { type: "aiText"; key: string; text: string };
 
 function reducer(state: State, action: Action): State {
   if (action.type === "load") return { ...state, ...action.state, ready: true };
+  if (action.type === "aiText") {
+    return {
+      ...state,
+      turns: state.turns.map((turn) =>
+        turn.key === action.key
+          ? {
+              ...turn,
+              aiLabel: true,
+              messages: turn.messages.map((message, i) =>
+                i === 0 && message.kind === "text"
+                  ? { kind: "text" as const, text: action.text }
+                  : message,
+              ),
+            }
+          : turn,
+      ),
+    };
+  }
   if (action.type === "resolve") {
     return {
       ...state,
@@ -175,6 +201,28 @@ export function Chat({
   const menuTriggerRef = useRef<HTMLButtonElement>(null);
   const dialogRef = useRef<HTMLElement>(null);
   const turnCount = useRef(1);
+  const lastTopic = useRef<string | undefined>(undefined);
+  const [aiStatus, setAiStatus] = useState<OnDeviceStatus>("unavailable");
+  const [aiProgress, setAiProgress] = useState<number | null>(null);
+
+  // Availability check only. No session, no model download on load.
+  useEffect(() => {
+    let live = true;
+    checkOnDevice().then((status) => {
+      if (live) setAiStatus(status);
+    });
+    return () => {
+      live = false;
+    };
+  }, []);
+
+  async function enableAi() {
+    setAiStatus("downloading");
+    const ok = await enableOnDevice((loaded) => setAiProgress(Math.round(loaded * 100)));
+    setAiProgress(null);
+    setAiStatus(ok ? "enabled" : "unavailable");
+    if (ok) track("on_device_ai_enabled");
+  }
 
   useEffect(() => {
     dispatch({ type: "load", state: { turns: [turnFromNode("start", "start")] } });
@@ -298,9 +346,28 @@ export function Chat({
     const trimmed = text.trim();
     if (!trimmed) return;
     setText("");
-    const answer = matchGonQuery(trimmed);
+    const answer = matchGonQuery(trimmed, lastTopic.current);
+    if (answer.topic) lastTopic.current = answer.topic;
     pushAnswer(trimmed, answer, 680);
     track("choice_selected", { node: answer.nodeId ?? "custom_query" });
+    // Progressive enhancement: if the on-device model is already here
+    // (or Marco's visitor enabled it), rephrase grounded in the same
+    // facts. Any failure leaves the retrieval answer untouched.
+    if ((aiStatus === "available" || aiStatus === "enabled") && answer.groundedFacts) {
+      const key = `turn-${turnCount.current - 1}`;
+      const facts = answer.groundedFacts;
+      void (async () => {
+        if (aiStatus === "available") {
+          const ok = await enableOnDevice();
+          if (!ok) return;
+          setAiStatus("enabled");
+        }
+        const enhanced = await enhanceOnDevice(trimmed, facts, (partial) =>
+          dispatch({ type: "aiText", key, text: partial }),
+        );
+        if (enhanced) dispatch({ type: "aiText", key, text: enhanced });
+      })();
+    }
   }
 
   const navLinks: [string, NodeId][] = [
@@ -350,7 +417,7 @@ export function Chat({
             {desktopFrame ? (
               <strong className="block text-sm font-semibold leading-tight">Gon</strong>
             ) : (
-              <h1 className="block text-sm font-semibold leading-snug">Marco Serrano · Gon</h1>
+              <h1 className="block text-sm font-semibold leading-snug">Gon</h1>
             )}
             <span className="text-xs text-[var(--app-muted)]">
               {desktopFrame ? "Online · portfolio answers only" : "Serrano Signal · Remote"}
@@ -470,6 +537,11 @@ export function Chat({
                   </article>
                 );
               })}
+              {turn.aiLabel ? (
+                <p className="px-1 text-[11px] text-[var(--app-muted)]">
+                  On-device AI, grounded in portfolio facts. No data left your device.
+                </p>
+              ) : null}
               {turn.showResume && !onOpenResume ? <ResumeView /> : null}
               {isLatest && !turn.typing && turn.choices.length > 0 ? (
                 <div className="choice-sheet mt-2 overflow-hidden rounded-[18px] border">
@@ -505,6 +577,21 @@ export function Chat({
 
       <footer className="composer-dock safe-bottom shrink-0 border-t px-3 py-3">
         <div className="chat-column mx-auto">
+          {aiStatus === "downloadable" || aiStatus === "downloading" ? (
+            <div className="flex pb-2">
+              <button
+                type="button"
+                disabled={aiStatus === "downloading"}
+                onClick={enableAi}
+                className="suggest-chip"
+                aria-label="Enable on-device AI answers. Downloads a small model to your device, runs locally, costs nothing."
+              >
+                {aiStatus === "downloading"
+                  ? `Enabling on-device AI${aiProgress !== null ? ` ${aiProgress}%` : "..."}`
+                  : "Enable on-device AI (free, runs on your device)"}
+              </button>
+            </div>
+          ) : null}
           {showSuggestions && (
             <div className="suggest-row flex gap-2 overflow-x-auto pb-1" aria-label={uiCopy.suggestionsLabel}>
               {[

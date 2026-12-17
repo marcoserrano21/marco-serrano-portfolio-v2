@@ -15,6 +15,8 @@ import {
   type GonAnswer,
 } from "@/content/gonKnowledge";
 import { COURSEWORK_DRIVE_URL } from "@/content/resume";
+import { answerQuery, detectFacets, expandQuery } from "./gonBrain.mjs";
+import { gonCorpus } from "./gonCorpus";
 
 export type { GonAnswer };
 
@@ -309,11 +311,67 @@ const rules: Rule[] = [
   },
 ];
 
-export function matchGonQuery(raw: string): GonAnswer {
+// Retrieval answer composed from corpus chunks, with action chips from
+// the chunks themselves (case study, live link, brief, Calendly, email).
+function retrievalAnswer(text: string, contextTopic?: string): GonAnswer {
+  const result = answerQuery(text, gonCorpus, { topic: contextTopic });
+  if (result.unknown) {
+    return {
+      messages: [{ kind: "text", text: result.text }],
+      choices: [
+        { label: "See pricing", next: "services" },
+        { label: "Projects", next: "work" },
+        { label: "Send a brief", next: "contact" },
+      ],
+      topic: result.topic,
+      groundedFacts: result.text,
+    };
+  }
+  const messages: GonAnswer["messages"] = [{ kind: "text", text: result.text }];
+  const cardSlug = result.chunks.find((chunk) => chunk.slug)?.slug;
+  if (cardSlug) messages.push({ kind: "card", slug: cardSlug as never });
+  const link = result.chunks.find((chunk) => chunk.href && chunk.hrefLabel);
+  if (link && !cardSlug) {
+    messages.push({ kind: "link", label: link.hrefLabel!, href: link.href! });
+  }
+  return {
+    messages,
+    choices: [
+      { label: "Send a brief", next: "contact" },
+      { label: "See pricing", next: "services" },
+      { label: "See shipped work", next: "work" },
+    ],
+    topic: result.topic,
+    groundedFacts: result.chunks.map((chunk) => chunk.text).join("\n"),
+  };
+}
+
+export function matchGonQuery(raw: string, contextTopic?: string): GonAnswer {
   const text = raw.trim();
   if (!text) return fromNode("start");
-  for (const rule of rules) {
-    if (rule.patterns.some((pattern) => pattern.test(text))) return rule.build();
+  // Multi-intent, typo, and follow-up questions go to the retrieval
+  // brain so every part gets answered. Single clear intents keep the
+  // scripted answers. Anything unmatched retrieves before falling back.
+  const facets = detectFacets(text);
+  const { corrections } = expandQuery(text);
+  const followUp = Boolean(contextTopic) && text.split(/\s+/).length <= 6;
+  if (facets.length >= 2 || corrections.length > 0 || followUp) {
+    return retrievalAnswer(text, contextTopic);
   }
-  return fromNode("fallback");
+  for (const rule of rules) {
+    if (rule.patterns.some((pattern) => pattern.test(text))) {
+      const answer = rule.build();
+      return {
+        ...answer,
+        topic: answer.topic ?? answer.nodeId ?? rule.id,
+        groundedFacts:
+          answer.groundedFacts ??
+          answer.messages
+            .filter((m): m is Extract<typeof m, { kind: "text" }> => m.kind === "text")
+            .map((m) => m.text)
+            .join("\n"),
+      };
+    }
+  }
+  return retrievalAnswer(text, contextTopic);
 }

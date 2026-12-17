@@ -13,6 +13,8 @@ type OfferData = {
   discoveryPrice?: string | number;
   designPrice?: string | number;
   launchPrice?: string | number;
+  foundingSpots?: string | number;
+  discoveryTimeline?: string;
   email?: string;
   contactEmail?: string;
   studioEmail?: string;
@@ -244,7 +246,7 @@ export function ContactForm({ onSuccess }: { onSuccess?: () => void }) {
           type="email"
           name="email"
           autoComplete="email"
-          placeholder="you@company.com"
+          placeholder="Your work email"
           value={fields.email}
           onChange={(event) => update("email", event.target.value)}
           aria-invalid={errors.email ? true : undefined}

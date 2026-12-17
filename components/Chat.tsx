@@ -353,7 +353,7 @@ export function Chat({
               <h1 className="block text-sm font-semibold leading-snug">Marco Serrano · Gon</h1>
             )}
             <span className="text-xs text-[var(--app-muted)]">
-              {desktopFrame ? "Online · portfolio answers only" : "Serrano Signal · Orlando + remote"}
+              {desktopFrame ? "Online · portfolio answers only" : "Serrano Signal · Remote"}
             </span>
           </div>
         </div>

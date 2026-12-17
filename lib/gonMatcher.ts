@@ -283,6 +283,22 @@ const rules: Rule[] = [
     build: () => fromNode("personal"),
   },
   {
+    id: "music",
+    patterns: [/\b(music|spotify|playlist|song)\b/i],
+    build: () => ({
+      messages: [
+        {
+          kind: "text",
+          text: "There is a five-track rotation in the top bar: The Marías, Malcolm Todd and Omar Apollo, A$AP Rocky, keshi, and Travis Scott. Open the track title up top to listen while you look around.",
+        },
+      ],
+      choices: [
+        { label: "See shipped work", next: "work" },
+        { label: "More personal context", next: "personal" },
+      ],
+    }),
+  },
+  {
     id: "projects",
     patterns: [/\b(projects?|portfolio|case stud|work|built|shipped)\b/i],
     build: () => fromNode("work"),

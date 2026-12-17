@@ -70,9 +70,9 @@ After merge, verify within 15 minutes: production deploy commit SHA equals the m
 - Without the param, order is saved toggle choice, then OS preference.
 - Use the param for screenshots and preview checks of both themes. Any other value is ignored.
 
-## Music removed
+## Music restored
 
-The music player and playlist are being deleted in the preview batches. The CSP in `public/_headers` no longer allows music, cover art, or preview audio hosts, and the Gon matcher must not point visitors at a deleted player. If player files still exist in the tree, they are pending deletion by their owning batch. Do not re-add external media hosts to the CSP.
+The music player and playlist stay, per Marco: no file deletions. `components/MusicPlayer.tsx` and `content/playlist.ts` are restored from main and lazy-loaded with `next/dynamic` in the desktop menu bar and the mobile chat shell, with command palette Play entries dispatching the `marco-music-select` event. The CSP in `public/_headers` allows the cover art hosts (dzcdn, spotifycdn, mzstatic) and the iTunes preview audio host. The Gon matcher keeps its music rule pointing at the player.
 
 ## Environment variables
 

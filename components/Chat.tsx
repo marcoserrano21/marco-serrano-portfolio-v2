@@ -1,5 +1,6 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import { FormEvent, useEffect, useReducer, useRef, useState } from "react";
 import { composerSuggestions, conversation, type Choice, type Message, type NodeId, socialLinks, uiCopy } from "@/content/conversation";
@@ -17,6 +18,9 @@ import * as offerModule from "@/content/offer";
 import { ContactForm } from "./ContactForm";
 import { SocialIcon } from "./Icons";
 import { ResumeView } from "./ResumeView";
+
+// Music player kept per Marco; lazy-loaded so it stays out of the home bundle.
+const MusicPlayer = dynamic(() => import("./MusicPlayer").then((m) => m.MusicPlayer));
 
 type TranscriptTurn = {
   key: string;
@@ -577,6 +581,12 @@ export function Chat({
 
       <footer className="composer-dock safe-bottom shrink-0 border-t px-3 py-3">
         <div className="chat-column mx-auto">
+          {!desktopFrame && (
+            <details className="music-mobile">
+              <summary>On rotation</summary>
+              <MusicPlayer />
+            </details>
+          )}
           {aiStatus === "downloadable" || aiStatus === "downloading" ? (
             <div className="flex pb-2">
               <button

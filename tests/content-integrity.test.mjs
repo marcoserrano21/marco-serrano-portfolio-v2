@@ -128,11 +128,16 @@ test("OG image is the batch 4 PNG at /og.png", () => {
   );
 });
 
-test("trailingSlash is on and CSP has no music hosts", () => {
+test("trailingSlash is on and CSP allows music hosts", () => {
   assert.match(read("next.config.ts"), /trailingSlash:\s*true/);
   const headers = read("public/_headers");
-  for (const host of ["dzcdn", "spotifycdn", "mzstatic", "itunes.apple.com"]) {
-    assert.ok(!headers.includes(host), `CSP still allows ${host}`);
+  for (const host of [
+    "https://cdn-images.dzcdn.net",
+    "https://image-cdn-fa.spotifycdn.com",
+    "https://is1-ssl.mzstatic.com",
+    "https://audio-ssl.itunes.apple.com",
+  ]) {
+    assert.ok(headers.includes(host), `CSP must allow ${host} for the restored music player`);
   }
   assert.ok(headers.includes("https://formspree.io"));
   assert.ok(headers.includes("https://*.goatcounter.com"));

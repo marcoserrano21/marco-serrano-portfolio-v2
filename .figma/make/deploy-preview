@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Keep production artifacts isolated from the supervised Next dev server.
+build_root="$(mktemp -d)"
+trap 'rm -rf "$build_root"' EXIT
+tar \
+  --exclude=.git \
+  --exclude=.next \
+  --exclude=node_modules \
+  --exclude=out \
+  -cf - . | tar -xf - -C "$build_root"
+ln -s "$PWD/node_modules" "$build_root/node_modules"
+
+(
+  cd "$build_root"
+  pnpm run build
+)
+figma make deploy-preview --build-dir "$build_root/out"

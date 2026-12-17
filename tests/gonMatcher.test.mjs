@@ -39,7 +39,14 @@ test("no stale offer terms in matcher copy", () => {
   }
 });
 
-test("music rule is gone with the music player", () => {
-  assert.ok(!/id:\s*"music"/.test(matcher), "remove the music rule when the player is deleted");
-  assert.ok(!matcher.toLowerCase().includes("spotify"), "matcher must not point at a deleted player");
+test("music rule is present with the restored music player", () => {
+  assert.match(matcher, /id:\s*"music"/);
+  for (const word of ["music", "spotify", "playlist", "song"]) {
+    assert.ok(matcher.toLowerCase().includes(word), `music rule missing trigger ${word}`);
+  }
+  assert.ok(matcher.includes("five-track rotation"), "music answer must describe the rotation");
+  assert.ok(
+    matcher.indexOf('id: "music"') < matcher.indexOf('id: "projects"'),
+    "music rule must sit before the projects rule",
+  );
 });

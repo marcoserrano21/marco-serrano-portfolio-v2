@@ -1,6 +1,8 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type MouseEvent as ReactMouseEvent } from "react";
+import { playlist } from "@/content/playlist";
 import { desktopCopy, desktopNotes, socialLinks } from "@/content/conversation";
 import * as offerModule from "@/content/offer";
 import { getProject, projects, type Project } from "@/content/projects";
@@ -12,6 +14,13 @@ import { ContactForm } from "./ContactForm";
 import { DesktopWindow, type WindowRect } from "./DesktopWindow";
 import { AppIcon, SocialIcon, type AppIconName } from "./Icons";
 import { ResumeView } from "./ResumeView";
+
+// Music player kept per Marco; lazy-loaded so it stays out of the home bundle.
+const MusicPlayer = dynamic(() => import("./MusicPlayer").then((m) => m.MusicPlayer));
+
+function requestPlayTrack(index: number) {
+  window.dispatchEvent(new CustomEvent("marco-music-select", { detail: { index } }));
+}
 
 type AppName = AppIconName;
 type WindowApp = Exclude<AppName, "theme">;
@@ -269,7 +278,7 @@ function ContactApp() {
 
 type CommandEntry = {
   id: string;
-  group: "Case Studies" | "Notes & Apps" | "Appearance";
+  group: "Case Studies" | "Notes & Apps" | "On Rotation" | "Appearance";
   label: string;
   hint: string;
   run: () => void;
@@ -610,6 +619,13 @@ export function DesktopExperience() {
         hint: `Founding Discovery ${offerCopy.founding}, regular ${offerCopy.discovery}`,
         run: () => openNote("services"),
       },
+      ...playlist.map((trackItem, idx) => ({
+        id: `track-${trackItem.id}`,
+        group: "On Rotation" as const,
+        label: `Play "${trackItem.title}"`,
+        hint: trackItem.artist,
+        run: () => requestPlayTrack(idx),
+      })),
       {
         id: "theme-toggle",
         group: "Appearance",
@@ -673,6 +689,7 @@ export function DesktopExperience() {
           ) : null}
         </div>
         <div className="menu-right">
+          <MusicPlayer variant="menubar" />
           <button
             type="button"
             className="menu-cmd-btn"

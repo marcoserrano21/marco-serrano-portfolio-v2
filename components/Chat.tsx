@@ -296,6 +296,7 @@ export function Chat({
     if (answer.triggerTheme) {
       toggle();
       track("theme_changed");
+      track("theme_toggle", { theme: theme === "ios" ? "dark" : "ios" });
     }
     if (answer.openResumeWindow && onOpenResume) onOpenResume();
     if (delay <= 0) {
@@ -342,7 +343,9 @@ export function Chat({
       },
       userPrompt ? 520 : 0,
     );
-    track("choice_selected", { node: next });
+    track("gon_chip_click", { chip_id: next });
+    if (next === "resume") track("resume_view");
+    if (/pricing/i.test(next)) track("pricing_view");
   }
 
   function send(event: FormEvent) {
@@ -353,7 +356,7 @@ export function Chat({
     const answer = matchGonQuery(trimmed, lastTopic.current);
     if (answer.topic) lastTopic.current = answer.topic;
     pushAnswer(trimmed, answer, 680);
-    track("choice_selected", { node: answer.nodeId ?? "custom_query" });
+    track("gon_question", { topic: answer.topic ?? answer.nodeId ?? "custom_query" });
     // Progressive enhancement: if the on-device model is already here
     // (or Marco's visitor enabled it), rephrase grounded in the same
     // facts. Any failure leaves the retrieval answer untouched.
@@ -435,6 +438,7 @@ export function Chat({
               onClick={() => {
                 toggle();
                 track("theme_changed");
+      track("theme_toggle", { theme: theme === "ios" ? "dark" : "ios" });
               }}
               className="gon-ghost-btn"
             >
@@ -506,7 +510,7 @@ export function Chat({
                   <button
                     type="button"
                     onClick={() => {
-                      track("project_card_opened", { slug: project.slug });
+                      track("project_click", { project_slug: project.slug });
                       onOpenProject(project.slug);
                     }}
                     className="lime-chip-btn flex-1"
@@ -515,7 +519,7 @@ export function Chat({
                   </button>
                 ) : (
                   <Link
-                    onClick={() => track("project_card_opened", { slug: project.slug })}
+                    onClick={() => track("project_click", { project_slug: project.slug })}
                     href={`/work/${project.slug}/`}
                     className="lime-chip-btn flex flex-1 items-center justify-center"
                   >
@@ -709,6 +713,7 @@ export function Chat({
                 onClick={() => {
                   toggle();
                   track("theme_changed");
+      track("theme_toggle", { theme: theme === "ios" ? "dark" : "ios" });
                 }}
               >
                 <span>Appearance</span>

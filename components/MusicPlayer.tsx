@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { playlist, type Track } from "@/content/playlist";
+import { track as trackEvent } from "@/lib/tracking";
 
 export const MUSIC_SELECT_EVENT = "marco-music-select";
 
@@ -140,6 +141,7 @@ export function MusicPlayer({ variant = "inline" }: MusicPlayerProps) {
     (itemIndex: number, autoPlay = true) => {
       const clamped = ((itemIndex % playlist.length) + playlist.length) % playlist.length;
       const next = playlist[clamped];
+      trackEvent("music_track", { track_title: next.title });
       setIndex(clamped);
       if (clamped === index && loadedSrcRef.current === next.src) {
         const audio = audioRef.current;
@@ -210,6 +212,7 @@ export function MusicPlayer({ variant = "inline" }: MusicPlayerProps) {
     const nextIndex = (index + step + playlist.length) % playlist.length;
     const shouldPlay = forcePlay ?? (playing || !audioRef.current?.paused);
     setIndex(nextIndex);
+    trackEvent("music_track", { track_title: playlist[nextIndex].title });
     void loadAndOptionallyPlay(playlist[nextIndex], shouldPlay);
   }
 
@@ -233,10 +236,11 @@ export function MusicPlayer({ variant = "inline" }: MusicPlayerProps) {
       preload="metadata"
       playsInline
       onPlay={() => {
+        trackEvent("music_play", { track_title: track.title });
         setPlaying(true);
         setUnavailable(false);
       }}
-      onPause={() => setPlaying(false)}
+      onPause={() => { trackEvent("music_pause", { track_title: track.title }); setPlaying(false); }}
       onTimeUpdate={(event) => setTime(event.currentTarget.currentTime)}
       onLoadedMetadata={(event) => {
         setDuration(event.currentTarget.duration);

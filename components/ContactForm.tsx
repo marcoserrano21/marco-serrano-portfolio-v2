@@ -166,6 +166,7 @@ export function ContactForm({ onSuccess }: { onSuccess?: () => void }) {
       return;
     }
     track("form_submit");
+    track("brief_submit");
     if (!endpoint) {
       // No form backend connected: keep every word typed and offer the
       // prefilled email instead of pretending the brief was sent.

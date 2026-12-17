@@ -7,7 +7,7 @@ export function ReadingProgress({ slug }: { slug: string }) {
   const [progress, setProgress] = useState(0);
 
   useEffect(() => {
-    track("case_study_view", { slug });
+    track("case_study_view", { project_slug: slug });
     let sent = false;
     let frame = 0;
 
@@ -17,7 +17,7 @@ export function ReadingProgress({ slug }: { slug: string }) {
       setProgress(next);
       if (next >= 75 && !sent) {
         sent = true;
-        track("case_study_75", { slug });
+        track("case_study_75", { project_slug: slug });
       }
     };
 

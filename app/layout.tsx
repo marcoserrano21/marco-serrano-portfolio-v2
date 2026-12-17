@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Inter, JetBrains_Mono } from "next/font/google";
 import Script from "next/script";
+import { Analytics } from "@/components/Analytics";
+import { GA_MEASUREMENT_ID } from "@/lib/tracking";
 import { contactEmail, ogImage, siteDescription, siteName, siteTitle, siteUrl, studioName } from "@/lib/site";
 import "./globals.css";
 
@@ -106,14 +108,36 @@ const themeInitScript = `
 })();
 `;
 
+
+// GA4 Google tag, loaded once. Do Not Track / Global Privacy Control
+// visitors never load gtag.js and never send data. send_page_view is off
+// because components/Analytics.tsx sends page_view per App Router route.
+const gaInitScript = `
+(function(){
+  try {
+    if (navigator.doNotTrack === "1" || navigator.globalPrivacyControl) return;
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function(){ window.dataLayer.push(arguments); };
+    window.gtag("js", new Date());
+    window.gtag("config", "${GA_MEASUREMENT_ID}", { send_page_view: false });
+    var s = document.createElement("script");
+    s.async = true;
+    s.src = "https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}";
+    document.head.appendChild(s);
+  } catch (e) {}
+})();
+`;
+
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" className={`${inter.variable} ${jetbrainsMono.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+        <script dangerouslySetInnerHTML={{ __html: gaInitScript }} />
       </head>
       <body>
         {children}
+        <Analytics />
         {goatCode ? (
           <Script
             data-goatcounter={`https://${goatCode}.goatcounter.com/count`}

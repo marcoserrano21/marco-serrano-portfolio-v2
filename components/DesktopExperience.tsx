@@ -553,8 +553,10 @@ export function DesktopExperience() {
     if (name === "theme") {
       toggle();
       track("theme_changed");
+      track("theme_toggle", { theme: theme === "ios" ? "dark" : "ios" });
       return;
     }
+    if (name === "resume") track("resume_view");
     if (name === "work") {
       setSelectedProject(null);
     }
@@ -562,16 +564,19 @@ export function DesktopExperience() {
   }
 
   function openWork(slug: Project["slug"] | null = null) {
+    if (slug) track("project_click", { project_slug: slug });
     setSelectedProject(slug);
     bumpZ("work");
   }
 
   function openNote(noteId: string) {
+    if (noteId === "services") track("pricing_view");
     setActiveNote(noteId);
     bumpZ("about");
   }
 
   function openContact() {
+    track("start_brief_click");
     bumpZ("contact");
   }
 
@@ -634,6 +639,7 @@ export function DesktopExperience() {
         run: () => {
           toggle();
           track("theme_changed");
+      track("theme_toggle", { theme: theme === "ios" ? "dark" : "ios" });
         },
       },
     ],

@@ -1,5 +1,0 @@
-#!/usr/bin/env bash
-set -euo pipefail
-
-rm -rf .next
-exec pnpm exec next dev --hostname 0.0.0.0 --port "$PORT"

@@ -1,6 +1,6 @@
 "use client";
 
-import { PointerEvent as ReactPointerEvent, ReactNode, useLayoutEffect, useRef } from "react";
+import { PointerEvent as ReactPointerEvent, ReactNode, useEffect, useLayoutEffect, useRef } from "react";
 import { desktopCopy } from "@/content/conversation";
 
 export type WindowRect = { x: number; y: number; w: number; h: number };
@@ -32,6 +32,7 @@ const MIN_H = 300;
 const edges: Edge[] = ["n", "s", "e", "w", "ne", "nw", "se", "sw"];
 
 export function DesktopWindow({
+  id,
   title,
   z,
   open,
@@ -47,6 +48,42 @@ export function DesktopWindow({
   children,
 }: Props) {
   const nodeRef = useRef<HTMLElement>(null);
+  const returnFocusRef = useRef<HTMLElement | null>(null);
+  const wasVisibleRef = useRef(false);
+  const firstRunRef = useRef(true);
+
+  // Move focus into the window when it opens (or un-minimizes) and hand it
+  // back to whatever opened it when it closes or minimizes. Only steals
+  // focus when focus is outside the window, so dragging and in-window
+  // clicks never fight the user.
+  useEffect(() => {
+    const visible = open && !minimized;
+    // A window restored open from storage does not steal focus on load.
+    if (firstRunRef.current) {
+      firstRunRef.current = false;
+      wasVisibleRef.current = visible;
+      return;
+    }
+    if (visible && !wasVisibleRef.current) {
+      const active = document.activeElement as HTMLElement | null;
+      if (active && active !== document.body && !nodeRef.current?.contains(active)) {
+        returnFocusRef.current = active;
+      }
+      const el = nodeRef.current;
+      if (el && !el.contains(document.activeElement)) {
+        const firstField = el.querySelector<HTMLElement>(
+          'input:not([type="hidden"]), select, textarea',
+        );
+        (firstField ?? el).focus({ preventScroll: true });
+      }
+    }
+    if (!visible && wasVisibleRef.current) {
+      const target = returnFocusRef.current;
+      returnFocusRef.current = null;
+      if (target && document.contains(target)) target.focus({ preventScroll: true });
+    }
+    wasVisibleRef.current = visible;
+  }, [open, minimized]);
   const live = useRef<WindowRect>(rect);
   const drag = useRef<{ edge: Edge; ox: number; oy: number; start: WindowRect } | null>(null);
   const frame = useRef(0);
@@ -159,6 +196,8 @@ export function DesktopWindow({
   return (
     <section
       ref={nodeRef}
+      id={`window-${id}`}
+      tabIndex={-1}
       className={`desk-window ${maximized ? "is-maximized" : "is-floating"} ${className}`}
       style={style}
       onMouseDown={onFocus}
@@ -179,14 +218,14 @@ export function DesktopWindow({
         onPointerDown={(event) => begin("move", event)}
       >
         <div className="window-controls">
-          <button type="button" className="window-ctrl window-close" onClick={onClose} aria-label={desktopCopy.close}>
+          <button type="button" className="window-ctrl window-close" onClick={onClose} aria-label={`${desktopCopy.close}: ${title}`}>
             <span aria-hidden="true">×</span>
           </button>
           <button
             type="button"
             className="window-ctrl window-minimize"
             onClick={onMinimize}
-            aria-label={desktopCopy.minimize}
+            aria-label={`${desktopCopy.minimize}: ${title}`}
           >
             <span aria-hidden="true">−</span>
           </button>
@@ -194,7 +233,7 @@ export function DesktopWindow({
             type="button"
             className="window-ctrl window-maximize"
             onClick={onToggleMaximize}
-            aria-label={maximized ? desktopCopy.restore : desktopCopy.maximize}
+            aria-label={`${maximized ? desktopCopy.restore : desktopCopy.maximize}: ${title}`}
           >
             <span aria-hidden="true">{maximized ? "↙" : "+"}</span>
           </button>

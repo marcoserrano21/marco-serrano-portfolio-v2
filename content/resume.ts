@@ -1,26 +1,90 @@
+import { offer, pricingLine } from "./offer";
+
 export const COURSEWORK_DRIVE_URL =
   "https://drive.google.com/drive/folders/1AfJnpBCX5Hzrl5Hhd2CkwcL5VpwuVbwJ?usp=sharing";
+
+export const skillGroups: { label: string; skills: string[] }[] = [
+  {
+    label: "Build",
+    skills: ["Next.js", "React", "TypeScript", "Firebase", "Python", "SQL"],
+  },
+  {
+    label: "Design and product",
+    skills: ["Product discovery", "Workflow design", "Web and interface design", "Figma"],
+  },
+  {
+    label: "Marketing and data",
+    skills: [
+      "Analytics and dashboards",
+      "Excel and Power BI",
+      "A/B testing and research",
+      "SEO and campaign planning",
+    ],
+  },
+];
+
+export const certifications: { credential: string; org: string; detail: string }[] = [
+  {
+    credential: "CS50P",
+    org: "Harvard / edX",
+    detail: "Programming with Python.",
+  },
+  {
+    credential: "Google Cybersecurity",
+    org: "Coursera",
+    detail: "Security fundamentals, risk, and network defense basics.",
+  },
+];
+
+export const selectedWork: { title: string; detail: string; href?: string }[] = [
+  {
+    title: "Demo Drive Hub",
+    detail:
+      "Shared vehicle demo booking app, piloted at one Orlando location and presented to two more. 147 drives in about 6 weeks, 12 advisors onboarded in 2 weeks, zero reported double-bookings, booking cut from 3 to 5 minutes to 30 to 60 seconds.",
+    href: "https://demo-tracker-studio.vercel.app/",
+  },
+  {
+    title: "Virtual Office",
+    detail:
+      "Private Serrano Signal operations dashboard for clients, projects, and daily work. Public demo on sample data, public code on GitHub.",
+    href: "https://github.com/marcoserrano21/virtual-office",
+  },
+  {
+    title: "RealCost",
+    detail:
+      "Live price-to-hours calculator. Exact wage stays on the device, share links carry the price plus an approximate hours band, no account required.",
+    href: "https://realcost-xi.vercel.app/",
+  },
+  {
+    title: "Locked-In",
+    detail: "Offline daily focus app with Today, Proof, and Profile views. No account required.",
+    href: "https://locked-in-marco.vercel.app/",
+  },
+];
 
 export const resume = {
   name: "Marco Serrano",
   location: "Orlando, Florida",
-  email: "mserran15@gmail.com",
+  email: offer.email,
   linkedin: "https://www.linkedin.com/in/marco-serrano25/",
   courseworkUrl: COURSEWORK_DRIVE_URL,
   summary:
-    "Product-minded operator in Orlando. I spot where a workflow wastes people's time, turn that into a smaller tool or a clearer page, and stay with it until the team actually uses it.",
-  skills: [
-    "Product discovery",
-    "Workflow design",
-    "Web and interface design",
-    "Figma",
-    "Analytics and dashboards",
-    "Excel and Power BI",
-    "A/B testing and research",
-    "SEO and campaign planning",
-    "AI-assisted writing and research",
-  ],
+    "Founder of Serrano Signal, a UI/UX, product, and digital marketing studio for startups, creators, and small business owners, in Orlando and remote. I spot where a workflow wastes people's time, turn that into a smaller tool or a clearer page, and stay with it until the team actually uses it.",
+  skillGroups,
+  skills: skillGroups.map((group) => `${group.label}: ${group.skills.join(", ")}`),
+  selectedWork,
+  certifications,
   experience: [
+    {
+      role: "Founder, Serrano Signal",
+      org: "UI/UX, product, and digital marketing studio",
+      place: "Orlando, FL and remote",
+      dates: "Present",
+      points: [
+        `Sprints: ${pricingLine}`,
+        "Built Virtual Office, the private operations dashboard the studio runs on, with a public sample-data demo and public code.",
+      ],
+    },
     {
       role: "Customer Experience Advisor",
       org: "EV & Automotive Retail Operations",
@@ -28,8 +92,8 @@ export const resume = {
       dates: "Aug 2025 to present",
       points: [
         "Designed and shipped Demo Drive Hub, a shared booking and vehicle checkout app that replaced a manual floor whiteboard.",
-        "Tested the first version on the floor, folded in team feedback, and expanded it across three Orlando locations.",
-        "Logged 147 demo drives in roughly six weeks with 12 onboarded advisors and zero reported double-bookings after launch.",
+        "Piloted it at one Orlando location, onboarded 12 advisors in 2 weeks, and presented it to two more locations.",
+        "Logged 147 demo drives in about six weeks with zero reported double-bookings. Booking fell from 3 to 5 minutes to 30 to 60 seconds, about a 50% cut in demo-drive admin time. Drives actually averaged 57 minutes vs the assumed 30.",
       ],
     },
     {
@@ -70,13 +134,25 @@ export const resume = {
       org: "Full Sail University",
       dates: "May 2025 to expected 2027",
       detail:
-        "Coursework includes a retail pricing experiment, an evaluation system for comparing AI assistants, plus SEO, market research, web design, and campaign planning.",
+        "Academic work includes a retail A/B pricing experiment, an AI assistant evaluation study, an affiliate marketing business plan (IMK444), a psychological audit of five AI SaaS landing pages, a Vans Defect Capture App proposal (MAR239), buyer personas with a social media strategy, plus SEO, campaign, and market research projects.",
     },
     {
       credential: "Business Certificate",
       org: "Full Sail University",
       dates: "May 2025",
       detail: "Business management, marketing, data reporting, and business law.",
+    },
+    {
+      credential: "CS50P",
+      org: "Harvard / edX",
+      dates: "",
+      detail: "Programming with Python.",
+    },
+    {
+      credential: "Google Cybersecurity",
+      org: "Coursera",
+      dates: "",
+      detail: "Security fundamentals, risk, and network defense basics.",
     },
   ],
 };

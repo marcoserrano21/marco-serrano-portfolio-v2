@@ -1,10 +1,14 @@
+import { founding, foundingOffer, getSprint, offer, pricingLine } from "./offer";
 import type { Project } from "./projects";
+
+export { foundingOffer };
 
 export type NodeId =
   | "start"
   | "about"
   | "personal"
   | "work"
+  | "services"
   | Project["slug"]
   | "resume"
   | "contact"
@@ -49,14 +53,15 @@ export const conversation: Record<NodeId, ConversationNode> = {
       },
       {
         kind: "text",
-        text: "Ask about the work, the freelance paths, the resume, or the backstory.",
+        text: `Marco runs Serrano Signal: UI/UX, product, and digital marketing for startups, creators, and small business owners, in Orlando and remote. Discovery is ${founding.priceLabel} for the first ${founding.spots} founding clients (${founding.regularPriceLabel} after), ${founding.timelineLabel}.`,
       },
     ],
     choices: [
+      { label: "See pricing", next: "services" },
       { label: "See shipped work", next: "work" },
       { label: "Send a brief", next: "contact" },
-      { label: "Read the backstory", next: "about" },
     ],
+    followUps: [{ label: "Read the backstory", next: "about" }],
   },
   about: {
     id: "about",
@@ -71,10 +76,11 @@ export const conversation: Record<NodeId, ConversationNode> = {
       },
       {
         kind: "text",
-        text: "Freelance work follows three paths: a website refresh, a focused web tool, or a short audit before either one. A good brief names the problem, the timeline, and a budget range if you have one. I quote after that. I do not publish a fake price.",
+        text: `Client work runs through Serrano Signal. ${pricingLine} Discovery is the recommended starting point.`,
       },
     ],
     choices: [
+      { label: "See pricing", next: "services" },
       { label: "See shipped work", next: "work" },
       { label: "Send a brief", next: "contact" },
     ],
@@ -106,54 +112,76 @@ export const conversation: Record<NodeId, ConversationNode> = {
     messages: [
       {
         kind: "text",
-        text: "Six pieces: a shared vehicle booking tool, a private price-to-hours calculator, an offline focus app, an interactive essay, this portfolio, and Full Sail research including a pricing experiment and an AI comparison study.",
+        text: "Selected work, in order: Demo Drive Hub, Virtual Office, RealCost, Locked-In, The Shape of AI Anxiety, and Full Sail coursework. Live tools first, schoolwork labeled as schoolwork.",
       },
     ],
     choices: [
       { label: "Demo Drive Hub", next: "demo-drive-hub" },
+      { label: "Virtual Office", next: "virtual-office" },
       { label: "RealCost", next: "realcost" },
       { label: "Locked-In", next: "locked-in" },
       { label: "The Shape of AI Anxiety", next: "the-shape-of-ai-anxiety" },
       { label: "Digital marketing coursework", next: "coursework" },
-      { label: "Gon (this portfolio)", next: "gon" },
+    ],
+    followUps: [{ label: "Gon, this portfolio (archive)", next: "gon" }],
+  },
+  services: {
+    id: "services",
+    messages: [
+      { kind: "text", text: offer.oneLiner },
+      {
+        kind: "text",
+        text: `${pricingLine} Discovery is the recommended starting point. ${offer.terms.paymentSummary} ${offer.terms.summary}`,
+      },
+      { kind: "text", text: offer.availability.summary },
+      { kind: "link", label: "Book a 30-min call", href: offer.calendlyUrl },
+    ],
+    choices: [
+      { label: "Send a brief", next: "contact" },
+      { label: "See shipped work", next: "work" },
     ],
   },
   "demo-drive-hub": projectNode(
     "demo-drive-hub",
     "Demo Drive Hub",
-    "A shared vehicle booking app that replaced a dry-erase whiteboard across three Orlando locations. Check-ins dropped from 3 to 5 minutes to under a minute across 147 drives.",
+    "A shared vehicle booking app that replaced a dry-erase whiteboard, piloted at one Orlando location and presented to two more. Booking dropped from 3 to 5 minutes to 30 to 60 seconds: 147 drives in about 6 weeks, 12 advisors, zero reported double-bookings.",
   ),
-  "the-shape-of-ai-anxiety": projectNode(
-    "the-shape-of-ai-anxiety",
-    "The Shape of AI Anxiety",
-    "An interactive essay examining deepfakes, language models, and synthetic media. Focused on what breaks when visual proof stops being reliable.",
+  "virtual-office": projectNode(
+    "virtual-office",
+    "Virtual Office",
+    "The private Serrano Signal operations dashboard for clients, projects, and daily work. The public demo runs on sample data and the code is public on GitHub.",
   ),
   realcost: projectNode(
     "realcost",
     "RealCost",
-    "Turns sticker prices into hours of work. Your pay rate stays on your device and never enters a share link.",
+    "Turns a price into hours of your work. Your exact wage stays on your device. Share links carry the price plus an approximate hours band, and limited allowlisted usage events go to first-party analytics. No account.",
   ),
   "locked-in": projectNode(
     "locked-in",
     "Locked-In",
     "An offline daily focus app with three views: Today, Proof, and Profile. Built for finishing a block, not sorting a list.",
   ),
+  "the-shape-of-ai-anxiety": projectNode(
+    "the-shape-of-ai-anxiety",
+    "The Shape of AI Anxiety",
+    "An interactive essay examining deepfakes, language models, and synthetic media. Focused on what breaks when visual proof stops being reliable.",
+  ),
   coursework: projectNode(
     "coursework",
     "Digital Marketing Coursework",
-    "Full Sail research: a retail pricing experiment, an AI comparison study, plus SEO, campaign, and market research in a shared folder.",
+    "Full Sail academic work: a retail A/B pricing experiment, an AI assistant evaluation study, an affiliate marketing business plan (IMK444), a psychological audit of five AI SaaS landing pages, and more, in a shared folder.",
   ),
   gon: projectNode(
     "gon",
     "Gon (this portfolio)",
-    "A desktop-style portfolio with movable windows, a centered stage, and answers that stay inside the facts on this site.",
+    "A desktop-style portfolio with movable windows, a centered stage, and answers that stay inside the facts on this site. Archive piece.",
   ),
   resume: {
     id: "resume",
     messages: [
       {
         kind: "text",
-        text: "Here is the resume. Product tooling, operations, data analysis, and Full Sail Digital Marketing (expected 2027). Use Print / Save PDF at the top if you want a clean copy.",
+        text: "Here is the resume. Serrano Signal, product tooling, operations, data analysis, CS50P and Google Cybersecurity, and Full Sail Digital Marketing (expected 2027). Use Print / Save PDF at the top if you want a clean copy.",
       },
     ],
     choices: [
@@ -166,11 +194,14 @@ export const conversation: Record<NodeId, ConversationNode> = {
     messages: [
       {
         kind: "text",
-        text: "Share the problem, your timeline, and a rough budget if you have one. This goes straight to me, not the script.",
+        text: `Send a brief: your starting point (Discovery, Design, or Launch, or not sure), your timeline, a link if you have one, and the problem. This goes straight to Marco at ${offer.email}, not the script. ${offer.availability.asyncLabel}.`,
       },
       { kind: "form" },
     ],
-    choices: [{ label: "Back to projects", next: "work" }],
+    choices: [
+      { label: "See pricing first", next: "services" },
+      { label: "Back to projects", next: "work" },
+    ],
   },
   thanks: {
     id: "thanks",
@@ -182,7 +213,7 @@ export const conversation: Record<NodeId, ConversationNode> = {
       {
         kind: "link",
         label: "Book a 30-min call",
-        href: "https://calendly.com/mserran15/30min",
+        href: offer.calendlyUrl,
       },
     ],
     choices: [{ label: "Back to projects", next: "work" }],
@@ -192,10 +223,11 @@ export const conversation: Record<NodeId, ConversationNode> = {
     messages: [
       {
         kind: "text",
-        text: "Welcome back. Pick up where you left off or jump straight to a project.",
+        text: `Welcome back. Serrano Signal Discovery is ${founding.priceLabel} for the first ${founding.spots} founding clients. Pick up where you left off or jump straight to pricing.`,
       },
     ],
     choices: [
+      { label: "See pricing", next: "services" },
       { label: "Browse projects", next: "work" },
       { label: "Send a brief", next: "contact" },
     ],
@@ -205,40 +237,51 @@ export const conversation: Record<NodeId, ConversationNode> = {
     messages: [
       {
         kind: "text",
-        text: "I answer from Marco's portfolio. I do not have that one. Ask about the work, the freelance paths, the resume, or the coursework.",
+        text: "I answer from Marco's portfolio. I do not have that one. Ask about Serrano Signal pricing, the shipped work, the resume, or the coursework.",
       },
     ],
     choices: [
+      { label: "See pricing", next: "services" },
       { label: "Projects", next: "work" },
       { label: "Send a brief", next: "contact" },
-      { label: "About me", next: "about" },
     ],
   },
 };
 
 export const composerSuggestions: { label: string; next: NodeId }[] = [
+  { label: "Pricing", next: "services" },
   { label: "Shipped work", next: "work" },
   { label: "Demo Drive Hub", next: "demo-drive-hub" },
+  { label: "Virtual Office", next: "virtual-office" },
   { label: "Send a brief", next: "contact" },
   { label: "Resume", next: "resume" },
-  { label: "About me", next: "about" },
 ];
 
 export const uiCopy = {
   everything: "Everything",
   menuTitle: "Everything",
   close: "Close",
-  composerPlaceholder: "Ask about projects, services, pricing process, or the resume",
+  composerPlaceholder: "Ask about pricing, projects, availability, or the resume",
   send: "Send",
   privacy: "Anonymous page views and choices may be counted. No cookies or personal information.",
   suggestionsLabel: "Try asking",
+  headerSubtitle: `${offer.brand} · ${offer.locationLabel}`,
+  pricingLabel: "Pricing",
+  nowBooking: "Now booking Discovery",
   form: {
     name: "Name",
     email: "Email",
     message: "Project",
-    namePlaceholder: "Marco Serrano",
-    emailPlaceholder: "mserran15@gmail.com",
-    messagePlaceholder: "The problem you want fixed, target timeline, and rough budget if you have one",
+    startingPoint: "Starting point",
+    startingPointOptions: ["Discovery", "Design", "Launch", "Not sure yet"],
+    timeline: "Timeline",
+    timelinePlaceholder: "When do you want this live?",
+    link: "Link (optional)",
+    linkPlaceholder: "Your site or product, if you have one",
+    namePlaceholder: "Your name",
+    emailPlaceholder: "you@example.com",
+    messagePlaceholder:
+      "Starting point (Discovery, Design, Launch, or not sure), your timeline, a link if you have one, and the problem you want fixed",
     send: "Send message",
     sending: "Sending...",
     error: "That did not go through. Use the direct email link below instead.",
@@ -250,8 +293,8 @@ export const uiCopy = {
     cleanBriefs: "Specific briefs get faster answers.",
     directFallback: "Email me directly or grab 30 minutes on Calendly.",
   },
-  email: "mserran15@gmail.com",
-  calendly: "https://calendly.com/mserran15/30min",
+  email: offer.email,
+  calendly: offer.calendlyUrl,
   resume: "/resume",
   socialsHeading: "Socials",
   navHeading: "Navigate",
@@ -274,12 +317,18 @@ export const desktopCopy = {
   projectsTitle: "Projects",
   projectsIntro: "Real friction, smaller tools, live links. Start wherever the problem looks familiar.",
   contactTitle: "Message me",
-  contactIntro:
-    "Need a website, a small team tool, or a short audit first? Name the problem, the timeline, and a budget range if you have one. This goes to me, not Gon. I reply with a scope. I do not publish a standing price.",
+  contactIntro: `Start with Discovery: ${founding.priceLabel} for the first ${founding.spots} founding clients, ${founding.regularPriceLabel} after, ${founding.timelineLabel}. Name your starting point, timeline, and the problem. This goes to Marco at ${offer.email}, not Gon.`,
   backToProjects: "Back to projects",
   caseStudy: "Case study",
   discussCta: "Discuss a similar problem",
   openLive: "Open live project",
+  hero: {
+    eyebrow: `${offer.brand} · ${offer.locationLabel}`,
+    subline: `UI/UX, product, and digital marketing for ${offer.audience}.`,
+    offerLine: `Discovery ${founding.priceLabel} founding, ${founding.regularPriceLabel} regular, ${founding.timelineLabel}.`,
+    primaryCta: "Send a brief",
+    secondaryCta: "See pricing and process",
+  },
   apps: {
     chat: "Gon",
     work: "Projects",
@@ -296,7 +345,6 @@ export const socialLinks = [
   { id: "figma", label: "Figma", href: "https://www.figma.com/@marcoserrano2" },
   { id: "instagram", label: "Instagram", href: "https://www.instagram.com/maaaaarrcoooo/" },
   { id: "x", label: "X", href: "https://x.com/marco_x0001" },
-  { id: "spotify", label: "Spotify", href: "https://open.spotify.com/user/marco0520" },
 ] as const;
 
 export type NoteBlock =
@@ -311,6 +359,46 @@ export type DesktopNote = {
 };
 
 export const desktopNotes: DesktopNote[] = [
+  {
+    id: "services",
+    title: "Serrano Signal",
+    readTime: "2 min read",
+    blocks: [
+      {
+        kind: "paragraph",
+        text: `${offer.oneLiner} Discovery is the recommended starting point.`,
+      },
+      { kind: "heading", text: `Discovery: ${founding.regularPriceLabel}, founding ${founding.priceLabel} (${founding.timelineLabel})` },
+      {
+        kind: "paragraph",
+        text: `The first ${founding.spots} founding clients pay ${founding.priceLabel} instead of ${founding.regularPriceLabel}. Same sprint, same timeline. Discovery also carries the ${offer.terms.upgradeCreditLabel.toLowerCase()}.`,
+      },
+      { kind: "heading", text: `Design: ${getSprint("design").priceLabel} (${getSprint("design").timelineLabel})` },
+      {
+        kind: "paragraph",
+        text: "The design sprint, priced and timed up front so you can plan around it instead of waiting on a quote.",
+      },
+      { kind: "heading", text: `Launch: ${getSprint("launch").priceLabel} (${getSprint("launch").timelineLabel})` },
+      {
+        kind: "paragraph",
+        text: "The launch sprint. The last step gets its own price and timeline, not a surprise at the end.",
+      },
+      { kind: "heading", text: "Terms, in the open" },
+      {
+        kind: "paragraph",
+        text: `${offer.terms.paymentSummary} ${offer.terms.summary} Exact dates are confirmed after kickoff.`,
+      },
+      { kind: "heading", text: "Availability" },
+      {
+        kind: "paragraph",
+        text: `${offer.availability.summary} Email ${offer.email} or book at ${offer.calendlyLabel}.`,
+      },
+      {
+        kind: "paragraph",
+        text: "Send a brief from Message with your starting point, timeline, a link if you have one, and the problem. Specific briefs get faster answers.",
+      },
+    ],
+  },
   {
     id: "about",
     title: "About me",
@@ -344,7 +432,7 @@ export const desktopNotes: DesktopNote[] = [
       },
       {
         kind: "paragraph",
-        text: "When vehicle demo bookings kept stalling on a dry-erase whiteboard, I built Demo Drive Hub as one shared booking app. Check-ins dropped from 3 to 5 minutes to 30 to 60 seconds across three Orlando locations: 147 drives, 12 advisors, zero double-bookings.",
+        text: "When vehicle demo bookings kept stalling on a dry-erase whiteboard, I built Demo Drive Hub as one shared booking app. It piloted at one Orlando location and was presented to two more. Booking dropped from 3 to 5 minutes to 30 to 60 seconds: 147 drives in about 6 weeks, 12 advisors onboarded in 2 weeks, zero reported double-bookings, and drives that actually averaged 57 minutes vs the assumed 30.",
       },
       {
         kind: "paragraph",
@@ -353,15 +441,11 @@ export const desktopNotes: DesktopNote[] = [
       { kind: "heading", text: "What comes next" },
       {
         kind: "paragraph",
-        text: "Right now I package freelance work as three clear paths: a website refresh, a focused web tool, or a short audit first. I am still learning in public. By 2031 I want to lead a product team that turns messy information into simple tools. Until then I keep shipping the smaller fix.",
+        text: `Client work now runs through Serrano Signal: Discovery, Design, and Launch sprints with prices in the open. Discovery is ${founding.priceLabel} for the first ${founding.spots} founding clients. By 2031 I want to lead a product team that turns messy information into simple tools. Until then I keep shipping the smaller fix.`,
       },
       {
         kind: "paragraph",
         text: "Off the clock, my time goes to my partner, family, one dog, and two cats. I watch the Lakers, 49ers, and Paper Rex, play Valorant and Marvel Rivals, and still think Hunter x Hunter has the best power system in anime. Good systems work better when the person building them is not burned out.",
-      },
-      {
-        kind: "paragraph",
-        text: "Long term, I am building toward leading product and UX teams that turn complex data into simple, humane tools. Until then, I keep spotting friction and shipping smaller things that fix it.",
       },
     ],
   },
@@ -384,7 +468,47 @@ export const desktopNotes: DesktopNote[] = [
       },
       {
         kind: "paragraph",
-        text: "Sunday and Monday are for training. On the freelance side I am taking select website, tool, and audit projects, and I am tightening the live work already in this portfolio.",
+        text: `Serrano Signal is booking founding Discovery clients now. ${offer.availability.summary}`,
+      },
+    ],
+  },
+  {
+    id: "principles",
+    title: "How I work",
+    readTime: "1 min read",
+    blocks: [
+      {
+        kind: "paragraph",
+        text: "Most teams overcomplicate software early because adding features feels safer than making a clear choice. Here is how I approach builds.",
+      },
+      { kind: "heading", text: "Sprints with terms in the open" },
+      {
+        kind: "paragraph",
+        text: `${pricingLine} ${offer.terms.paymentSummary} ${offer.terms.summary}`,
+      },
+      {
+        kind: "paragraph",
+        text: "I do not promise a traffic or sales number I have not measured. I promise a baseline, a clear plan, and work that is tested before it ships.",
+      },
+      { kind: "heading", text: "Start with behavior, not decoration" },
+      {
+        kind: "paragraph",
+        text: "Before sketching a screen, I look at what people already do, where they get stuck, and what workaround they invented. People pay for the outcome, not a feature list.",
+      },
+      { kind: "heading", text: "Design is how a product thinks" },
+      {
+        kind: "paragraph",
+        text: "A clean visual layer cannot rescue a confused flow. Think of a Valorant comp with five duelists and no smokes: individually flashy, completely broken the second the round starts. Simplicity scales better than cleverness.",
+      },
+      { kind: "heading", text: "Privacy and accessibility belong in v1" },
+      {
+        kind: "paragraph",
+        text: "Clear contrast, keyboard access, and keeping sensitive details where they belong (like your exact wage in RealCost, which stays on your device) are day-one choices, not a Friday polish pass.",
+      },
+      { kind: "heading", text: "Ship the smaller slice first" },
+      {
+        kind: "paragraph",
+        text: "Momentum beats planning theater. One working version that real people can click teaches more in a weekend than a month of debating edge cases in a doc.",
       },
     ],
   },
@@ -413,113 +537,5 @@ export const desktopNotes: DesktopNote[] = [
         text: "A fast shared grocery list that syncs cleanly and does nothing else. No streaks, no badges, no push notifications asking why I have not logged spinach in four days.",
       },
     ],
-  },
-  {
-    id: "principles",
-    title: "How I work",
-    readTime: "1 min read",
-    blocks: [
-      {
-        kind: "paragraph",
-        text: "Most teams overcomplicate software early because adding features feels safer than making a clear choice. Here is how I approach builds.",
-      },
-      { kind: "heading", text: "Discovery, then design, then build" },
-      {
-        kind: "paragraph",
-        text: "Client work follows five steps: discovery, design in Figma with two revision rounds, a build you can try on a staging link, testing, then 30 days of fixes inside the agreed scope. New features get a separate quote.",
-      },
-      {
-        kind: "paragraph",
-        text: "Accounts stay in your name. I only ask for the access the work needs. I do not promise a traffic or sales number I have not measured. I promise a baseline, a clear plan, and work that is tested before it ships.",
-      },
-      { kind: "heading", text: "Start with behavior, not decoration" },
-      {
-        kind: "paragraph",
-        text: "Before sketching a screen, I look at what people already do, where they get stuck, and what workaround they invented. People pay for the outcome, not a feature list.",
-      },
-      { kind: "heading", text: "Design is how a product thinks" },
-      {
-        kind: "paragraph",
-        text: "A clean visual layer cannot rescue a confused flow. Think of a Valorant comp with five duelists and no smokes: individually flashy, completely broken the second the round starts. Simplicity scales better than cleverness.",
-      },
-      { kind: "heading", text: "Privacy and accessibility belong in v1" },
-      {
-        kind: "paragraph",
-        text: "Clear contrast, keyboard access, and keeping sensitive details on the visitor's device (like pay in RealCost) are day-one choices, not a Friday polish pass.",
-      },
-      { kind: "heading", text: "Ship the smaller slice first" },
-      {
-        kind: "paragraph",
-        text: "Momentum beats planning theater. One working version that real people can click teaches more in a weekend than a month of debating edge cases in a doc.",
-      },
-    ],
-  },
-  {
-    id: "services",
-    title: "Services",
-    readTime: "2 min read",
-    blocks: [
-      {
-        kind: "paragraph",
-        text: "Freelance work ships under Serrano Studio. I handle research, design, build, and testing myself. You pick a path. I send a written quote after I understand the problem. Prices are not listed here because every scope is different.",
-      },
-      { kind: "heading", text: "Path A: Website refresh (about 4 weeks)" },
-      {
-        kind: "paragraph",
-        text: "A review of the current site, a simpler page structure, designs for desktop and phone, a responsive build, basic search setup, and 30 days of fixes after launch.",
-      },
-      { kind: "heading", text: "Path B: Focused web tool (about 6 weeks)" },
-      {
-        kind: "paragraph",
-        text: "One core flow, not a feature pile. We agree what version one includes, I prototype it, build it, test it with you, and support defects for 30 days.",
-      },
-      { kind: "heading", text: "Path C: Product and experience audit (about 2 weeks)" },
-      {
-        kind: "paragraph",
-        text: "A short look at what is broken and what to do next. You get a prioritized report, sketches of the top fixes, and a now / next / later plan. This often leads to Path A or B.",
-      },
-      { kind: "heading", text: "Add-ons" },
-      {
-        kind: "paragraph",
-        text: "A launch kit covers search basics, analytics, a welcome email layout, and a 90-day content calendar. A dashboard add-on is a simple visual report your team can actually open.",
-      },
-      { kind: "heading", text: "What I do not do" },
-      {
-        kind: "paragraph",
-        text: "Logo systems, photography, print packaging, motion graphics, ad management, and legal or security certification. If you need those, bring a specialist and I will design around their work.",
-      },
-      {
-        kind: "paragraph",
-        text: "Send a brief from Message, or book 30 minutes. Name the problem, the timeline, and a budget range if you have one.",
-      },
-    ],
-  },
-];
-
-export const fieldNotes: { id: string; tag: string; text: string }[] = [
-  {
-    id: "whiteboard",
-    tag: "Field note · Operations",
-    text: "A dry-erase whiteboard lost to a single booking screen. 147 demo drives later, nobody asked for the markers back.",
-  },
-  {
-    id: "gon-honesty",
-    tag: "Field note · Systems",
-    text: "Gon answers from this portfolio only. If it is not written here, he will say so instead of inventing it.",
-  },
-  {
-    id: "spoon",
-    tag: "Field note · Observation",
-    text: "Bad internal tools make people empty the ocean with a spoon. Most of my job is spotting the leak and cutting three steps out of the flow.",
-  },
-  {
-    id: "realcost",
-    tag: "Field note · Privacy",
-    text: "I do not promise a sales number I have not measured. I promise a baseline, a plan, and work that is tested before it ships.",
-  },
-  {
-    id: "pace",
-    tag: "Field note · Off the clock",
-    text: "Lakers, 49ers, Paper Rex, Hunter x Hunter, one dog, two cats. A sustainable pace produces sharper interfaces than burnout cosplay.",
   },
 ];

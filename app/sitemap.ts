@@ -1,17 +1,41 @@
 import type { MetadataRoute } from "next";
 import { projects } from "@/content/projects";
-import { siteUrl } from "@/lib/site";
+import { archiveProjectSlugs, selectedProjectSlugs, siteLastModified, siteUrl } from "@/lib/site";
 
 export const dynamic = "force-static";
 
 export default function sitemap(): MetadataRoute.Sitemap {
+  // Selected routes first, then archive routes, then any other project slug
+  // present in content. Virtual Office is listed even before its content
+  // entry lands, so the combined preview ships the full route set. The
+  // content-integrity test fails until every listed slug exists in
+  // content/projects.ts, which keeps this honest.
+  const orderedSlugs = [
+    ...selectedProjectSlugs,
+    ...archiveProjectSlugs,
+    ...projects.map((project) => project.slug),
+  ];
+  const uniqueSlugs = [...new Set(orderedSlugs)];
+  const selected = new Set<string>(selectedProjectSlugs);
+
   return [
-    { url: siteUrl, changeFrequency: "weekly", priority: 1 },
-    { url: `${siteUrl}/resume/`, changeFrequency: "monthly", priority: 0.6 },
-    ...projects.map((project) => ({
-      url: `${siteUrl}/work/${project.slug}/`,
+    {
+      url: `${siteUrl}/`,
+      lastModified: siteLastModified,
+      changeFrequency: "weekly",
+      priority: 1,
+    },
+    ...uniqueSlugs.map((slug) => ({
+      url: `${siteUrl}/work/${slug}/`,
+      lastModified: siteLastModified,
       changeFrequency: "monthly" as const,
-      priority: 0.8,
+      priority: selected.has(slug) ? 0.8 : 0.5,
     })),
+    {
+      url: `${siteUrl}/resume/`,
+      lastModified: siteLastModified,
+      changeFrequency: "monthly",
+      priority: 0.6,
+    },
   ];
 }

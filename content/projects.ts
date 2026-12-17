@@ -1,11 +1,22 @@
 import { COURSEWORK_DRIVE_URL } from "./resume";
 
+export type ProjectSlug =
+  | "demo-drive-hub"
+  | "virtual-office"
+  | "realcost"
+  | "locked-in"
+  | "the-shape-of-ai-anxiety"
+  | "coursework"
+  | "gon";
+
 export type Project = {
-  slug: "demo-drive-hub" | "realcost" | "the-shape-of-ai-anxiety" | "locked-in" | "coursework" | "gon";
+  slug: ProjectSlug;
   title: string;
   summary: string;
   metric: string;
   tags: string[];
+  status?: string;
+  artifacts?: string[];
   href?: string;
   hrefLabel?: string;
   visual?: string;
@@ -20,27 +31,39 @@ export type Project = {
   };
 };
 
+// Selected work, in stage order. Gon stays last as an archive route only.
+export const selectedProjectSlugs: ProjectSlug[] = [
+  "demo-drive-hub",
+  "virtual-office",
+  "realcost",
+  "locked-in",
+  "the-shape-of-ai-anxiety",
+  "coursework",
+];
+
 export const projects: Project[] = [
   {
     slug: "demo-drive-hub",
     title: "Demo Drive Hub",
     summary:
-      "Shared vehicle demo booking app. Replaced a floor whiteboard with one live schedule across three Orlando locations.",
-    metric: "147 drives in ~6 weeks · 12 advisors · 0 double-bookings",
+      "Shared vehicle demo booking app. Replaced a floor whiteboard with one live schedule, piloted at one Orlando location and presented to two more.",
+    metric: "147 drives in about 6 weeks · 12 advisors · 0 reported double-bookings",
     tags: ["Product", "Operations", "Booking", "Live app"],
+    status: "Piloted at 1 Orlando location, presented to 2 more",
     href: "https://demo-tracker-studio.vercel.app/",
     visual: "/work/demo-drive-hub.svg",
     story: {
       lede: "When vehicle checkouts live on a dry-erase whiteboard, two advisors can promise the same car before anyone notices.",
       metrics: [
-        { value: "147", label: "Drives logged in ~6 weeks" },
+        { value: "147", label: "Drives logged in about 6 weeks" },
         { value: "12", label: "Advisors onboarded in 2 weeks" },
-        { value: "0", label: "Double-bookings after launch" },
+        { value: "0", label: "Reported double-bookings" },
+        { value: "57 min", label: "Actual average drive, vs the assumed 30" },
       ],
       friction:
         "Every demo booking burned 3 to 5 minutes on marker updates and hunting for keys. The floor needed one shared schedule everyone trusted, not a bigger system.",
       shipped:
-        "I designed a fast shared booking app with one flow, live vehicle availability, and a handoff log that works on a tablet. After floor testing, it rolled out across three Orlando locations.",
+        "I designed a fast shared booking app with one flow, live vehicle availability, and a handoff log that works on a tablet. It piloted at one Orlando location, onboarded 12 advisors in 2 weeks, and was presented to two more locations.",
       decisions: [
         {
           title: "One job per screen",
@@ -51,22 +74,58 @@ export const projects: Project[] = [
           body: "If people still checked the physical board, the app failed. Speed had to make the screen the habit.",
         },
         {
-          title: "Built for standing use",
-          body: "Clear labels and large tap targets so a handoff stays under a minute.",
+          title: "Measure the real drive",
+          body: "Drives actually averaged 57 minutes, not the assumed 30. The schedule had to fit the floor as it is, not as the plan imagined it.",
         },
       ],
       changed:
-        "Booking time dropped from 3 to 5 minutes to 30 to 60 seconds. 147 drives, 12 advisors, zero reported double-bookings.",
+        "Booking dropped from 3 to 5 minutes to 30 to 60 seconds, about a 50% cut in demo-drive admin time. 147 drives in about 6 weeks, 12 advisors, zero reported double-bookings.",
       next: "Add vehicle readiness notes only if advisors ask, and keep the booking path under a minute.",
+    },
+  },
+  {
+    slug: "virtual-office",
+    title: "Virtual Office",
+    summary:
+      "The private operations dashboard behind Serrano Signal. Clients, projects, and the work itself in one place, with a public demo on sample data.",
+    metric: "Private app · public sample-data demo · public code",
+    tags: ["Product", "Operations", "Dashboard", "Serrano Signal"],
+    status: "Private app, public sample-data demo, public code",
+    href: "https://github.com/marcoserrano21/virtual-office",
+    hrefLabel: "Public code on GitHub",
+    story: {
+      lede: "A one-person studio still needs an operations desk. Mine just happens to be software I built.",
+      friction:
+        "Client work, project state, and daily tasks scattered across tabs and notes is how small studios drop things. I wanted one calm surface that shows what needs attention today.",
+      shipped:
+        "Virtual Office is my private Serrano Signal dashboard for clients, projects, and getting work done. The real dashboard stays private. A public demo runs on sample data, and the code is public on GitHub.",
+      decisions: [
+        {
+          title: "Private by default",
+          body: "Real client and project data never appears in the public demo. Sample data carries the story instead.",
+        },
+        {
+          title: "Built for one operator",
+          body: "No team permissions, no admin maze. The interface serves the person doing the work, which is me.",
+        },
+        {
+          title: "Proof, not a pitch deck",
+          body: "The public code and sample-data demo let a client inspect how I build systems before trusting me with theirs.",
+        },
+      ],
+      changed:
+        "Serrano Signal runs on a tool built for exactly how the studio works. It is the clearest sample of the internal tools I design for clients.",
+      next: "Keep it private, keep the public demo on sample data, and let it grow only where the studio feels friction.",
     },
   },
   {
     slug: "realcost",
     title: "RealCost",
     summary:
-      "Turns a price tag into hours of your work. Your pay rate stays on your device and never rides along in a share link.",
-    metric: "Live app · private pay rate · no account required",
+      "Turns a price tag into hours of your work. Your exact wage stays on your device, and share links carry the price plus an approximate hours band.",
+    metric: "Live app · exact wage on device · no account",
     tags: ["Product", "Privacy", "Personal finance", "Live app"],
+    status: "Live app",
     href: "https://realcost-xi.vercel.app/",
     visual: "/work/realcost.svg",
     story: {
@@ -74,7 +133,7 @@ export const projects: Project[] = [
       friction:
         "People already send product links to gut-check a purchase. They had no way to compare effort without telling friends what they earn.",
       shipped:
-        "I built a calculator that converts prices into work hours, saves Bought, Thinking, and Skipped decisions on your device, and shares only the item price.",
+        "I built a calculator that converts prices into work hours and saves Bought, Thinking, and Skipped decisions on your device. Share links carry the price plus an approximate hours band, so a friend can compare effort without seeing your exact wage. No account required.",
       decisions: [
         {
           title: "Lead with time",
@@ -82,15 +141,15 @@ export const projects: Project[] = [
         },
         {
           title: "No sign-up",
-          body: "Pay rate and history stay on the device. An account wall kills a one-minute habit.",
+          body: "Your exact wage and history stay on the device. An account wall kills a one-minute habit.",
         },
         {
           title: "Privacy in the link",
-          body: "Share links carry the price only. Pay never leaves the device.",
+          body: "A share link carries the price and an approximate hours band, never your exact wage. Limited, allowlisted usage events go to a first-party analytics endpoint, stated plainly instead of hidden.",
         },
       ],
       changed:
-        "Shipped with a simple rule: sensitive pay numbers stay on your device. The hard part was deciding what not to collect.",
+        "Shipped with a simple rule: exact pay numbers stay on your device, and anything that does leave is named. The hard part was deciding what not to collect.",
       next: "Watch whether friends finish the comparison before adding broader spending views.",
     },
   },
@@ -100,6 +159,7 @@ export const projects: Project[] = [
     summary: "A daily focus app with three views: Today, Proof, and Profile. It works offline and needs no account.",
     metric: "Live app · Today / Proof / Profile · works offline",
     tags: ["Product", "Focus", "Works offline", "Live app"],
+    status: "Live app",
     href: "https://locked-in-marco.vercel.app/",
     visual: "/work/locked-in.svg",
     story: {
@@ -107,7 +167,7 @@ export const projects: Project[] = [
       friction:
         "Huge color-coded lists feel productive until the day ends with nothing done. I wanted the next work block, plus an honest record of what finished.",
       shipped:
-        "I built a phone-friendly focus app: Today for the current block, Proof for finished work, and Profile for a 30-day look back. Everything stays on the device.",
+        "I built a phone-friendly focus app: Today for the current block, Proof for finished work, and Profile for a month-long look back. Everything stays on the device.",
       decisions: [
         {
           title: "Three jobs, three tabs",
@@ -133,6 +193,7 @@ export const projects: Project[] = [
       "An interactive essay on deepfakes, AI writing, and fake media. What changes when a clip stops counting as proof.",
     metric: "Live interactive essay",
     tags: ["Essay", "Storytelling", "Trust", "Interactive"],
+    status: "Live interactive essay",
     href: "https://aihumanagency.vercel.app/",
     visual: "/work/ai-anxiety.svg",
     story: {
@@ -163,9 +224,21 @@ export const projects: Project[] = [
     slug: "coursework",
     title: "Digital Marketing Coursework",
     summary:
-      "Full Sail work: a retail pricing experiment, an AI evaluation study, plus SEO, campaign, and market research projects.",
-    metric: "Full Sail University · expected 2027",
+      "Full Sail academic work, named plainly: a retail A/B pricing experiment, an AI assistant evaluation study, an affiliate marketing business plan, and more.",
+    metric: "Full Sail University · expected 2027 · academic work",
     tags: ["Research", "A/B testing", "Analytics", "Campaigns"],
+    status: "Academic work",
+    artifacts: [
+      "Retail A/B pricing experiment",
+      "AI assistant evaluation study",
+      "Affiliate marketing business plan (IMK444)",
+      "Psychological audit of five AI SaaS landing pages",
+      "Vans Defect Capture App proposal (MAR239, academic)",
+      "Buyer personas and social media strategy (academic)",
+      "SEO project",
+      "Campaign project",
+      "Market research project",
+    ],
     href: COURSEWORK_DRIVE_URL,
     hrefLabel: "Open coursework folder",
     visual: "/work/coursework.svg",
@@ -174,15 +247,15 @@ export const projects: Project[] = [
       friction:
         "Design without a baseline turns into a guess. I wanted practice measuring pricing, campaigns, and research next to the tools I already ship.",
       shipped:
-        "Two named studies sit in a public coursework folder: a retail pricing experiment that compares offer variants, and an evaluation system that scores AI assistants against the same criteria. The folder also holds SEO, campaign, and market research work.",
+        "Named academic artifacts, not a generic class list: a retail A/B pricing experiment, an AI assistant evaluation study, an affiliate marketing business plan (IMK444), a psychological audit of five AI SaaS landing pages, a Vans Defect Capture App proposal (MAR239, academic), buyer personas with a social media strategy (academic), plus SEO, campaign, and market research projects. The public coursework folder holds the work.",
       decisions: [
         {
-          title: "Name the studies",
-          body: "A pricing experiment and an AI comparison study are easier to judge than a generic class list.",
+          title: "Name the artifacts",
+          body: "A pricing experiment and an AI evaluation study are easier to judge than a course catalog.",
         },
         {
           title: "Label it as schoolwork",
-          body: "This is the measurement practice behind the live projects, not client revenue.",
+          body: "This is the measurement practice behind the live projects, not client revenue. Academic brand studies stay labeled academic.",
         },
         {
           title: "Bring it into client work",
@@ -191,7 +264,7 @@ export const projects: Project[] = [
       ],
       changed:
         "A practical research base for a 2027 Digital Marketing degree, sitting next to the live tools instead of in a separate folder nobody opens.",
-      next: "Pair a simple measurement plan with the next freelance website or tool.",
+      next: "Pair a simple measurement plan with the next Serrano Signal sprint.",
     },
   },
   {
@@ -199,22 +272,23 @@ export const projects: Project[] = [
     title: "Gon (This Portfolio)",
     summary:
       "A desktop-style portfolio with movable windows, a centered stage, and a guide that answers from this site only.",
-    metric: "Desktop layout · Light and Dark · portfolio guide",
+    metric: "Archive · desktop layout · portfolio guide",
     tags: ["Portfolio", "Web design", "Guide", "Accessibility"],
+    status: "Archive",
     story: {
       lede: "Most portfolios are either a generic grid or a slow animation that hides the work.",
       friction:
         "I wanted personality and a calm desktop feel, with a path to live proof in one click for a founder, recruiter, or first-time visitor.",
       shipped:
-        "A workspace with a centered overview, movable windows, Light and Dark themes, quick search, music in the top bar, a printable resume, and Gon, who answers only from the facts on this site.",
+        "A workspace with a centered overview, movable windows, Light and Dark themes, quick search, a printable resume, and Gon, who answers only from the facts on this site, including the Serrano Signal offer.",
       decisions: [
         {
           title: "Answers stay inside the portfolio",
-          body: "Gon does not invent rates, employers, or projects that are not written here.",
+          body: "Gon does not invent rates, employers, or projects that are not written here. Prices come from one offer source.",
         },
         {
           title: "One job per area",
-          body: "Music stays in the menu bar. The stage stays focused on the work.",
+          body: "The stage sells the offer and the proof. The windows hold the depth.",
         },
         {
           title: "Readable in both themes",

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { initPalette } from "@/lib/theme";
 import { Chat } from "./Chat";
 import { DesktopExperience } from "./DesktopExperience";
 
@@ -8,6 +9,7 @@ export function PortfolioShell() {
   const [isMobile, setIsMobile] = useState(false);
 
   useEffect(() => {
+    initPalette();
     const media = matchMedia("(max-width: 767px)");
     const sync = () => setIsMobile(media.matches);
     sync();

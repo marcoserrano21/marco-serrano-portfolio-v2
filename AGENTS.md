@@ -1,39 +1,81 @@
 # Marco Serrano Portfolio
 
-Next.js 15 App Router static-export portfolio (`output: "export"`) styled with Tailwind CSS v4.
+Next.js 15 App Router static-export portfolio (`output: "export"`, `trailingSlash: true`) styled with Tailwind CSS v4. The site is the Serrano Signal storefront: product and web design by Marco Serrano in Orlando, working remote.
+
+## Preview boundary
+
+- Work happens on a preview branch with a Netlify deploy preview. No merge and no production deploy without Marco approving the preview itself.
+- Overall UI stays as designed: bento stage, dock, windows, Gon chat, lime on black, mobile chat shell. Changes live inside existing tiles, windows, Notes, case-study routes, and copy unless Marco approves a layout change separately.
+- Batch ownership during the Dec 2026 preview: content and components, proof and screenshots, technical files (metadata, schema, config, CI, tests), and generated assets are edited by separate batches. Do not edit another batch's files to make your own gate pass. Report the dependency instead.
+- Batch 4 must create `public/og.png`, PNG, 1200x630. Metadata and JSON-LD already reference `/og.png`.
 
 ## Commands
 
 - `npm run dev` - Run local Next.js development server
 - `npm run build` - Build static export into `out/`
-- `npm run lint` - TypeScript check (`tsc --noEmit`)
+- `npm run typecheck` - TypeScript check (`tsc --noEmit`)
+- `npm run lint` - Same TypeScript check. There is no ESLint config or dependency yet, so do not claim lint coverage beyond types.
+- `npm test` - Plain `node --test tests/`, no extra test dependency. Content integrity plus Gon matcher static checks.
 - `npm run format` - Format codebase with `oxfmt`
 
-## Project Structure
+Node 22 and npm 10.9.2 are pinned in `package.json` (`engines`, `packageManager`), `netlify.toml`, and CI.
 
-- `app/layout.tsx` - Root layout, `next/font/google` (`Inter`, `JetBrains_Mono`), pre-hydration theme script, optional GoatCounter
-- `app/page.tsx` - Homepage JSON-LD and `PortfolioShell`
-- `app/work/[slug]/page.tsx` - Static case study routes generated from `content/projects.ts`
+Lockfile blocker: the manifest was renamed to `marco-serrano-portfolio` and the unused `motion` dependency removed, so `package-lock.json` no longer matches and `npm ci` will fail. CI uses `npm install --no-audit --no-fund` until someone regenerates and commits the lockfile, then CI switches back to `npm ci`. Verify how Netlify installs on the first preview deploy for the same reason.
+
+## Deploy diagnosis
+
+The live domain has served an old Vite single-page app where every path returned the same shell, including `/sitemap.xml` and `/robots.txt`. Until proven otherwise, assume the live URL is not this repo.
+
+Before any production merge, confirm in Netlify: linked repo and production branch, deploy history and current production deploy ID (the rollback target), build command `npm run build`, publish directory `out`, env var names and scopes per context, redirect rules, and whether auto-publish is on or a deploy is locked. There is no SPA fallback redirect in `netlify.toml` on purpose. Unknown paths must return the real 404 page.
+
+After merge, verify within 15 minutes: production deploy commit SHA equals the merged main SHA, all indexable routes return 200 with distinct titles, a nonsense path returns a real 404, sitemap is XML, robots is text, `/og.png` is a PNG, security headers are present, and a test brief arrives at the studio inbox. Any gate failure that is not fixable same-hour means rollback to the recorded deploy first, debug second.
+
+## Project structure
+
+- `app/layout.tsx` - Root layout, `next/font/google` (`Inter`, `JetBrains_Mono` with preload off), pre-hydration theme script, optional GoatCounter, site metadata
+- `app/page.tsx` - Homepage metadata, JSON-LD graph (Person, Organization Serrano Signal, three Service offers, WebSite, WebPage, selected projects ItemList), and `PortfolioShell`
+- `app/work/[slug]/page.tsx` - Static case study routes generated from `content/projects.ts`, with BreadcrumbList JSON-LD
 - `app/resume/page.tsx` - Standalone printable resume route
-- `app/error.tsx` & `app/not-found.tsx` - Route error boundary and 404 page
-- `app/globals.css` - Tailwind CSS v4 import, Light (`ios`) / Dark (`dark`) semantic design tokens, desktop OS and print styles
+- `app/sitemap.ts` and `app/robots.ts` - Static sitemap (home, selected work, archive work, resume) and robots rules
+- `app/error.tsx` and `app/not-found.tsx` - Route error boundary and 404 page
+- `app/globals.css` - Tailwind CSS v4 import, Light (`ios`) and Dark (`dark`) semantic design tokens, desktop OS and print styles
 - `components/DesktopExperience.tsx` - Full-viewport desktop OS workspace, labeled dock, and app views
-- `components/DesktopWindow.tsx` - Clamped movable/resizable window container with accessible 24px controls
+- `components/DesktopWindow.tsx` - Clamped movable and resizable window container with accessible 24px controls
 - `components/Chat.tsx` - Scripted Gon guide (used inside Desktop OS and as the mobile shell)
-- `components/MusicPlayer.tsx` - Compact HTML5 audio player using same-origin `/music/*` or direct HTTPS previews (no dynamic script injection)
 - `components/CaseStudyView.tsx` - Shared editorial case study layout with live project links
 - `components/ResumeView.tsx` - Shared printable resume layout
-- `components/ContactForm.tsx` - Formspree brief form with automatic direct-email/Calendly fallback
+- `components/ContactForm.tsx` - Formspree brief form with automatic direct-email and Calendly fallback
 - `components/Icons.tsx` - Single source of truth for app and social SVG glyphs
-- `content/projects.ts` - Project metadata, live URLs, and structured case studies
+- `content/projects.ts` - Project metadata, live URLs, and structured case studies. Selected order: Demo Drive Hub, Virtual Office, RealCost, Locked-In, AI Anxiety, Coursework. Gon is an archive route.
 - `content/conversation.ts` - Gon script nodes, desktop copy, Notes content, and social URLs
 - `content/resume.ts` - Resume data
-- `content/playlist.ts` - Music player tracks
-- `lib/theme.ts` - Unified Light/Dark theme persistence and sync hook
-- `lib/site.ts` & `lib/tracking.ts` - Site metadata constants and privacy-respecting GoatCounter wrapper
-- `public/_headers` - Netlify CSP and security headers
+- `lib/site.ts` - Site identity, contact pair, offer prices, selected slugs, OG image constants. Visible copy and JSON-LD must match these values. If an offer content file lands, consolidate to one source.
+- `lib/theme.ts` - Light and Dark theme persistence and sync hook
+- `lib/tracking.ts` - Privacy-respecting GoatCounter wrapper. Respects Do Not Track and Global Privacy Control. Never pass personal data as props.
+- `public/_headers` - Netlify CSP and security headers. Cache rules for hashed assets and static files live in `netlify.toml`.
+- `tests/` - Node test gates. Keep them dependency-free.
+- `.github/workflows/ci.yml` - Banned phrase gate, typecheck, tests, build, export file assertions, bundle size report, optional Lighthouse job.
 
-## Environment Variables
+## Offer and claim rules
 
-- `NEXT_PUBLIC_FORMSPREE_ID` (optional) - Enables the inline contact form; when omitted, `ContactForm` displays direct email + Calendly links
-- `NEXT_PUBLIC_GOATCOUNTER_CODE` (optional) - Enables privacy-first analytics
+- One contact pair everywhere: hello@serranosignal.com and calendly.com/mhmjay15/30min. The tests enforce a single email and a single Calendly link in source.
+- Prices: Discovery $750 with a $500 founding rate for the first 3 clients, Design $2,500, Launch $1,500. JSON-LD offers must match visible copy.
+- Marco is a current Full Sail University student, expected 2027. Schema uses affiliation, never alumni status.
+- No invented testimonials, logos, ratings, or client results. Private, sample, simulated, and schoolwork material is labeled at first mention.
+- Banned legacy terms and stale claims are listed in `tests/content-integrity.test.mjs` and the CI gate. Fix copy to pass, never weaken the gate to ship.
+
+## Theme query params
+
+- `?theme=dark` and `?theme=ios` force a theme for that page load. The override wins over the saved toggle choice and the OS preference, and it is not saved to local storage.
+- Without the param, order is saved toggle choice, then OS preference.
+- Use the param for screenshots and preview checks of both themes. Any other value is ignored.
+
+## Music restored
+
+The music player and playlist stay, per Marco: no file deletions. `components/MusicPlayer.tsx` and `content/playlist.ts` are restored from main and lazy-loaded with `next/dynamic` in the desktop menu bar and the mobile chat shell, with command palette Play entries dispatching the `marco-music-select` event. The CSP in `public/_headers` allows the cover art hosts (dzcdn, spotifycdn, mzstatic) and the iTunes preview audio host. The Gon matcher keeps its music rule pointing at the player.
+
+## Environment variables
+
+- `NEXT_PUBLIC_FORMSPREE_ID` (optional) - Enables the inline contact form. When omitted, the form falls back to direct email and Calendly links.
+- `NEXT_PUBLIC_GOATCOUNTER_CODE` (optional) - Enables privacy-first analytics. When omitted, no analytics script loads.
+- Both are public values baked in at build time. Set them per Netlify context, production and deploy previews separately, and redeploy that context after any change. See `.env.example`.

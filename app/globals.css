@@ -83,6 +83,149 @@ html[data-theme="dark"] {
   --player-shadow: 0 20px 44px rgba(0, 0, 0, 0.42);
 }
 
+/* Token-only palettes (?theme=porcelain|midnight|bone, see lib/theme.ts).
+   Each block overrides existing color variables only: 60% background,
+   30% surface, 10% accent, with the signal color kept to whispers
+   (ambient aura and the status dot). Zero layout or type change, and the
+   default lime light/dark themes above are untouched. */
+html[data-palette="porcelain"] {
+  color-scheme: light;
+  --lime: #002FA7;
+  --lime-ink: #FFFFFF;
+  --accent-bg: #002FA7;
+  --accent-ink: #FFFFFF;
+  --accent-text: #002FA7;
+  --bg: #F7F3EC;
+  --desktop-bg: #F7F3EC;
+  --desktop-dot: rgba(20, 22, 26, 0.065);
+  --aura-cyan: rgba(0, 47, 167, 0.07);
+  --aura-violet: rgba(194, 46, 18, 0.055);
+  --text: #14161A;
+  --muted: #47505C;
+  --incoming: #FFFFFF;
+  --outgoing: #002FA7;
+  --outgoing-ink: #FFFFFF;
+  --surface: color-mix(in srgb, #FFFFFF 88%, transparent);
+  --line: rgba(20, 22, 26, 0.09);
+  --app-bg: #F7F3EC;
+  --app-panel: #FFFFFF;
+  --app-panel-2: color-mix(in srgb, #FFFFFF 58%, #F7F3EC);
+  --app-text: #14161A;
+  --app-muted: #47505C;
+  --app-border: rgba(20, 22, 26, 0.1);
+  --field-bg: #FFFFFF;
+  --glass-fill: color-mix(in srgb, #FFFFFF 82%, transparent);
+  --glass-fill-strong: color-mix(in srgb, #FFFFFF 94%, transparent);
+  --glass-edge: rgba(20, 22, 26, 0.1);
+  --glass-highlight: rgba(255, 255, 255, 0.72);
+  --glass-shadow: 0 20px 48px rgba(20, 22, 26, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  --desk-surface: color-mix(in srgb, #FFFFFF 84%, transparent);
+  --desk-surface-hover: color-mix(in srgb, #FFFFFF 98%, transparent);
+  --desk-edge: rgba(20, 22, 26, 0.1);
+  --desk-text: #14161A;
+  --desk-muted: #47505C;
+  --desk-ctrl-bg: rgba(20, 22, 26, 0.055);
+  --desk-ctrl-hover: rgba(20, 22, 26, 0.1);
+  --player-shadow: 0 16px 38px rgba(20, 22, 26, 0.08);
+}
+html[data-palette="midnight"] {
+  color-scheme: dark;
+  --lime: #9D8FFF;
+  --lime-ink: #0B0E1A;
+  --accent-bg: #9D8FFF;
+  --accent-ink: #0B0E1A;
+  --accent-text: #9D8FFF;
+  --bg: #0B0E1A;
+  --desktop-bg: #0B0E1A;
+  --desktop-dot: rgba(238, 241, 255, 0.055);
+  --aura-cyan: rgba(157, 143, 255, 0.08);
+  --aura-violet: rgba(62, 214, 165, 0.06);
+  --text: #EEF1FF;
+  --muted: #AEB8D8;
+  --incoming: #151B30;
+  --outgoing: #9D8FFF;
+  --outgoing-ink: #0B0E1A;
+  --surface: color-mix(in srgb, #151B30 88%, transparent);
+  --line: rgba(238, 241, 255, 0.1);
+  --app-bg: #0B0E1A;
+  --app-panel: #151B30;
+  --app-panel-2: color-mix(in srgb, #151B30 58%, #0B0E1A);
+  --app-text: #EEF1FF;
+  --app-muted: #AEB8D8;
+  --app-border: rgba(238, 241, 255, 0.11);
+  --field-bg: #151B30;
+  --glass-fill: color-mix(in srgb, #151B30 82%, transparent);
+  --glass-fill-strong: color-mix(in srgb, #151B30 94%, transparent);
+  --glass-edge: rgba(238, 241, 255, 0.11);
+  --glass-highlight: rgba(238, 241, 255, 0.05);
+  --glass-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(238, 241, 255, 0.08);
+  --desk-surface: color-mix(in srgb, #151B30 84%, transparent);
+  --desk-surface-hover: color-mix(in srgb, #151B30 98%, transparent);
+  --desk-edge: rgba(238, 241, 255, 0.11);
+  --desk-text: #EEF1FF;
+  --desk-muted: #AEB8D8;
+  --desk-ctrl-bg: rgba(238, 241, 255, 0.07);
+  --desk-ctrl-hover: rgba(238, 241, 255, 0.13);
+  --player-shadow: 0 20px 44px rgba(0, 0, 0, 0.42);
+}
+html[data-palette="bone"] {
+  color-scheme: light;
+  --lime: #14532D;
+  --lime-ink: #FFFFFF;
+  --accent-bg: #14532D;
+  --accent-ink: #FFFFFF;
+  --accent-text: #14532D;
+  --bg: #F3EDE2;
+  --desktop-bg: #F3EDE2;
+  --desktop-dot: rgba(28, 36, 28, 0.065);
+  --aura-cyan: rgba(20, 83, 45, 0.07);
+  --aura-violet: rgba(154, 74, 8, 0.055);
+  --text: #1C241C;
+  --muted: #47543F;
+  --incoming: #FFFBF2;
+  --outgoing: #14532D;
+  --outgoing-ink: #FFFFFF;
+  --surface: color-mix(in srgb, #FFFBF2 88%, transparent);
+  --line: rgba(28, 36, 28, 0.09);
+  --app-bg: #F3EDE2;
+  --app-panel: #FFFBF2;
+  --app-panel-2: color-mix(in srgb, #FFFBF2 58%, #F3EDE2);
+  --app-text: #1C241C;
+  --app-muted: #47543F;
+  --app-border: rgba(28, 36, 28, 0.1);
+  --field-bg: #FFFBF2;
+  --glass-fill: color-mix(in srgb, #FFFBF2 82%, transparent);
+  --glass-fill-strong: color-mix(in srgb, #FFFBF2 94%, transparent);
+  --glass-edge: rgba(28, 36, 28, 0.1);
+  --glass-highlight: rgba(255, 255, 255, 0.72);
+  --glass-shadow: 0 20px 48px rgba(28, 36, 28, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  --desk-surface: color-mix(in srgb, #FFFBF2 84%, transparent);
+  --desk-surface-hover: color-mix(in srgb, #FFFBF2 98%, transparent);
+  --desk-edge: rgba(28, 36, 28, 0.1);
+  --desk-text: #1C241C;
+  --desk-muted: #47543F;
+  --desk-ctrl-bg: rgba(28, 36, 28, 0.055);
+  --desk-ctrl-hover: rgba(28, 36, 28, 0.1);
+  --player-shadow: 0 16px 38px rgba(28, 36, 28, 0.08);
+}
+
+/* Palette-scoped fixes for the few hardcoded lime spots, so a palette
+   no lime leaks through. Default themes keep their exact colors. */
+html[data-palette] .dock-chat,
+html[data-palette] .dock-contact {
+  background: linear-gradient(145deg, color-mix(in srgb, var(--accent-bg) 68%, var(--app-panel)), var(--accent-bg));
+  color: var(--accent-ink);
+}
+html[data-palette="porcelain"] .status-dot {
+  background: #c22e12;
+}
+html[data-palette="midnight"] .status-dot {
+  background: #3ed6a5;
+}
+html[data-palette="bone"] .status-dot {
+  background: #9a4a08;
+}
+
 @layer base {
   * {
     border-color: var(--line);
@@ -624,6 +767,41 @@ html[data-theme="dark"] {
   background: var(--desk-ctrl-hover);
 }
 
+.bento-offer-copy {
+  display: grid;
+  gap: 8px;
+}
+
+.bento-offer-price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 8px;
+  color: var(--desk-muted);
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+
+.bento-offer-price strong {
+  color: var(--accent-text);
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+.bento-offer-actions {
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: space-between;
+}
+
+.bento-offer-cta {
+  min-height: 32px;
+  padding: 0 14px;
+  font-size: 12px;
+}
+
 /* Command Palette (Cmd+K) */
 .cmd-backdrop {
   position: fixed;
@@ -766,6 +944,12 @@ html[data-theme="dark"] {
   background: var(--accent-bg);
   font-size: 11px;
   font-weight: 800;
+}
+
+.menu-brand-wrap {
+  display: inline-flex;
+  margin: 0;
+  font: inherit;
 }
 
 .menu-brand {
@@ -1297,6 +1481,11 @@ html[data-theme="dark"] {
   min-height: 300px;
 }
 
+.desk-window:focus-visible {
+  outline: 2px solid var(--accent-text);
+  outline-offset: -2px;
+}
+
 .desk-window.is-maximized {
   border-radius: 0;
   border-left: 0;
@@ -1417,6 +1606,8 @@ html[data-theme="dark"] {
 .gon-header {
   background: var(--app-panel);
   border-color: var(--app-border);
+  padding-top: max(0.5rem, env(safe-area-inset-top));
+  padding-bottom: 0.5rem;
 }
 
 .gon-avatar {
@@ -1446,7 +1637,7 @@ html[data-theme="dark"] {
   min-height: 40px;
   padding: 0 16px;
   border-radius: 999px;
-  color: #09090b;
+  color: var(--accent-ink);
   background: var(--accent-bg);
   font-size: 13px;
   font-weight: 700;
@@ -1484,9 +1675,9 @@ html[data-theme="dark"] {
 
 .bubble.outgoing {
   align-self: flex-end;
-  background: #c8f531;
+  background: var(--outgoing);
   border-bottom-right-radius: 6px;
-  color: #09090b;
+  color: var(--outgoing-ink);
   font-weight: 600;
 }
 
@@ -1547,6 +1738,11 @@ html[data-theme="dark"] {
 .composer-bar {
   background: var(--field-bg);
   border-color: var(--app-border);
+}
+
+.composer-bar:focus-within {
+  outline: 2px solid var(--accent-text);
+  outline-offset: 2px;
 }
 
 .suggest-row {
@@ -1922,8 +2118,8 @@ html[data-theme="dark"] {
   text-transform: uppercase;
 }
 
-.case-study h1,
-.case-study h2 {
+.case-header h1,
+.case-header h2 {
   font-size: clamp(28px, 4vw, 42px);
   font-weight: 700;
   line-height: 1.08;
@@ -2013,6 +2209,7 @@ html[data-theme="dark"] {
   font-size: 12px;
 }
 
+.case-study section > h2,
 .case-study h3 {
   margin-bottom: 8px;
   font-size: 17px;
@@ -2242,6 +2439,7 @@ html[data-theme="dark"] {
 }
 
 .lime-field input,
+.lime-field select,
 .lime-field textarea {
   min-height: 44px;
   padding: 10px 12px;
@@ -2288,6 +2486,48 @@ html[data-theme="dark"] {
 .lime-form-hint {
   color: var(--app-muted);
   font-size: 12px;
+}
+
+.lime-field-hint {
+  color: var(--app-muted);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.lime-field-error {
+  color: #c22e12;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+html[data-theme="dark"] .lime-field-error,
+html[data-palette="midnight"] .lime-field-error {
+  color: #ffb4a2;
+}
+
+html[data-palette="bone"] .lime-field-error {
+  color: #9a4a08;
+}
+
+.lime-field [aria-invalid="true"] {
+  border-color: #c22e12;
+}
+
+html[data-theme="dark"] .lime-field [aria-invalid="true"],
+html[data-palette="midnight"] .lime-field [aria-invalid="true"] {
+  border-color: #ffb4a2;
+}
+
+html[data-palette="bone"] .lime-field [aria-invalid="true"] {
+  border-color: #9a4a08;
+}
+
+/* Submit stays visible while the brief scrolls inside its window or chat. */
+.lime-form-submit {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  box-shadow: var(--player-shadow);
 }
 
 .lime-form-status {

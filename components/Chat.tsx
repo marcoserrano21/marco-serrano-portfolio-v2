@@ -1,16 +1,26 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import { FormEvent, useEffect, useReducer, useRef, useState } from "react";
 import { composerSuggestions, conversation, type Choice, type Message, type NodeId, socialLinks, uiCopy } from "@/content/conversation";
 import { getProject, type Project } from "@/content/projects";
 import { matchGonQuery, type GonAnswer } from "@/lib/gonMatcher";
+import {
+  checkOnDevice,
+  enableOnDevice,
+  enhanceOnDevice,
+  type OnDeviceStatus,
+} from "@/lib/gonOnDevice";
 import { useTheme } from "@/lib/theme";
 import { track } from "@/lib/tracking";
+import * as offerModule from "@/content/offer";
 import { ContactForm } from "./ContactForm";
 import { SocialIcon } from "./Icons";
-import { MusicPlayer } from "./MusicPlayer";
 import { ResumeView } from "./ResumeView";
+
+// Music player kept per Marco; lazy-loaded so it stays out of the home bundle.
+const MusicPlayer = dynamic(() => import("./MusicPlayer").then((m) => m.MusicPlayer));
 
 type TranscriptTurn = {
   key: string;
@@ -21,6 +31,7 @@ type TranscriptTurn = {
   choices: Choice[];
   followUps?: Choice[];
   showResume?: boolean;
+  aiLabel?: boolean;
 };
 
 type State = {
@@ -32,6 +43,75 @@ type State = {
 };
 
 const storageKey = "marco-portfolio-v1";
+
+// Founding offer, single-sourced from content/offer.ts (either a
+// `foundingOffer` or an `offer` export; prices may be numbers or strings).
+type OfferData = {
+  foundingPrice?: string | number;
+  discoveryPrice?: string | number;
+  designPrice?: string | number;
+  launchPrice?: string | number;
+  foundingSpots?: string | number;
+  discoveryTimeline?: string;
+  email?: string;
+  contactEmail?: string;
+  studioEmail?: string;
+  calendly?: string;
+  calendlyUrl?: string;
+  bookingUrl?: string;
+};
+const offerRecord = offerModule as unknown as Record<string, unknown>;
+// Merge every shape content/offer.ts may export: `offer` (brand, email,
+// calendlyUrl), `foundingOffer` (priceLabel, regularPriceLabel,
+// timelineLabel), `founding` (spots, price), and `sprints` (Design and
+// Launch prices). The flat contract fields (foundingPrice, discoveryPrice,
+// designPrice, launchPrice, foundingSpots, discoveryTimeline) win when
+// present, so this stays correct if the content shape is simplified later.
+const offerMerged = {
+  ...((offerRecord.offer as Record<string, unknown> | undefined) ?? {}),
+  ...((offerRecord.founding as Record<string, unknown> | undefined) ?? {}),
+  ...((offerRecord.foundingOffer as Record<string, unknown> | undefined) ?? {}),
+  ...((offerRecord.default as Record<string, unknown> | undefined) ?? {}),
+} as Record<string, unknown>;
+const sprintPrice = (id: string) =>
+  (offerRecord.sprints as { id: string; priceLabel?: string; price?: number }[] | undefined)?.find(
+    (sprint) => sprint.id === id,
+  )?.priceLabel;
+const foundingOffer: OfferData = {
+  foundingPrice:
+    (offerMerged.foundingPrice as string | number | undefined) ??
+    (offerMerged.priceLabel as string | undefined) ??
+    (offerMerged.price as number | undefined),
+  discoveryPrice:
+    (offerMerged.discoveryPrice as string | number | undefined) ??
+    (offerMerged.regularPriceLabel as string | undefined) ??
+    (offerMerged.regularPrice as number | undefined),
+  designPrice: (offerMerged.designPrice as string | number | undefined) ?? sprintPrice("design"),
+  launchPrice: (offerMerged.launchPrice as string | number | undefined) ?? sprintPrice("launch"),
+  foundingSpots:
+    (offerMerged.foundingSpots as string | number | undefined) ?? (offerMerged.spots as number | undefined),
+  discoveryTimeline:
+    (offerMerged.discoveryTimeline as string | undefined) ?? (offerMerged.timelineLabel as string | undefined),
+  email: offerMerged.email as string | undefined,
+  contactEmail: offerMerged.contactEmail as string | undefined,
+  studioEmail: offerMerged.studioEmail as string | undefined,
+  calendly: offerMerged.calendly as string | undefined,
+  calendlyUrl: offerMerged.calendlyUrl as string | undefined,
+  bookingUrl: offerMerged.bookingUrl as string | undefined,
+};
+function formatPrice(value: string | number | undefined, fallback: string): string {
+  if (value === undefined || value === null || value === "") return fallback;
+  if (typeof value === "number") return `$${value.toLocaleString("en-US")}`;
+  const trimmed = value.trim();
+  return trimmed.startsWith("$") ? trimmed : `$${trimmed}`;
+}
+const offerBubble = `Serrano Signal is now booking Discovery: ${formatPrice(foundingOffer.foundingPrice, "$500")} founding (regular ${formatPrice(foundingOffer.discoveryPrice, "$750")}), ${foundingOffer.discoveryTimeline ?? "7-10 days"}, for the first ${foundingOffer.foundingSpots ?? 3} clients. Design ${formatPrice(foundingOffer.designPrice, "$2,500")} and Launch ${formatPrice(foundingOffer.launchPrice, "$1,500")} after that.`;
+
+// Pricing lives in its own Gon node when content provides one; fall back to
+// the services node, then the brief, so the choice never dead-ends.
+const pricingNodeId = (["pricing", "services", "contact"] as const).find(
+  (id) => id in conversation,
+) as NodeId;
 
 function turnFromNode(id: NodeId, key: string, userPrompt?: string): TranscriptTurn {
   const node = conversation[id];
@@ -55,10 +135,29 @@ const initial: State = {
 type Action =
   | { type: "load"; state: Partial<State> }
   | { type: "append"; turn: TranscriptTurn }
-  | { type: "resolve"; key: string; answer: GonAnswer };
+  | { type: "resolve"; key: string; answer: GonAnswer }
+  | { type: "aiText"; key: string; text: string };
 
 function reducer(state: State, action: Action): State {
   if (action.type === "load") return { ...state, ...action.state, ready: true };
+  if (action.type === "aiText") {
+    return {
+      ...state,
+      turns: state.turns.map((turn) =>
+        turn.key === action.key
+          ? {
+              ...turn,
+              aiLabel: true,
+              messages: turn.messages.map((message, i) =>
+                i === 0 && message.kind === "text"
+                  ? { kind: "text" as const, text: action.text }
+                  : message,
+              ),
+            }
+          : turn,
+      ),
+    };
+  }
   if (action.type === "resolve") {
     return {
       ...state,
@@ -106,6 +205,28 @@ export function Chat({
   const menuTriggerRef = useRef<HTMLButtonElement>(null);
   const dialogRef = useRef<HTMLElement>(null);
   const turnCount = useRef(1);
+  const lastTopic = useRef<string | undefined>(undefined);
+  const [aiStatus, setAiStatus] = useState<OnDeviceStatus>("unavailable");
+  const [aiProgress, setAiProgress] = useState<number | null>(null);
+
+  // Availability check only. No session, no model download on load.
+  useEffect(() => {
+    let live = true;
+    checkOnDevice().then((status) => {
+      if (live) setAiStatus(status);
+    });
+    return () => {
+      live = false;
+    };
+  }, []);
+
+  async function enableAi() {
+    setAiStatus("downloading");
+    const ok = await enableOnDevice((loaded) => setAiProgress(Math.round(loaded * 100)));
+    setAiProgress(null);
+    setAiStatus(ok ? "enabled" : "unavailable");
+    if (ok) track("on_device_ai_enabled");
+  }
 
   useEffect(() => {
     dispatch({ type: "load", state: { turns: [turnFromNode("start", "start")] } });
@@ -165,7 +286,8 @@ export function Chat({
 
   function scrollToLatestTurn() {
     requestAnimationFrame(() => {
-      latestTurnRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      latestTurnRef.current?.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
     });
   }
 
@@ -207,7 +329,7 @@ export function Chat({
 
   function visit(next: NodeId, userPrompt?: string) {
     if (next === "resume" && onOpenResume) onOpenResume();
-    const node = conversation[next];
+    const node = conversation[next] ?? conversation.contact;
     pushAnswer(
       userPrompt,
       {
@@ -228,12 +350,32 @@ export function Chat({
     const trimmed = text.trim();
     if (!trimmed) return;
     setText("");
-    const answer = matchGonQuery(trimmed);
+    const answer = matchGonQuery(trimmed, lastTopic.current);
+    if (answer.topic) lastTopic.current = answer.topic;
     pushAnswer(trimmed, answer, 680);
     track("choice_selected", { node: answer.nodeId ?? "custom_query" });
+    // Progressive enhancement: if the on-device model is already here
+    // (or Marco's visitor enabled it), rephrase grounded in the same
+    // facts. Any failure leaves the retrieval answer untouched.
+    if ((aiStatus === "available" || aiStatus === "enabled") && answer.groundedFacts) {
+      const key = `turn-${turnCount.current - 1}`;
+      const facts = answer.groundedFacts;
+      void (async () => {
+        if (aiStatus === "available") {
+          const ok = await enableOnDevice();
+          if (!ok) return;
+          setAiStatus("enabled");
+        }
+        const enhanced = await enhanceOnDevice(trimmed, facts, (partial) =>
+          dispatch({ type: "aiText", key, text: partial }),
+        );
+        if (enhanced) dispatch({ type: "aiText", key, text: enhanced });
+      })();
+    }
   }
 
   const navLinks: [string, NodeId][] = [
+    ["Pricing", pricingNodeId],
     ["About me", "about"],
     ["Projects", "work"],
     ["Resume", "resume"],
@@ -242,9 +384,35 @@ export function Chat({
 
   const showSuggestions = !text.trim();
 
+  // Mobile first screen, no typing or scrolling: the founding offer in the
+  // start bubbles and a Pricing choice above the composer. Desktop Gon is
+  // unchanged. Skipped when the start node already carries the offer.
+  const displayTurns = state.turns.map((turn, index) => {
+    if (desktopFrame || index !== 0 || turn.nodeId !== "start") return turn;
+    const hasOffer = turn.messages.some(
+      (message) => message.kind === "text" && /serrano signal|founding/i.test(message.text),
+    );
+    const hasPricing = turn.choices.some((choice) => /pricing/i.test(choice.label));
+    return {
+      ...turn,
+      messages: hasOffer ? turn.messages : [...turn.messages, { kind: "text" as const, text: offerBubble }],
+      choices: hasPricing
+        ? turn.choices
+        : [{ label: "Pricing", next: pricingNodeId }, ...turn.choices],
+    };
+  });
+
+  const latestTurn = state.turns[state.turns.length - 1];
+  const announcement = latestTurn?.typing
+    ? "Gon is typing"
+    : (latestTurn?.messages
+        .filter((message): message is Extract<Message, { kind: "text" }> => message.kind === "text")
+        .map((message) => message.text)
+        .join(" ") ?? "");
+
   return (
     <div className={`gon-chat relative flex h-full min-h-0 flex-col overflow-hidden ${desktopFrame ? "" : "mesh"}`}>
-      <header className="gon-header flex h-14 shrink-0 items-center justify-between border-b px-4">
+      <header className="gon-header flex min-h-14 shrink-0 items-center justify-between border-b px-4">
         <div className="flex items-center gap-3">
           <span className="gon-avatar" aria-hidden="true">
             G
@@ -253,9 +421,11 @@ export function Chat({
             {desktopFrame ? (
               <strong className="block text-sm font-semibold leading-tight">Gon</strong>
             ) : (
-              <h1 className="block text-sm font-semibold leading-tight">Marco Serrano · Gon</h1>
+              <h1 className="block text-sm font-semibold leading-snug">Gon</h1>
             )}
-            <span className="text-xs text-[var(--app-muted)]">Online · portfolio answers only</span>
+            <span className="text-xs text-[var(--app-muted)]">
+              {desktopFrame ? "Online · portfolio answers only" : "Serrano Signal · Remote"}
+            </span>
           </div>
         </div>
         <div className="flex items-center gap-2">
@@ -285,17 +455,20 @@ export function Chat({
         </div>
       </header>
 
+      <p className="sr-only" role="status" aria-live="polite">
+        {announcement}
+      </p>
       <section
         ref={scrollRef}
         className="chat-scroll chat-column mx-auto flex min-h-0 w-full flex-1 flex-col gap-3 overflow-y-auto px-4 py-5 lg:px-6"
-        aria-live="polite"
+        aria-label="Conversation with Gon"
       >
-        {state.turns.map((turn, index) => {
-          const isLatest = index === state.turns.length - 1;
+        {displayTurns.map((turn, index) => {
+          const isLatest = index === displayTurns.length - 1;
           return (
             <div
               key={turn.key}
-              ref={isLatest && state.turns.length > 1 ? latestTurnRef : undefined}
+              ref={isLatest && displayTurns.length > 1 ? latestTurnRef : undefined}
               className="chat-turn flex flex-col gap-2"
             >
               {turn.userPrompt ? <p className="bubble outgoing">{turn.userPrompt}</p> : null}
@@ -368,6 +541,11 @@ export function Chat({
                   </article>
                 );
               })}
+              {turn.aiLabel ? (
+                <p className="px-1 text-[11px] text-[var(--app-muted)]">
+                  On-device AI, grounded in portfolio facts. No data left your device.
+                </p>
+              ) : null}
               {turn.showResume && !onOpenResume ? <ResumeView /> : null}
               {isLatest && !turn.typing && turn.choices.length > 0 ? (
                 <div className="choice-sheet mt-2 overflow-hidden rounded-[18px] border">
@@ -409,9 +587,27 @@ export function Chat({
               <MusicPlayer />
             </details>
           )}
+          {aiStatus === "downloadable" || aiStatus === "downloading" ? (
+            <div className="flex pb-2">
+              <button
+                type="button"
+                disabled={aiStatus === "downloading"}
+                onClick={enableAi}
+                className="suggest-chip"
+                aria-label="Enable on-device AI answers. Downloads a small model to your device, runs locally, costs nothing."
+              >
+                {aiStatus === "downloading"
+                  ? `Enabling on-device AI${aiProgress !== null ? ` ${aiProgress}%` : "..."}`
+                  : "Enable on-device AI (free, runs on your device)"}
+              </button>
+            </div>
+          ) : null}
           {showSuggestions && (
             <div className="suggest-row flex gap-2 overflow-x-auto pb-1" aria-label={uiCopy.suggestionsLabel}>
-              {composerSuggestions.map((item) => (
+              {[
+                { label: "Pricing", next: pricingNodeId },
+                ...composerSuggestions.filter((item) => !/pricing/i.test(item.label)),
+              ].map((item) => (
                 <button
                   key={item.label}
                   type="button"

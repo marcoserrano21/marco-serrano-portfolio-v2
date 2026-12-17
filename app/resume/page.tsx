@@ -1,23 +1,74 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ResumeView } from "@/components/ResumeView";
-import { siteUrl } from "@/lib/site";
+import { ogImage, siteUrl, studioName } from "@/lib/site";
 
-const title = "Resume | Marco Serrano";
+const title = "Resume | Marco Serrano, Serrano Signal";
 const description =
-  "Marco Serrano, Orlando. Product design, websites, workflow tools, and Full Sail University Digital Marketing (expected 2027).";
+  "Resume of Marco Serrano, founder of Serrano Signal in Orlando. Product design, websites, and workflow tools. CS50P and Google Cybersecurity certificates. Full Sail University Digital Marketing, expected 2027.";
+const url = `${siteUrl}/resume/`;
 
 export const metadata: Metadata = {
   title: { absolute: title },
   description,
-  alternates: { canonical: `${siteUrl}/resume/` },
-  openGraph: { title, description, url: `${siteUrl}/resume/` },
-  twitter: { card: "summary_large_image", title, description },
+  alternates: { canonical: url },
+  openGraph: {
+    title,
+    description,
+    url,
+    siteName: studioName,
+    type: "profile",
+    locale: "en_US",
+    images: [
+      {
+        url: ogImage.url,
+        width: ogImage.width,
+        height: ogImage.height,
+        type: ogImage.type,
+        alt: ogImage.alt,
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title,
+    description,
+    images: [{ url: ogImage.url, alt: ogImage.alt }],
+  },
+};
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "@id": `${url}#breadcrumb`,
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: studioName, item: `${siteUrl}/` },
+        { "@type": "ListItem", position: 2, name: "Resume", item: url },
+      ],
+    },
+    {
+      "@type": "ProfilePage",
+      "@id": `${url}#webpage`,
+      url,
+      name: title,
+      description,
+      isPartOf: { "@id": `${siteUrl}/#website` },
+      breadcrumb: { "@id": `${url}#breadcrumb` },
+      mainEntity: { "@id": `${siteUrl}/#marco-serrano` },
+      inLanguage: "en-US",
+    },
+  ],
 };
 
 export default function ResumePage() {
   return (
     <main className="mesh min-h-screen px-5 py-16">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
+      />
       <div className="mx-auto max-w-[760px]">
         <Link href="/" className="print-hide mb-8 inline-flex min-h-11 items-center font-semibold">
           ‹ Back

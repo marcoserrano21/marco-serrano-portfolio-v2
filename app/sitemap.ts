@@ -32,6 +32,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: selected.has(slug) ? 0.8 : 0.5,
     })),
     {
+      url: `${siteUrl}/teardown/`,
+      lastModified: siteLastModified,
+      changeFrequency: "monthly",
+      priority: 0.7,
+    },
+    {
+      url: `${siteUrl}/privacy/`,
+      lastModified: siteLastModified,
+      changeFrequency: "yearly",
+      priority: 0.3,
+    },
+    {
       url: `${siteUrl}/resume/`,
       lastModified: siteLastModified,
       changeFrequency: "monthly",

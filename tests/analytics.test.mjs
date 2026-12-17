@@ -20,13 +20,38 @@ const allSource = ["app", "components", "lib"].flatMap(walk).map(read).join("\n"
 test("GA4 measurement ID defined exactly once, no GTM double-tag", () => {
   assert.equal(allSource.split("G-8X7WRBTH53").length - 1, 1);
   assert.ok(!allSource.includes("GTM-556LD42H"), "do not double-tag GTM id");
-  assert.match(read("app/layout.tsx"), /googletagmanager\.com\/gtag\/js/);
-  assert.match(read("app/layout.tsx"), /send_page_view: false/);
+  assert.match(read("lib/tracking.ts"), /googletagmanager\.com\/gtag\/js/);
+  assert.match(read("lib/tracking.ts"), /send_page_view: false/);
+});
+
+test("no analytics script in initial HTML, GA4 loads only after consent", () => {
+  const layout = read("app/layout.tsx");
+  assert.ok(!layout.includes("googletagmanager.com"), "layout must not load GA before consent");
+  assert.ok(!layout.includes("gc.zgo.at"), "layout must not load GoatCounter before consent");
+  assert.match(layout, /ConsentBanner/);
+  const tracking = read("lib/tracking.ts");
+  assert.match(tracking, /ANALYTICS_CONSENT_KEY = "serrano-analytics-consent"/);
+  assert.match(tracking, /googleTagLoaded/, "tag loads exactly once");
+  assert.match(tracking, /if \(typeof window === "undefined" \|\| googleTagLoaded \|\| !hasAnalyticsConsent\(\)\) return;/);
+  assert.match(tracking, /!hasAnalyticsConsent\(\)/, "pre-consent events dropped");
+});
+
+test("consent banner is accessible, decline persists, Escape declines", () => {
+  const banner = read("components/ConsentBanner.tsx");
+  assert.match(banner, /role="dialog"/);
+  assert.match(banner, /aria-label="Analytics consent"/);
+  assert.match(banner, /Accept analytics/);
+  assert.match(banner, /Decline/);
+  assert.match(banner, /storeAnalyticsConsent\("declined"\)/);
+  assert.match(banner, /storeAnalyticsConsent\("accepted"\)/);
+  assert.match(banner, /event\.key === "Escape"/);
+  assert.match(banner, /href="\/privacy\/"/);
+  assert.match(banner, /privacyBlocked\(\)/, "DNT/GPC visitors never see the banner or tag");
 });
 
 test("DNT and GPC guard blocks tag load and events", () => {
-  assert.match(read("app/layout.tsx"), /doNotTrack/);
-  assert.match(read("app/layout.tsx"), /globalPrivacyControl/);
+  assert.match(read("lib/tracking.ts"), /doNotTrack/);
+  assert.match(read("lib/tracking.ts"), /globalPrivacyControl/);
   assert.match(read("lib/tracking.ts"), /privacyBlocked/);
 });
 

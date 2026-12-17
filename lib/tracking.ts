@@ -1,12 +1,69 @@
-// Single analytics module: GA4 + optional GoatCounter.
-// Respects Do Not Track and Global Privacy Control: when either is set,
-// the Google tag is never loaded (guard in app/layout.tsx) and no event
-// is sent from here. Never pass personal data in props: no names, emails,
-// form contents, or raw Gon question text. Topics, slugs, and labels only.
+// Single analytics module: GA4 + optional GoatCounter, consent-gated.
+// The Google tag loads only after the visitor accepts analytics in
+// components/ConsentBanner.tsx. Decline, Do Not Track, or Global Privacy
+// Control means the tag never loads and events are dropped, not queued.
+// Never pass personal data in props: no names, emails, form contents, or
+// raw Gon question text. Topics, slugs, and labels only.
 
 export const GA_MEASUREMENT_ID = "G-8X7WRBTH53";
 
 const SAFE_EVENT = /^[a-z0-9][a-z0-9/_-]*$/i;
+
+export const ANALYTICS_CONSENT_KEY = "serrano-analytics-consent";
+
+export type AnalyticsConsent = "accepted" | "declined" | null;
+
+export function readAnalyticsConsent(): AnalyticsConsent {
+  if (typeof window === "undefined") return null;
+  try {
+    const value = window.localStorage.getItem(ANALYTICS_CONSENT_KEY);
+    return value === "accepted" || value === "declined" ? value : null;
+  } catch {
+    return null;
+  }
+}
+
+export function storeAnalyticsConsent(value: Exclude<AnalyticsConsent, null>) {
+  try {
+    window.localStorage.setItem(ANALYTICS_CONSENT_KEY, value);
+  } catch {
+    // Consent still applies for this page load if storage is unavailable.
+  }
+}
+
+export function hasAnalyticsConsent(): boolean {
+  return readAnalyticsConsent() === "accepted" && !privacyBlocked();
+}
+
+let googleTagLoaded = false;
+
+// Loads gtag.js exactly once, and only with consent. send_page_view is
+// off because components/Analytics.tsx sends page_view per route; the
+// consent banner sends the first one right after acceptance.
+export function loadGoogleTag() {
+  if (typeof window === "undefined" || googleTagLoaded || !hasAnalyticsConsent()) return;
+  googleTagLoaded = true;
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function gtag() {
+    // eslint-disable-next-line prefer-rest-params
+    window.dataLayer?.push(arguments);
+  };
+  window.gtag("js", new Date());
+  window.gtag("config", GA_MEASUREMENT_ID, { send_page_view: false });
+  const script = document.createElement("script");
+  script.async = true;
+  script.src = `https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`;
+  document.head.appendChild(script);
+  // Optional GoatCounter rides the same consent gate, never the layout.
+  const goatCode = process.env.NEXT_PUBLIC_GOATCOUNTER_CODE;
+  if (goatCode) {
+    const goat = document.createElement("script");
+    goat.async = true;
+    goat.dataset.goatcounter = `https://${goatCode}.goatcounter.com/count`;
+    goat.src = "https://gc.zgo.at/count.js";
+    document.head.appendChild(goat);
+  }
+}
 
 export function privacyBlocked(): boolean {
   if (typeof navigator === "undefined") return true;
@@ -25,7 +82,8 @@ function safeProps(props?: Record<string, string>): Record<string, string> | und
 }
 
 export function track(event: string, props?: Record<string, string>) {
-  if (typeof window === "undefined" || privacyBlocked()) return;
+  // No consent, no event. Dropped outright, never queued for later.
+  if (typeof window === "undefined" || !hasAnalyticsConsent()) return;
   if (!SAFE_EVENT.test(event)) return;
   const clean = safeProps(props);
   try {
@@ -45,7 +103,7 @@ export function track(event: string, props?: Record<string, string>) {
 }
 
 export function trackPageView(path: string) {
-  if (typeof window === "undefined" || privacyBlocked()) return;
+  if (typeof window === "undefined" || !hasAnalyticsConsent()) return;
   try {
     window.gtag?.("event", "page_view", {
       page_path: path,

@@ -75,6 +75,28 @@ export function CaseStudyView({
         </div>
       ) : null}
 
+      {project.visuals && project.visuals.length > 0 ? (
+        <div className="case-visuals">
+          {project.visuals.map((visual) => (
+            <figure key={visual.src} className={`case-visual${visual.height > visual.width ? " is-portrait" : ""}`}>
+              {/* Static export with unoptimized images: plain img keeps the
+                  reserved aspect ratio and lazy loading without a loader. */}
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={visual.src}
+                alt={visual.alt}
+                width={visual.width}
+                height={visual.height}
+                loading="lazy"
+                decoding="async"
+                style={{ aspectRatio: `${visual.width} / ${visual.height}` }}
+              />
+              <figcaption>{visual.caption}</figcaption>
+            </figure>
+          ))}
+        </div>
+      ) : null}
+
       <section>
         <Subheading>The friction</Subheading>
         <p>{story.friction}</p>

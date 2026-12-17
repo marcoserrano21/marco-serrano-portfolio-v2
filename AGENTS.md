@@ -44,14 +44,15 @@ After merge, verify within 15 minutes: production deploy commit SHA equals the m
 - `components/Chat.tsx` - Scripted Gon guide (used inside Desktop OS and as the mobile shell)
 - `components/CaseStudyView.tsx` - Shared editorial case study layout with live project links
 - `components/ResumeView.tsx` - Shared printable resume layout
-- `components/ContactForm.tsx` - Formspree brief form with automatic direct-email and Calendly fallback
+- `components/ContactForm.tsx` - Netlify Forms brief form (`serrano-brief`, honeypot `bot-field`, hidden static detection form in `app/layout.tsx`); Formspree only when its env ID is set; direct-email and Calendly fallback on failure. `brief_submit` fires only after the server accepts the brief.
+- `app/teardown/page.tsx` - Sample Discovery teardown for a fictional business, labeled sample throughout, no invented client results. Linked from the founding offer tile, Services note, and Gon.
 - `components/Icons.tsx` - Single source of truth for app and social SVG glyphs
 - `content/projects.ts` - Project metadata, live URLs, and structured case studies. Selected order: Demo Drive Hub, Virtual Office, RealCost, Locked-In, AI Anxiety, Coursework. Gon is an archive route.
 - `content/conversation.ts` - Gon script nodes, desktop copy, Notes content, and social URLs
 - `content/resume.ts` - Resume data
 - `lib/site.ts` - Site identity, contact pair, offer prices, selected slugs, OG image constants. Visible copy and JSON-LD must match these values. If an offer content file lands, consolidate to one source.
 - `lib/theme.ts` - Light and Dark theme persistence and sync hook
-- `lib/tracking.ts` - Single analytics module: GA4 measurement ID G-8X7WRBTH53 plus optional GoatCounter. `components/Analytics.tsx` sends SPA page_view and delegated click events. Respects Do Not Track and Global Privacy Control: tag never loads, no events sent. Never pass personal data as props, and never raw Gon question text, topics only.
+- `lib/tracking.ts` - Single analytics module: GA4 measurement ID G-8X7WRBTH53 plus optional GoatCounter, consent-gated by `components/ConsentBanner.tsx` (localStorage `serrano-analytics-consent`). No analytics script in initial HTML; GA4 loads only after Accept, decline/DNT/GPC means never, pre-consent events are dropped. `components/Analytics.tsx` sends SPA page_view and delegated click events. Never pass personal data as props, and never raw Gon question text, topics only. Privacy note at `/privacy/`.
 - `public/_headers` - Netlify CSP and security headers. Cache rules for hashed assets and static files live in `netlify.toml`.
 - `tests/` - Node test gates. Keep them dependency-free.
 - `.github/workflows/ci.yml` - Banned phrase gate, typecheck, tests, build, export file assertions, bundle size report, optional Lighthouse job.
@@ -76,6 +77,6 @@ The music player and playlist stay, per Marco: no file deletions. `components/Mu
 
 ## Environment variables
 
-- `NEXT_PUBLIC_FORMSPREE_ID` (optional) - Enables the inline contact form. When omitted, the form falls back to direct email and Calendly links.
+- `NEXT_PUBLIC_FORMSPREE_ID` (optional) - When set, briefs post to Formspree instead of Netlify Forms. When omitted, Netlify Forms capture is the default; direct email and Calendly stay as fallback.
 - `NEXT_PUBLIC_GOATCOUNTER_CODE` (optional) - Enables privacy-first analytics. When omitted, no analytics script loads.
 - Both are public values baked in at build time. Set them per Netlify context, production and deploy previews separately, and redeploy that context after any change. See `.env.example`.

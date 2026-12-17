@@ -91,6 +91,19 @@ export function sprintAnswer(id: SprintId): GonAnswer {
   };
 }
 
+export function teardownAnswer(): GonAnswer {
+  return {
+    nodeId: "services",
+    messages: [
+      text(
+        `There is a sample Discovery teardown on this site, built on a fictional home-cleaning business and labeled as a sample the whole way through. It shows the bottleneck, the evidence to check, the fix, and what to measure, with no invented client results. Discovery itself is ${founding.priceLabel} for the first ${founding.spots} founding clients, ${founding.regularPriceLabel} after, ${founding.timelineLabel}.`,
+      ),
+      { kind: "link", label: "See the sample teardown", href: "/teardown/" },
+    ],
+    choices: briefChoices,
+  };
+}
+
 export function timelineAnswer(): GonAnswer {
   return {
     nodeId: "services",

@@ -1,6 +1,15 @@
-import { readFileSync, writeFileSync } from "node:fs";
-// public/og.png is stored as base64 text so it can travel through text-only
-// tooling. Decode it before build in CI and Netlify.
+import { readdirSync, readFileSync, writeFileSync } from "node:fs";
+// Binary images are stored as base64 text so they can travel through
+// text-only tooling: public/og.png and the case-study visuals in
+// public/work/*.webp. Decode them before build in CI and Netlify.
 const b64 = readFileSync(new URL("../public/og.png.b64", import.meta.url), "utf8");
 writeFileSync(new URL("../public/og.png", import.meta.url), Buffer.from(b64, "base64"));
 console.log("public/og.png decoded");
+
+const workDir = new URL("../public/work/", import.meta.url);
+for (const name of readdirSync(workDir)) {
+  if (!name.endsWith(".webp.b64")) continue;
+  const encoded = readFileSync(new URL(name, workDir), "utf8");
+  writeFileSync(new URL(name.slice(0, -".b64".length), workDir), Buffer.from(encoded, "base64"));
+  console.log(`public/work/${name.slice(0, -".b64".length)} decoded`);
+}

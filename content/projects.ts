@@ -9,6 +9,14 @@ export type ProjectSlug =
   | "coursework"
   | "gon";
 
+export type ProjectVisual = {
+  src: string;
+  alt: string;
+  caption: string;
+  width: number;
+  height: number;
+};
+
 export type Project = {
   slug: ProjectSlug;
   title: string;
@@ -20,6 +28,7 @@ export type Project = {
   href?: string;
   hrefLabel?: string;
   visual?: string;
+  visuals?: ProjectVisual[];
   story: {
     lede: string;
     metrics?: { value: string; label: string }[];
@@ -52,6 +61,24 @@ export const projects: Project[] = [
     status: "Piloted at 1 Orlando location, presented to 2 more",
     href: "https://demo-tracker-studio.vercel.app/",
     visual: "/work/demo-drive-hub.svg",
+    visuals: [
+      {
+        src: "/work/demo-drive-hub-booking-flow.webp",
+        alt: "Illustrative diagram of the Demo Drive Hub booking flow: pick a vehicle, pick a time, book it, then check the handoff log",
+        caption:
+          "Illustrative diagram with sample data, not a screenshot. The real pilot logged 147 drives with 15 advisors and 0 reported double-bookings.",
+        width: 1200,
+        height: 750,
+      },
+      {
+        src: "/work/demo-drive-hub-schedule.webp",
+        alt: "Illustrative diagram of a shared vehicle schedule showing sample vehicles as available, out now, or returning",
+        caption:
+          "Illustrative diagram with sample vehicles and times, not a screenshot. One live schedule every advisor reads instead of a whiteboard.",
+        width: 1200,
+        height: 750,
+      },
+    ],
     story: {
       lede: "When vehicle checkouts live on a dry-erase whiteboard, two advisors can promise the same car before anyone notices.",
       metrics: [
@@ -93,6 +120,24 @@ export const projects: Project[] = [
     status: "Private app, public sample-data demo, public code",
     href: "https://github.com/marcoserrano21/virtual-office",
     hrefLabel: "Public code on GitHub",
+    visuals: [
+      {
+        src: "/work/virtual-office-demo-desktop.webp",
+        alt: "Virtual Office public demo on desktop, an isometric office floor with sample bot names and a sample data badge",
+        caption:
+          "Real screenshot of the public demo. Sample data only, not live: the real Serrano Signal dashboard stays private.",
+        width: 1200,
+        height: 750,
+      },
+      {
+        src: "/work/virtual-office-demo-phone.webp",
+        alt: "Virtual Office public demo on a phone, showing the office floor, sample status counts, and a sample data badge",
+        caption:
+          "Real screenshot of the public demo on a phone. Sample data only, not live, and no real client data anywhere in it.",
+        width: 390,
+        height: 844,
+      },
+    ],
     story: {
       lede: "A one-person studio still needs an operations desk. Mine just happens to be software I built.",
       friction:
@@ -128,6 +173,24 @@ export const projects: Project[] = [
     status: "Live app",
     href: "https://realcost-xi.vercel.app/",
     visual: "/work/realcost.svg",
+    visuals: [
+      {
+        src: "/work/realcost-result.webp",
+        alt: "RealCost app showing a sample 80 dollar price converted to 4 hours of work at a sample 20 dollar hourly rate",
+        caption:
+          "Real app frame from the RealCost marketing video. Sample numbers: $80 at $20/hr take-home is 4 hours, half a shift.",
+        width: 1200,
+        height: 649,
+      },
+      {
+        src: "/work/realcost-share.webp",
+        alt: "RealCost share comparison showing a sample 80 dollar price as about 3 to 5 hours for a friend and 4 hours for you",
+        caption:
+          "Real app frame from the RealCost marketing video. Sample numbers: the share view carries the price and an approximate hours band, never your exact wage.",
+        width: 1200,
+        height: 649,
+      },
+    ],
     story: {
       lede: "A $180 price tag looks the same to everyone until you translate it into shifts worked.",
       friction:
@@ -162,6 +225,24 @@ export const projects: Project[] = [
     status: "Live app",
     href: "https://locked-in-marco.vercel.app/",
     visual: "/work/locked-in.svg",
+    visuals: [
+      {
+        src: "/work/locked-in-three-views.webp",
+        alt: "Illustrative diagram of Locked-In's three views: Today for the current block, Proof for finished work, Profile for the month",
+        caption:
+          "Illustrative diagram with sample data, not a screenshot. Today executes, Proof records, Profile reflects.",
+        width: 1200,
+        height: 750,
+      },
+      {
+        src: "/work/locked-in-proof.webp",
+        alt: "Illustrative diagram of a sample Locked-In week showing finished core blocks per day",
+        caption:
+          "Illustrative diagram with a sample week, not a screenshot. Only finished core blocks count toward the record.",
+        width: 1200,
+        height: 750,
+      },
+    ],
     story: {
       lede: "Most productivity apps reward organizing tasks instead of finishing them.",
       friction:
@@ -295,7 +376,7 @@ export const projects: Project[] = [
         },
         {
           title: "Readable in both themes",
-          body: "High contrast, keyboard access, and privacy-respecting analytics that honors Do Not Track.",
+          body: "High contrast, keyboard access, and Google Analytics 4 page views and action events with no personal information in events, honoring Do Not Track and Global Privacy Control.",
         },
       ],
       changed: "The site shows how I organize a problem before you open a case study.",

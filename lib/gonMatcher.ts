@@ -11,6 +11,7 @@ import {
   revisionsAnswer,
   servicesAnswer,
   sprintAnswer,
+  teardownAnswer,
   timelineAnswer,
   type GonAnswer,
 } from "@/content/gonKnowledge";
@@ -53,6 +54,11 @@ const rules: Rule[] = [
     id: "founding",
     patterns: [/\bfounding\b/i, /\bfirst (3|three)\b/i, /\bfounding (price|offer|client|spot)/i],
     build: () => foundingAnswer(),
+  },
+  {
+    id: "teardown",
+    patterns: [/\b(teardown|sample (discovery|audit|teardown)|example (audit|teardown))\b/i],
+    build: () => teardownAnswer(),
   },
   {
     id: "discovery",

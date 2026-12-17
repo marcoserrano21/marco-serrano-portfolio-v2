@@ -8,15 +8,31 @@ import * as offerModule from "@/content/offer";
 import { getProject, projects, type Project } from "@/content/projects";
 import { useTheme } from "@/lib/theme";
 import { track } from "@/lib/tracking";
-import { CaseStudyView } from "./CaseStudyView";
-import { Chat } from "./Chat";
-import { ContactForm } from "./ContactForm";
 import { DesktopWindow, type WindowRect } from "./DesktopWindow";
 import { AppIcon, SocialIcon, type AppIconName } from "./Icons";
-import { ResumeView } from "./ResumeView";
 
-// Music player kept per Marco; lazy-loaded so it stays out of the home bundle.
-const MusicPlayer = dynamic(() => import("./MusicPlayer").then((m) => m.MusicPlayer));
+// Window contents load on first open, not with the stage: Gon chat (with
+// its retrieval corpus), case studies, the brief form, and the resume
+// stay out of the initial bundle until a window actually opens.
+const windowLoading = () => <div className="window-placeholder" aria-hidden="true" />;
+const Chat = dynamic(() => import("./Chat").then((m) => m.Chat), { loading: windowLoading });
+const CaseStudyView = dynamic(() => import("./CaseStudyView").then((m) => m.CaseStudyView), {
+  loading: windowLoading,
+});
+const ContactForm = dynamic(() => import("./ContactForm").then((m) => m.ContactForm), {
+  loading: windowLoading,
+});
+const ResumeView = dynamic(() => import("./ResumeView").then((m) => m.ResumeView), {
+  loading: windowLoading,
+});
+
+// Music player kept per Marco; lazy-loaded so it stays out of the home
+// bundle. The placeholder reserves the pill's exact space in the menu
+// bar so its arrival cannot shift the clock or buttons.
+const MusicPlayer = dynamic(() => import("./MusicPlayer").then((m) => m.MusicPlayer), {
+  ssr: false,
+  loading: () => <span className="menubar-music-placeholder" aria-hidden="true" />,
+});
 
 function requestPlayTrack(index: number) {
   window.dispatchEvent(new CustomEvent("marco-music-select", { detail: { index } }));
@@ -916,6 +932,11 @@ export function DesktopExperience() {
                 Start a brief
               </button>
             </div>
+            <p className="bento-offer-sample">
+              Curious what Discovery hands back?{" "}
+              <a href="/teardown/">See a sample teardown</a> for a fictional business, labeled as a
+              sample the whole way through.
+            </p>
           </aside>
         </div>
       </section>

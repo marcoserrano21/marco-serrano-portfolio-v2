@@ -60,7 +60,7 @@ After merge, verify within 15 minutes: production deploy commit SHA equals the m
 
 - One contact pair everywhere: hello@serranosignal.com and calendly.com/mhmjay15/30min. The tests enforce a single email and a single Calendly link in source.
 - Prices: Discovery $750 with a $500 founding rate for the first 3 clients, Design $2,500, Launch $1,500. JSON-LD offers must match visible copy.
-- Marco is a current Full Sail University student, expected 2027. Schema uses affiliation, never alumni status.
+- Marco is a current B.S. Digital Marketing student, expected 2027, Business Certificate May 2025. No school name appears anywhere on the site, per Marco Dec 17 2026. Coursework is labeled academic/coursework, never client results.
 - No invented testimonials, logos, ratings, or client results. Private, sample, simulated, and schoolwork material is labeled at first mention.
 - Banned legacy terms and stale claims are listed in `tests/content-integrity.test.mjs` and the CI gate. Fix copy to pass, never weaken the gate to ship.
 

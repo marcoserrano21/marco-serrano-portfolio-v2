@@ -98,7 +98,19 @@ const jsonLd = {
       name: "Marco Serrano",
       url: `${siteUrl}/`,
       email: contactEmail,
-      jobTitle: "Product and web designer, founder of Serrano Signal",
+      jobTitle: "Product and UI/UX designer and digital marketer, founder of Serrano Signal",
+      knowsAbout: [
+        "Product design",
+        "UI/UX design",
+        "Digital marketing",
+        "Google Analytics 4",
+        "Mixpanel",
+        "A/B testing",
+        "Local SEO",
+        "Campaign development",
+        "Social media strategy",
+        "Conversion measurement",
+      ],
       description: siteDescription,
       image: `${siteUrl}${ogImage.url}`,
       address: {
@@ -108,9 +120,8 @@ const jsonLd = {
         addressCountry: "US",
       },
       worksFor: { "@id": organizationId },
-      // Marco is a current Full Sail student, expected 2027. Affiliation is
-      // the honest relation here, not alumni status.
-      affiliation: { "@type": "CollegeOrUniversity", name: "Full Sail University" },
+      // Marco is a current B.S. Digital Marketing student, expected 2027.
+      // No school affiliation is claimed in schema.
       sameAs: [
         "https://www.linkedin.com/in/marco-serrano25/",
         "https://github.com/marcoserrano21",

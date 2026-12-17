@@ -771,13 +771,16 @@ export function DesktopExperience() {
                 <span>ORLANDO, FL</span>
                 <span aria-hidden="true">·</span>
                 <span>PRODUCT &amp; UI/UX</span>
+                <span aria-hidden="true">·</span>
+                <span>DIGITAL MARKETING</span>
               </p>
               <p className="studio-headline">
                 I build the <span className="studio-headline-accent">smaller thing</span> that fixes the flow.
               </p>
               <p className="studio-sub">
                 I watch how people actually move through a workflow, spot where the process wastes their time, and ship
-                the cleaner interface that gets out of their way.
+                the cleaner interface that gets out of their way. Then I measure it: analytics, SEO, and campaigns
+                with a baseline, not a guess.
               </p>
             </div>
             <div className="bento-hero-footer">
@@ -829,7 +832,7 @@ export function DesktopExperience() {
                 <span>Drives</span>
               </div>
               <div>
-                <strong className="tabular-nums">12</strong>
+                <strong className="tabular-nums">15</strong>
                 <span>Advisors</span>
               </div>
               <div>

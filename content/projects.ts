@@ -47,7 +47,7 @@ export const projects: Project[] = [
     title: "Demo Drive Hub",
     summary:
       "Shared vehicle demo booking app. Replaced a floor whiteboard with one live schedule, piloted at one Orlando location and presented to two more.",
-    metric: "147 drives in about 6 weeks · 12 advisors · 0 reported double-bookings",
+    metric: "147 drives in about 6 weeks · 15 advisors · 0 reported double-bookings",
     tags: ["Product", "Operations", "Booking", "Live app"],
     status: "Piloted at 1 Orlando location, presented to 2 more",
     href: "https://demo-tracker-studio.vercel.app/",
@@ -56,14 +56,14 @@ export const projects: Project[] = [
       lede: "When vehicle checkouts live on a dry-erase whiteboard, two advisors can promise the same car before anyone notices.",
       metrics: [
         { value: "147", label: "Drives logged in about 6 weeks" },
-        { value: "12", label: "Advisors onboarded in 2 weeks" },
+        { value: "15", label: "Advisors onboarded in 2 weeks" },
         { value: "0", label: "Reported double-bookings" },
         { value: "57 min", label: "Actual average drive, vs the assumed 30" },
       ],
       friction:
         "Every demo booking burned 3 to 5 minutes on marker updates and hunting for keys. The floor needed one shared schedule everyone trusted, not a bigger system.",
       shipped:
-        "I designed a fast shared booking app with one flow, live vehicle availability, and a handoff log that works on a tablet. It piloted at one Orlando location, onboarded 12 advisors in 2 weeks, and was presented to two more locations.",
+        "I designed a fast shared booking app with one flow, live vehicle availability, and a handoff log that works on a tablet. It piloted at one Orlando location, onboarded 15 advisors in 2 weeks, and was presented to two more locations.",
       decisions: [
         {
           title: "One job per screen",
@@ -79,7 +79,7 @@ export const projects: Project[] = [
         },
       ],
       changed:
-        "Booking dropped from 3 to 5 minutes to 30 to 60 seconds, about a 50% cut in demo-drive admin time. 147 drives in about 6 weeks, 12 advisors, zero reported double-bookings.",
+        "Booking dropped from 3 to 5 minutes to 30 to 60 seconds, about a 50% cut in demo-drive admin time. 147 drives in about 6 weeks, 15 advisors, zero reported double-bookings.",
       next: "Add vehicle readiness notes only if advisors ask, and keep the booking path under a minute.",
     },
   },
@@ -224,20 +224,23 @@ export const projects: Project[] = [
     slug: "coursework",
     title: "Digital Marketing Coursework",
     summary:
-      "Full Sail academic work, named plainly: a retail A/B pricing experiment, an AI assistant evaluation study, an affiliate marketing business plan, and more.",
-    metric: "Full Sail University · expected 2027 · academic work",
+      "Digital marketing coursework, named plainly: GA4 and Mixpanel analytics, A/B testing in Python and SQL, local SEO, campaigns, and social strategy. Academic work, not client results.",
+    metric: "B.S. Digital Marketing · expected 2027 · coursework",
     tags: ["Research", "A/B testing", "Analytics", "Campaigns"],
     status: "Academic work",
     artifacts: [
-      "Retail A/B pricing experiment",
-      "AI assistant evaluation study",
-      "Affiliate marketing business plan (IMK444)",
-      "Psychological audit of five AI SaaS landing pages",
-      "Vans Defect Capture App proposal (MAR239, academic)",
-      "Buyer personas and social media strategy (academic)",
-      "SEO project",
-      "Campaign project",
-      "Market research project",
+      "Digital analytics blueprint: GA4 vs Mixpanel, KPI and SMART goals (coursework)",
+      "Analytics optimization report (coursework)",
+      "A/B testing data analysis in Python and SQL (coursework)",
+      "Local SEO and citations strategy (coursework)",
+      "Online campaign development plan (coursework)",
+      "Social media strategy with buyer personas (academic brand study)",
+      "Affiliate marketing business plan (coursework)",
+      "Psychological audit of five AI SaaS landing pages (coursework)",
+      "Sponsor pitch and market research (coursework)",
+      "Personal branding: LinkedIn and Spotify market analysis (coursework)",
+      "Marketing law and contracts framework (coursework)",
+      "Retail A/B pricing experiment (coursework)",
     ],
     href: COURSEWORK_DRIVE_URL,
     hrefLabel: "Open coursework folder",
@@ -247,7 +250,7 @@ export const projects: Project[] = [
       friction:
         "Design without a baseline turns into a guess. I wanted practice measuring pricing, campaigns, and research next to the tools I already ship.",
       shipped:
-        "Named academic artifacts, not a generic class list: a retail A/B pricing experiment, an AI assistant evaluation study, an affiliate marketing business plan (IMK444), a psychological audit of five AI SaaS landing pages, a Vans Defect Capture App proposal (MAR239, academic), buyer personas with a social media strategy (academic), plus SEO, campaign, and market research projects. The public coursework folder holds the work.",
+        "Named coursework artifacts, not a generic class list: a GA4 and Mixpanel analytics blueprint with KPI and SMART goals, an analytics optimization report, A/B testing in Python and SQL, a local SEO citations strategy, campaign development, social media strategy with buyer personas, an affiliate marketing business plan, a psychological audit of five AI SaaS landing pages, sponsor pitch research, and marketing law and contracts. The public coursework folder holds the work. This is academic practice, not client marketing results.",
       decisions: [
         {
           title: "Name the artifacts",
@@ -292,7 +295,7 @@ export const projects: Project[] = [
         },
         {
           title: "Readable in both themes",
-          body: "High contrast, keyboard access, and no ad trackers.",
+          body: "High contrast, keyboard access, and privacy-respecting analytics that honors Do Not Track.",
         },
       ],
       changed: "The site shows how I organize a problem before you open a case study.",

@@ -111,13 +111,38 @@ test("sitemap lists home, resume, and every project route with trailing slashes"
   assert.match(sitemap, /\/resume\//);
 });
 
-test("schema uses affiliation for Full Sail and names Serrano Signal", () => {
+test("schema names Serrano Signal and digital marketing, no school", () => {
   const page = read("app/page.tsx");
-  assert.match(page, /affiliation/);
-  assert.match(page, /Full Sail University/);
+  assert.match(page, /digital marketer/);
+  assert.match(page, /knowsAbout/);
+  assert.match(page, /Google Analytics 4/);
   assert.match(page, /Organization/);
   assert.match(page, /ItemList/);
   assert.ok(read("lib/site.ts").includes("Serrano Signal"));
+});
+
+test("zero Full Sail mentions anywhere on the site", () => {
+  assert.ok(!allSource.includes("Full Sail"), "school name must not appear in source");
+  for (const rel of ["public/og.svg", "public/work/coursework.svg"]) {
+    assert.ok(!read(rel).includes("Full Sail"), `${rel} must not name the school`);
+  }
+});
+
+test("digital marketer positioning is present and honestly labeled", () => {
+  assert.match(read("components/DesktopExperience.tsx"), /DIGITAL MARKETING/);
+  assert.match(allSource, /B\.S\. Digital Marketing/);
+  assert.match(allSource, /Business Certificate/);
+  assert.match(allSource, /GA4 and Mixpanel/);
+  assert.match(allSource, /local SEO/i);
+  assert.match(allSource, /coursework/i);
+  assert.ok(!/client marketing results(?!\.)/.test(allSource.replace(/not client marketing results/g, "")));
+});
+
+test("Gon answers digital marketing from coursework facts", () => {
+  const matcher = read("lib/gonMatcher.ts");
+  assert.match(matcher, /growth-minded digital marketer/);
+  assert.match(matcher, /GA4 and Mixpanel analytics/);
+  assert.ok(!matcher.includes("Full Sail"));
 });
 
 test("OG image is the batch 4 PNG at /og.png", () => {

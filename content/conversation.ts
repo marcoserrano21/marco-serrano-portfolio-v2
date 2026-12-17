@@ -68,7 +68,7 @@ export const conversation: Record<NodeId, ConversationNode> = {
     messages: [
       {
         kind: "text",
-        text: "I am Marco Serrano, based in Orlando. I study Digital Marketing at Full Sail (expected 2027) and I build the smaller website or tool that removes a real bottleneck.",
+        text: "I am Marco Serrano, based in Orlando. I am earning a B.S. in Digital Marketing (expected 2027) and I am a growth-minded digital marketer and I build the smaller website or tool that removes a real bottleneck.",
       },
       {
         kind: "text",
@@ -112,7 +112,7 @@ export const conversation: Record<NodeId, ConversationNode> = {
     messages: [
       {
         kind: "text",
-        text: "Selected work, in order: Demo Drive Hub, Virtual Office, RealCost, Locked-In, The Shape of AI Anxiety, and Full Sail coursework. Live tools first, schoolwork labeled as schoolwork.",
+        text: "Selected work, in order: Demo Drive Hub, Virtual Office, RealCost, Locked-In, The Shape of AI Anxiety, and digital marketing coursework. Live tools first, coursework labeled as coursework.",
       },
     ],
     choices: [
@@ -133,6 +133,10 @@ export const conversation: Record<NodeId, ConversationNode> = {
         kind: "text",
         text: `${pricingLine} Discovery is the recommended starting point. ${offer.terms.paymentSummary} ${offer.terms.summary}`,
       },
+      {
+        kind: "text",
+        text: "Digital marketing is built into the measurement: GA4 and Mixpanel analytics, A/B testing, local SEO, and campaigns, from Marco's B.S. Digital Marketing coursework (expected 2027), labeled academic practice rather than client results.",
+      },
       { kind: "text", text: offer.availability.summary },
       { kind: "link", label: "Book a 30-min call", href: offer.calendlyUrl },
     ],
@@ -144,7 +148,7 @@ export const conversation: Record<NodeId, ConversationNode> = {
   "demo-drive-hub": projectNode(
     "demo-drive-hub",
     "Demo Drive Hub",
-    "A shared vehicle booking app that replaced a dry-erase whiteboard, piloted at one Orlando location and presented to two more. Booking dropped from 3 to 5 minutes to 30 to 60 seconds: 147 drives in about 6 weeks, 12 advisors, zero reported double-bookings.",
+    "A shared vehicle booking app that replaced a dry-erase whiteboard, piloted at one Orlando location and presented to two more. Booking dropped from 3 to 5 minutes to 30 to 60 seconds: 147 drives in about 6 weeks, 15 advisors, zero reported double-bookings.",
   ),
   "virtual-office": projectNode(
     "virtual-office",
@@ -169,7 +173,7 @@ export const conversation: Record<NodeId, ConversationNode> = {
   coursework: projectNode(
     "coursework",
     "Digital Marketing Coursework",
-    "Full Sail academic work: a retail A/B pricing experiment, an AI assistant evaluation study, an affiliate marketing business plan (IMK444), a psychological audit of five AI SaaS landing pages, and more, in a shared folder.",
+    "Digital marketing coursework: GA4 and Mixpanel analytics with KPI and SMART goals, A/B testing in Python and SQL, local SEO citations, campaign development, social media strategy, an affiliate marketing business plan, and a psychological audit of five AI SaaS landing pages, in a shared folder. Academic work, not client results.",
   ),
   gon: projectNode(
     "gon",
@@ -181,7 +185,7 @@ export const conversation: Record<NodeId, ConversationNode> = {
     messages: [
       {
         kind: "text",
-        text: "Here is the resume. Serrano Signal, product tooling, operations, data analysis, CS50P and Google Cybersecurity, and Full Sail Digital Marketing (expected 2027). Use Print / Save PDF at the top if you want a clean copy.",
+        text: "Here is the resume. Serrano Signal, product tooling, operations, data analysis, CS50P and Google Cybersecurity, and a B.S. in Digital Marketing (expected 2027) plus a Business Certificate (May 2025). Use Print / Save PDF at the top if you want a clean copy.",
       },
     ],
     choices: [
@@ -383,6 +387,11 @@ export const desktopNotes: DesktopNote[] = [
         kind: "paragraph",
         text: "The launch sprint. The last step gets its own price and timeline, not a surprise at the end.",
       },
+      { kind: "heading", text: "Digital marketing, measured" },
+      {
+        kind: "paragraph",
+        text: "Marco is a growth-minded digital marketer as well as a product designer: GA4 and Mixpanel analytics with KPI and SMART goals, A/B testing in Python and SQL, local SEO and citations, campaign development, and social media strategy. That training is coursework and academic practice, labeled as such, and it shapes how every sprint is measured: baseline first, then the fix, then the number that moved. No invented client marketing results.",
+      },
       { kind: "heading", text: "Terms, in the open" },
       {
         kind: "paragraph",
@@ -423,7 +432,7 @@ export const desktopNotes: DesktopNote[] = [
       },
       {
         kind: "paragraph",
-        text: "In 2024 I tested the waters with a Business Certificate at Full Sail University. It was useful, just too safe. In 2025, while doing analytical work and watching AI tools reshape everyday operations, I committed to the Digital Marketing BS program (expected 2027) so data, strategy, and interface design could sit under one roof.",
+        text: "In 2024 I tested the waters with a Business Certificate, earned May 2025. It was useful, just too safe. In 2025, while doing analytical work and watching AI tools reshape everyday operations, I committed to a B.S. in Digital Marketing (expected 2027) so analytics, campaigns, strategy, and interface design could sit under one roof.",
       },
       { kind: "heading", text: "From observing friction to shipping fixes" },
       {
@@ -432,7 +441,7 @@ export const desktopNotes: DesktopNote[] = [
       },
       {
         kind: "paragraph",
-        text: "When vehicle demo bookings kept stalling on a dry-erase whiteboard, I built Demo Drive Hub as one shared booking app. It piloted at one Orlando location and was presented to two more. Booking dropped from 3 to 5 minutes to 30 to 60 seconds: 147 drives in about 6 weeks, 12 advisors onboarded in 2 weeks, zero reported double-bookings, and drives that actually averaged 57 minutes vs the assumed 30.",
+        text: "When vehicle demo bookings kept stalling on a dry-erase whiteboard, I built Demo Drive Hub as one shared booking app. It piloted at one Orlando location and was presented to two more. Booking dropped from 3 to 5 minutes to 30 to 60 seconds: 147 drives in about 6 weeks, 15 advisors onboarded in 2 weeks, zero reported double-bookings, and drives that actually averaged 57 minutes vs the assumed 30.",
       },
       {
         kind: "paragraph",
@@ -464,7 +473,7 @@ export const desktopNotes: DesktopNote[] = [
       },
       {
         kind: "paragraph",
-        text: "Full Sail coursework hits every Wednesday and Sunday at 11:59 PM. I plan build sessions around those deadlines and protect sleep, because tired design decisions always turn into weird layout bugs later.",
+        text: "Digital marketing coursework hits every Wednesday and Sunday at 11:59 PM. I plan build sessions around those deadlines and protect sleep, because tired design decisions always turn into weird layout bugs later.",
       },
       {
         kind: "paragraph",

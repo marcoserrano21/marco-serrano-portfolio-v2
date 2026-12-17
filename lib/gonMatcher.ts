@@ -144,7 +144,7 @@ const rules: Rule[] = [
       messages: [
         {
           kind: "text",
-          text: "Demo Drive Hub replaced a floor whiteboard with one shared booking screen, piloted at one Orlando location and presented to two more. Booking fell from 3 to 5 minutes to 30 to 60 seconds, about a 50% cut in admin time: 147 drives in about 6 weeks, 12 advisors onboarded in 2 weeks, zero reported double-bookings. Drives actually averaged 57 minutes vs the assumed 30.",
+          text: "Demo Drive Hub replaced a floor whiteboard with one shared booking screen, piloted at one Orlando location and presented to two more. Booking fell from 3 to 5 minutes to 30 to 60 seconds, about a 50% cut in admin time: 147 drives in about 6 weeks, 15 advisors onboarded in 2 weeks, zero reported double-bookings. Drives actually averaged 57 minutes vs the assumed 30.",
         },
         { kind: "card", slug: "demo-drive-hub" },
       ],
@@ -218,7 +218,7 @@ const rules: Rule[] = [
       messages: [
         {
           kind: "text",
-          text: `${gonFacts.name} is earning a Digital Marketing degree at Full Sail, expected 2027, after a Business Certificate in 2025. Named academic work includes a retail A/B pricing experiment, an AI assistant evaluation study, an affiliate marketing business plan (IMK444), a psychological audit of five AI SaaS landing pages, and a Vans Defect Capture App proposal (MAR239).`,
+          text: `${gonFacts.name} is a growth-minded digital marketer earning a B.S. in Digital Marketing, expected 2027, after a Business Certificate in May 2025. Coursework includes GA4 and Mixpanel analytics with KPI and SMART goals, A/B testing in Python and SQL, local SEO citations strategy, campaign development, social media strategy, an affiliate marketing business plan, and a psychological audit of five AI SaaS landing pages. Coursework is academic practice, not client results.`,
         },
         { kind: "card", slug: "coursework" },
         { kind: "link", label: "Open coursework folder", href: COURSEWORK_DRIVE_URL },
@@ -246,7 +246,7 @@ const rules: Rule[] = [
       messages: [
         {
           kind: "text",
-          text: "Demo Drive Hub logged 147 drives in about 6 weeks at its pilot location, cut booking from 3 to 5 minutes to 30 to 60 seconds, and hit zero reported double-bookings with 12 advisors onboarded in 2 weeks. Earlier roles cut lab reporting about 20%, sped document retrieval about 30%, and helped lift repeat retail clients about 25%.",
+          text: "Demo Drive Hub logged 147 drives in about 6 weeks at its pilot location, cut booking from 3 to 5 minutes to 30 to 60 seconds, and hit zero reported double-bookings with 15 advisors onboarded in 2 weeks. Earlier roles cut lab reporting about 20%, sped document retrieval about 30%, and helped lift repeat retail clients about 25%.",
         },
         { kind: "card", slug: "demo-drive-hub" },
       ],
@@ -315,7 +315,7 @@ const rules: Rule[] = [
       messages: [
         {
           kind: "text",
-          text: "Hey. I can walk you through Serrano Signal pricing, the shipped work, the resume, or the Full Sail coursework. What do you want first?",
+          text: "Hey. I can walk you through Serrano Signal pricing, the shipped work, the resume, or the digital marketing coursework. What do you want first?",
         },
       ],
       choices: [

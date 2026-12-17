@@ -26,7 +26,7 @@ const text = (value: string): Message => ({ kind: "text", text: value });
 export const gonFacts = {
   name: "Marco Serrano",
   place: "Orlando, Florida",
-  school: "Full Sail University, Digital Marketing BS expected 2027, Business Certificate May 2025",
+  school: "B.S. Digital Marketing expected 2027, Business Certificate May 2025",
   brand: offer.brand,
   calendly: offer.calendlyUrl,
   email: offer.email,

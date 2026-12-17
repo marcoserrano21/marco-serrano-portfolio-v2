@@ -13,12 +13,14 @@ export const skillGroups: { label: string; skills: string[] }[] = [
     skills: ["Product discovery", "Workflow design", "Web and interface design", "Figma"],
   },
   {
-    label: "Marketing and data",
+    label: "Digital marketing and data",
     skills: [
-      "Analytics and dashboards",
-      "Excel and Power BI",
-      "A/B testing and research",
-      "SEO and campaign planning",
+      "GA4 and Mixpanel analytics, KPI and SMART goal reporting",
+      "A/B testing with Python and SQL",
+      "Local SEO and citations strategy",
+      "Campaign development and social media strategy",
+      "Excel and Power BI dashboards",
+      "Sponsor and market research, personal branding",
     ],
   },
 ];
@@ -40,7 +42,7 @@ export const selectedWork: { title: string; detail: string; href?: string }[] = 
   {
     title: "Demo Drive Hub",
     detail:
-      "Shared vehicle demo booking app, piloted at one Orlando location and presented to two more. 147 drives in about 6 weeks, 12 advisors onboarded in 2 weeks, zero reported double-bookings, booking cut from 3 to 5 minutes to 30 to 60 seconds.",
+      "Shared vehicle demo booking app, piloted at one Orlando location and presented to two more. 147 drives in about 6 weeks, 15 advisors onboarded in 2 weeks, zero reported double-bookings, booking cut from 3 to 5 minutes to 30 to 60 seconds.",
     href: "https://demo-tracker-studio.vercel.app/",
   },
   {
@@ -92,7 +94,7 @@ export const resume = {
       dates: "Aug 2025 to present",
       points: [
         "Designed and shipped Demo Drive Hub, a shared booking and vehicle checkout app that replaced a manual floor whiteboard.",
-        "Piloted it at one Orlando location, onboarded 12 advisors in 2 weeks, and presented it to two more locations.",
+        "Piloted it at one Orlando location, onboarded 15 advisors in 2 weeks, and presented it to two more locations.",
         "Logged 147 demo drives in about six weeks with zero reported double-bookings. Booking fell from 3 to 5 minutes to 30 to 60 seconds, about a 50% cut in demo-drive admin time. Drives actually averaged 57 minutes vs the assumed 30.",
       ],
     },
@@ -130,15 +132,15 @@ export const resume = {
   ],
   education: [
     {
-      credential: "BS, Digital Marketing",
-      org: "Full Sail University",
-      dates: "May 2025 to expected 2027",
+      credential: "B.S. Digital Marketing",
+      org: "Expected 2027",
+      dates: "Expected 2027",
       detail:
-        "Academic work includes a retail A/B pricing experiment, an AI assistant evaluation study, an affiliate marketing business plan (IMK444), a psychological audit of five AI SaaS landing pages, a Vans Defect Capture App proposal (MAR239), buyer personas with a social media strategy, plus SEO, campaign, and market research projects.",
+        "Coursework includes a GA4 and Mixpanel analytics blueprint with KPI and SMART goals, A/B testing in Python and SQL, a local SEO citations strategy, online campaign development, social media strategy with buyer personas, an affiliate marketing business plan, a psychological audit of five AI SaaS landing pages, sponsor pitch research, marketing law and contracts, and an analytics optimization report. Academic work, labeled as coursework.",
     },
     {
       credential: "Business Certificate",
-      org: "Full Sail University",
+      org: "May 2025",
       dates: "May 2025",
       detail: "Business management, marketing, data reporting, and business law.",
     },

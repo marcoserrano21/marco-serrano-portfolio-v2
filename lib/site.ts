@@ -28,7 +28,7 @@ export const contactEmail = "hello@serranosignal.com";
 export const calendlyUrl = "https://calendly.com/mhmjay15/30min";
 
 // Update when indexable content changes. Used as sitemap lastModified.
-export const siteLastModified = "2026-12-19";
+export const siteLastModified = "2026-12-20";
 
 export type Offer = {
   id: string;
@@ -82,6 +82,7 @@ export const selectedProjectSlugs = [
   "virtual-office",
   "realcost",
   "locked-in",
+  "easy-mode",
   "spec-demos",
   "the-shape-of-ai-anxiety",
   "coursework",
@@ -94,6 +95,7 @@ export const projectTitles: Record<string, string> = {
   "virtual-office": "Virtual Office",
   realcost: "RealCost",
   "locked-in": "Locked-In",
+  "easy-mode": "Easy Mode",
   "spec-demos": "Concept Demos: Built Before the Pitch",
   "the-shape-of-ai-anxiety": "The Shape of AI Anxiety",
   coursework: "Coursework",

@@ -117,7 +117,7 @@ export const conversation: Record<NodeId, ConversationNode> = {
     messages: [
       {
         kind: "text",
-        text: "Selected work, in order: Demo Drive Hub, Virtual Office, RealCost, Locked-In, Concept Demos: Built Before the Pitch, The Shape of AI Anxiety, and digital marketing coursework. Live tools first, concept demos and coursework labeled plainly.",
+        text: "Selected work, in order: Demo Drive Hub, Virtual Office, RealCost, Locked-In, Easy Mode, Concept Demos: Built Before the Pitch, The Shape of AI Anxiety, and digital marketing coursework. Live tools first, concept demos and coursework labeled plainly.",
       },
     ],
     choices: [
@@ -125,6 +125,7 @@ export const conversation: Record<NodeId, ConversationNode> = {
       { label: "Virtual Office", next: "virtual-office" },
       { label: "RealCost", next: "realcost" },
       { label: "Locked-In", next: "locked-in" },
+      { label: "Easy Mode", next: "easy-mode" },
       { label: "Concept demos (3 local businesses)", next: "spec-demos" },
       { label: "The Shape of AI Anxiety", next: "the-shape-of-ai-anxiety" },
       { label: "Digital marketing coursework", next: "coursework" },
@@ -174,6 +175,11 @@ export const conversation: Record<NodeId, ConversationNode> = {
     "locked-in",
     "Locked-In",
     "An offline daily focus app with three views: Today, Proof, and Profile. Built for finishing a block, not sorting a list.",
+  ),
+  "easy-mode": projectNode(
+    "easy-mode",
+    "Easy Mode",
+    "A live neighborhood rewards club concept: customers earn shared points for off-peak visits, preorders, and direct pickup, verified by sample QR codes, and local businesses pay $0 until extra sales or savings are verified. Customer and business views share one state. All sample data, no clients or revenue claimed.",
   ),
   "spec-demos": projectNode(
     "spec-demos",

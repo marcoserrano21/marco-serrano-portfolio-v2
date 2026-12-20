@@ -203,6 +203,11 @@ export function CaseStudyView({
           <p className="case-kicker">Serrano Signal · Founding Client Discovery</p>
           <Subheading>Want one built for your business? Start with Founding Client Discovery, $400.</Subheading>
           <p>Founding Client Discovery: $400 (regular $600, first 3 clients), 7 to 10 days.</p>
+          <p>
+            Includes a marketing audit (local SEO check, funnel leak map, data snapshot where
+            visible, 3 ranked growth moves) and a clickable working preview of the key fix. No
+            rankings or traffic promised.
+          </p>
         </div>
         <div className="case-actions">
           {onContact ? (

@@ -53,7 +53,7 @@ export const offers: Offer[] = [
     foundingNote: "Founding Client Discovery: $400 (regular $600, first 3 clients).",
     timeline: "7 to 10 calendar days",
     description:
-      "A focused audit of one workflow, booking flow, signup, checkout, or landing page, with a prioritized fix plan. Founding Client Discovery: $400 (regular $600, first 3 clients).",
+      "A focused audit of one workflow, booking flow, signup, checkout, or landing page, plus a marketing audit (local SEO check, funnel leak map, data snapshot where visible, 3 ranked growth moves), a clickable working preview of the key fix, and a prioritized fix plan. No rankings or traffic promised. Founding Client Discovery: $400 (regular $600, first 3 clients).",
   },
   {
     id: "design",

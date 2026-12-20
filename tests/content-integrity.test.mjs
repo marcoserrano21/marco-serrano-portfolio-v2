@@ -250,3 +250,15 @@ test("second-pass polish: resume dates deduped, non-sticky submit, project thumb
   assert.match(desktop, /project-card-thumb/);
   assert.match(desktop, /loading="lazy"/);
 });
+
+test("Discovery scope includes marketing audit and working preview, price unchanged", () => {
+  const offer = read("content/offer.ts");
+  assert.match(offer, /marketing audit \(local SEO check, funnel leak map, data snapshot where visible, and 3 ranked growth moves\)/);
+  assert.match(offer, /clickable working preview of the key fix/);
+  assert.match(offer, /No rankings or traffic promised/);
+  assert.match(read("app/teardown/page.tsx"), /3 ranked growth moves/);
+  assert.match(read("components/CaseStudyView.tsx"), /marketing audit/);
+  assert.match(read("lib/site.ts"), /funnel leak map/);
+  assert.ok(!allSource.includes("Marketing Strategy"), "unconfirmed add-on stays off site");
+  assert.ok(!allSource.includes("$2,000"), "unconfirmed add-on price stays off site");
+});

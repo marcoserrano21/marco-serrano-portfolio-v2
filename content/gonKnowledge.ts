@@ -98,7 +98,7 @@ export function teardownAnswer(): GonAnswer {
     nodeId: "services",
     messages: [
       text(
-        `There is a sample Discovery teardown on this site, built on a fictional home-cleaning business and labeled as a sample the whole way through. It shows the bottleneck, the evidence to check, the fix, and what to measure, with no invented client results. Founding Client Discovery: ${founding.priceLabel} (regular ${founding.regularPriceLabel}, first ${founding.spots} clients), ${founding.timelineLabel}.`,
+        `There is a sample Discovery teardown on this site, built on a fictional home-cleaning business and labeled as a sample the whole way through. It shows the bottleneck, the marketing audit (local SEO check, funnel leak map, data snapshot where visible, 3 ranked growth moves), the clickable working preview of the key fix, and what to measure, with no invented client results and no rankings or traffic promised. Founding Client Discovery: ${founding.priceLabel} (regular ${founding.regularPriceLabel}, first ${founding.spots} clients), ${founding.timelineLabel}.`,
       ),
       { kind: "link", label: "See the sample teardown", href: "/teardown/" },
     ],

@@ -58,9 +58,10 @@ export const sprints: Sprint[] = [
     foundingPrice: 400,
     foundingPriceLabel: money(400),
     timelineLabel: "7 to 10 days",
-    includes: "audit of one flow, real evidence, and a prioritized fix plan",
+    includes:
+      "audit of one flow, a marketing audit (local SEO check, funnel leak map, data snapshot where visible, and 3 ranked growth moves), a clickable working preview of the key fix, and a prioritized fix plan",
     summary:
-      "Audit of one flow, real evidence, and a prioritized fix plan. Recommended starting point before committing to a larger sprint.",
+      "Audit of one flow plus a marketing audit: local SEO check, funnel leak map, data snapshot where visible, and 3 ranked growth moves. Includes a clickable working preview of the key fix and a prioritized fix plan. No rankings or traffic promised. Recommended starting point before committing to a larger sprint.",
     recommended: true,
   },
   {

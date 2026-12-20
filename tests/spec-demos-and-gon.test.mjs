@@ -291,7 +291,7 @@ test("Gon knowledge, compose, corpus, and conversation enforce approved facts an
     "Valorant",
     "Marvel Rivals",
     "CS:GO",
-    "Tesla Advisor",
+    "customer experience advisor at a major EV company",
     "minimalist",
     "across decades",
     "any Filipino food",

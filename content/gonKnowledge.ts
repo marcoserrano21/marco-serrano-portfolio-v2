@@ -370,7 +370,7 @@ export function dayJobAnswer(): GonAnswer {
     topic: "day-job",
     messages: [
       text(
-        "By day, Marco is a Tesla Advisor in Orlando. Watching real customers hesitate, ask questions, and move through real booking flows every shift is basically everyday UX research.",
+        "By day, Marco works as a customer experience advisor at a major EV company in Orlando. Watching real customers hesitate, ask questions, and move through real booking flows every shift is basically everyday UX research.",
       ),
       text(
         "Outside shifts, he runs Serrano Signal and builds practical tools like Demo Drive Hub and the concept demos.",

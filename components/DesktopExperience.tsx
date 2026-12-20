@@ -564,7 +564,7 @@ export function DesktopExperience() {
       const visibleCount = (Object.keys(prev) as WindowApp[]).filter(
         (key) => key !== id && prev[key].open && !prev[key].minimized,
       ).length;
-      const shouldCenter = !prev[id].open;
+      const shouldCenter = !prev[id].open && prev[id].z <= 1;
       return {
         ...prev,
         [id]: {
@@ -604,6 +604,20 @@ export function DesktopExperience() {
       setSelectedProject(null);
     }
     bumpZ(name);
+  }
+
+  // Dock tap toggles: tap a closed/minimized app to open it, tap the
+  // focused open app again to glide it back to the dock (state kept),
+  // tap an open-but-background app to raise it first.
+  function toggleApp(name: AppName) {
+    if (name !== "theme") {
+      const win = wins[name];
+      if (win.open && !win.minimized && focused === name) {
+        setWins((prev) => ({ ...prev, [name]: { ...prev[name], minimized: true } }));
+        return;
+      }
+    }
+    openApp(name);
   }
 
   function openWork(slug: Project["slug"] | null = null) {
@@ -1074,10 +1088,12 @@ export function DesktopExperience() {
             <button
               key={app.name}
               type="button"
-              onClick={() => openApp(app.name)}
+              onClick={() => toggleApp(app.name)}
               className={`dock-slot ${isActive ? "is-active" : ""} ${isOpen ? "is-open" : ""}`}
               aria-label={app.label}
               aria-current={app.name !== "theme" && isActive ? "true" : undefined}
+              aria-expanded={app.name === "theme" ? undefined : !!(win?.open && !win?.minimized)}
+              aria-controls={app.name === "theme" ? undefined : `window-${app.name}`}
               aria-pressed={app.name === "theme" ? theme === "dark" : undefined}
             >
               <span className={`dock-item dock-${app.name}`}>

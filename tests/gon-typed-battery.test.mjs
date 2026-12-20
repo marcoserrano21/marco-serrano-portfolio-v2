@@ -416,7 +416,8 @@ const cases = [
   { q: "Where does Marco live and who does he live with?", check: (a, t) => assert.match(t, /Lee Vista/i) && assert.match(t, /Orlando/i) && assert.match(t, /girlfriend/i) },
   { q: "What sports teams does he follow?", check: (a, t) => assert.match(t, /Lakers/i) && assert.match(t, /49ers/) && assert.match(t, /Paper Rex/i) },
   { q: "What video games does Marco play?", check: (a, t) => assert.match(t, /Valorant/i) && assert.match(t, /Marvel Rivals/i) && assert.match(t, /CS:GO/i) },
-  { q: "What is Marco's day job?", check: (a, t) => assert.match(t, /Tesla Advisor/i) },
+  { q: "What is Marco's day job?", check: (a, t) => assert.match(t, /customer experience advisor at a major EV company/i) && assert.doesNotMatch(t, /Tesla|FedEx|Intertek|KPMG|Innovations Design Group/i) },
+  { q: "Does Marco work at Tesla? Tell me about Demo Drive Hub", check: (a, t) => assert.doesNotMatch(t, /Tesla|FedEx|Intertek|KPMG|Innovations Design Group/i) },
 
   // Suite 5: Projects, actions & meta (7)
   { q: "switch to dark mode", check: (a) => assert.equal(a.triggerTheme, true) },

@@ -1,0 +1,310 @@
+// Dec 19 2026 preview checks: combined spec-demos case study, Founding Client
+// Discovery CTA rename, Gon personal Q&A & honest non-invention, and zero
+// em dashes / school mentions across source files.
+import assert from "node:assert/strict";
+import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
+import { join } from "node:path";
+import test from "node:test";
+import { answerQuery } from "../lib/gonBrain.mjs";
+
+const root = new URL("..", import.meta.url).pathname;
+const read = (rel) => readFileSync(join(root, rel), "utf8");
+
+function walk(rel) {
+  const abs = join(root, rel);
+  if (!existsSync(abs)) return [];
+  return readdirSync(abs).flatMap((name) => {
+    const child = join(rel, name);
+    if (statSync(join(root, child)).isDirectory()) return walk(child);
+    return /\.(ts|tsx|mjs)$/.test(name) ? [child] : [];
+  });
+}
+
+const sourceFiles = ["app", "content", "components", "lib"].flatMap(walk);
+const sourceByFile = new Map(sourceFiles.map((file) => [file, read(file)]));
+
+test("spec-demos project exists with 3 live concept demos, screenshots, and honest labels", () => {
+  const projects = read("content/projects.ts");
+  assert.match(projects, /\|\s*"spec-demos"/, "ProjectSlug union must include spec-demos");
+  assert.match(projects, /slug:\s*"spec-demos"/, "projects array must include spec-demos");
+  assert.match(projects, /"spec-demos"/, "selectedProjectSlugs must include spec-demos");
+
+  const start = projects.indexOf('slug: "spec-demos"');
+  const nextSlug = projects.indexOf('slug: "the-shape-of-ai-anxiety"', start);
+  const block = projects.slice(start, nextSlug);
+
+  for (const name of ["UB Hair Salon & Spa", "Maid To Clean Orlando", "Lam's Mobile Detailing"]) {
+    assert.ok(block.includes(name), `spec-demos missing demo ${name}`);
+  }
+  for (const url of [
+    "https://serrano-demo-ub-hair-578292.vercel.app/",
+    "https://serrano-demo-maid-clean-4f7995.vercel.app/",
+    "https://serrano-demo-lams-detail-d34bcb.vercel.app/",
+  ]) {
+    assert.ok(block.includes(url), `spec-demos missing live URL ${url}`);
+  }
+  for (const src of [
+    "/work/spec-demo-ub-hair.webp",
+    "/work/spec-demo-maid-to-clean.webp",
+    "/work/spec-demo-lams-detailing.webp",
+  ]) {
+    assert.ok(block.includes(src), `spec-demos missing screenshot path ${src}`);
+    assert.ok(existsSync(join(root, "public", src)), `screenshot file missing on disk: ${src}`);
+  }
+  assert.match(block, /width:\s*1200,\s*\n\s*height:\s*844/);
+  assert.match(block, /Not clients, no endorsement, no results claimed/i);
+  assert.match(block, /0.*Clients claimed|0 clients claimed/i);
+  assert.match(block, /sample data labeled/i);
+  assert.match(block, /Dec 17 to 18, 2026/);
+});
+
+test("spec-demos is wired into stage, sitemap, conversation, and CaseStudyView CTA", () => {
+  assert.match(read("lib/site.ts"), /"spec-demos"/);
+  assert.match(read("app/sitemap.ts"), /selectedProjectSlugs/);
+  assert.match(read("components/DesktopExperience.tsx"), /moreShippedSlugs\s*=\s*\[[^\]]*"spec-demos"/);
+  assert.match(read("content/conversation.ts"), /"spec-demos":\s*projectNode/);
+
+  const view = read("components/CaseStudyView.tsx");
+  assert.match(view, /project\.demos/);
+  assert.match(view, /case-demo-card/);
+  assert.match(view, /loading="lazy"/);
+  assert.match(view, /width=\{demo\.visual\.width\}/);
+  assert.match(view, /height=\{demo\.visual\.height\}/);
+  assert.match(view, /aspectRatio:\s*`\$\{demo\.visual\.width\} \/ \$\{demo\.visual\.height\}`/);
+  assert.match(view, /Want one built for your business\? Start with Founding Client Discovery, \$500\./);
+  assert.match(view, /onContact/);
+  assert.match(view, /mailto:\$\{contactEmail\}/);
+  assert.match(view, /calendlyUrl/);
+});
+
+test("Founding Client Discovery rename is applied and old phrasing is removed", () => {
+  const mustHavePhrase = [
+    "content/offer.ts",
+    "lib/site.ts",
+    "app/page.tsx",
+    "app/teardown/page.tsx",
+    "components/ContactForm.tsx",
+    "components/DesktopExperience.tsx",
+    "components/Chat.tsx",
+    "content/gonKnowledge.ts",
+    "content/conversation.ts",
+  ];
+  for (const file of mustHavePhrase) {
+    assert.ok(
+      read(file).includes("Founding Client Discovery"),
+      `${file} should include "Founding Client Discovery"`,
+    );
+  }
+
+  const oldHits = [];
+  for (const [file, text] of sourceByFile) {
+    if (/\$500 founding/i.test(text)) oldHits.push(`${file}: "$500 founding"`);
+    if (/founding Discovery/i.test(text)) oldHits.push(`${file}: "founding Discovery"`);
+  }
+  assert.deepEqual(oldHits, [], `old unclear founding phrasing remains:\n${oldHits.join("\n")}`);
+});
+
+test("zero em dashes and zero Full Sail mentions across source (case-insensitive)", () => {
+  const hits = [];
+  for (const [file, text] of sourceByFile) {
+    if (text.includes("\u2014")) hits.push(`${file}: em dash`);
+    if (/full sail/i.test(text)) hits.push(`${file}: Full Sail`);
+  }
+  assert.deepEqual(hits, [], `forbidden text found:\n${hits.join("\n")}`);
+});
+
+const personalAndOfferChunks = [
+  {
+    id: "offer-pricing",
+    topic: "services",
+    title: "Serrano Signal pricing",
+    text: "Here is the full price list. Founding Client Discovery: $500 (regular $750, first 3 clients, 7 to 10 days), Design $2,500 (14 to 21 days), Launch $1,500 (14 days).",
+    keywords: ["price", "pricing", "cost", "rate", "how much", "founding", "discovery"],
+    facets: ["price"],
+  },
+  {
+    id: "personal-pets",
+    topic: "pets",
+    title: "Marco's pets",
+    text: "Marco has three pets at home in Lee Vista, Orlando: Penny the dog, plus Pixel and Spock the cats.",
+    keywords: ["pet", "pets", "animals", "penny", "pixel", "spock"],
+    facets: ["pets"],
+  },
+  {
+    id: "personal-dog",
+    topic: "pets",
+    title: "Marco's dog",
+    text: "Marco's dog is named Penny.",
+    keywords: ["dog", "penny", "pet", "pets"],
+    facets: ["pets"],
+  },
+  {
+    id: "personal-cats",
+    topic: "pets",
+    title: "Marco's cats",
+    text: "Marco's two cats are named Pixel and Spock.",
+    keywords: ["cat", "cats", "pixel", "spock", "pet", "pets"],
+    facets: ["pets"],
+  },
+  {
+    id: "personal-anime",
+    topic: "anime",
+    title: "Marco's anime rotation",
+    text: "He has not crowned a number one yet. His anime rotation is Jujutsu Kaisen, Hunter x Hunter, One Punch Man, and Code Geass.",
+    keywords: ["anime", "favorite anime", "jujutsu kaisen", "hunter x hunter", "one punch man", "code geass"],
+    facets: ["anime"],
+  },
+  {
+    id: "personal-teams",
+    topic: "teams",
+    title: "Marco's teams",
+    text: "Marco roots for the LA Lakers, the 49ers, and Paper Rex.",
+    keywords: ["team", "teams", "sports", "la lakers", "lakers", "49ers", "niners", "paper rex"],
+    facets: ["teams"],
+  },
+  {
+    id: "personal-games",
+    topic: "games",
+    title: "Marco's games",
+    text: "Marco plays Valorant, Marvel Rivals, and CS:GO.",
+    keywords: ["game", "games", "gaming", "valorant", "marvel rivals", "cs:go", "csgo"],
+    facets: ["games"],
+  },
+  {
+    id: "personal-food",
+    topic: "food",
+    title: "Marco's favorite food",
+    text: "Marco has not put a favorite food on file yet, and I will not guess or invent one.",
+    keywords: ["food", "favorite food", "eat", "meal", "dish"],
+    facets: ["food"],
+  },
+  {
+    id: "personal-origin",
+    topic: "origin",
+    title: "Marco's background and birthplace",
+    text: "Marco's birthplace is not on file, so I will not guess it. Confirmed facts: he is Filipino, his family is in California, and he moved from California to Florida in 2021.",
+    keywords: ["birthplace", "born", "origin", "from", "hometown", "filipino", "california", "florida", "2021"],
+    facets: ["origin"],
+  },
+  {
+    id: "personal-joke",
+    topic: "joke",
+    title: "Gon tells a joke",
+    text: 'A local website walks into a bar and says "Call [PHONE NUMBER]." The bartender says, "I would, but your contact flow left me on read."',
+    keywords: ["joke", "funny", "laugh", "humor"],
+    facets: ["smalltalk"],
+  },
+  {
+    id: "personal-greeting",
+    topic: "greeting",
+    title: "Hello from Gon",
+    text: "Hey, I am Gon, Marco's portfolio guide. Ask about Founding Client Discovery pricing, concept demos, shipped work, or Marco himself.",
+    keywords: ["hello", "hey", "hi", "how are you"],
+    facets: ["smalltalk"],
+  },
+];
+
+test("Gon retrieval handles personal Q&A, follow-ups, honest non-invention, and pricing guardrail", () => {
+  const pets = answerQuery("Tell me about Marco's pets", personalAndOfferChunks);
+  assert.equal(pets.unknown, false);
+  assert.match(pets.text, /Penny/);
+  assert.match(pets.text, /Pixel/);
+  assert.match(pets.text, /Spock/);
+
+  const dog = answerQuery("What is his dog's name?", personalAndOfferChunks);
+  assert.match(dog.text, /Penny/);
+  const catsFollow = answerQuery("what about the cats?", personalAndOfferChunks, { topic: dog.topic });
+  assert.match(catsFollow.text, /Pixel/);
+  assert.match(catsFollow.text, /Spock/);
+
+  const teamFollow = answerQuery("and his team?", personalAndOfferChunks, { topic: "pets" });
+  assert.match(teamFollow.text, /LA Lakers/);
+  assert.match(teamFollow.text, /49ers/);
+  assert.match(teamFollow.text, /Paper Rex/);
+
+  const anime = answerQuery("What is his favorite anime?", personalAndOfferChunks);
+  assert.match(anime.text, /not crowned a number one/i);
+  for (const show of ["Jujutsu Kaisen", "Hunter x Hunter", "One Punch Man", "Code Geass"]) {
+    assert.ok(anime.text.includes(show), `anime answer missing ${show}`);
+  }
+
+  const food = answerQuery("What is Marco's favorite food?", personalAndOfferChunks);
+  assert.match(food.text, /not put a favorite food on file|will not guess|will not invent/i);
+
+  const birthplace = answerQuery("Where was Marco born?", personalAndOfferChunks);
+  assert.match(birthplace.text, /birthplace is not on file/i);
+  assert.match(birthplace.text, /Filipino/);
+  assert.match(birthplace.text, /California/);
+  assert.match(birthplace.text, /2021/);
+
+  const greeting = answerQuery("hello", personalAndOfferChunks);
+  assert.equal(greeting.unknown, false);
+  assert.match(greeting.text, /Gon/);
+
+  const joke = answerQuery("tell me a joke", personalAndOfferChunks);
+  assert.equal(joke.unknown, false);
+  assert.match(joke.text, /PHONE NUMBER/);
+
+  const price = answerQuery("How much does Discovery cost?", personalAndOfferChunks);
+  assert.match(price.text, /\$500/);
+  assert.match(price.text, /\$750/);
+  assert.match(price.text, /first 3/);
+});
+
+test("Gon knowledge, matcher, corpus, and conversation enforce approved facts and chips", () => {
+  const knowledge = read("content/gonKnowledge.ts");
+  const corpus = read("lib/gonCorpus.ts");
+  const matcher = read("lib/gonMatcher.ts");
+  const conversation = read("content/conversation.ts");
+
+  for (const fact of [
+    "Penny",
+    "Pixel",
+    "Spock",
+    "Lee Vista",
+    "girlfriend",
+    "Filipino",
+    "California",
+    "2021",
+    "Jujutsu Kaisen",
+    "Hunter x Hunter",
+    "One Punch Man",
+    "Code Geass",
+    "LA Lakers",
+    "49ers",
+    "Paper Rex",
+    "Valorant",
+    "Marvel Rivals",
+    "CS:GO",
+    "Tesla Advisor",
+    "minimalist",
+    "across decades",
+  ]) {
+    assert.ok(knowledge.includes(fact) || conversation.includes(fact), `missing personal fact: ${fact}`);
+    assert.ok(corpus.includes(fact), `corpus missing personal fact: ${fact}`);
+  }
+
+  for (const ruleId of [
+    "spec-demos",
+    "food",
+    "birthplace",
+    "favorite-place",
+    "pets",
+    "anime",
+    "teams",
+    "games",
+    "girlfriend-home",
+    "day-job",
+    "design-taste",
+    "joke",
+    "who-are-you",
+    "hi",
+  ]) {
+    assert.match(matcher, new RegExp(`id:\\s*"${ruleId}"`), `matcher missing rule ${ruleId}`);
+  }
+
+  assert.ok(conversation.includes('"Ask about Marco"'), "missing Ask about Marco chip");
+  assert.ok(!conversation.includes("lived in the Philippines"), "unapproved Philippines residence claim removed");
+  assert.ok(!conversation.includes("rank Hunter x Hunter at the top"), "no #1 anime claim");
+  assert.ok(!conversation.includes("best power system in anime"), "no #1 anime claim in notes");
+});

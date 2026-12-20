@@ -106,8 +106,8 @@ export default async function CaseStudy({ params }: { params: Promise<{ slug: st
       </nav>
       <article className="mx-auto max-w-[1120px] px-5 pt-14">
         <CaseStudyView project={project} heading="h1" />
-        <Link href="/" className="mt-8 inline-flex min-h-11 items-center font-semibold">
-          Back to portfolio
+        <Link href="/" className="case-secondary-btn mt-8">
+          ‹ Back to portfolio
         </Link>
       </article>
     </main>

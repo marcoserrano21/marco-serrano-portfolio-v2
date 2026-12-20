@@ -60,7 +60,7 @@ const windowSizes: Record<WindowApp, { w: number; h: number }> = {
 };
 
 const flagshipProject = getProject("demo-drive-hub")!;
-const moreShippedSlugs = ["virtual-office", "realcost", "locked-in"] as const;
+const moreShippedSlugs = ["spec-demos", "virtual-office", "realcost", "locked-in"] as const;
 
 // Founding offer, single-sourced from content/offer.ts. Read defensively so
 // either a `foundingOffer` or an `offer` export (or a default export) works;
@@ -637,7 +637,7 @@ export function DesktopExperience() {
         id: "app-pricing",
         group: "Notes & Apps",
         label: "Serrano Signal pricing",
-        hint: `Founding Discovery ${offerCopy.founding}, regular ${offerCopy.discovery}`,
+        hint: `Founding Client Discovery: ${offerCopy.founding} (regular ${offerCopy.discovery}, first ${offerCopy.spots} clients)`,
         run: () => openNote("services"),
       },
       ...playlist.map((trackItem, idx) => ({
@@ -801,6 +801,9 @@ export function DesktopExperience() {
             </div>
             <div className="bento-hero-footer">
               <div className="bento-hero-actions">
+                <button type="button" className="bento-primary-btn" onClick={openContact}>
+                  Start a brief
+                </button>
                 <button type="button" className="bento-secondary-btn" onClick={() => openNote("about")}>
                   Read my story
                 </button>
@@ -887,6 +890,9 @@ export function DesktopExperience() {
                       <strong>{project.title}</strong>
                       <span>{project.metric}</span>
                     </span>
+                    <span className="bento-shipped-cue" aria-hidden="true">
+                      {project.demos ? `${project.demos.length} demos →` : "Read →"}
+                    </span>
                   </button>
                   {project.href ? (
                     <a
@@ -896,7 +902,7 @@ export function DesktopExperience() {
                       className="bento-shipped-live"
                       aria-label={project.hrefLabel ? `${project.hrefLabel}: ${project.title}` : `Open live project: ${project.title}`}
                     >
-                      ↗
+                      {project.hrefLabel?.includes("GitHub") ? "Code ↗" : "Live ↗"}
                     </a>
                   ) : null}
                 </div>
@@ -908,20 +914,21 @@ export function DesktopExperience() {
           <aside className="bento-card bento-notes" aria-label="Serrano Signal founding offer">
             <div className="bento-card-head">
               <span className="studio-note-kicker">
-                <span>Serrano Signal · Founding offer</span>
+                <span>Serrano Signal</span>
               </span>
-              <span className="studio-note-count tabular-nums">First {offerCopy.spots}</span>
+              <span className="studio-note-count tabular-nums">First {offerCopy.spots} clients</span>
             </div>
             <div className="bento-offer-copy">
               <p className="bento-offer-price">
                 <strong className="tabular-nums">{offerCopy.founding}</strong>
                 <span>
-                  founding Discovery, regular {offerCopy.discovery}, {offerCopy.timeline}
+                  Founding Client Discovery (regular {offerCopy.discovery}, first {offerCopy.spots} clients,{" "}
+                  {offerCopy.timeline})
                 </span>
               </p>
               <p className="bento-note-quote">
-                Name the bottleneck and the fix first. Design {offerCopy.design} and Launch {offerCopy.launch} if
-                we keep going.
+                Want one built for your business? Start with Founding Client Discovery, {offerCopy.founding}. Design{" "}
+                {offerCopy.design} and Launch {offerCopy.launch} if we keep going.
               </p>
             </div>
             <div className="bento-note-actions bento-offer-actions">

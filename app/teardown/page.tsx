@@ -11,7 +11,7 @@ import { ogImage, siteUrl, studioName } from "@/lib/site";
 // not numbers anyone has hit.
 const title = "Sample Discovery teardown | Serrano Signal";
 const description =
-  "A sample Serrano Signal Discovery teardown for a fictional home-cleaning business: the bottleneck, the evidence to check, the fix, and what to measure. Founding Discovery $500 for the first 3 clients, regular $750, 7 to 10 days.";
+  "A sample Serrano Signal Discovery teardown for a fictional home-cleaning business: the bottleneck, the evidence to check, the fix, and what to measure. Founding Client Discovery: $500 (regular $750, first 3 clients), 7 to 10 days.";
 const url = `${siteUrl}/teardown/`;
 
 export const metadata: Metadata = {
@@ -106,7 +106,8 @@ export default function TeardownPage() {
               <span>Sample business</span>
               <span>Discovery {founding.timelineLabel}</span>
               <span>
-                {founding.priceLabel} founding · {founding.regularPriceLabel} regular
+                Founding Client Discovery: {founding.priceLabel} (regular {founding.regularPriceLabel}, first{" "}
+                {founding.spots} clients)
               </span>
             </div>
             <a
@@ -191,8 +192,8 @@ export default function TeardownPage() {
         <section>
           <h2>Price, in the open</h2>
           <p>
-            Discovery is {founding.priceLabel} for the first {founding.spots} founding clients, then{" "}
-            {founding.regularPriceLabel}. Same sprint, same {founding.timelineLabel} timeline.{" "}
+            Founding Client Discovery: {founding.priceLabel} (regular {founding.regularPriceLabel}, first{" "}
+            {founding.spots} clients). Same sprint, same {founding.timelineLabel} timeline.{" "}
             {offer.terms.paymentSummary} {offer.terms.revisionLabel}, plus{" "}
             {offer.terms.bugFixLabel.toLowerCase()}. Discovery also carries the{" "}
             {offer.terms.upgradeCreditLabel.toLowerCase()} if we keep going into Design.
@@ -202,8 +203,9 @@ export default function TeardownPage() {
         <section id="brief">
           <h2>Start with your flow, not the sample</h2>
           <p>
-            Send the brief below with the flow that wastes your time, or book 30 minutes and walk me
-            through it live. {offer.availability.summary}
+            Want one built for your business? Start with Founding Client Discovery, {founding.priceLabel}. Send
+            the brief below with the flow that wastes your time, or book 30 minutes and walk me through it live.{" "}
+            {offer.availability.summary}
           </p>
           <div className="teardown-brief">
             <ContactForm />

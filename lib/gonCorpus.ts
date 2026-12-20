@@ -26,9 +26,9 @@ function offerChunks(): GonChunk[] {
     {
       id: "offer-founding",
       topic: "services",
-      title: "Founding offer",
-      text: `${founding.summary} Same sprint, same ${founding.timelineLabel} timeline, founding price while those spots last.`,
-      keywords: ["founding", "first 3", "offer", "discount", "discovery"],
+      title: "Founding Client Discovery",
+      text: `${founding.summary} Want one built for your business? Start with Founding Client Discovery, ${founding.priceLabel}.`,
+      keywords: ["founding", "first 3", "offer", "discount", "discovery", "founding client discovery"],
       facets: ["price"],
       ...brief,
     },
@@ -36,7 +36,7 @@ function offerChunks(): GonChunk[] {
       id: "offer-teardown",
       topic: "services",
       title: "Sample Discovery teardown",
-      text: `A sample Discovery teardown for a fictional home-cleaning business lives at /teardown/ on this site, labeled as a sample the whole way through. It shows the bottleneck, the evidence to check, the fix, the deliverables in ${founding.timelineLabel}, and what to measure, with no invented client results. Discovery is ${founding.priceLabel} for the first ${founding.spots} founding clients, ${founding.regularPriceLabel} after.`,
+      text: `A sample Discovery teardown for a fictional home-cleaning business lives at /teardown/ on this site, labeled as a sample the whole way through. It shows the bottleneck, the evidence to check, the fix, the deliverables in ${founding.timelineLabel}, and what to measure, with no invented client results. Founding Client Discovery: ${founding.priceLabel} (regular ${founding.regularPriceLabel}, first ${founding.spots} clients).`,
       keywords: ["teardown", "sample", "example", "audit", "deliverable", "discovery"],
       facets: ["price"],
       href: "/teardown/",
@@ -91,7 +91,7 @@ function offerChunks(): GonChunk[] {
       id: "offer-audience",
       topic: "services",
       title: "Who Serrano Signal is for",
-      text: `Serrano Signal is built for ${offer.audience}. ${offer.disciplines}, from Orlando and remote. If you are not sure where to start, Discovery is the recommended starting point at ${founding.priceLabel} for the first ${founding.spots} founding clients.`,
+      text: `Serrano Signal is built for ${offer.audience}. ${offer.disciplines}, from Orlando and remote. Want one built for your business? Start with Founding Client Discovery, ${founding.priceLabel} (regular ${founding.regularPriceLabel}, first ${founding.spots} clients).`,
       keywords: ["who for", "startups", "creators", "small business", "hire", "services"],
       facets: ["price"],
       ...brief,
@@ -114,7 +114,7 @@ function offerChunks(): GonChunk[] {
       text:
         `${sprint.name} is ${sprint.priceLabel} over ${sprint.timelineLabel}. ${sprint.summary}` +
         (sprint.id === "discovery"
-          ? ` Founding price is ${founding.priceLabel} for the first ${founding.spots} clients.`
+          ? ` Founding Client Discovery: ${founding.priceLabel} (regular ${founding.regularPriceLabel}, first ${founding.spots} clients).`
           : "") +
         (sprint.id === "design"
           ? ` Discovery carries the ${offer.terms.upgradeCreditLabel.toLowerCase()}.`
@@ -176,9 +176,24 @@ function projectChunks(): GonChunk[] {
         id: `${project.slug}-artifacts`,
         title: `${project.title}: artifacts`,
         text: `Named academic artifacts: ${project.artifacts.join(", ")}. Academic work, labeled as schoolwork, not client revenue.`,
-        keywords: ["coursework", "full sail", "academic", "seo", "imk444", "mar239", "affiliate", "personas"],
+        keywords: ["coursework", "academic", "seo", "imk444", "mar239", "affiliate", "personas"],
         facets: ["metrics"],
       });
+    }
+    if (project.demos?.length) {
+      for (const demo of project.demos) {
+        chunks.push({
+          topic: project.slug,
+          slug: project.slug,
+          href: demo.href,
+          hrefLabel: `Open ${demo.name} demo`,
+          id: `${project.slug}-${demo.name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`,
+          title: `${demo.name} (concept demo)`,
+          text: `${demo.name} (${demo.area}). Speculative concept demo with sample data labeled, not a client, no endorsement, no results claimed. Friction found: ${demo.friction} Demo fix: ${demo.fix}`,
+          keywords: ["concept demo", "spec demo", demo.name, demo.area, "booking", "sample data"],
+          facets: ["privacy", "metrics"],
+        });
+      }
     }
   }
   return chunks;
@@ -224,7 +239,7 @@ function resumeChunks(): GonChunk[] {
       topic: "coursework",
       title: `${edu.credential}, ${edu.org}`,
       text: `${edu.credential} at ${edu.org}${edu.dates ? `, ${edu.dates}` : ""}. ${edu.detail}`,
-      keywords: ["education", "degree", "full sail", "school", edu.credential],
+      keywords: ["education", "degree", "school", edu.credential],
     });
   }
   return chunks;
@@ -266,9 +281,127 @@ function notesChunks(): GonChunk[] {
   return chunks;
 }
 
+function personalChunks(): GonChunk[] {
+  return [
+    {
+      id: "personal-pets",
+      topic: "pets",
+      title: "Marco's pets",
+      text: "Marco has three pets at home in Lee Vista, Orlando: Penny the dog, plus Pixel and Spock the cats.",
+      keywords: ["pet", "pets", "animals", "penny", "pixel", "spock"],
+      facets: ["pets"],
+    },
+    {
+      id: "personal-dog",
+      topic: "pets",
+      title: "Marco's dog",
+      text: "Marco's dog is named Penny.",
+      keywords: ["dog", "penny", "pet", "pets"],
+      facets: ["pets"],
+    },
+    {
+      id: "personal-cats",
+      topic: "pets",
+      title: "Marco's cats",
+      text: "Marco's two cats are named Pixel and Spock.",
+      keywords: ["cat", "cats", "pixel", "spock", "pet", "pets"],
+      facets: ["pets"],
+    },
+    {
+      id: "personal-home",
+      topic: "home",
+      title: "Where Marco lives",
+      text: "Marco lives in Lee Vista, Orlando with his girlfriend, dog Penny, and cats Pixel and Spock.",
+      keywords: ["lee vista", "orlando", "girlfriend", "partner", "home", "lives"],
+      facets: ["home"],
+    },
+    {
+      id: "personal-origin",
+      topic: "origin",
+      title: "Marco's background and birthplace",
+      text: "Marco's birthplace is not on file, so I will not guess it. Confirmed facts: he is Filipino, his family is in California, and he moved from California to Florida in 2021.",
+      keywords: ["birthplace", "born", "origin", "from", "hometown", "filipino", "california", "florida", "2021"],
+      facets: ["origin"],
+    },
+    {
+      id: "personal-place",
+      topic: "origin",
+      title: "Marco's favorite place",
+      text: "Marco has not listed a favorite place on file, so I will not invent one. He lives in Lee Vista, Orlando with his girlfriend, has family in California, and moved from California to Florida in 2021.",
+      keywords: ["favorite place", "place", "travel", "city"],
+      facets: ["origin"],
+    },
+    {
+      id: "personal-anime",
+      topic: "anime",
+      title: "Marco's anime rotation",
+      text: "He has not crowned a number one yet. His anime rotation is Jujutsu Kaisen, Hunter x Hunter, One Punch Man, and Code Geass.",
+      keywords: ["anime", "favorite anime", "jujutsu kaisen", "hunter x hunter", "one punch man", "code geass", "shows"],
+      facets: ["anime"],
+    },
+    {
+      id: "personal-teams",
+      topic: "teams",
+      title: "Marco's teams",
+      text: "Marco roots for the LA Lakers, the 49ers, and Paper Rex.",
+      keywords: ["team", "teams", "sports", "la lakers", "lakers", "49ers", "niners", "paper rex", "esports"],
+      facets: ["teams"],
+    },
+    {
+      id: "personal-games",
+      topic: "games",
+      title: "Marco's games",
+      text: "Marco plays Valorant, Marvel Rivals, and CS:GO.",
+      keywords: ["game", "games", "gaming", "valorant", "marvel rivals", "cs:go", "csgo"],
+      facets: ["games"],
+    },
+    {
+      id: "personal-food",
+      topic: "food",
+      title: "Marco's favorite food",
+      text: "Marco has not put a favorite food on file yet, and I will not guess or invent one. Ask about his pets, anime rotation, teams, games, or Serrano Signal instead.",
+      keywords: ["food", "favorite food", "eat", "meal", "dish", "cuisine", "snack"],
+      facets: ["food"],
+    },
+    {
+      id: "personal-dayjob",
+      topic: "day-job",
+      title: "Marco's day job",
+      text: "By day, Marco is a Tesla Advisor in Orlando. Outside shifts he runs Serrano Signal.",
+      keywords: ["tesla", "advisor", "day job", "work"],
+      facets: ["hobbies"],
+    },
+    {
+      id: "personal-taste",
+      topic: "hobbies",
+      title: "Marco's design taste and music",
+      text: "Marco prefers minimalist design and listens to music across decades. Outside work he hangs out with Penny, Pixel, and Spock, watches the LA Lakers, 49ers, and Paper Rex, plays Valorant, Marvel Rivals, and CS:GO, and watches anime.",
+      keywords: ["minimalist", "design taste", "music", "decades", "hobbies", "free time"],
+      facets: ["hobbies"],
+    },
+    {
+      id: "personal-joke",
+      topic: "joke",
+      title: "Gon tells a joke",
+      text: 'A local website walks into a bar and says "Call [PHONE NUMBER]." The bartender says, "I would, but your contact flow left me on read."',
+      keywords: ["joke", "funny", "laugh", "humor"],
+      facets: ["smalltalk"],
+    },
+    {
+      id: "personal-greeting",
+      topic: "greeting",
+      title: "Hello from Gon",
+      text: "Hey, I am Gon, Marco's portfolio guide. Ask about Founding Client Discovery pricing, the concept demos, shipped work, or Marco himself (pets, anime rotation, teams, games).",
+      keywords: ["hello", "hey", "hi", "how are you", "who are you"],
+      facets: ["smalltalk"],
+    },
+  ];
+}
+
 export const gonCorpus: GonChunk[] = [
   ...offerChunks(),
   ...projectChunks(),
   ...resumeChunks(),
   ...notesChunks(),
+  ...personalChunks(),
 ];

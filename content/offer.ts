@@ -87,18 +87,19 @@ export const founding = {
   regularPrice: 750,
   regularPriceLabel: money(750),
   timelineLabel: "7 to 10 days",
-  label: "Founding Discovery: $500 for the first 3 clients",
+  label: "Founding Client Discovery: $500 (regular $750, first 3 clients)",
   summary:
-    "Discovery is $500 for the first 3 founding clients, then $750. Same sprint, same 7 to 10 day timeline, founding price while those spots last.",
+    "Founding Client Discovery: $500 (regular $750, first 3 clients). Same sprint, same 7 to 10 day timeline while those first 3 client spots are open.",
 } as const;
 
 // Tile data for the stage. This replaces the old rotating field-notes tile:
 // one clear offer, readable in five seconds, no rotation.
 export const foundingOffer = {
   id: "founding-offer",
-  kicker: "Serrano Signal · Founding offer",
-  title: "Discovery, $500 for the first 3 clients",
+  kicker: "Serrano Signal · Founding Client Discovery",
+  title: "Founding Client Discovery: $500 (regular $750, first 3 clients)",
   body: "UI/UX, product, and digital marketing for startups, creators, and small business owners. Discovery is the recommended starting point, in Orlando or remote.",
+  ctaLine: "Want one built for your business? Start with Founding Client Discovery, $500.",
   priceLabel: founding.priceLabel,
   regularPriceLabel: founding.regularPriceLabel,
   timelineLabel: founding.timelineLabel,
@@ -108,6 +109,6 @@ export const foundingOffer = {
 } as const;
 
 export const pricingLine =
-  "Discovery $750 (founding $500 for the first 3, 7 to 10 days), Design $2,500 (14 to 21 days), Launch $1,500 (14 days).";
+  "Founding Client Discovery: $500 (regular $750, first 3 clients, 7 to 10 days), Design $2,500 (14 to 21 days), Launch $1,500 (14 days).";
 
 export const offerTermsLine = `${offer.terms.paymentSummary} ${offer.terms.summary}`;

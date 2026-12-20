@@ -118,7 +118,7 @@ function formatPrice(value: string | number | undefined, fallback: string): stri
   const trimmed = value.trim();
   return trimmed.startsWith("$") ? trimmed : `$${trimmed}`;
 }
-const offerBubble = `Serrano Signal is now booking Discovery: ${formatPrice(foundingOffer.foundingPrice, "$500")} founding (regular ${formatPrice(foundingOffer.discoveryPrice, "$750")}), ${foundingOffer.discoveryTimeline ?? "7-10 days"}, for the first ${foundingOffer.foundingSpots ?? 3} clients. Design ${formatPrice(foundingOffer.designPrice, "$2,500")} and Launch ${formatPrice(foundingOffer.launchPrice, "$1,500")} after that.`;
+const offerBubble = `Founding Client Discovery: ${formatPrice(foundingOffer.foundingPrice, "$500")} (regular ${formatPrice(foundingOffer.discoveryPrice, "$750")}, first ${foundingOffer.foundingSpots ?? 3} clients), ${foundingOffer.discoveryTimeline ?? "7 to 10 days"}. Design ${formatPrice(foundingOffer.designPrice, "$2,500")} and Launch ${formatPrice(foundingOffer.launchPrice, "$1,500")} after that.`;
 
 // Pricing lives in its own Gon node when content provides one; fall back to
 // the services node, then the brief, so the choice never dead-ends.

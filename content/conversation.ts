@@ -49,11 +49,11 @@ export const conversation: Record<NodeId, ConversationNode> = {
     messages: [
       {
         kind: "text",
-        text: "I am Gon. I answer from Marco's portfolio only, so you can skip the menus.",
+        text: "Hey, I am Gon. I answer from Marco's portfolio only, keep the facts honest, and crack a light joke when the booking flow deserves it.",
       },
       {
         kind: "text",
-        text: `Marco runs Serrano Signal: UI/UX, product, and digital marketing for startups, creators, and small business owners, in Orlando and remote. Discovery is ${founding.priceLabel} for the first ${founding.spots} founding clients (${founding.regularPriceLabel} after), ${founding.timelineLabel}.`,
+        text: `Marco runs Serrano Signal: UI/UX, product, and digital marketing in Orlando and remote. Founding Client Discovery: ${founding.priceLabel} (regular ${founding.regularPriceLabel}, first ${founding.spots} clients), ${founding.timelineLabel}.`,
       },
     ],
     choices: [
@@ -61,7 +61,10 @@ export const conversation: Record<NodeId, ConversationNode> = {
       { label: "See shipped work", next: "work" },
       { label: "Send a brief", next: "contact" },
     ],
-    followUps: [{ label: "Read the backstory", next: "about" }],
+    followUps: [
+      { label: "Ask about Marco", next: "personal" },
+      { label: "Concept demos", next: "spec-demos" },
+    ],
   },
   about: {
     id: "about",
@@ -91,19 +94,21 @@ export const conversation: Record<NodeId, ConversationNode> = {
     messages: [
       {
         kind: "text",
-        text: "Filipino. I have lived in the Philippines, California, and Florida. Moved from California to Orlando in 2021, which basically meant trading earthquakes for humidity.",
+        text: "Quick snapshot of Marco outside the Figma canvas: Filipino, family in California, moved from California to Florida in 2021. Now based in Lee Vista, Orlando with his girlfriend, dog Penny, and cats Pixel and Spock.",
       },
       {
         kind: "text",
-        text: "Off the screen, home is my partner, family, one dog, and two cats. I follow the Lakers, 49ers, and Paper Rex, queue Valorant and Marvel Rivals, and still rank Hunter x Hunter at the top.",
+        text: "By day he is a Tesla Advisor. Off the clock: anime rotation (Jujutsu Kaisen, Hunter x Hunter, One Punch Man, Code Geass, no number one crowned yet), LA Lakers, 49ers, Paper Rex, plus Valorant, Marvel Rivals, and CS:GO.",
       },
       {
         kind: "text",
-        text: "Consistency beats burnout. I build around real energy and real life instead of pretending 3 AM grind culture produces good design.",
+        text: "Design taste is minimalist, music spans across decades, and I will not invent his favorite food, favorite place, or birthplace because those are not on file. Ask me about any of it, or pivot straight back to work.",
       },
     ],
     choices: [
+      { label: "See concept demos", next: "spec-demos" },
       { label: "See shipped work", next: "work" },
+      { label: "See pricing", next: "services" },
       { label: "Send a brief", next: "contact" },
     ],
   },
@@ -112,7 +117,7 @@ export const conversation: Record<NodeId, ConversationNode> = {
     messages: [
       {
         kind: "text",
-        text: "Selected work, in order: Demo Drive Hub, Virtual Office, RealCost, Locked-In, The Shape of AI Anxiety, and digital marketing coursework. Live tools first, coursework labeled as coursework.",
+        text: "Selected work, in order: Demo Drive Hub, Virtual Office, RealCost, Locked-In, Concept Demos: Built Before the Pitch, The Shape of AI Anxiety, and digital marketing coursework. Live tools first, concept demos and coursework labeled plainly.",
       },
     ],
     choices: [
@@ -120,6 +125,7 @@ export const conversation: Record<NodeId, ConversationNode> = {
       { label: "Virtual Office", next: "virtual-office" },
       { label: "RealCost", next: "realcost" },
       { label: "Locked-In", next: "locked-in" },
+      { label: "Concept demos (3 local businesses)", next: "spec-demos" },
       { label: "The Shape of AI Anxiety", next: "the-shape-of-ai-anxiety" },
       { label: "Digital marketing coursework", next: "coursework" },
     ],
@@ -164,6 +170,11 @@ export const conversation: Record<NodeId, ConversationNode> = {
     "locked-in",
     "Locked-In",
     "An offline daily focus app with three views: Today, Proof, and Profile. Built for finishing a block, not sorting a list.",
+  ),
+  "spec-demos": projectNode(
+    "spec-demos",
+    "Concept Demos: Built Before the Pitch",
+    "Three real Orlando-area businesses researched from public websites (verified Dec 17 to 18, 2026), three working concept demos built speculatively before any pitch: UB Hair Salon & Spa, Maid To Clean Orlando, and Lam's Mobile Detailing. Simulated booking flows with sample data labeled. Not clients, no endorsement, no results claimed.",
   ),
   "the-shape-of-ai-anxiety": projectNode(
     "the-shape-of-ai-anxiety",
@@ -227,12 +238,13 @@ export const conversation: Record<NodeId, ConversationNode> = {
     messages: [
       {
         kind: "text",
-        text: `Welcome back. Serrano Signal Discovery is ${founding.priceLabel} for the first ${founding.spots} founding clients. Pick up where you left off or jump straight to pricing.`,
+        text: `Welcome back. Founding Client Discovery: ${founding.priceLabel} (regular ${founding.regularPriceLabel}, first ${founding.spots} clients). Pick up where you left off or jump straight to pricing.`,
       },
     ],
     choices: [
       { label: "See pricing", next: "services" },
       { label: "Browse projects", next: "work" },
+      { label: "Ask about Marco", next: "personal" },
       { label: "Send a brief", next: "contact" },
     ],
   },
@@ -241,12 +253,13 @@ export const conversation: Record<NodeId, ConversationNode> = {
     messages: [
       {
         kind: "text",
-        text: "I answer from Marco's portfolio. I do not have that one. Ask about Serrano Signal pricing, the shipped work, the resume, or the coursework.",
+        text: "I only answer from Marco's real portfolio facts, so I am skipping the guesswork on that one. Ask about Founding Client Discovery pricing, concept demos, shipped work, the resume, or Marco's pets, anime rotation, teams, and games.",
       },
     ],
     choices: [
       { label: "See pricing", next: "services" },
-      { label: "Projects", next: "work" },
+      { label: "Concept demos", next: "spec-demos" },
+      { label: "Ask about Marco", next: "personal" },
       { label: "Send a brief", next: "contact" },
     ],
   },
@@ -254,9 +267,9 @@ export const conversation: Record<NodeId, ConversationNode> = {
 
 export const composerSuggestions: { label: string; next: NodeId }[] = [
   { label: "Pricing", next: "services" },
+  { label: "Concept demos", next: "spec-demos" },
+  { label: "Ask about Marco", next: "personal" },
   { label: "Shipped work", next: "work" },
-  { label: "Demo Drive Hub", next: "demo-drive-hub" },
-  { label: "Virtual Office", next: "virtual-office" },
   { label: "Send a brief", next: "contact" },
   { label: "Resume", next: "resume" },
 ];
@@ -265,7 +278,7 @@ export const uiCopy = {
   everything: "Everything",
   menuTitle: "Everything",
   close: "Close",
-  composerPlaceholder: "Ask about pricing, projects, availability, or the resume",
+  composerPlaceholder: "Ask about pricing, concept demos, or Marco (pets, anime, teams...)",
   send: "Send",
   privacy:
     "This site uses Google Analytics 4 to count page views and actions like pricing views and brief submissions, only after you accept analytics. No personal information is sent in analytics events, nothing is sold, and declining, Do Not Track, or Global Privacy Control means analytics never loads.",
@@ -322,7 +335,7 @@ export const desktopCopy = {
   projectsTitle: "Projects",
   projectsIntro: "Real friction, smaller tools, live links. Start wherever the problem looks familiar.",
   contactTitle: "Message me",
-  contactIntro: `Start with Discovery: ${founding.priceLabel} for the first ${founding.spots} founding clients, ${founding.regularPriceLabel} after, ${founding.timelineLabel}. Name your starting point, timeline, and the problem. This goes to Marco at ${offer.email}, not Gon.`,
+  contactIntro: `Want one built for your business? Start with Founding Client Discovery, ${founding.priceLabel} (regular ${founding.regularPriceLabel}, first ${founding.spots} clients, ${founding.timelineLabel}). Name your starting point, timeline, and the problem. This goes to Marco at ${offer.email}, not Gon.`,
   backToProjects: "Back to projects",
   caseStudy: "Case study",
   discussCta: "Discuss a similar problem",
@@ -330,7 +343,7 @@ export const desktopCopy = {
   hero: {
     eyebrow: `${offer.brand} · ${offer.locationLabel}`,
     subline: `UI/UX, product, and digital marketing for ${offer.audience}.`,
-    offerLine: `Discovery ${founding.priceLabel} founding, ${founding.regularPriceLabel} regular, ${founding.timelineLabel}.`,
+    offerLine: `Founding Client Discovery: ${founding.priceLabel} (regular ${founding.regularPriceLabel}, first ${founding.spots} clients, ${founding.timelineLabel}).`,
     primaryCta: "Send a brief",
     secondaryCta: "See pricing and process",
   },
@@ -373,10 +386,10 @@ export const desktopNotes: DesktopNote[] = [
         kind: "paragraph",
         text: `${offer.oneLiner} Discovery is the recommended starting point.`,
       },
-      { kind: "heading", text: `Discovery: ${founding.regularPriceLabel}, founding ${founding.priceLabel} (${founding.timelineLabel})` },
+      { kind: "heading", text: `Founding Client Discovery: ${founding.priceLabel} (regular ${founding.regularPriceLabel}, first ${founding.spots} clients)` },
       {
         kind: "paragraph",
-        text: `The first ${founding.spots} founding clients pay ${founding.priceLabel} instead of ${founding.regularPriceLabel}. Same sprint, same timeline. Discovery also carries the ${offer.terms.upgradeCreditLabel.toLowerCase()}.`,
+        text: `Want one built for your business? Start with Founding Client Discovery, ${founding.priceLabel}. Regular price is ${founding.regularPriceLabel} after the first ${founding.spots} clients, same ${founding.timelineLabel} timeline. Discovery also carries the ${offer.terms.upgradeCreditLabel.toLowerCase()}.`,
       },
       { kind: "heading", text: `Design: ${getSprint("design").priceLabel} (${getSprint("design").timelineLabel})` },
       {
@@ -433,7 +446,7 @@ export const desktopNotes: DesktopNote[] = [
       },
       {
         kind: "paragraph",
-        text: "My path here was not a straight line. I am Filipino and have lived in the Philippines, California, and Florida. Moving from California to Orlando in 2021 meant trading earthquakes for humidity, which ended up being the reset I needed to rethink what I actually wanted to build.",
+        text: "My path here was not a straight line. I am Filipino, my family is in California, and moving from California to Florida in 2021 meant trading earthquakes for humidity, which ended up being the reset I needed to rethink what I actually wanted to build.",
       },
       {
         kind: "paragraph",
@@ -455,11 +468,11 @@ export const desktopNotes: DesktopNote[] = [
       { kind: "heading", text: "What comes next" },
       {
         kind: "paragraph",
-        text: `Client work now runs through Serrano Signal: Discovery, Design, and Launch sprints with prices in the open. Discovery is ${founding.priceLabel} for the first ${founding.spots} founding clients. By 2031 I want to lead a product team that turns messy information into simple tools. Until then I keep shipping the smaller fix.`,
+        text: `Client work now runs through Serrano Signal: Discovery, Design, and Launch sprints with prices in the open. Founding Client Discovery: ${founding.priceLabel} (regular ${founding.regularPriceLabel}, first ${founding.spots} clients). By 2031 I want to lead a product team that turns messy information into simple tools. Until then I keep shipping the smaller fix.`,
       },
       {
         kind: "paragraph",
-        text: "Off the clock, my time goes to my partner, family, one dog, and two cats. I watch the Lakers, 49ers, and Paper Rex, play Valorant and Marvel Rivals, and still think Hunter x Hunter has the best power system in anime. Good systems work better when the person building them is not burned out.",
+        text: "Off the clock, I live in Lee Vista, Orlando with my girlfriend, dog Penny, and cats Pixel and Spock. I watch the LA Lakers, 49ers, and Paper Rex, play Valorant, Marvel Rivals, and CS:GO, listen to music across decades, and rotate through Jujutsu Kaisen, Hunter x Hunter, One Punch Man, and Code Geass. Good systems work better when the person building them is not burned out.",
       },
     ],
   },
@@ -482,7 +495,7 @@ export const desktopNotes: DesktopNote[] = [
       },
       {
         kind: "paragraph",
-        text: `Serrano Signal is booking founding Discovery clients now. ${offer.availability.summary}`,
+        text: `Serrano Signal is booking now. Founding Client Discovery: ${founding.priceLabel} (regular ${founding.regularPriceLabel}, first ${founding.spots} clients). ${offer.availability.summary}`,
       },
     ],
   },

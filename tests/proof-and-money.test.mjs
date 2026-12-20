@@ -131,3 +131,21 @@ test("privacy copy describes GA4 accurately, no cookie denial", () => {
 test("no Full Sail mentions, including the teardown route", () => {
   assert.ok(!allSource.includes("Full Sail"));
 });
+
+test("AI Anxiety case carries live-essay artwork, honestly captioned", () => {
+  const projects = read("content/projects.ts");
+  const start = projects.indexOf('slug: "the-shape-of-ai-anxiety"');
+  const block = projects.slice(start, projects.indexOf('slug: "coursework"', start));
+  const srcs = [...block.matchAll(/src: "(\/work\/ai-anxiety-[^"]+)"/g)].map((m) => m[1]);
+  assert.equal(srcs.length, 2, "AI Anxiety should carry two visuals");
+  for (const src of srcs) {
+    const file = join(root, "public", src);
+    const stored = existsSync(file) ? file : `${file}.b64`;
+    assert.ok(existsSync(stored), `visual missing on disk: ${src}`);
+    assert.ok(statSync(stored).size < 220_000, `visual too heavy: ${src}`);
+  }
+  assert.equal((block.match(/Artwork from the live essay \(generative image set\), not a screenshot/g) ?? []).length, 2);
+  assert.match(block, /Pew Research Center, November 2023/);
+  assert.match(block, /52% more concerned than excited/);
+  assert.match(block, /editorial take, labeled as opinion/);
+});

@@ -373,34 +373,59 @@ export const projects: Project[] = [
     slug: "the-shape-of-ai-anxiety",
     title: "The Shape of AI Anxiety",
     summary:
-      "An interactive essay on deepfakes, AI writing, and fake media. What changes when a clip stops counting as proof.",
-    metric: "Live interactive essay",
+      "An interactive essay that starts with one plain line: the fear is real, the future is not written. It walks through the numbers, the shock, and the choices people still get to make.",
+    metric: "Live interactive essay · Pew data, Nov 2023",
     tags: ["Essay", "Storytelling", "Trust", "Interactive"],
     status: "Live interactive essay",
     href: "https://aihumanagency.vercel.app/",
-    visual: "/work/ai-anxiety.svg",
+    visual: "/work/ai-anxiety-human-agency.webp",
+    visuals: [
+      {
+        src: "/work/ai-anxiety-human-agency.webp",
+        alt: "Artwork from the live essay showing a glowing human figure inside a smooth gray sphere",
+        caption:
+          "Artwork from the live essay (generative image set), not a screenshot. The essay ends on human agency: what people choose to do next.",
+        width: 1400,
+        height: 764,
+      },
+      {
+        src: "/work/ai-anxiety-future-shock.webp",
+        alt: "Artwork from the live essay showing a classical stone column breaking into digital blocks wrapped in a glowing line",
+        caption:
+          "Artwork from the live essay (generative image set), not a screenshot. Old structures meeting new tools is the essay's Future Shock chapter in one image.",
+        width: 1400,
+        height: 764,
+      },
+    ],
     story: {
-      lede: "Seeing a clip used to settle an argument. Now it barely starts one.",
+      lede: "The fear is real. The future isn't written. That is the whole essay in two sentences.",
+      metrics: [
+        { value: "52%", label: "More concerned than excited about AI (Pew, Nov 2023)" },
+        { value: "10%", label: "More excited than concerned (Pew, Nov 2023)" },
+        { value: "36%", label: "Equally concerned and excited (Pew, Nov 2023)" },
+        { value: "4", label: "Tribes of AI reaction, each with its own pop-up" },
+      ],
       friction:
-        "Fake video and polished AI text are cheap to make. Most commentary swings between hype and panic without a clear picture of what actually changed.",
+        "Most AI talk swings between hype and panic. People feel the anxiety, then get handed either a sales pitch or a doom thread. Neither helps anyone decide what to actually do.",
       shipped:
-        "I wrote and designed an interactive essay in short chapters: deepfakes, AI writing, and synthetic scenes. Interaction only shows up where it makes the point clearer.",
+        "I wrote and designed an interactive essay in short chapters: the Dream, the Numbers, Future Shock, a zero-sum mindset toggle you can flip yourself, the Four Tribes of AI reaction with pop-ups for each, and a closing chapter on human agency. A length switcher lets you read the short or long version. The concern numbers come from Pew Research Center, November 2023: 52% more concerned than excited, 10% more excited, 36% equally both. The geography and pace framing is my editorial take, labeled as opinion in the essay, not presented as data.",
       decisions: [
         {
-          title: "Three cases, not a forecast",
-          body: "Deepfakes, AI writing, and fake visuals. Not a prediction about the year 2040.",
+          title: "Flip the mindset yourself",
+          body: "The zero-sum toggle lets readers switch between 'AI wins, I lose' and a both-can-win frame. Feeling the switch teaches more than reading about it.",
         },
         {
-          title: "Calm tone",
-          body: "Clear writing carries the argument. Alarmist headlines do not.",
+          title: "Name the tribes",
+          body: "Four common reactions to AI, each with its own pop-up. People calm down a little when they can see their own reaction named instead of judged.",
         },
         {
-          title: "Reading first",
-          body: "Every interactive moment supports the text instead of competing with it.",
+          title: "Short or long, reader's call",
+          body: "An essay length switcher respects attention. The argument stays the same, the depth is the reader's choice.",
         },
       ],
-      changed: "Published as a calm visual read. Explaining a noisy topic plainly was the design.",
-      next: "End with a ten-second check anyone can use before they trust a clip.",
+      changed:
+        "Published as a calm, visual read that ends on agency instead of dread. Explaining a noisy topic plainly, with real numbers attributed and opinion labeled, was the design.",
+      next: "Add a ten-second check anyone can use before they trust a clip, and keep the Pew numbers refreshed as new surveys land.",
     },
   },
   {

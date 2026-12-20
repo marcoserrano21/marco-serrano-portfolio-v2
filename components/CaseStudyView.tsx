@@ -18,6 +18,10 @@ const contactEmail =
   (offerMerged.contactEmail as string | undefined) ??
   (offerMerged.studioEmail as string | undefined) ??
   "hello@serranosignal.com";
+const calendlyUrl =
+  (offerMerged.calendlyUrl as string | undefined) ??
+  (offerMerged.calendly as string | undefined) ??
+  "https://calendly.com/mhmjay15/30min";
 
 export function CaseStudyView({
   project,
@@ -97,6 +101,71 @@ export function CaseStudyView({
         </div>
       ) : null}
 
+      {project.demos && project.demos.length > 0 ? (
+        <section className="case-wide case-demos">
+          <Subheading>The three concept demos</Subheading>
+          <p className="case-demos-note">
+            Built speculatively from public web research (Dec 17 to 18, 2026). Simulated flows with sample data
+            labeled. Not clients, no endorsement, no results claimed.
+          </p>
+          <div className="case-demos-list">
+            {project.demos.map((demo, index) => (
+              <article key={demo.name} className="case-demo-card">
+                <div className="case-demo-head">
+                  <div className="case-demo-title-wrap">
+                    <span className="case-demo-idx tabular-nums">0{index + 1}</span>
+                    <div>
+                      <h3 className="case-demo-name">{demo.name}</h3>
+                      <p className="case-demo-area">{demo.area}</p>
+                    </div>
+                  </div>
+                  <span className="case-demo-badge">Concept demo · sample data</span>
+                </div>
+
+                <figure className="case-visual">
+                  {/* Static export with unoptimized images: plain img keeps the
+                      reserved aspect ratio and lazy loading without a loader. */}
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={demo.visual.src}
+                    alt={demo.visual.alt}
+                    width={demo.visual.width}
+                    height={demo.visual.height}
+                    loading="lazy"
+                    decoding="async"
+                    style={{ aspectRatio: `${demo.visual.width} / ${demo.visual.height}` }}
+                  />
+                  <figcaption>{demo.visual.caption}</figcaption>
+                </figure>
+
+                <div className="case-demo-details">
+                  <div className="case-decision">
+                    <strong>Friction found</strong>
+                    <p>{demo.friction}</p>
+                  </div>
+                  <div className="case-decision">
+                    <strong>What the demo fixes</strong>
+                    <p>{demo.fix}</p>
+                  </div>
+                </div>
+
+                <div className="case-demo-footer">
+                  <a
+                    className="case-live-btn"
+                    href={demo.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`Open live concept demo: ${demo.name}`}
+                  >
+                    Open live concept demo ↗
+                  </a>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+      ) : null}
+
       <section>
         <Subheading>The friction</Subheading>
         <p>{story.friction}</p>
@@ -129,25 +198,41 @@ export function CaseStudyView({
         <p>{story.next}</p>
       </section>
 
-      <div className="case-actions">
-        {onContact ? (
-          <button type="button" className="lime-chip-btn" onClick={onContact}>
-            Start a brief
-          </button>
-        ) : (
-          <a
-            className="lime-chip-btn inline-flex items-center justify-center"
-            href={`mailto:${contactEmail}?subject=${encodeURIComponent(`Serrano Signal brief: ${project.title}`)}`}
-          >
-            Start a brief
+      <aside className="case-cta-block" aria-label="Start a project">
+        <div className="case-cta-copy">
+          <p className="case-kicker">Serrano Signal · Founding Client Discovery</p>
+          <Subheading>Want one built for your business? Start with Founding Client Discovery, $400.</Subheading>
+          <p>Founding Client Discovery: $400 (regular $600, first 3 clients), 7 to 10 days.</p>
+        </div>
+        <div className="case-actions">
+          {onContact ? (
+            <button type="button" className="lime-chip-btn" onClick={onContact}>
+              Start a brief
+            </button>
+          ) : (
+            <a
+              className="lime-chip-btn inline-flex items-center justify-center"
+              href={`mailto:${contactEmail}?subject=${encodeURIComponent(`Serrano Signal brief: ${project.title}`)}`}
+            >
+              Start a brief
+            </a>
+          )}
+          <a className="case-secondary-btn" href={calendlyUrl} target="_blank" rel="noopener noreferrer">
+            Book a 30-min call ↗
           </a>
-        )}
-        {project.href ? (
-          <a className="case-secondary-btn" href={project.href} target="_blank" rel="noopener noreferrer" aria-label={`${project.hrefLabel ?? "Open live app"}: ${project.title}`}>
-            {project.hrefLabel ?? "Open live app"} ↗
-          </a>
-        ) : null}
-      </div>
+          {project.href ? (
+            <a
+              className="case-secondary-btn"
+              href={project.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`${project.hrefLabel ?? "Open live app"}: ${project.title}`}
+            >
+              {project.hrefLabel ?? "Open live app"} ↗
+            </a>
+          ) : null}
+        </div>
+      </aside>
     </article>
   );
 }

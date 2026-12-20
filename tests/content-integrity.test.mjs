@@ -77,14 +77,27 @@ test("exactly one Calendly link, the current event", () => {
 });
 
 test("offer prices are present and consistent", () => {
-  for (const price of ["$500", "$750", "$2,500", "$1,500"]) {
+  for (const price of ["$400", "$600", "$1,500", "$900"]) {
     assert.ok(allSource.includes(price), `missing visible price ${price}`);
   }
   const site = read("lib/site.ts");
-  for (const value of ["price: 750", "foundingPrice: 500", "price: 2500", "price: 1500"]) {
+  for (const value of ["price: 600", "foundingPrice: 400", "price: 1500", "price: 900"]) {
     assert.ok(site.includes(value), `lib/site.ts missing ${value}`);
   }
   assert.match(allSource, /first 3/);
+});
+
+test("pricing v5.2: no superseded prices, credit and splits exact", () => {
+  for (const old of ["$500", "$2,500", "price: 750", "price: 2500", "foundingPrice: 500"]) {
+    assert.ok(!allSource.includes(old), `superseded price remains: ${old}`);
+  }
+  assert.ok(!/Launch \$1,500/.test(allSource), "$1,500 is Design now, never Launch");
+  assert.match(allSource, /Design \$1,500/);
+  assert.match(allSource, /Launch \$900/);
+  assert.match(allSource, /\$400 upgrade credit toward Design only if booked within 30 days after Discovery/);
+  for (const split of ["$200/$200", "$300/$300", "$750/$750", "$450/$450"]) {
+    assert.ok(allSource.includes(split), `missing 50/50 split ${split}`);
+  }
 });
 
 test("selected project slugs exist in content, including virtual-office", () => {
@@ -139,10 +152,14 @@ test("digital marketer positioning is present and honestly labeled", () => {
 });
 
 test("Gon answers digital marketing from coursework facts", () => {
+  const corpus = read("lib/gonCorpus.ts");
   const matcher = read("lib/gonMatcher.ts");
-  assert.match(matcher, /growth-minded digital marketer/);
-  assert.match(matcher, /GA4 and Mixpanel analytics/);
+  const compose = read("lib/gonCompose.mjs");
+  assert.match(corpus, /growth-minded digital marketer/);
+  assert.match(corpus, /GA4 and Mixpanel analytics/);
+  assert.ok(!corpus.includes("Full Sail"));
   assert.ok(!matcher.includes("Full Sail"));
+  assert.ok(!compose.includes("Full Sail"));
 });
 
 test("OG image is the batch 4 PNG at /og.png", () => {
@@ -184,4 +201,52 @@ test("netlify config pins Node 22 and has no SPA fallback", () => {
   assert.match(toml, /NODE_VERSION = "22"/);
   assert.ok(!/\[\[redirects\]\]/.test(toml), "no redirects, unknown paths must 404 for real");
   assert.ok(!toml.includes('to = "/index.html"'));
+});
+
+test("exact home title, Marco Serrano siteName, and unified lime M brand mark", () => {
+  const expectedTitle = "Marco Serrano | UI/UX | Product Design | Digital Marketing";
+  const site = read("lib/site.ts");
+  assert.ok(
+    site.includes(`export const siteTitle = "${expectedTitle}";`),
+    `lib/site.ts must define exact siteTitle: ${expectedTitle}`,
+  );
+  assert.match(read("app/layout.tsx"), /openGraph:\s*\{[\s\S]*?siteName,/);
+  assert.match(read("app/page.tsx"), /openGraph:\s*\{[\s\S]*?siteName,/);
+
+  const favicon = read("public/favicon.svg");
+  assert.match(favicon, /<rect[^>]*fill="#c8f531"/);
+  assert.match(favicon, /<path[^>]*d="M6 25V7h4\.6L16 15\.8 21\.4 7H26v18h-4\.4V14\.4l-4\.1 6\.8h-3l-4\.1-6\.8V25H6Z"[^>]*fill="#0a0a0a"/);
+
+  const brandMark = read("components/BrandMark.tsx");
+  assert.match(brandMark, /fill="#c8f531"/);
+  assert.match(brandMark, /M6 25V7h4\.6L16 15\.8 21\.4 7H26v18h-4\.4V14\.4l-4\.1 6\.8h-3l-4\.1-6\.8V25H6Z/);
+  assert.match(read("components/DesktopExperience.tsx"), /<BrandMark\b/);
+
+  const ogSvg = read("public/og.svg");
+  assert.ok(!ogSvg.includes(">G<"), "public/og.svg must use M mark, not G");
+  assert.match(ogSvg, /fill="#c8f531"/);
+  assert.match(ogSvg, /UI\/UX \| Product Design \| Digital Marketing/);
+});
+
+test("second-pass polish: resume dates deduped, non-sticky submit, project thumbnails", () => {
+  const resume = read("content/resume.ts");
+  assert.ok(
+    !/org:\s*"Expected 2027",\s*dates:\s*"Expected 2027"/.test(resume),
+    "resume education must not duplicate Expected 2027",
+  );
+  assert.ok(
+    !/org:\s*"May 2025",\s*dates:\s*"May 2025"/.test(resume),
+    "resume education must not duplicate May 2025",
+  );
+  assert.match(read("components/ResumeView.tsx"), /arr\.indexOf\(part\) === idx/);
+
+  const css = read("app/globals.css");
+  const submitMatch = css.match(/\.lime-form-submit\s*\{[^}]*\}/s);
+  assert.ok(submitMatch, "missing .lime-form-submit rule");
+  assert.ok(!/position:\s*sticky/.test(submitMatch[0]), ".lime-form-submit must not be sticky");
+
+  const desktop = read("components/DesktopExperience.tsx");
+  assert.match(desktop, /project\.visuals\?\.\[0\]/);
+  assert.match(desktop, /project-card-thumb/);
+  assert.match(desktop, /loading="lazy"/);
 });

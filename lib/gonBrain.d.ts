@@ -10,6 +10,12 @@ export type GonChunk = {
   hrefLabel?: string;
 };
 
+export type GonBrainContext = {
+  topic?: string;
+  boostTopics?: string[];
+  boostIds?: string[];
+};
+
 export type GonBrainAnswer = {
   unknown: boolean;
   text: string;
@@ -33,9 +39,10 @@ export function rankChunks(
   raw: string,
   chunks: GonChunk[],
   contextTopic?: string,
+  options?: { boostTopics?: string[]; boostIds?: string[] },
 ): { chunk: GonChunk; score: number }[];
 export function answerQuery(
   raw: string,
   chunks: GonChunk[],
-  context?: { topic?: string },
+  context?: GonBrainContext,
 ): GonBrainAnswer;

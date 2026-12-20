@@ -9,6 +9,7 @@ import {
   projectTitles,
   selectedProjectSlugs,
   siteDescription,
+  siteName,
   siteTitle,
   siteUrl,
   studioName,
@@ -22,7 +23,7 @@ export const metadata: Metadata = {
     title: siteTitle,
     description: siteDescription,
     url: `${siteUrl}/`,
-    siteName: studioName,
+    siteName,
     type: "website",
     locale: "en_US",
     images: [
@@ -77,12 +78,12 @@ const serviceNodes = offers.map((offer) => ({
       ? [
           {
             "@type": "Offer",
-            name: `${offer.name}, founding rate`,
+            name: "Founding Client Discovery (first 3 clients)",
             price: offer.foundingPrice,
             priceCurrency: "USD",
             availability: "https://schema.org/LimitedAvailability",
             url: `${siteUrl}/`,
-            description: `${offer.foundingNote} Founding price ${offer.foundingPriceLabel}, regular price ${offer.priceLabel}.`,
+            description: `${offer.foundingNote} Typical timeline: ${offer.timeline}.`,
           },
         ]
       : []),

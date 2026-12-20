@@ -234,9 +234,11 @@ html[data-palette="bone"] .status-dot {
     background: var(--bg);
     color: var(--text);
     scroll-behavior: smooth;
+    overflow-x: clip;
   }
   body {
     min-height: 100dvh;
+    overflow-x: clip;
     background: var(--bg);
     color: var(--text);
     font-family: var(--font-sans), -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
@@ -327,7 +329,7 @@ html[data-palette="bone"] .status-dot {
 /* Stage Hide/Show Pill above the Bento card */
 .stage-toggle-wrap {
   position: absolute;
-  z-index: 25;
+  z-index: 30;
   top: 48px;
   left: 50%;
   transform: translateX(-50%);
@@ -350,11 +352,27 @@ html[data-palette="bone"] .status-dot {
   transition: background 0.16s ease, color 0.16s ease, transform 0.16s ease;
 }
 
+.stage-toggle-btn.is-stage-hidden {
+  min-height: 36px;
+  padding: 0 16px;
+  color: var(--accent-ink);
+  background: var(--accent-bg);
+  border-color: transparent;
+  box-shadow: var(--player-shadow);
+}
+
 .stage-toggle-btn:hover,
 .stage-toggle-btn:focus-visible {
   background: var(--desk-surface-hover);
   color: var(--desk-text);
   transform: translateY(-1px);
+}
+
+.stage-toggle-btn.is-stage-hidden:hover,
+.stage-toggle-btn.is-stage-hidden:focus-visible {
+  color: var(--accent-ink);
+  background: var(--accent-bg);
+  filter: brightness(0.96);
 }
 
 .stage-toggle-btn svg {
@@ -389,7 +407,7 @@ html[data-palette="bone"] .status-dot {
 .bento-stage {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
-  width: min(980px, 100%);
+  width: min(1240px, 100%);
   gap: 14px;
 }
 
@@ -455,10 +473,11 @@ html[data-palette="bone"] .status-dot {
 }
 
 .studio-sub {
-  max-width: 48ch;
+  max-width: 54ch;
   color: var(--desk-muted);
-  font-size: 13.5px;
-  line-height: 1.58;
+  font-size: 14px;
+  line-height: 1.62;
+  text-wrap: pretty;
 }
 
 .bento-hero-footer {
@@ -480,9 +499,9 @@ html[data-palette="bone"] .status-dot {
 
 .bento-primary-btn {
   display: inline-flex;
-  min-height: 38px;
+  min-height: 44px;
   align-items: center;
-  padding: 0 16px;
+  padding: 0 18px;
   border-radius: 999px;
   color: var(--accent-ink);
   background: var(--accent-bg);
@@ -499,9 +518,9 @@ html[data-palette="bone"] .status-dot {
 
 .bento-secondary-btn {
   display: inline-flex;
-  min-height: 38px;
+  min-height: 44px;
   align-items: center;
-  padding: 0 14px;
+  padding: 0 16px;
   border: 1px solid var(--desk-edge);
   border-radius: 999px;
   color: var(--desk-text);
@@ -618,7 +637,7 @@ html[data-palette="bone"] .status-dot {
 
 .bento-card-link {
   display: flex;
-  min-height: 38px;
+  min-height: 44px;
   align-items: center;
   justify-content: space-between;
   padding: 0 14px;
@@ -675,8 +694,24 @@ html[data-palette="bone"] .status-dot {
 
 .bento-shipped-text {
   display: grid;
+  flex: 1;
   gap: 1px;
   min-width: 0;
+}
+
+.bento-shipped-cue {
+  flex: none;
+  color: var(--desk-muted);
+  font-size: 11.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: color 0.15s ease, transform 0.15s ease;
+}
+
+.bento-shipped-main:hover .bento-shipped-cue,
+.bento-shipped-main:focus-visible .bento-shipped-cue {
+  color: var(--accent-text);
+  transform: translateX(2px);
 }
 
 .bento-shipped-text strong {
@@ -696,16 +731,19 @@ html[data-palette="bone"] .status-dot {
 }
 
 .bento-shipped-live {
-  display: grid;
-  width: 38px;
+  display: inline-flex;
+  min-width: 58px;
   height: 48px;
   flex: none;
-  place-items: center;
+  align-items: center;
+  justify-content: center;
+  padding: 0 12px;
   border-radius: 12px;
   background: var(--desk-ctrl-bg);
   color: var(--desk-muted);
-  font-size: 13px;
+  font-size: 11.5px;
   font-weight: 700;
+  white-space: nowrap;
   transition: background 0.15s ease, color 0.15s ease;
 }
 
@@ -751,13 +789,13 @@ html[data-palette="bone"] .status-dot {
 
 .studio-note-next {
   display: inline-flex;
-  min-height: 32px;
+  min-height: 44px;
   align-items: center;
-  padding: 0 12px;
+  padding: 0 15px;
   border-radius: 999px;
   background: var(--desk-ctrl-bg);
   color: var(--desk-text);
-  font-size: 12px;
+  font-size: 12.5px;
   font-weight: 600;
   transition: background 0.15s ease;
 }
@@ -770,6 +808,21 @@ html[data-palette="bone"] .status-dot {
 .bento-offer-copy {
   display: grid;
   gap: 8px;
+}
+
+.bento-offer-heading {
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+  color: var(--desk-text);
+}
+
+.bento-offer-meta {
+  color: var(--accent-text);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.45;
 }
 
 .bento-offer-price {
@@ -797,9 +850,9 @@ html[data-palette="bone"] .status-dot {
 }
 
 .bento-offer-cta {
-  min-height: 32px;
-  padding: 0 14px;
-  font-size: 12px;
+  min-height: 44px;
+  padding: 0 15px;
+  font-size: 12.5px;
 }
 
 /* Command Palette (Cmd+K) */
@@ -932,6 +985,11 @@ html[data-palette="bone"] .status-dot {
   backdrop-filter: blur(20px) saturate(160%);
   -webkit-backdrop-filter: blur(20px) saturate(160%);
   font-size: 12px;
+}
+
+.menu-glyph-mark {
+  display: block;
+  flex: none;
 }
 
 .menu-glyph {
@@ -1417,8 +1475,17 @@ html[data-palette="bone"] .status-dot {
   line-height: 1;
 }
 
+.dock-slot.is-active {
+  background: color-mix(in srgb, var(--accent-bg) 16%, transparent);
+}
+
+.dock-slot.is-active .dock-item {
+  box-shadow: 0 0 0 2px var(--accent-text), 0 8px 18px rgba(0, 0, 0, 0.28);
+}
+
 .dock-slot.is-active .dock-label {
-  color: var(--desk-text);
+  color: var(--accent-text);
+  font-weight: 700;
 }
 
 .dock-chat {
@@ -1448,18 +1515,23 @@ html[data-palette="bone"] .status-dot {
   background: linear-gradient(145deg, #3f3f46, #18181b);
 }
 
-.dock-slot.is-open::after {
+.dock-slot.is-open:not(.is-active)::after {
   content: "";
   position: absolute;
   bottom: -2px;
-  width: 4px;
-  height: 4px;
+  width: 5px;
+  height: 5px;
   border-radius: 999px;
   background: var(--desk-muted);
 }
 
 .dock-slot.is-active::after {
-  width: 12px;
+  content: "";
+  position: absolute;
+  bottom: -2px;
+  width: 18px;
+  height: 4px;
+  border-radius: 999px;
   background: var(--accent-text);
 }
 
@@ -1479,6 +1551,15 @@ html[data-palette="bone"] .status-dot {
   container-type: inline-size;
   min-width: 360px;
   min-height: 300px;
+}
+
+.desk-window.is-focused {
+  border-color: color-mix(in srgb, var(--accent-text) 35%, var(--glass-edge));
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.36), var(--glass-shadow);
+}
+
+.desk-window:not(.is-focused) .desk-window-titlebar {
+  opacity: 0.88;
 }
 
 .desk-window:focus-visible {
@@ -1634,13 +1715,20 @@ html[data-palette="bone"] .status-dot {
 }
 
 .lime-chip-btn {
-  min-height: 40px;
+  min-height: 44px;
   padding: 0 16px;
   border-radius: 999px;
   color: var(--accent-ink);
   background: var(--accent-bg);
   font-size: 13px;
   font-weight: 700;
+  transition: transform 0.14s ease, filter 0.14s ease;
+}
+
+.lime-chip-btn:hover,
+.lime-chip-btn:focus-visible {
+  transform: translateY(-1px);
+  filter: brightness(0.96);
 }
 
 .chat-scroll {
@@ -1716,6 +1804,7 @@ html[data-palette="bone"] .status-dot {
 }
 
 .choice-sheet {
+  max-width: 100%;
   background: var(--app-panel);
   border-color: var(--app-border);
 }
@@ -1723,6 +1812,9 @@ html[data-palette="bone"] .status-dot {
 .choice-row {
   border-color: var(--app-border);
   color: var(--app-text);
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: 1.35;
   transition: background 0.14s ease;
 }
 
@@ -1746,15 +1838,24 @@ html[data-palette="bone"] .status-dot {
 }
 
 .suggest-row {
-  max-height: 0;
-  opacity: 0;
-  pointer-events: none;
-  overflow: hidden;
-  transition: opacity 0.16s ease, max-height 0.16s ease, margin 0.16s ease;
+  min-height: 44px;
+  max-width: 100%;
+  align-items: center;
+  padding: 4px 2px 6px;
+  opacity: 1;
+  pointer-events: auto;
+  margin-bottom: 8px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  transition: opacity 0.16s ease, margin 0.16s ease;
+}
+
+.suggest-row::-webkit-scrollbar {
+  display: none;
 }
 
 .composer-dock:focus-within .suggest-row {
-  max-height: 48px;
   opacity: 1;
   pointer-events: auto;
   margin-bottom: 8px;
@@ -1762,7 +1863,7 @@ html[data-palette="bone"] .status-dot {
 
 .suggest-chip {
   flex: 0 0 auto;
-  min-height: 34px;
+  min-height: 36px;
   padding: 0 12px;
   border: 1px solid var(--app-border);
   border-radius: 999px;
@@ -1771,6 +1872,12 @@ html[data-palette="bone"] .status-dot {
   white-space: nowrap;
   font-size: 12px;
   font-weight: 500;
+  transition: background 0.14s ease;
+}
+
+.suggest-chip:hover,
+.suggest-chip:focus-visible {
+  background: var(--app-panel);
 }
 
 /* Everything dialog sheet */
@@ -1872,7 +1979,7 @@ html[data-palette="bone"] .status-dot {
 }
 
 .note-tab {
-  min-height: 40px;
+  min-height: 44px;
   width: 100%;
   padding: 8px 12px;
   border-radius: 10px;
@@ -1892,6 +1999,11 @@ html[data-palette="bone"] .status-dot {
   min-width: 0;
   padding: clamp(20px, 3cqi, 56px);
   background: var(--app-bg);
+}
+
+.note-paper-inner {
+  width: min(72ch, 100%);
+  margin-inline: auto;
 }
 
 .note-date {
@@ -1937,11 +2049,12 @@ html[data-palette="bone"] .status-dot {
 }
 
 .note-body p {
-  max-width: 68ch;
+  max-width: 72ch;
   margin-bottom: 14px;
-  font-size: 15px;
-  line-height: 1.68;
+  font-size: 15.5px;
+  line-height: 1.7;
   color: var(--app-text);
+  text-wrap: pretty;
 }
 
 /* Projects window */
@@ -2054,6 +2167,23 @@ html[data-palette="bone"] .status-dot {
   gap: 6px;
 }
 
+.project-card-thumb {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  margin-bottom: 6px;
+  overflow: hidden;
+  border: 1px solid var(--app-border);
+  border-radius: 12px;
+  background: var(--app-panel-2);
+}
+
+.project-card-thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
 .project-card-body h3 {
   font-size: 18px;
   font-weight: 700;
@@ -2107,8 +2237,10 @@ html[data-palette="bone"] .status-dot {
 }
 
 .case-back {
+  display: inline-flex;
+  align-items: center;
   width: fit-content;
-  min-height: 40px;
+  min-height: 44px;
   padding: 0 14px;
   border: 1px solid var(--app-border);
   border-radius: 999px;
@@ -2116,6 +2248,12 @@ html[data-palette="bone"] .status-dot {
   background: var(--app-panel);
   font-size: 13px;
   font-weight: 600;
+  transition: background 0.14s ease;
+}
+
+.case-back:hover,
+.case-back:focus-visible {
+  background: var(--app-panel-2);
 }
 
 .case-header {
@@ -2176,19 +2314,27 @@ html[data-palette="bone"] .status-dot {
 
 .case-live-btn {
   display: inline-flex;
-  min-height: 40px;
+  min-height: 44px;
   align-items: center;
+  justify-content: center;
   padding: 0 16px;
   border-radius: 999px;
   color: var(--accent-ink);
   background: var(--accent-bg);
   font-size: 13px;
   font-weight: 700;
+  transition: transform 0.14s ease, filter 0.14s ease;
+}
+
+.case-live-btn:hover,
+.case-live-btn:focus-visible {
+  transform: translateY(-1px);
+  filter: brightness(0.96);
 }
 
 .case-secondary-btn {
   display: inline-flex;
-  min-height: 40px;
+  min-height: 44px;
   align-items: center;
   justify-content: center;
   padding: 0 16px;
@@ -2198,6 +2344,12 @@ html[data-palette="bone"] .status-dot {
   background: var(--app-panel);
   font-size: 13px;
   font-weight: 600;
+  transition: background 0.14s ease;
+}
+
+.case-secondary-btn:hover,
+.case-secondary-btn:focus-visible {
+  background: var(--app-panel-2);
 }
 
 .case-metrics {
@@ -2409,18 +2561,29 @@ html[data-palette="bone"] .status-dot {
 
 /* Contact Window & Form (100% Theme Responsive) */
 .contact-app {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: clamp(20px, 3cqi, 48px);
   height: 100%;
-  align-items: start;
   overflow-y: auto;
-  padding: clamp(20px, 3cqi, 48px);
+  overflow-x: hidden;
+  padding: clamp(18px, 3cqi, 48px);
   background: var(--app-bg);
   color: var(--app-text);
+  scrollbar-gutter: stable;
 }
 
-.contact-intro > p {
+.contact-app-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(20px, 3cqi, 44px);
+  width: min(1120px, 100%);
+  margin-inline: auto;
+  align-items: start;
+}
+
+.contact-intro {
+  min-width: 0;
+}
+
+.contact-intro > p:first-child {
   margin-bottom: 8px;
   color: var(--accent-text);
   font-size: 11px;
@@ -2437,16 +2600,21 @@ html[data-palette="bone"] .status-dot {
   letter-spacing: -0.035em;
 }
 
-.contact-intro > span {
+.contact-intro > span,
+.contact-intro-copy {
+  display: block;
+  max-width: 52ch;
   color: var(--app-muted);
-  font-size: 14px;
-  line-height: 1.6;
+  font-size: 14.5px;
+  line-height: 1.62;
+  text-wrap: pretty;
 }
 
 .lime-form {
   display: grid;
   gap: 14px;
   width: 100%;
+  min-width: 0;
   padding: 20px;
   border: 1px solid var(--app-border);
   border-radius: 16px;
@@ -2460,8 +2628,13 @@ html[data-palette="bone"] .status-dot {
   gap: 12px;
   align-items: center;
   justify-content: space-between;
+  min-width: 0;
   padding-bottom: 12px;
   border-bottom: 1px solid var(--app-border);
+}
+
+.lime-form-callout > div {
+  min-width: 0;
 }
 
 .lime-form-eyebrow {
@@ -2482,6 +2655,7 @@ html[data-palette="bone"] .status-dot {
 .lime-field {
   display: grid;
   gap: 6px;
+  min-width: 0;
   font-size: 12px;
   font-weight: 600;
   color: var(--app-text);
@@ -2490,6 +2664,9 @@ html[data-palette="bone"] .status-dot {
 .lime-field input,
 .lime-field select,
 .lime-field textarea {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
   min-height: 44px;
   padding: 10px 12px;
   border: 1px solid var(--app-border);
@@ -2571,12 +2748,10 @@ html[data-palette="bone"] .lime-field [aria-invalid="true"] {
   border-color: #9a4a08;
 }
 
-/* Submit stays visible while the brief scrolls inside its window or chat. */
+/* Submit sits at the end of the form so it never floats mid-form. */
 .lime-form-submit {
-  position: sticky;
-  bottom: 0;
-  z-index: 2;
-  box-shadow: var(--player-shadow);
+  position: static;
+  margin-top: 2px;
 }
 
 .lime-form-status {
@@ -2586,9 +2761,40 @@ html[data-palette="bone"] .lime-field [aria-invalid="true"] {
 
 /* Window contents follow the window width, including when maximized. */
 @container (min-width: 720px) {
-  .project-app-grid,
-  .contact-app {
+  .project-app-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container (min-width: 860px) {
+  .contact-app-inner {
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  }
+}
+
+@container (max-width: 480px) {
+  .lime-form {
+    padding: 16px;
+  }
+  .lime-form-callout {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .lime-form-callout .lime-btn {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .lime-form {
+    padding: 16px;
+  }
+  .lime-form-callout {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .lime-form-callout .lime-btn {
+    width: 100%;
   }
 }
 
@@ -2620,18 +2826,6 @@ html[data-palette="bone"] .lime-field [aria-invalid="true"] {
 @container (min-width: 1040px) {
   .case-decisions {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
-
-@container (min-width: 1040px) {
-  .note-body {
-    columns: 2;
-    column-gap: 40px;
-  }
-  .note-body p,
-  .note-subheading {
-    max-width: none;
-    break-inside: avoid;
   }
 }
 
@@ -2761,6 +2955,9 @@ html[data-palette="bone"] .lime-field [aria-invalid="true"] {
   line-height: 1.55;
 }
 .bento-offer-sample a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
   color: var(--accent-text);
   font-weight: 700;
   text-decoration: underline;
@@ -2811,6 +3008,25 @@ html[data-palette="bone"] .lime-field [aria-invalid="true"] {
   .bento-stage {
     min-height: 598px;
     align-content: center;
+  }
+}
+
+@media (min-width: 1600px) {
+  .bento-stage {
+    width: min(1320px, 100%);
+    gap: clamp(16px, 1.1vw, 20px);
+  }
+  .bento-card {
+    padding: clamp(24px, 1.6vw, 28px) clamp(26px, 1.8vw, 32px);
+  }
+  .bento-hero {
+    padding: clamp(28px, 1.9vw, 34px) clamp(30px, 2vw, 36px);
+  }
+  .studio-headline {
+    font-size: clamp(36px, 2.7vw, 50px);
+  }
+  .studio-sub {
+    font-size: clamp(14.5px, 0.92vw, 16px);
   }
 }
 
@@ -2882,11 +3098,135 @@ html[data-palette="bone"] .lime-field [aria-invalid="true"] {
   }
 }
 
+.case-demos-note {
+  max-width: 72ch;
+  margin-bottom: 18px;
+  color: var(--app-muted);
+  font-size: 14.5px;
+  line-height: 1.6;
+}
+.case-demos-list {
+  display: grid;
+  gap: clamp(20px, 3cqi, 28px);
+}
+.case-demo-card {
+  display: grid;
+  gap: 18px;
+  min-width: 0;
+  padding: clamp(18px, 2.5cqi, 24px);
+  border: 1px solid var(--app-border);
+  border-radius: 20px;
+  background: var(--app-panel);
+}
+.case-demo-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px 16px;
+}
+.case-demo-title-wrap {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  min-width: 0;
+}
+.case-demo-idx {
+  display: grid;
+  width: 30px;
+  height: 30px;
+  flex: none;
+  place-items: center;
+  border: 1px solid var(--app-border);
+  border-radius: 999px;
+  background: var(--app-panel-2);
+  color: var(--accent-text);
+  font-size: 11px;
+  font-weight: 700;
+}
+.case-demo-name {
+  margin: 0;
+  font-size: clamp(18px, 2cqi, 22px);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+.case-demo-area {
+  margin: 3px 0 0;
+  color: var(--app-muted);
+  font-size: 13px;
+  line-height: 1.4;
+}
+.case-demo-badge {
+  padding: 5px 11px;
+  border: 1px solid var(--app-border);
+  border-radius: 999px;
+  background: var(--app-panel-2);
+  color: var(--app-muted);
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.case-demo-details {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+  gap: 12px;
+}
+.case-demo-footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.case-cta-block {
+  display: grid;
+  gap: 18px;
+  min-width: 0;
+  padding: clamp(20px, 2.8cqi, 28px);
+  border: 1px solid var(--app-border);
+  border-radius: 20px;
+  background: var(--app-panel);
+}
+.case-cta-copy {
+  display: grid;
+  gap: 6px;
+  max-width: 68ch;
+}
+.case-cta-copy h2,
+.case-cta-copy h3 {
+  margin: 0;
+  font-size: clamp(19px, 2.2cqi, 24px);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.case-cta-copy p:last-child {
+  margin: 0;
+  color: var(--app-muted);
+  font-size: 14.5px;
+  line-height: 1.55;
+}
+.case-cta-block .case-actions {
+  border-top: 1px solid var(--app-border);
+  padding-top: 16px;
+}
+
 /* Mobile never paints the desktop stage: PortfolioShell swaps to the
    chat shell after mount, and laying out the bento stage first was the
    largest mobile main-thread cost. Body background holds the frame. */
 @media (max-width: 767px) {
   .desktop {
     display: none;
+  }
+  .gon-ghost-btn,
+  .suggest-chip {
+    min-height: 44px;
+  }
+  .suggest-row {
+    min-height: 52px;
+  }
+  .chat-scroll {
+    padding-top: 14px;
+    padding-bottom: 14px;
   }
 }

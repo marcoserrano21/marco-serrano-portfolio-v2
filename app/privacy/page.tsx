@@ -1,22 +1,23 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { offer } from "@/content/offer";
-import { ogImage, siteUrl, studioName } from "@/lib/site";
+import { ogImage, siteName, siteUrl } from "@/lib/site";
 
-const title = "Privacy note | Serrano Signal";
+const shortTitle = "Privacy note";
+const title = `${shortTitle} | Marco Serrano`;
 const description =
   "How Serrano Signal handles analytics and briefs: Google Analytics 4 only with your consent, no personal information in analytics events, nothing sold, Do Not Track and Global Privacy Control respected.";
 const url = `${siteUrl}/privacy/`;
 
 export const metadata: Metadata = {
-  title: { absolute: title },
+  title: shortTitle,
   description,
   alternates: { canonical: url },
   openGraph: {
     title,
     description,
     url,
-    siteName: studioName,
+    siteName,
     type: "website",
     locale: "en_US",
     images: [

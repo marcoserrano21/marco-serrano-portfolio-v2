@@ -5,6 +5,7 @@ export type ProjectSlug =
   | "virtual-office"
   | "realcost"
   | "locked-in"
+  | "spec-demos"
   | "the-shape-of-ai-anxiety"
   | "coursework"
   | "gon";
@@ -15,6 +16,15 @@ export type ProjectVisual = {
   caption: string;
   width: number;
   height: number;
+};
+
+export type ProjectDemo = {
+  name: string;
+  area: string;
+  friction: string;
+  fix: string;
+  href: string;
+  visual: ProjectVisual;
 };
 
 export type Project = {
@@ -29,6 +39,7 @@ export type Project = {
   hrefLabel?: string;
   visual?: string;
   visuals?: ProjectVisual[];
+  demos?: ProjectDemo[];
   story: {
     lede: string;
     metrics?: { value: string; label: string }[];
@@ -46,6 +57,7 @@ export const selectedProjectSlugs: ProjectSlug[] = [
   "virtual-office",
   "realcost",
   "locked-in",
+  "spec-demos",
   "the-shape-of-ai-anxiety",
   "coursework",
 ];
@@ -80,7 +92,7 @@ export const projects: Project[] = [
       },
     ],
     story: {
-      lede: "When vehicle checkouts live on a dry-erase whiteboard, two advisors can promise the same car before anyone notices.",
+      lede: "When vehicle checkouts live on a whiteboard, two advisors can accidentally promise the same car.",
       metrics: [
         { value: "147", label: "Drives logged in about 6 weeks" },
         { value: "15", label: "Advisors onboarded in 2 weeks" },
@@ -88,7 +100,7 @@ export const projects: Project[] = [
         { value: "57 min", label: "Actual average drive, vs the assumed 30" },
       ],
       friction:
-        "Every demo booking burned 3 to 5 minutes on marker updates and hunting for keys. The floor needed one shared schedule everyone trusted, not a bigger system.",
+        "Every demo booking took 3 to 5 minutes of updating markers and chasing down keys. The floor did not need a huge app, just one live schedule everyone could trust.",
       shipped:
         "I designed a fast shared booking app with one flow, live vehicle availability, and a handoff log that works on a tablet. It piloted at one Orlando location, onboarded 15 advisors in 2 weeks, and was presented to two more locations.",
       decisions: [
@@ -139,9 +151,9 @@ export const projects: Project[] = [
       },
     ],
     story: {
-      lede: "A one-person studio still needs an operations desk. Mine just happens to be software I built.",
+      lede: "Even a one-person studio needs a desk to keep track of work. Mine happens to be software I built.",
       friction:
-        "Client work, project state, and daily tasks scattered across tabs and notes is how small studios drop things. I wanted one calm surface that shows what needs attention today.",
+        "When client notes, project status, and daily tasks live across ten different tabs, things slip. I wanted one calm screen that shows what actually needs attention today.",
       shipped:
         "Virtual Office is my private Serrano Signal dashboard for clients, projects, and getting work done. The real dashboard stays private. A public demo runs on sample data, and the code is public on GitHub.",
       decisions: [
@@ -194,7 +206,7 @@ export const projects: Project[] = [
     story: {
       lede: "A $180 price tag looks the same to everyone until you translate it into shifts worked.",
       friction:
-        "People already send product links to gut-check a purchase. They had no way to compare effort without telling friends what they earn.",
+        "People already text product links to friends to gut-check a purchase, with no easy way to compare effort without sharing what they make.",
       shipped:
         "I built a calculator that converts prices into work hours and saves Bought, Thinking, and Skipped decisions on your device. Share links carry the price plus an approximate hours band, so a friend can compare effort without seeing your exact wage. No account required.",
       decisions: [
@@ -265,6 +277,96 @@ export const projects: Project[] = [
       ],
       changed: "Shipped as a small offline focus tool. Cutting half the usual clutter is what made it usable.",
       next: "Add a simple on-device backup before considering any cloud sync.",
+    },
+  },
+  {
+    slug: "spec-demos",
+    title: "Concept Demos: Built Before the Pitch",
+    summary:
+      "Three real Orlando-area businesses researched from public websites (verified Dec 17 to 18, 2026), three working concept demos built speculatively before any pitch. Simulated booking flows with sample data labeled. Not clients, no endorsement, no results claimed.",
+    metric: "3 live concept demos · 3 real businesses researched · 0 clients claimed",
+    tags: ["Concept demos", "Local business", "Booking", "Sample data"],
+    status: "Speculative concept demos, not clients",
+    visual: "/work/spec-demo-ub-hair.webp",
+    demos: [
+      {
+        name: "UB Hair Salon & Spa",
+        area: "Winter Garden · Salon & Spa",
+        friction:
+          "Grand-opening salon listed 9 services with no prices, hours were not listed as times (the site said hours were shared on Instagram), and the booking link was buried in the footer.",
+        fix: "Service menu with sample prices labeled, sample hours visible up front, and a 3-step simulated booking request that finishes in under a minute.",
+        href: "https://serrano-demo-ub-hair-578292.vercel.app/",
+        visual: {
+          src: "/work/spec-demo-ub-hair.webp",
+          alt: "Concept demo for UB Hair Salon and Spa showing a service menu with labeled sample prices, sample hours, and a 3-step booking flow",
+          caption:
+            "Real screenshot of the speculative concept demo for UB Hair Salon & Spa (Winter Garden). Simulated booking flow with sample prices and sample hours labeled. Not a client, no endorsement.",
+          width: 1200,
+          height: 844,
+        },
+      },
+      {
+        name: "Maid To Clean Orlando",
+        area: "Orlando · House Cleaning",
+        friction:
+          'Main call CTA literally read "Call [PHONE NUMBER]", an unfilled template placeholder, and the page promised transparent upfront pricing with no dollar figure anywhere.',
+        fix: "Working tap-to-call button (sample number labeled), starting-price cards labeled sample, and a 60-second instant quote flow with a live estimate range.",
+        href: "https://serrano-demo-maid-clean-4f7995.vercel.app/",
+        visual: {
+          src: "/work/spec-demo-maid-to-clean.webp",
+          alt: "Concept demo for Maid To Clean Orlando showing starting-price cards labeled sample and a 60-second instant quote calculator",
+          caption:
+            "Real screenshot of the speculative concept demo for Maid To Clean Orlando. Simulated quote flow with sample phone number and sample prices labeled. Not a client, no endorsement.",
+          width: 1200,
+          height: 844,
+        },
+      },
+      {
+        name: "Lam's Mobile Detailing",
+        area: "Orlando · Mobile Detailing",
+        friction:
+          'Headline promised "Book Your Mobile Detail in 60 Seconds" while booking meant filling a form and waiting for a text back with no instant time selection, and the water spigot and power outlet requirement appeared late.',
+        fix: "Package picker, tappable sample time slots, upfront water spigot and power outlet check, an on-screen 60-second timer, and instant simulated confirmation with no real booking sent.",
+        href: "https://serrano-demo-lams-detail-d34bcb.vercel.app/",
+        visual: {
+          src: "/work/spec-demo-lams-detailing.webp",
+          alt: "Concept demo for Lam's Mobile Detailing showing a package picker, upfront water and power check, tappable sample time slots, and an on-screen 60-second timer",
+          caption:
+            "Real screenshot of the speculative concept demo for Lam's Mobile Detailing (Orlando). Simulated booking flow with sample time slots labeled and no real booking sent. Not a client, no endorsement.",
+          width: 1200,
+          height: 844,
+        },
+      },
+    ],
+    story: {
+      lede: "Three real Orlando-area businesses researched from public websites (verified Dec 17 to 18, 2026), three working concept demos built speculatively before any pitch. Simulated booking flows with sample data labeled. Not clients, no endorsement, no results claimed.",
+      metrics: [
+        { value: "3", label: "Live concept demos shipped" },
+        { value: "3", label: "Real businesses researched" },
+        { value: "0", label: "Clients claimed (concept work only)" },
+        { value: "< 60s", label: "Target simulated booking flow" },
+      ],
+      friction:
+        "Local businesses lose ready buyers to small, easy-to-spot website leaks: missing prices, unfilled phone placeholders, buried booking links, or forms that promise 60-second booking and still make people wait for a text back.",
+      shipped:
+        "Three interactive concept demos built speculatively before any pitch. Every demo uses sample data labeled clearly and simulates booking or quoting without sending a real reservation. None of the businesses are clients, none endorsed these demos, and no results are claimed.",
+      decisions: [
+        {
+          title: "Build first",
+          body: "Show the working flow before pitching a call. A clickable concept demo demonstrates how friction gets removed better than slides.",
+        },
+        {
+          title: "Label everything",
+          body: "Every demo labels sample prices, sample hours, sample phone numbers, and simulated confirmations up front. Concept work is never framed as client work.",
+        },
+        {
+          title: "Friction from public evidence",
+          body: "Every change maps to real friction verified on each public website on Dec 17 to 18, 2026, never invented problems.",
+        },
+      ],
+      changed:
+        "Three live, inspectable concept demos showing how Serrano Signal turns real local-business website friction into faster booking flows. Zero clients claimed, zero results invented.",
+      next: "Build the next flow around a real client brief through Founding Client Discovery: $400 (regular $600, first 3 clients).",
     },
   },
   {

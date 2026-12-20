@@ -14,6 +14,7 @@ type Props = {
   open: boolean;
   minimized: boolean;
   maximized: boolean;
+  isFocused?: boolean;
   rect: WindowRect;
   className?: string;
   onFocus: () => void;
@@ -38,6 +39,7 @@ export function DesktopWindow({
   open,
   minimized,
   maximized,
+  isFocused = false,
   rect,
   className = "",
   onFocus,
@@ -198,7 +200,7 @@ export function DesktopWindow({
       ref={nodeRef}
       id={`window-${id}`}
       tabIndex={-1}
-      className={`desk-window ${maximized ? "is-maximized" : "is-floating"} ${className}`}
+      className={`desk-window ${maximized ? "is-maximized" : "is-floating"} ${isFocused ? "is-focused" : ""} ${className}`}
       style={style}
       onMouseDown={onFocus}
       aria-label={title}

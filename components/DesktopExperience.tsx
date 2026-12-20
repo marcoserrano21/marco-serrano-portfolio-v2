@@ -8,6 +8,7 @@ import * as offerModule from "@/content/offer";
 import { getProject, projects, type Project } from "@/content/projects";
 import { useTheme } from "@/lib/theme";
 import { track } from "@/lib/tracking";
+import { BrandMark } from "./BrandMark";
 import { DesktopWindow, type WindowRect } from "./DesktopWindow";
 import { AppIcon, SocialIcon, type AppIconName } from "./Icons";
 
@@ -60,11 +61,17 @@ const windowSizes: Record<WindowApp, { w: number; h: number }> = {
 };
 
 const flagshipProject = getProject("demo-drive-hub")!;
-const moreShippedSlugs = ["virtual-office", "realcost", "locked-in"] as const;
+const moreShippedSlugs = ["spec-demos", "virtual-office", "realcost", "locked-in"] as const;
+const stageSubtitles: Record<string, string> = {
+  "spec-demos": "3 live concept demos",
+  "virtual-office": "Private app · sample-data demo",
+  realcost: "Live app · wage stays on device",
+  "locked-in": "Live app · works offline",
+};
 
 // Founding offer, single-sourced from content/offer.ts. Read defensively so
 // either a `foundingOffer` or an `offer` export (or a default export) works;
-// prices may be numbers (500) or strings ("$500"). Contract fields:
+// prices may be numbers (400) or strings ("$400"). Contract fields:
 // foundingPrice, discoveryPrice, designPrice, launchPrice, foundingSpots,
 // discoveryTimeline.
 type OfferData = {
@@ -127,12 +134,12 @@ function formatPrice(value: string | number | undefined, fallback: string): stri
   return trimmed.startsWith("$") ? trimmed : `$${trimmed}`;
 }
 const offerCopy = {
-  founding: formatPrice(foundingOffer.foundingPrice, "$500"),
-  discovery: formatPrice(foundingOffer.discoveryPrice, "$750"),
-  design: formatPrice(foundingOffer.designPrice, "$2,500"),
-  launch: formatPrice(foundingOffer.launchPrice, "$1,500"),
+  founding: formatPrice(foundingOffer.foundingPrice, "$400"),
+  discovery: formatPrice(foundingOffer.discoveryPrice, "$600"),
+  design: formatPrice(foundingOffer.designPrice, "$1,500"),
+  launch: formatPrice(foundingOffer.launchPrice, "$900"),
   spots: foundingOffer.foundingSpots ?? 3,
-  timeline: foundingOffer.discoveryTimeline ?? "7-10 days",
+  timeline: foundingOffer.discoveryTimeline ?? "7 to 10 days",
 };
 
 function centeredRect(id: WindowApp, cascade = 0): WindowRect {
@@ -190,21 +197,23 @@ function NotesApp({ activeId, onChange }: { activeId: string; onChange: (id: str
         ))}
       </div>
       <article className="note-paper" role="tabpanel" id="note-panel" aria-labelledby={`note-tab-${note.id}`}>
-        <div className="note-meta">
-          <p className="note-date">{desktopCopy.notesLabel}</p>
-          {note.readTime ? <span className="note-read-time tabular-nums">· {note.readTime}</span> : null}
-        </div>
-        <h2>{note.title}</h2>
-        <div className="note-body">
-          {note.blocks.map((block, idx) =>
-            block.kind === "heading" ? (
-              <h3 key={`${note.id}-h-${idx}`} className="note-subheading">
-                {block.text}
-              </h3>
-            ) : (
-              <p key={`${note.id}-p-${idx}`}>{block.text}</p>
-            ),
-          )}
+        <div className="note-paper-inner">
+          <div className="note-meta">
+            <p className="note-date">{desktopCopy.notesLabel}</p>
+            {note.readTime ? <span className="note-read-time tabular-nums">· {note.readTime}</span> : null}
+          </div>
+          <h2>{note.title}</h2>
+          <div className="note-body">
+            {note.blocks.map((block, idx) =>
+              block.kind === "heading" ? (
+                <h3 key={`${note.id}-h-${idx}`} className="note-subheading">
+                  {block.text}
+                </h3>
+              ) : (
+                <p key={`${note.id}-p-${idx}`}>{block.text}</p>
+              ),
+            )}
+          </div>
         </div>
       </article>
     </div>
@@ -220,43 +229,58 @@ function ProjectsApp({ onOpen }: { onOpen: (slug: Project["slug"]) => void }) {
         <span>{desktopCopy.projectsIntro}</span>
       </header>
       <div className="project-app-grid">
-        {projects.map((project, index) => (
-          <article key={project.slug} className="project-app-card">
-            <div className="project-card-top">
-              <span className="project-number tabular-nums">0{index + 1}</span>
-              <div className="project-card-actions">
-                {project.href ? (
-                  <a
-                    href={project.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="project-live-pill"
-                    aria-label={project.hrefLabel ? `${project.hrefLabel}: ${project.title}` : `Open live project: ${project.title}`}
+        {projects.map((project, index) => {
+          const thumb = project.visuals?.[0] ?? project.demos?.[0]?.visual;
+          return (
+            <article key={project.slug} className="project-app-card">
+              <div className="project-card-top">
+                <span className="project-number tabular-nums">0{index + 1}</span>
+                <div className="project-card-actions">
+                  {project.href ? (
+                    <a
+                      href={project.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="project-live-pill"
+                      aria-label={project.hrefLabel ? `${project.hrefLabel}: ${project.title}` : `Open live project: ${project.title}`}
+                    >
+                      {project.hrefLabel ? "Folder" : "Live"} ↗
+                    </a>
+                  ) : null}
+                  <button
+                    type="button"
+                    onClick={() => onOpen(project.slug)}
+                    className="project-arrow"
+                    aria-label={`Read case study: ${project.title}`}
                   >
-                    {project.hrefLabel ? "Folder" : "Live"} ↗
-                  </a>
-                ) : null}
-                <button
-                  type="button"
-                  onClick={() => onOpen(project.slug)}
-                  className="project-arrow"
-                  aria-label={`Read case study: ${project.title}`}
-                >
-                  ›
-                </button>
+                    ›
+                  </button>
+                </div>
               </div>
-            </div>
-            <button
-              type="button"
-              onClick={() => onOpen(project.slug)}
-              className="project-card-body text-left"
-            >
-              <h3>{project.title}</h3>
-              <p>{project.summary}</p>
-              <p className="project-metric">{project.metric}</p>
-            </button>
-          </article>
-        ))}
+              <button
+                type="button"
+                onClick={() => onOpen(project.slug)}
+                className="project-card-body text-left"
+              >
+                {thumb ? (
+                  <div className="project-card-thumb" style={{ aspectRatio: "16 / 10" }}>
+                    <img
+                      src={thumb.src}
+                      alt={thumb.alt}
+                      width={thumb.width}
+                      height={thumb.height}
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </div>
+                ) : null}
+                <h3>{project.title}</h3>
+                <p>{project.summary}</p>
+                <p className="project-metric">{project.metric}</p>
+              </button>
+            </article>
+          );
+        })}
       </div>
     </div>
   );
@@ -282,12 +306,14 @@ function CaseStudyApp({
 function ContactApp() {
   return (
     <div className="contact-app lime-contact">
-      <div className="contact-intro">
-        <p>Direct line</p>
-        <h2>{desktopCopy.contactTitle}</h2>
-        <span>{desktopCopy.contactIntro}</span>
+      <div className="contact-app-inner">
+        <div className="contact-intro">
+          <p>Direct line</p>
+          <h2>{desktopCopy.contactTitle}</h2>
+          <p className="contact-intro-copy">{desktopCopy.contactIntro}</p>
+        </div>
+        <ContactForm />
       </div>
-      <ContactForm />
     </div>
   );
 }
@@ -532,9 +558,9 @@ export function DesktopExperience() {
   }, [cmdOpen, focused]);
 
   function bumpZ(id: WindowApp) {
-    const next = zTop + 1;
-    setZTop(next);
     setWins((prev) => {
+      const nextZ = Math.max(zTop, ...Object.values(prev).map((w) => w.z)) + 1;
+      setZTop(nextZ);
       const visibleCount = (Object.keys(prev) as WindowApp[]).filter(
         (key) => key !== id && prev[key].open && !prev[key].minimized,
       ).length;
@@ -543,7 +569,7 @@ export function DesktopExperience() {
         ...prev,
         [id]: {
           ...prev[id],
-          z: next,
+          z: nextZ,
           minimized: false,
           open: true,
           rect: shouldCenter ? centeredRect(id, visibleCount % 3) : prev[id].rect,
@@ -553,6 +579,7 @@ export function DesktopExperience() {
   }
 
   function returnToStage() {
+    setStageHidden(false);
     if (!focused) return;
     setWins((prev) => {
       const next = { ...prev };
@@ -573,7 +600,7 @@ export function DesktopExperience() {
       return;
     }
     if (name === "resume") track("resume_view");
-    if (name === "work") {
+    if (name === "work" && !wins.work.open) {
       setSelectedProject(null);
     }
     bumpZ(name);
@@ -637,7 +664,7 @@ export function DesktopExperience() {
         id: "app-pricing",
         group: "Notes & Apps",
         label: "Serrano Signal pricing",
-        hint: `Founding Discovery ${offerCopy.founding}, regular ${offerCopy.discovery}`,
+        hint: `Founding Client Discovery: ${offerCopy.founding} (regular ${offerCopy.discovery}, first ${offerCopy.spots} clients)`,
         run: () => openNote("services"),
       },
       ...playlist.map((trackItem, idx) => ({
@@ -695,9 +722,7 @@ export function DesktopExperience() {
         <div className="menu-left">
           <h1 className="menu-brand-wrap">
             <button type="button" className="menu-home-btn" onClick={returnToStage} aria-label="Marco Serrano, show studio stage">
-              <span className="menu-glyph" aria-hidden="true">
-                M
-              </span>
+              <BrandMark size={20} className="menu-glyph-mark" />
               <span className="menu-brand">Marco Serrano</span>
             </button>
           </h1>
@@ -734,7 +759,7 @@ export function DesktopExperience() {
         <div className="stage-toggle-wrap">
           <button
             type="button"
-            className="stage-toggle-btn"
+            className={`stage-toggle-btn ${stageHidden ? "is-stage-hidden" : ""}`}
             aria-expanded={!stageHidden}
             aria-controls="studio-stage-wall"
             onClick={() => setStageHidden((hidden) => !hidden)}
@@ -782,8 +807,6 @@ export function DesktopExperience() {
           <article className="bento-card bento-hero">
             <div className="bento-hero-top">
               <p className="studio-meta tabular-nums">
-                <span>SERRANO SIGNAL</span>
-                <span aria-hidden="true">·</span>
                 <span>ORLANDO, FL</span>
                 <span aria-hidden="true">·</span>
                 <span>PRODUCT &amp; UI/UX</span>
@@ -794,13 +817,14 @@ export function DesktopExperience() {
                 I build the <span className="studio-headline-accent">smaller thing</span> that fixes the flow.
               </p>
               <p className="studio-sub">
-                I watch how people actually move through a workflow, spot where the process wastes their time, and ship
-                the cleaner interface that gets out of their way. Then I measure it: analytics, SEO, and campaigns
-                with a baseline, not a guess.
+                I watch how people actually get work done, find the part that wastes everyone&apos;s time, and build the simpler version. Then I check if it actually worked.
               </p>
             </div>
             <div className="bento-hero-footer">
               <div className="bento-hero-actions">
+                <button type="button" className="bento-primary-btn" onClick={openContact}>
+                  Start a brief
+                </button>
                 <button type="button" className="bento-secondary-btn" onClick={() => openNote("about")}>
                   Read my story
                 </button>
@@ -840,7 +864,7 @@ export function DesktopExperience() {
             </div>
             <div className="bento-proof-copy">
               <h2>{flagshipProject.title}</h2>
-              <p>Replaced a manual floor whiteboard with a 30 to 60 second shared booking flow. Piloted at one Orlando location, presented to two more.</p>
+              <p>Manual whiteboard to shared booking in 30 to 60 seconds.</p>
             </div>
             <div className="bento-proof-stats" aria-label="Measured outcomes">
               <div>
@@ -885,7 +909,10 @@ export function DesktopExperience() {
                     <span className="bento-shipped-idx tabular-nums">0{idx + 2}</span>
                     <span className="bento-shipped-text">
                       <strong>{project.title}</strong>
-                      <span>{project.metric}</span>
+                      <span>{stageSubtitles[project.slug] ?? project.metric}</span>
+                    </span>
+                    <span className="bento-shipped-cue" aria-hidden="true">
+                      {project.demos ? `${project.demos.length} demos →` : "Read →"}
                     </span>
                   </button>
                   {project.href ? (
@@ -896,7 +923,7 @@ export function DesktopExperience() {
                       className="bento-shipped-live"
                       aria-label={project.hrefLabel ? `${project.hrefLabel}: ${project.title}` : `Open live project: ${project.title}`}
                     >
-                      ↗
+                      {project.hrefLabel?.includes("GitHub") ? "Code ↗" : "Live ↗"}
                     </a>
                   ) : null}
                 </div>
@@ -904,38 +931,32 @@ export function DesktopExperience() {
             </div>
           </article>
 
-          {/* Tile 4 (5 col): Serrano Signal Founding Offer */}
+          {/* Tile 4 (5 col): Serrano Signal Founding Offer (process/outcome, price-free on stage) */}
           <aside className="bento-card bento-notes" aria-label="Serrano Signal founding offer">
             <div className="bento-card-head">
               <span className="studio-note-kicker">
-                <span>Serrano Signal · Founding offer</span>
+                <span>Serrano Signal</span>
               </span>
-              <span className="studio-note-count tabular-nums">First {offerCopy.spots}</span>
             </div>
             <div className="bento-offer-copy">
-              <p className="bento-offer-price">
-                <strong className="tabular-nums">{offerCopy.founding}</strong>
-                <span>
-                  founding Discovery, regular {offerCopy.discovery}, {offerCopy.timeline}
-                </span>
-              </p>
+              <h2 className="bento-offer-heading">Start with Discovery</h2>
               <p className="bento-note-quote">
-                Name the bottleneck and the fix first. Design {offerCopy.design} and Launch {offerCopy.launch} if
-                we keep going.
+                We find the bottleneck first, before anyone builds the wrong thing.
+              </p>
+              <p className="bento-offer-meta tabular-nums">
+                {offerCopy.timeline} · First {offerCopy.spots} founding clients
               </p>
             </div>
             <div className="bento-note-actions bento-offer-actions">
               <button type="button" className="studio-note-next" onClick={() => openNote("services")}>
-                See pricing and process
+                See how it works
               </button>
               <button type="button" className="bento-primary-btn bento-offer-cta" onClick={openContact}>
                 Start a brief
               </button>
             </div>
             <p className="bento-offer-sample">
-              Curious what Discovery hands back?{" "}
-              <a href="/teardown/">See a sample teardown</a> for a fictional business, labeled as a
-              sample the whole way through.
+              <a href="/teardown/">See a sample teardown →</a>
             </p>
           </aside>
         </div>
@@ -948,6 +969,7 @@ export function DesktopExperience() {
         open={wins.chat.open}
         minimized={wins.chat.minimized}
         maximized={wins.chat.maximized}
+        isFocused={focused === "chat"}
         rect={wins.chat.rect}
         className="is-chat-window"
         onFocus={() => bumpZ("chat")}
@@ -966,6 +988,7 @@ export function DesktopExperience() {
         open={wins.work.open}
         minimized={wins.work.minimized}
         maximized={wins.work.maximized}
+        isFocused={focused === "work"}
         rect={wins.work.rect}
         className="is-work-window"
         onFocus={() => bumpZ("work")}
@@ -988,6 +1011,7 @@ export function DesktopExperience() {
         open={wins.about.open}
         minimized={wins.about.minimized}
         maximized={wins.about.maximized}
+        isFocused={focused === "about"}
         rect={wins.about.rect}
         className="is-about-window"
         onFocus={() => bumpZ("about")}
@@ -1006,6 +1030,7 @@ export function DesktopExperience() {
         open={wins.contact.open}
         minimized={wins.contact.minimized}
         maximized={wins.contact.maximized}
+        isFocused={focused === "contact"}
         rect={wins.contact.rect}
         className="is-contact-window"
         onFocus={() => bumpZ("contact")}
@@ -1026,6 +1051,7 @@ export function DesktopExperience() {
         open={wins.resume.open}
         minimized={wins.resume.minimized}
         maximized={wins.resume.maximized}
+        isFocused={focused === "resume"}
         rect={wins.resume.rect}
         className="is-resume-window"
         onFocus={() => bumpZ("resume")}
@@ -1051,7 +1077,8 @@ export function DesktopExperience() {
               onClick={() => openApp(app.name)}
               className={`dock-slot ${isActive ? "is-active" : ""} ${isOpen ? "is-open" : ""}`}
               aria-label={app.label}
-              aria-pressed={app.name === "theme" ? theme === "dark" : isActive}
+              aria-current={app.name !== "theme" && isActive ? "true" : undefined}
+              aria-pressed={app.name === "theme" ? theme === "dark" : undefined}
             >
               <span className={`dock-item dock-${app.name}`}>
                 <AppIcon name={app.name} theme={theme} />

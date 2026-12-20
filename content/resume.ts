@@ -133,14 +133,14 @@ export const resume = {
   education: [
     {
       credential: "B.S. Digital Marketing",
-      org: "Expected 2027",
+      org: "",
       dates: "Expected 2027",
       detail:
         "Coursework includes a GA4 and Mixpanel analytics blueprint with KPI and SMART goals, A/B testing in Python and SQL, a local SEO citations strategy, online campaign development, social media strategy with buyer personas, an affiliate marketing business plan, a psychological audit of five AI SaaS landing pages, sponsor pitch research, marketing law and contracts, and an analytics optimization report. Academic work, labeled as coursework.",
     },
     {
       credential: "Business Certificate",
-      org: "May 2025",
+      org: "",
       dates: "May 2025",
       detail: "Business management, marketing, data reporting, and business law.",
     },

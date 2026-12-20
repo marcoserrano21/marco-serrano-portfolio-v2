@@ -10,12 +10,12 @@ import { answerQuery, detectFacets, expandQuery } from "../lib/gonBrain.mjs";
 const chunks = [
   {
     id: "offer-pricing", topic: "services", title: "Serrano Signal pricing",
-    text: "Here is the full price list. Discovery $750 (founding $500 for the first 3, 7 to 10 days), Design $2,500 (14 to 21 days), Launch $1,500 (14 days).",
+    text: "Here is the full price list. Discovery $600 (founding $400 for the first 3, 7 to 10 days), Design $1,500 (14 to 21 days), Launch $900 (14 days).",
     keywords: ["price", "pricing", "cost", "sprints"], facets: ["price"],
   },
   {
     id: "offer-founding", topic: "services", title: "Founding offer",
-    text: "Discovery is $500 for the first 3 founding clients, then $750. Same sprint, same 7 to 10 day timeline.",
+    text: "Discovery is $400 for the first 3 founding clients, then $600. Same sprint, same 7 to 10 day timeline.",
     keywords: ["founding", "first 3", "discovery"], facets: ["price"],
   },
   {
@@ -25,12 +25,12 @@ const chunks = [
   },
   {
     id: "sprint-design", topic: "sprint-design", title: "Design sprint",
-    text: "Design is $2,500 over 14 to 21 days. The design sprint. Discovery carries the $500 upgrade credit toward Design only.",
+    text: "Design is $1,500 over 14 to 21 days. The design sprint. Discovery carries the $400 upgrade credit toward Design only if booked within 30 days after Discovery.",
     keywords: ["design", "sprint", "price", "timeline"], facets: ["price", "timeline"],
   },
   {
     id: "sprint-discovery", topic: "sprint-discovery", title: "Discovery sprint",
-    text: "Discovery is $750 over 7 to 10 days. The recommended starting point. Founding price is $500 for the first 3 clients.",
+    text: "Discovery is $600 over 7 to 10 days. The recommended starting point. Founding price is $400 for the first 3 clients.",
     keywords: ["discovery", "sprint", "price", "timeline"], facets: ["price", "timeline"],
   },
   {
@@ -60,7 +60,7 @@ test("multi-intent price plus timeline answers both parts", () => {
   assert.ok(facets.includes("price") && facets.includes("timeline"), facets.join(","));
   const answer = answerQuery("How much does Discovery cost and how long does it take?", chunks);
   assert.equal(answer.unknown, false);
-  assert.match(answer.text, /\$750/);
+  assert.match(answer.text, /\$600/);
   assert.match(answer.text, /7 to 10 days/);
 });
 
@@ -69,7 +69,7 @@ test("typo tolerance: prcing snaps to pricing", () => {
   assert.ok(corrections.some((c) => c.from === "prcing" && c.to === "pricing"));
   const answer = answerQuery("what is your prcing", chunks);
   assert.equal(answer.unknown, false);
-  assert.match(answer.text, /\$500/);
+  assert.match(answer.text, /\$400/);
 });
 
 test("follow-up context carries the last topic", () => {
@@ -90,10 +90,10 @@ test("unknown question falls back honestly with brief CTA, invents nothing", () 
   assert.doesNotMatch(answer.text, /\$/);
 });
 
-test("founding guardrail: exact $500 and $750, first 3", () => {
+test("founding guardrail: exact $400 and $600, first 3", () => {
   const answer = answerQuery("What is the founding offer price?", chunks);
-  assert.match(answer.text, /\$500/);
-  assert.match(answer.text, /\$750/);
+  assert.match(answer.text, /\$400/);
+  assert.match(answer.text, /\$600/);
   assert.match(answer.text, /first 3/);
 });
 

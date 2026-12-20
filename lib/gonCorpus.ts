@@ -1,7 +1,7 @@
 import { conversation, desktopNotes } from "@/content/conversation";
-import { founding, offer, pricingLine, sprints } from "@/content/offer";
+import { founding, offer, offerTermsLine, pricingLine, sprintInclusionsLine, sprints } from "@/content/offer";
 import { projects } from "@/content/projects";
-import { certifications, resume, skillGroups } from "@/content/resume";
+import { certifications, COURSEWORK_DRIVE_URL, resume, skillGroups } from "@/content/resume";
 import type { GonChunk } from "./gonBrain";
 
 // Gon knowledge corpus, derived at import time from the same content
@@ -11,6 +11,66 @@ import type { GonChunk } from "./gonBrain";
 
 const brief = { href: offer.emailHref, hrefLabel: "Email Marco" };
 const book = { href: offer.calendlyUrl, hrefLabel: "Book a 30-min call" };
+const META_NODE_IDS = new Set(["start", "fallback", "returning", "thanks"]);
+
+// Keep Gon speaking about Marco in one warm, consistent third-person voice
+// even when deriving corpus chunks from Marco's first-person notes/resume.
+function toThirdPersonMarco(raw: string): string {
+  return raw
+    .replace(/\bI am Marco Serrano\b/g, "Marco Serrano is")
+    .replace(/\bI am Filipino\b/g, "He is Filipino")
+    .replace(/\bI am working\b/g, "He is working")
+    .replace(/\bI am\b/g, "He is")
+    .replace(/\bI'm\b/g, "He is")
+    .replace(/\bI've\b/g, "He has")
+    .replace(/\bI spot\b/g, "He spots")
+    .replace(/\bI built\b/g, "He built")
+    .replace(/\bI designed\b/g, "He designed")
+    .replace(/\bI wrote\b/g, "He wrote")
+    .replace(/\bI wanted\b/g, "He wanted")
+    .replace(/\bI stopped\b/g, "He stopped")
+    .replace(/\bI noticed\b/g, "He noticed")
+    .replace(/\bI like\b/g, "He likes")
+    .replace(/\bI live\b/g, "He lives")
+    .replace(/\bI watch\b/g, "He watches")
+    .replace(/\bI play\b/g, "He plays")
+    .replace(/\bI work\b/g, "He works")
+    .replace(/\bI plan\b/g, "He plans")
+    .replace(/\bI tested\b/g, "He tested")
+    .replace(/\bI committed\b/g, "He committed")
+    .replace(/\bI approach\b/g, "He approaches")
+    .replace(/\bI promise\b/g, "He promises")
+    .replace(/\bI keep\b/g, "He keeps")
+    .replace(/\bI want\b/g, "He wants")
+    .replace(/\bI do not\b/g, "He does not")
+    .replace(/\bI have not\b/g, "he has not")
+    .replace(/\bI have\b/g, "he has")
+    .replace(/\bI stay\b/g, "he stays")
+    .replace(/\bMy path\b/g, "His path")
+    .replace(/\bMy week\b/g, "His week")
+    .replace(/\bmy girlfriend\b/g, "his girlfriend")
+    .replace(/\bmy family\b/g, "his family")
+    .replace(/\bmy week\b/g, "his week")
+    .replace(/\bmy own work\b/g, "his own work")
+    .replace(/\bmy private\b/g, "his private")
+    .replace(/\bMine happens\b/g, "His happens")
+    .replace(/\bwhich is me\b/g, "which is him")
+    .replace(/\btrusting me\b/g, "trusting him")
+    .replace(/\bstuck with me\b/g, "stuck with him")
+    .replace(/\bwhat I actually\b/g, "what he actually")
+    .replace(/\bhow I see\b/g, "how he sees")
+    .replace(/\bhow I build\b/g, "how he builds")
+    .replace(/\bhow I organize\b/g, "how he organizes")
+    .replace(/\btools I design\b/g, "tools he designs")
+    .replace(/\btools I already\b/g, "tools he already")
+    .replace(/\bI reply\b/g, "He replies")
+    .replace(/\bwith me\b/g, "with him")
+    .replace(/\bfor me\b/g, "for him")
+    .replace(/\bI\b(?=\s+(?:turn|stay|spot|can|will|was|were|did|also|still|often|usually|always|never|listen|rotate|just|got|had|used|found|made|took|ran|ship|shipped|move|moved|think|feel|felt|help|helped|lead|led|check|measure|measured|start|started|end|ended|need|needed|try|tried|open|opened|send|sent|pick|picked|drop|dropped|add|added|cut|put|run|see|saw|know|knew|say|said|go|went|come|came|get|got|bring|brought|give|gave|use|used|leave|left|talk|talked|tell|told|ask|asked|read|show|showed|spend|spent|build|design|write|notice|stop|live|watch|play|work|plan|test|commit|approach|promise|keep|want|have|do|am|be|cannot|could|would|should|don't|didn't|won't|can't)\b)/g, "he")
+    .replace(/\bmy\b/g, "his")
+    .replace(/\bMy\b/g, "His")
+    .replace(/\b([.!?]\s+)he\b/g, (_, p) => `${p}He`);
+}
 
 function offerChunks(): GonChunk[] {
   const chunks: GonChunk[] = [
@@ -18,26 +78,35 @@ function offerChunks(): GonChunk[] {
       id: "offer-pricing",
       topic: "services",
       title: "Serrano Signal pricing",
-      text: `Here is the full price list. ${pricingLine} Discovery is the recommended starting point.`,
-      keywords: ["price", "pricing", "cost", "rate", "how much", "sprints"],
-      facets: ["price"],
+      text: `Here is the full price list. ${pricingLine} Discovery is the recommended starting point. ${sprintInclusionsLine} ${offerTermsLine}`,
+      keywords: ["price", "pricing", "cost", "rate", "budget", "quote", "how much", "sprints", "charge", "included", "inclusions", "what do i get"],
+      facets: ["price", "payment", "revisions"],
       ...brief,
     },
     {
       id: "offer-founding",
       topic: "services",
-      title: "Founding offer",
-      text: `${founding.summary} Same sprint, same ${founding.timelineLabel} timeline, founding price while those spots last.`,
-      keywords: ["founding", "first 3", "offer", "discount", "discovery"],
+      title: "Founding Client Discovery",
+      text: `${founding.summary} Includes ${sprints[0].includes}. Terms: ${offer.terms.paymentLabel}, ${offer.terms.revisionLabel.toLowerCase()}, and ${offer.terms.bugFixLabel.toLowerCase()}. Want one built for your business? Start with Founding Client Discovery, ${founding.priceLabel}.`,
+      keywords: ["founding", "first 3", "three", "offer", "discount", "discovery", "founding client discovery", "spots"],
       facets: ["price"],
+      ...brief,
+    },
+    {
+      id: "offer-process",
+      topic: "services",
+      title: "How Marco works (Discovery process)",
+      text: `Discovery starts by watching where your flow wastes time or loses people, before anyone builds the wrong thing. It runs ${founding.timelineLabel} and gives you a clear fix list and plan. If you want to keep going, Design and Launch are priced up front with no mystery quotes.`,
+      keywords: ["process", "approach", "how do you work", "how does it work", "steps", "get started", "start a project", "bottleneck"],
+      facets: ["timeline"],
       ...brief,
     },
     {
       id: "offer-teardown",
       topic: "services",
       title: "Sample Discovery teardown",
-      text: `A sample Discovery teardown for a fictional home-cleaning business lives at /teardown/ on this site, labeled as a sample the whole way through. It shows the bottleneck, the evidence to check, the fix, the deliverables in ${founding.timelineLabel}, and what to measure, with no invented client results. Discovery is ${founding.priceLabel} for the first ${founding.spots} founding clients, ${founding.regularPriceLabel} after.`,
-      keywords: ["teardown", "sample", "example", "audit", "deliverable", "discovery"],
+      text: `A sample Discovery teardown for a fictional home-cleaning business lives at /teardown/ on this site, labeled as a sample the whole way through. It shows the bottleneck, the evidence to check, the fix, the deliverables in ${founding.timelineLabel}, and what to measure, with no invented client results. Founding Client Discovery: ${founding.priceLabel} (regular ${founding.regularPriceLabel}, first ${founding.spots} clients).`,
+      keywords: ["teardown", "sample", "example", "audit", "deliverable", "discovery", "fictional"],
       facets: ["price"],
       href: "/teardown/",
       hrefLabel: "See the sample teardown",
@@ -47,7 +116,7 @@ function offerChunks(): GonChunk[] {
       topic: "services",
       title: "Sprint timelines",
       text: `Discovery runs ${sprints[0].timelineLabel}. Design runs ${sprints[1].timelineLabel}. Launch runs ${sprints[2].timelineLabel}. Exact dates are confirmed after kickoff.`,
-      keywords: ["timeline", "how long", "turnaround", "duration", "when"],
+      keywords: ["timeline", "how long", "turnaround", "duration", "when", "weeks", "days", "fast"],
       facets: ["timeline"],
       ...brief,
     },
@@ -55,8 +124,8 @@ function offerChunks(): GonChunk[] {
       id: "offer-payment",
       topic: "services",
       title: "Payment terms",
-      text: `${offer.terms.paymentSummary} Discovery also carries the ${offer.terms.upgradeCreditLabel.toLowerCase()}.`,
-      keywords: ["pay", "payment", "upfront", "invoice", "deposit"],
+      text: `${offer.terms.paymentSummary} Discovery also carries the ${offer.terms.upgradeCreditLabel}.`,
+      keywords: ["pay", "payment", "upfront", "invoice", "deposit", "stripe", "credit", "50/50", "upgrade"],
       facets: ["payment"],
       ...brief,
     },
@@ -65,7 +134,7 @@ function offerChunks(): GonChunk[] {
       topic: "services",
       title: "Revisions and support",
       text: `Every sprint includes ${offer.terms.revisionLabel.toLowerCase()} and ${offer.terms.bugFixLabel.toLowerCase()}. One consolidated round keeps feedback in one place instead of scattered across threads.`,
-      keywords: ["revisions", "changes", "bug fix", "support"],
+      keywords: ["revisions", "revision", "changes", "bug fix", "support", "warranty", "fixes"],
       facets: ["revisions"],
       ...brief,
     },
@@ -74,7 +143,7 @@ function offerChunks(): GonChunk[] {
       topic: "services",
       title: "Availability",
       text: offer.availability.summary,
-      keywords: ["available", "availability", "calls", "async", "reply", "hours"],
+      keywords: ["available", "availability", "calls", "async", "reply", "hours", "response", "office hours"],
       facets: ["availability"],
       ...book,
     },
@@ -83,7 +152,7 @@ function offerChunks(): GonChunk[] {
       topic: "contact",
       title: "Contact Marco",
       text: `Email Marco at ${offer.email}, or book 30 minutes at ${offer.calendlyLabel}. ${offer.availability.asyncLabel}.`,
-      keywords: ["contact", "email", "brief", "message", "reach", "book", "calendly", "call"],
+      keywords: ["contact", "email", "brief", "message", "reach", "book", "calendly", "call", "talk"],
       facets: ["contact"],
       ...book,
     },
@@ -91,7 +160,7 @@ function offerChunks(): GonChunk[] {
       id: "offer-audience",
       topic: "services",
       title: "Who Serrano Signal is for",
-      text: `Serrano Signal is built for ${offer.audience}. ${offer.disciplines}, from Orlando and remote. If you are not sure where to start, Discovery is the recommended starting point at ${founding.priceLabel} for the first ${founding.spots} founding clients.`,
+      text: `Serrano Signal is built for ${offer.audience}. ${offer.disciplines}, from Orlando and remote. Want one built for your business? Start with Founding Client Discovery, ${founding.priceLabel} (regular ${founding.regularPriceLabel}, first ${founding.spots} clients).`,
       keywords: ["who for", "startups", "creators", "small business", "hire", "services"],
       facets: ["price"],
       ...brief,
@@ -100,8 +169,8 @@ function offerChunks(): GonChunk[] {
       id: "offer-overview",
       topic: "services",
       title: "Serrano Signal",
-      text: `${offer.oneLiner} Three sprints, priced in the open. ${pricingLine}`,
-      keywords: ["serrano signal", "services", "freelance", "studio", "offer", "website", "redesign", "mvp"],
+      text: `${offer.oneLiner} Three sprints, priced in the open. ${pricingLine} ${sprintInclusionsLine} ${offerTermsLine}`,
+      keywords: ["serrano signal", "services", "freelance", "studio", "offer", "website", "redesign", "mvp", "hire"],
       facets: ["price"],
       ...brief,
     },
@@ -114,12 +183,13 @@ function offerChunks(): GonChunk[] {
       text:
         `${sprint.name} is ${sprint.priceLabel} over ${sprint.timelineLabel}. ${sprint.summary}` +
         (sprint.id === "discovery"
-          ? ` Founding price is ${founding.priceLabel} for the first ${founding.spots} clients.`
+          ? ` Founding Client Discovery: ${founding.priceLabel} (regular ${founding.regularPriceLabel}, first ${founding.spots} clients).`
           : "") +
         (sprint.id === "design"
-          ? ` Discovery carries the ${offer.terms.upgradeCreditLabel.toLowerCase()}.`
-          : ""),
-      keywords: [sprint.name, "sprint", "price", "timeline"],
+          ? ` Discovery carries the ${offer.terms.upgradeCreditLabel}.`
+          : "") +
+        ` Terms: ${offer.terms.paymentLabel}, ${offer.terms.revisionLabel.toLowerCase()}, and ${offer.terms.bugFixLabel.toLowerCase()}.`,
+      keywords: [sprint.name, "sprint", "price", "timeline", sprint.id],
       facets: ["price", "timeline"],
       ...brief,
     });
@@ -128,7 +198,27 @@ function offerChunks(): GonChunk[] {
 }
 
 function projectChunks(): GonChunk[] {
-  const chunks: GonChunk[] = [];
+  const chunks: GonChunk[] = [
+    {
+      id: "work-overview",
+      topic: "work",
+      title: "Selected projects",
+      text: "Selected work, live tools first: Demo Drive Hub, Virtual Office, RealCost, Locked-In, Concept Demos: Built Before the Pitch (3 Orlando-area businesses), The Shape of AI Anxiety, and digital marketing coursework. Gon (this portfolio) sits in the archive.",
+      keywords: ["projects", "portfolio", "work", "built", "shipped", "case study", "case studies"],
+      facets: ["metrics"],
+    },
+    {
+      id: "coursework-overview",
+      topic: "coursework",
+      title: "Digital marketing coursework",
+      text: "Marco is a growth-minded digital marketer earning a B.S. in Digital Marketing, expected 2027, after a Business Certificate in May 2025. Coursework includes GA4 and Mixpanel analytics with KPI and SMART goals, A/B testing in Python and SQL, local SEO citations strategy, campaign development, social media strategy, an affiliate marketing business plan, and a psychological audit of five AI SaaS landing pages. Academic work, not client results.",
+      keywords: ["coursework", "digital marketing", "ga4", "mixpanel", "analytics", "seo", "ab", "degree", "school", "academic", "affiliate", "personas"],
+      facets: ["metrics"],
+      slug: "coursework",
+      href: COURSEWORK_DRIVE_URL,
+      hrefLabel: "Open coursework folder",
+    },
+  ];
   for (const project of projects) {
     const base = {
       topic: project.slug,
@@ -148,7 +238,7 @@ function projectChunks(): GonChunk[] {
       ...base,
       id: `${project.slug}-story`,
       title: `${project.title}: what shipped`,
-      text: `${project.story.friction} ${project.story.shipped}`,
+      text: toThirdPersonMarco(`${project.story.friction} ${project.story.shipped}`),
       keywords: [project.title, "built", "shipped", "how"],
       facets: ["metrics"],
     });
@@ -156,7 +246,7 @@ function projectChunks(): GonChunk[] {
       ...base,
       id: `${project.slug}-changed`,
       title: `${project.title}: results`,
-      text: project.story.changed,
+      text: toThirdPersonMarco(project.story.changed),
       keywords: [project.title, "results", "metrics", "impact", "changed"],
       facets: ["metrics"],
     });
@@ -165,7 +255,7 @@ function projectChunks(): GonChunk[] {
         ...base,
         id: `${project.slug}-${decision.title.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`,
         title: `${project.title}: ${decision.title}`,
-        text: decision.body,
+        text: toThirdPersonMarco(decision.body),
         keywords: [project.title, decision.title, "decision", "why", "privacy", "private"],
         facets: ["privacy", "metrics"],
       });
@@ -176,9 +266,24 @@ function projectChunks(): GonChunk[] {
         id: `${project.slug}-artifacts`,
         title: `${project.title}: artifacts`,
         text: `Named academic artifacts: ${project.artifacts.join(", ")}. Academic work, labeled as schoolwork, not client revenue.`,
-        keywords: ["coursework", "full sail", "academic", "seo", "imk444", "mar239", "affiliate", "personas"],
+        keywords: ["coursework", "academic", "seo", "affiliate", "personas", "artifacts"],
         facets: ["metrics"],
       });
+    }
+    if (project.demos?.length) {
+      for (const demo of project.demos) {
+        chunks.push({
+          topic: project.slug,
+          slug: project.slug,
+          href: demo.href,
+          hrefLabel: `Open ${demo.name} demo`,
+          id: `${project.slug}-${demo.name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`,
+          title: `${demo.name} (concept demo)`,
+          text: `${demo.name} (${demo.area}). Speculative concept demo with sample data labeled, not a client, no endorsement, no results claimed. Friction found: ${demo.friction} Demo fix: ${demo.fix}`,
+          keywords: ["concept demo", "spec demo", "spec demos", demo.name, demo.area, "booking", "sample data"],
+          facets: ["privacy", "metrics"],
+        });
+      }
     }
   }
   return chunks;
@@ -190,8 +295,8 @@ function resumeChunks(): GonChunk[] {
       id: "resume-summary",
       topic: "resume",
       title: "About Marco",
-      text: resume.summary,
-      keywords: ["marco", "about", "background", "who", "story"],
+      text: toThirdPersonMarco(resume.summary),
+      keywords: ["marco", "about", "background", "who", "story", "resume", "cv"],
     },
     {
       id: "resume-skills",
@@ -205,7 +310,7 @@ function resumeChunks(): GonChunk[] {
       topic: "resume",
       title: "Certifications",
       text: certifications.map((c) => `${c.credential} (${c.org}): ${c.detail}`).join(" "),
-      keywords: ["certifications", "cs50p", "cybersecurity", "credentials"],
+      keywords: ["certifications", "cs50p", "cybersecurity", "credentials", "resume"],
     },
   ];
   for (const job of resume.experience) {
@@ -214,17 +319,20 @@ function resumeChunks(): GonChunk[] {
       topic: "resume",
       title: `${job.role}, ${job.org}`,
       text: `${job.role} at ${job.org}, ${job.place}, ${job.dates}. ${job.points.join(" ")}`,
-      keywords: ["experience", "career", "job", job.role, job.org],
+      keywords: ["experience", "career", "job", "resume", job.role, job.org],
       facets: ["metrics"],
     });
   }
   for (const edu of resume.education) {
+    const meta = [edu.org, edu.dates]
+      .filter((part, idx, arr) => Boolean(part) && arr.indexOf(part) === idx)
+      .join(", ");
     chunks.push({
       id: `edu-${edu.credential.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`,
       topic: "coursework",
-      title: `${edu.credential}, ${edu.org}`,
-      text: `${edu.credential} at ${edu.org}${edu.dates ? `, ${edu.dates}` : ""}. ${edu.detail}`,
-      keywords: ["education", "degree", "full sail", "school", edu.credential],
+      title: meta ? `${edu.credential} (${meta})` : edu.credential,
+      text: `${edu.credential}${meta ? `, ${meta}` : ""}. ${edu.detail}`,
+      keywords: ["education", "degree", "school", edu.credential],
     });
   }
   return chunks;
@@ -241,7 +349,7 @@ function notesChunks(): GonChunk[] {
           id: `note-${note.id}-${i}`,
           topic: note.id === "services" ? "services" : "about",
           title: `${note.title}: ${heading}`,
-          text: block.text,
+          text: toThirdPersonMarco(block.text),
           keywords: [note.title, heading],
           facets: note.id === "services" ? ["price", "timeline", "payment"] : [],
         });
@@ -249,6 +357,7 @@ function notesChunks(): GonChunk[] {
     });
   }
   for (const node of Object.values(conversation)) {
+    if (META_NODE_IDS.has(node.id)) continue;
     const text = node.messages
       .filter((m): m is Extract<typeof m, { kind: "text" }> => m.kind === "text")
       .map((m) => m.text)
@@ -266,9 +375,143 @@ function notesChunks(): GonChunk[] {
   return chunks;
 }
 
+function personalChunks(): GonChunk[] {
+  return [
+    {
+      id: "personal-pets",
+      topic: "pets",
+      title: "Marco's pets",
+      text: "Marco has three pets at home in Lee Vista, Orlando: Penny the dog, plus Pixel and Spock the cats.",
+      keywords: ["pet", "pets", "animals", "penny", "pixel", "spock", "dog", "cats"],
+      facets: ["pets"],
+    },
+    {
+      id: "personal-dog",
+      topic: "pets",
+      title: "Marco's dog",
+      text: "Marco's dog is named Penny.",
+      keywords: ["dog", "penny", "pet", "pets"],
+      facets: ["pets"],
+    },
+    {
+      id: "personal-cats",
+      topic: "pets",
+      title: "Marco's cats",
+      text: "Marco's two cats are named Pixel and Spock.",
+      keywords: ["cat", "cats", "pixel", "spock", "pet", "pets"],
+      facets: ["pets"],
+    },
+    {
+      id: "location-remote",
+      topic: "home",
+      title: "Where Marco lives and works",
+      text: "Marco lives in Lee Vista, Orlando with his girlfriend, dog Penny, and cats Pixel and Spock. Serrano Signal works in Orlando and remote, so local clients can meet when it helps and everyone else works async. He moved from California to Florida in 2021.",
+      keywords: ["lee vista", "orlando", "florida", "remote", "girlfriend", "partner", "home", "lives", "based", "california", "2021"],
+      facets: ["home"],
+    },
+    {
+      id: "personal-origin",
+      topic: "origin",
+      title: "Marco's background and birthplace",
+      text: "Marco was born in the Philippines. He is Filipino, his family is in California, and he moved from California to Florida in 2021.",
+      keywords: ["birthplace", "born", "origin", "from", "hometown", "filipino", "philippines", "california", "florida", "2021"],
+      facets: ["origin"],
+    },
+    {
+      id: "personal-place",
+      topic: "origin",
+      title: "Marco's favorite place",
+      text: "Marco's favorite place is home. Seriously, Hawai'i, because he felt like he belonged there. He lives in Lee Vista, Orlando with his girlfriend.",
+      keywords: ["favorite place", "place", "travel", "city", "hawaii", "hawai'i", "home", "belonged"],
+      facets: ["origin"],
+    },
+    {
+      id: "personal-anime",
+      topic: "anime",
+      title: "Marco's favorite anime",
+      text: "Marco's favorite anime is Hunter x Hunter, which is why his portfolio helper is named Gon. His rotation also includes Jujutsu Kaisen, One Punch Man, and Code Geass.",
+      keywords: ["anime", "favorite anime", "jujutsu kaisen", "hunter x hunter", "one punch man", "code geass", "shows", "why gon", "hxh", "jjk", "opm"],
+      facets: ["anime"],
+    },
+    {
+      id: "personal-teams",
+      topic: "teams",
+      title: "Marco's teams",
+      text: "Marco roots for the LA Lakers, the 49ers, and Paper Rex.",
+      keywords: ["team", "teams", "sports", "la lakers", "lakers", "49ers", "niners", "paper rex", "prx", "esports"],
+      facets: ["teams"],
+    },
+    {
+      id: "personal-games",
+      topic: "games",
+      title: "Marco's games",
+      text: "Marco plays Valorant, Marvel Rivals, and CS:GO.",
+      keywords: ["game", "games", "gaming", "valorant", "marvel rivals", "cs:go", "csgo", "val"],
+      facets: ["games"],
+    },
+    {
+      id: "personal-food",
+      topic: "food",
+      title: "Marco's favorite food",
+      text: "Marco's favorite food is any Filipino food. Born in the Philippines, so he comes by it honestly.",
+      keywords: ["food", "favorite food", "eat", "meal", "dish", "cuisine", "snack", "filipino food"],
+      facets: ["food"],
+    },
+    {
+      id: "personal-dayjob",
+      topic: "day-job",
+      title: "Marco's day job",
+      text: "By day, Marco is a Tesla Advisor in Orlando. Seeing real customers hesitate and move through live booking flows every shift is basically everyday UX research. Outside shifts he runs Serrano Signal.",
+      keywords: ["tesla", "advisor", "day job", "full time", "work"],
+      facets: ["hobbies"],
+    },
+    {
+      id: "personal-music",
+      topic: "music",
+      title: "Marco's music playlist",
+      text: "Marco listens to music across decades. There is a five-track rotation in the top bar: The Marías, Malcolm Todd and Omar Apollo, A$AP Rocky, keshi, and Travis Scott. Open the track title up top to listen while you browse.",
+      keywords: ["music", "playlist", "spotify", "song", "songs", "tracks", "marias", "keshi", "across decades"],
+      facets: ["hobbies"],
+    },
+    {
+      id: "personal-taste",
+      topic: "hobbies",
+      title: "Marco's design taste and hobbies",
+      text: "Marco prefers minimalist design and listens to music across decades. Outside work he hangs out with Penny, Pixel, and Spock, watches the LA Lakers, 49ers, and Paper Rex, plays Valorant, Marvel Rivals, and CS:GO, and watches anime.",
+      keywords: ["minimalist", "design taste", "aesthetic", "hobbies", "free time", "fun"],
+      facets: ["hobbies"],
+    },
+    {
+      id: "personal-joke",
+      topic: "joke",
+      title: "Gon tells a joke",
+      text: 'A local website walks into a bar and says "Call [PHONE NUMBER]." The bartender says, "I would, but your contact flow left me on read."',
+      keywords: ["joke", "funny", "laugh", "humor"],
+      facets: ["smalltalk"],
+    },
+    {
+      id: "personal-who-is-gon",
+      topic: "greeting",
+      title: "Who is Gon",
+      text: "I am Gon, named after Marco's favorite anime, Hunter x Hunter. I only answer from facts on this portfolio, so prices come straight from the offer sheet, demos stay labeled as concepts, and I skip guessing when something is not here.",
+      keywords: ["who are you", "what are you", "about gon", "are you ai", "are you a bot", "named gon"],
+      facets: ["smalltalk"],
+    },
+    {
+      id: "personal-greeting",
+      topic: "greeting",
+      title: "Hello from Gon",
+      text: "Hey, I am Gon, Marco's portfolio guide. Ask about Founding Client Discovery pricing, the concept demos, shipped work, or Marco himself (pets, anime rotation, teams, games).",
+      keywords: ["hello", "hey", "hi", "how are you", "yo", "morning", "evening"],
+      facets: ["smalltalk"],
+    },
+  ];
+}
+
 export const gonCorpus: GonChunk[] = [
   ...offerChunks(),
   ...projectChunks(),
   ...resumeChunks(),
   ...notesChunks(),
+  ...personalChunks(),
 ];

@@ -299,11 +299,11 @@ export function ContactForm({ onSuccess }: { onSuccess?: () => void }) {
         >
           <option value="">Pick a starting point</option>
           <option value="discovery">
-            Discovery ({formatPrice(foundingOffer.foundingPrice, "$500")} founding, regular{" "}
-            {formatPrice(foundingOffer.discoveryPrice, "$750")})
+            Founding Client Discovery: {formatPrice(foundingOffer.foundingPrice, "$400")} (regular{" "}
+            {formatPrice(foundingOffer.discoveryPrice, "$600")}, first {foundingOffer.foundingSpots ?? 3} clients)
           </option>
-          <option value="design">Design ({formatPrice(foundingOffer.designPrice, "$2,500")})</option>
-          <option value="launch">Launch ({formatPrice(foundingOffer.launchPrice, "$1,500")})</option>
+          <option value="design">Design ({formatPrice(foundingOffer.designPrice, "$1,500")})</option>
+          <option value="launch">Launch ({formatPrice(foundingOffer.launchPrice, "$900")})</option>
           <option value="not-sure">Not sure</option>
         </select>
         {fieldError("startingPoint")}

@@ -12,7 +12,7 @@ import { ogImage, siteName, siteUrl, studioName } from "@/lib/site";
 const shortTitle = "Sample Discovery teardown";
 const title = `${shortTitle} | Marco Serrano`;
 const description =
-  "A sample Serrano Signal Discovery teardown for a fictional home-cleaning business: the bottleneck, the evidence to check, the fix, and what to measure. Founding Client Discovery: $400 (regular $600, first 3 clients), 7 to 10 days.";
+  "A sample Serrano Signal Discovery teardown for a fictional home-cleaning business: the bottleneck, a marketing audit, a clickable working preview of the key fix, and what to measure. Founding Client Discovery: $400 (regular $600, first 3 clients), 7 to 10 days.";
 const url = `${siteUrl}/teardown/`;
 
 export const metadata: Metadata = {
@@ -69,12 +69,12 @@ const jsonLd = {
 };
 
 const deliverables = [
-  "A one-page bottleneck map: where the flow leaks, in the order it costs you most.",
-  "The evidence behind each call, so you can check my work instead of trusting it.",
+  "A one-page bottleneck and funnel leak map: where the flow leaks, in the order it costs you most, with the evidence behind each call.",
+  "A marketing audit with a local SEO check: Google profile, reviews, and service-area presence. A check, not a ranking or traffic promise.",
+  "A data snapshot where the numbers are visible, plus 3 ranked growth moves in the order I would do them.",
   "A prioritized fix list split into do-now, do-next, and skip, with rough effort for each.",
-  "Wireframe-level sketches of the fixed flow, ready to hand to a Design sprint.",
-  "A measurement plan: the baseline to record first and the number to watch after.",
-  "A short recorded walkthrough plus the written teardown, yours either way.",
+  "A clickable working preview of the key fix, one core flow with sample data labeled. A preview you can click, not a finished rebuild.",
+  "A measurement plan, a short recorded walkthrough, and the written teardown, yours either way.",
 ];
 
 export default function TeardownPage() {

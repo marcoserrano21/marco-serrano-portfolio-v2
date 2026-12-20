@@ -5,6 +5,7 @@ export type ProjectSlug =
   | "virtual-office"
   | "realcost"
   | "locked-in"
+  | "easy-mode"
   | "spec-demos"
   | "the-shape-of-ai-anxiety"
   | "coursework"
@@ -57,6 +58,7 @@ export const selectedProjectSlugs: ProjectSlug[] = [
   "virtual-office",
   "realcost",
   "locked-in",
+  "easy-mode",
   "spec-demos",
   "the-shape-of-ai-anxiety",
   "coursework",
@@ -277,6 +279,74 @@ export const projects: Project[] = [
       ],
       changed: "Shipped as a small offline focus tool. Cutting half the usual clutter is what made it usable.",
       next: "Add a simple on-device backup before considering any cloud sync.",
+    },
+  },
+  {
+    slug: "easy-mode",
+    title: "Easy Mode",
+    summary:
+      "A neighborhood rewards club concept: customers earn shared points for helpful actions like off-peak visits, preorders, and direct pickup, and local businesses pay $0 until extra sales or savings are verified. Live interactive demo, all sample data.",
+    metric: "Live interactive demo · sample data only · 0 clients claimed",
+    tags: ["Product", "Local business", "Rewards", "Concept demo"],
+    status: "Live concept demo, sample data",
+    href: "https://easy-mode-marco-marcoserrano21s-projects.vercel.app/",
+    hrefLabel: "Open the live Easy Mode demo",
+    visual: "/work/easy-mode-hero.webp",
+    visuals: [
+      {
+        src: "/work/easy-mode-hero.webp",
+        alt: "Easy Mode live demo hero reading Be easy, get rewarded, with an interactive concept demo and sample data badge",
+        caption:
+          "Real screenshot of the live Easy Mode demo. Interactive concept with sample data only: no real businesses, members, or revenue.",
+        width: 1200,
+        height: 833,
+      },
+      {
+        src: "/work/easy-mode-customer.webp",
+        alt: "Easy Mode customer view with sample QR verification, a tier ring, and sample cross-business rewards",
+        caption:
+          "Real screenshot of the live demo, customer view. Sample QR codes, sample points, and sample rewards labeled in the product itself.",
+        width: 1200,
+        height: 833,
+      },
+      {
+        src: "/work/easy-mode-business.webp",
+        alt: "Easy Mode business view showing sample verified actions, sample sales, and payout owed only on verified outcomes",
+        caption:
+          "Real screenshot of the live demo, business view. Every figure is sample data; the model pays out only on verified outcomes, and a $0 outcomes toggle proves the floor.",
+        width: 1200,
+        height: 833,
+      },
+    ],
+    story: {
+      lede: "Be easy, get rewarded: pay customers in points for the habits that already help a small business.",
+      metrics: [
+        { value: "Live", label: "Interactive demo anyone can click" },
+        { value: "3", label: "Helpful actions: off-peak, preorder, pickup" },
+        { value: "$0", label: "Business cost until outcomes are verified" },
+        { value: "0", label: "Clients or revenue claimed (concept)" },
+      ],
+      friction:
+        "Local businesses lose money in quiet hours, in the lunch rush, and to delivery app commissions, while loyalty cards reward spending instead of the habits that would actually help. One shop alone cannot offer a reward worth chasing.",
+      shipped:
+        "I built Easy Mode as a live, clickable concept: a customer view and a business view sharing one state, so verifying a sample QR code as a customer instantly updates the business ledger. Customers pick a helpful action, off-peak visit, preorder, or direct pickup, verify it, earn points, climb a Neighbor to Regular to Local Legend tier ring, and unlock rewards redeemable across participating shops. The business view shows sample key numbers and payout owed only on verified outcomes, with a simulate $0 outcomes toggle, an FAQ, and a pilot interest form. Every business, balance, and dollar figure is labeled sample data. No clients, no revenue, no results claimed.",
+      decisions: [
+        {
+          title: "Reward the habit, not the spend",
+          body: "Points come from verified helpful actions: showing up off-peak, ordering ahead, picking up direct. That is the behavior a small business actually wants more of.",
+        },
+        {
+          title: "Shared across the block",
+          body: "One points balance across neighborhood shops makes the reward worth earning, and a visit earned at one shop can turn into foot traffic at another.",
+        },
+        {
+          title: "$0 until it works",
+          body: "Businesses pay only on verified extra sales or avoided delivery commissions. The demo includes a $0 outcomes toggle so an owner can see the floor is really zero.",
+        },
+      ],
+      changed:
+        "Shipped as a live interactive concept that proves the full loop in the browser: earn, verify, unlock, and settle, with sample data labeled at every step. It is a concept ready for a small neighborhood pilot, not a launched business.",
+      next: "Run a 60-day pilot with a handful of neighboring shops and measure off-peak lift, direct pickup share, and cross-shop redemptions against a baseline before claiming anything.",
     },
   },
   {

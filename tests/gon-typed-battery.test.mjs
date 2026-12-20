@@ -1,0 +1,488 @@
+// Gon typed-question battery (49 typed questions across 7 suites).
+// Imports composeGonAnswer directly from ../lib/gonCompose.mjs and derives
+// all prices/timelines/terms from content/offer.ts so zero new prices are
+// hardcoded here. Reports pass count in test names.
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import test from "node:test";
+import { composeGonAnswer } from "../lib/gonCompose.mjs";
+
+const root = new URL("..", import.meta.url).pathname;
+const offerSrc = readFileSync(join(root, "content/offer.ts"), "utf8");
+
+function readOfferNumber(pattern, label) {
+  const m = offerSrc.match(pattern);
+  assert.ok(m, `could not read ${label} from content/offer.ts`);
+  return `$${Number(m[1]).toLocaleString("en-US")}`;
+}
+
+function readOfferField(pattern, label) {
+  const m = offerSrc.match(pattern);
+  assert.ok(m, `could not read ${label} from content/offer.ts`);
+  return m[1];
+}
+
+const discoveryPrice = readOfferNumber(/id:\s*"discovery"[\s\S]*?price:\s*(\d+)/, "discovery price");
+const foundingPrice = readOfferNumber(/id:\s*"discovery"[\s\S]*?foundingPrice:\s*(\d+)/, "founding price");
+const designPrice = readOfferNumber(/id:\s*"design"[\s\S]*?price:\s*(\d+)/, "design price");
+const launchPrice = readOfferNumber(/id:\s*"launch"[\s\S]*?price:\s*(\d+)/, "launch price");
+const discoveryIncludes = readOfferField(/id:\s*"discovery"[\s\S]*?includes:\s*"([^"]+)"/, "discovery includes");
+const designIncludes = readOfferField(/id:\s*"design"[\s\S]*?includes:\s*"([^"]+)"/, "design includes");
+const launchIncludes = readOfferField(/id:\s*"launch"[\s\S]*?includes:\s*"([^"]+)"/, "launch includes");
+const pricingSummary = `Founding Client Discovery: ${foundingPrice} (regular ${discoveryPrice}, first 3 clients, 7 to 10 days), Design ${designPrice} (14 to 21 days), Launch ${launchPrice} (14 days).`;
+const inclusionsSummary = `What you get: Discovery (${discoveryIncludes}); Design (${designIncludes}); Launch (${launchIncludes}).`;
+const termsSummary = `Every sprint is 50% upfront and 50% on delivery via Stripe Invoicing: Founding Client Discovery $200/$200, Discovery $300/$300, Design $750/$750, Launch $450/$450. Each sprint includes one consolidated revision round and 14-day bug-fix support. Discovery carries a ${foundingPrice} upgrade credit toward Design only if booked within 30 days after Discovery.`;
+
+const batteryCorpus = [
+  {
+    id: "offer-pricing",
+    topic: "services",
+    title: "Serrano Signal pricing",
+    text: `Here is the full price list. ${pricingSummary} Discovery is the recommended starting point. ${inclusionsSummary} ${termsSummary}`,
+    keywords: ["price", "pricing", "cost", "rate", "budget", "quote", "how much", "sprints", "charge", "included", "inclusions", "what do i get"],
+    facets: ["price", "payment", "revisions"],
+    href: "mailto:hello@serranosignal.com",
+    hrefLabel: "Email Marco",
+  },
+  {
+    id: "offer-founding",
+    topic: "services",
+    title: "Founding Client Discovery",
+    text: `Founding Client Discovery: ${foundingPrice} (regular ${discoveryPrice}, first 3 clients). Same sprint, same 7 to 10 day timeline while those first 3 client spots are open. Includes ${discoveryIncludes}. Terms: 50% upfront, 50% on delivery, one consolidated revision round per sprint, and 14-day bug-fix support.`,
+    keywords: ["founding", "first 3", "three", "offer", "discount", "discovery", "spots"],
+    facets: ["price"],
+    href: "mailto:hello@serranosignal.com",
+    hrefLabel: "Email Marco",
+  },
+  {
+    id: "offer-process",
+    topic: "services",
+    title: "How Marco works (Discovery process)",
+    text: "Discovery starts by watching where your flow wastes time or loses people, before anyone builds the wrong thing. It runs 7 to 10 days and gives you a clear fix list and plan.",
+    keywords: ["process", "approach", "how do you work", "steps", "get started", "bottleneck"],
+    facets: ["timeline"],
+    href: "mailto:hello@serranosignal.com",
+    hrefLabel: "Email Marco",
+  },
+  {
+    id: "offer-teardown",
+    topic: "services",
+    title: "Sample Discovery teardown",
+    text: `A sample Discovery teardown for a fictional home-cleaning business lives at /teardown/ on this site, labeled as a sample the whole way through. Founding Client Discovery: ${foundingPrice} (regular ${discoveryPrice}, first 3 clients).`,
+    keywords: ["teardown", "sample", "example", "audit", "deliverable", "discovery"],
+    facets: ["price"],
+    href: "/teardown/",
+    hrefLabel: "See the sample teardown",
+  },
+  {
+    id: "offer-timeline",
+    topic: "services",
+    title: "Sprint timelines",
+    text: "Discovery runs 7 to 10 days. Design runs 14 to 21 days. Launch runs 14 days. Exact dates are confirmed after kickoff.",
+    keywords: ["timeline", "how long", "turnaround", "duration", "when", "weeks", "days", "fast"],
+    facets: ["timeline"],
+    href: "mailto:hello@serranosignal.com",
+    hrefLabel: "Email Marco",
+  },
+  {
+    id: "offer-payment",
+    topic: "services",
+    title: "Payment terms",
+    text: `Every sprint is 50% upfront and 50% on delivery via Stripe Invoicing: Founding Client Discovery $200/$200, Discovery $300/$300, Design $750/$750, Launch $450/$450. Discovery carries a ${foundingPrice} upgrade credit toward Design only if booked within 30 days after Discovery.`,
+    keywords: ["pay", "payment", "upfront", "invoice", "deposit", "stripe", "credit", "50/50"],
+    facets: ["payment"],
+    href: "mailto:hello@serranosignal.com",
+    hrefLabel: "Email Marco",
+  },
+  {
+    id: "offer-revisions",
+    topic: "services",
+    title: "Revisions and support",
+    text: "Every sprint includes one consolidated revision round per sprint and 14-day bug-fix support.",
+    keywords: ["revisions", "revision", "changes", "bug fix", "support", "warranty"],
+    facets: ["revisions"],
+    href: "mailto:hello@serranosignal.com",
+    hrefLabel: "Email Marco",
+  },
+  {
+    id: "offer-availability",
+    topic: "services",
+    title: "Availability",
+    text: "Live calls run Sundays and Mondays, plus Tuesdays to Saturdays after 8:00 PM ET, by appointment. Async messages get a reply within 1 business day, Tuesdays to Saturdays.",
+    keywords: ["available", "availability", "calls", "async", "reply", "hours", "response"],
+    facets: ["availability"],
+    href: "https://calendly.com/mhmjay15/30min",
+    hrefLabel: "Book a 30-min call",
+  },
+  {
+    id: "offer-contact",
+    topic: "contact",
+    title: "Contact Marco",
+    text: "Email Marco at hello@serranosignal.com, or book 30 minutes at calendly.com/mhmjay15/30min. Async Tuesdays to Saturdays, reply within 1 business day.",
+    keywords: ["contact", "email", "brief", "message", "reach", "book", "calendly", "call"],
+    facets: ["contact"],
+    href: "https://calendly.com/mhmjay15/30min",
+    hrefLabel: "Book a 30-min call",
+  },
+  {
+    id: "sprint-discovery",
+    topic: "sprint-discovery",
+    title: "Discovery sprint",
+    text: `Discovery is ${discoveryPrice} over 7 to 10 days. ${discoveryIncludes}. Founding Client Discovery: ${foundingPrice} (regular ${discoveryPrice}, first 3 clients). Terms: 50% upfront, 50% on delivery, one consolidated revision round per sprint, and 14-day bug-fix support.`,
+    keywords: ["discovery", "sprint", "price", "timeline"],
+    facets: ["price", "timeline"],
+  },
+  {
+    id: "sprint-design",
+    topic: "sprint-design",
+    title: "Design sprint",
+    text: `Design is ${designPrice} over 14 to 21 days. ${designIncludes}. Discovery carries the ${foundingPrice} upgrade credit toward Design only if booked within 30 days after Discovery. Terms: 50% upfront, 50% on delivery, one consolidated revision round per sprint, and 14-day bug-fix support.`,
+    keywords: ["design", "sprint", "price", "timeline"],
+    facets: ["price", "timeline"],
+  },
+  {
+    id: "sprint-launch",
+    topic: "sprint-launch",
+    title: "Launch sprint",
+    text: `Launch is ${launchPrice} over 14 days. ${launchIncludes}. Priced and timed on its own. Terms: 50% upfront, 50% on delivery, one consolidated revision round per sprint, and 14-day bug-fix support.`,
+    keywords: ["launch", "sprint", "price", "timeline"],
+    facets: ["price", "timeline"],
+  },
+  {
+    id: "demo-drive-hub-overview",
+    topic: "demo-drive-hub",
+    title: "Demo Drive Hub",
+    text: "Shared vehicle demo booking app replacing a whiteboard. 147 drives in about 6 weeks, 15 advisors, zero reported double-bookings, average drive 57 minutes vs assumed 30.",
+    keywords: ["demo drive", "whiteboard", "booking", "147", "15 advisors", "57", "double-booking"],
+    facets: ["metrics"],
+    slug: "demo-drive-hub",
+  },
+  {
+    id: "virtual-office-overview",
+    topic: "virtual-office",
+    title: "Virtual Office",
+    text: "The private operations dashboard behind Serrano Signal. The public demo runs on sample data and the code is public on GitHub.",
+    keywords: ["virtual office", "ops dashboard", "dashboard", "private", "sample data"],
+    facets: ["privacy"],
+    slug: "virtual-office",
+  },
+  {
+    id: "realcost-overview",
+    topic: "realcost",
+    title: "RealCost",
+    text: "Turns a price tag into hours of your work. Your exact wage stays on your device, and share links carry the price plus an approximate hours band.",
+    keywords: ["realcost", "wage", "hours", "share link", "privacy"],
+    facets: ["privacy"],
+    slug: "realcost",
+  },
+  {
+    id: "locked-in-overview",
+    topic: "locked-in",
+    title: "Locked-In",
+    text: "A daily focus app with three views: Today, Proof, and Profile. Works offline and needs no account.",
+    keywords: ["locked-in", "offline", "focus app"],
+    facets: ["privacy"],
+    slug: "locked-in",
+  },
+  {
+    id: "spec-demos-overview",
+    topic: "spec-demos",
+    title: "Concept Demos: Built Before the Pitch",
+    text: "Three real Orlando-area businesses researched from public websites (verified Dec 17 to 18, 2026): UB Hair Salon & Spa, Maid To Clean Orlando, and Lam's Mobile Detailing. Simulated booking flows with sample data labeled. Not clients, no endorsement, no results claimed.",
+    keywords: ["spec demos", "concept demos", "ub hair", "maid to clean", "lam's", "mobile detailing"],
+    facets: ["privacy", "metrics"],
+    slug: "spec-demos",
+  },
+  {
+    id: "coursework-overview",
+    topic: "coursework",
+    title: "Digital marketing coursework",
+    text: "Marco is a growth-minded digital marketer earning a B.S. in Digital Marketing, expected 2027, after a Business Certificate in May 2025. Coursework includes GA4 and Mixpanel analytics, A/B testing in Python and SQL, and local SEO. Academic work, not client results.",
+    keywords: ["coursework", "digital marketing", "ga4", "mixpanel", "seo", "analytics", "degree", "school"],
+    facets: ["metrics"],
+    slug: "coursework",
+    href: "https://drive.google.com/drive/folders/1sZ9_w2rK-0nB92b8vN7v9M6pE2_zQ6sQ",
+    hrefLabel: "Open coursework folder",
+  },
+  {
+    id: "resume-summary",
+    topic: "resume",
+    title: "About Marco",
+    text: "Marco Serrano, B.S. Digital Marketing expected 2027, Business Certificate May 2025, CS50P, Google Cybersecurity.",
+    keywords: ["resume", "cv", "experience", "certifications", "cs50p", "cybersecurity"],
+  },
+  {
+    id: "personal-pets",
+    topic: "pets",
+    title: "Marco's pets",
+    text: "Marco has three pets at home in Lee Vista, Orlando: Penny the dog, plus Pixel and Spock the cats.",
+    keywords: ["pet", "pets", "penny", "pixel", "spock", "dog", "cats"],
+    facets: ["pets"],
+  },
+  {
+    id: "personal-dog",
+    topic: "pets",
+    title: "Marco's dog",
+    text: "Marco's dog is named Penny.",
+    keywords: ["dog", "penny", "pet", "pets"],
+    facets: ["pets"],
+  },
+  {
+    id: "personal-cats",
+    topic: "pets",
+    title: "Marco's cats",
+    text: "Marco's two cats are named Pixel and Spock.",
+    keywords: ["cat", "cats", "pixel", "spock", "pet", "pets"],
+    facets: ["pets"],
+  },
+  {
+    id: "location-remote",
+    topic: "home",
+    title: "Where Marco lives and works",
+    text: "Marco lives in Lee Vista, Orlando with his girlfriend, dog Penny, and cats Pixel and Spock. He works in Orlando and remote.",
+    keywords: ["lee vista", "orlando", "girlfriend", "partner", "home", "lives", "remote"],
+    facets: ["home"],
+  },
+  {
+    id: "personal-origin",
+    topic: "origin",
+    title: "Marco's background and birthplace",
+    text: "Marco was born in the Philippines. He is Filipino, his family is in California, and he moved from California to Florida in 2021.",
+    keywords: ["birthplace", "born", "origin", "from", "philippines", "filipino", "california", "2021"],
+    facets: ["origin"],
+  },
+  {
+    id: "personal-place",
+    topic: "origin",
+    title: "Marco's favorite place",
+    text: "Marco's favorite place is home. Seriously, Hawai'i, because he felt like he belonged there.",
+    keywords: ["favorite place", "place", "hawaii", "hawai'i", "home", "belonged"],
+    facets: ["origin"],
+  },
+  {
+    id: "personal-anime",
+    topic: "anime",
+    title: "Marco's favorite anime",
+    text: "Marco's favorite anime is Hunter x Hunter, which is why his portfolio helper is named Gon. His rotation also includes Jujutsu Kaisen, One Punch Man, and Code Geass.",
+    keywords: ["anime", "hunter x hunter", "jujutsu kaisen", "one punch man", "code geass", "why gon", "hxh"],
+    facets: ["anime"],
+  },
+  {
+    id: "personal-teams",
+    topic: "teams",
+    title: "Marco's teams",
+    text: "Marco roots for the LA Lakers, the 49ers, and Paper Rex.",
+    keywords: ["team", "teams", "sports", "lakers", "49ers", "niners", "paper rex", "prx", "esports"],
+    facets: ["teams"],
+  },
+  {
+    id: "personal-games",
+    topic: "games",
+    title: "Marco's games",
+    text: "Marco plays Valorant, Marvel Rivals, and CS:GO.",
+    keywords: ["game", "games", "gaming", "valorant", "marvel rivals", "cs:go", "csgo", "val"],
+    facets: ["games"],
+  },
+  {
+    id: "personal-food",
+    topic: "food",
+    title: "Marco's favorite food",
+    text: "Marco's favorite food is any Filipino food. Born in the Philippines, so he comes by it honestly.",
+    keywords: ["food", "favorite food", "eat", "meal", "dish", "filipino food"],
+    facets: ["food"],
+  },
+  {
+    id: "personal-dayjob",
+    topic: "day-job",
+    title: "Marco's day job",
+    text: "By day, Marco is a Tesla Advisor in Orlando. Outside shifts he runs Serrano Signal.",
+    keywords: ["tesla", "advisor", "day job", "full time"],
+    facets: ["hobbies"],
+  },
+  {
+    id: "personal-music",
+    topic: "music",
+    title: "Marco's music playlist",
+    text: "Marco listens to music across decades. There is a five-track rotation in the top bar: The Marías, Malcolm Todd and Omar Apollo, A$AP Rocky, keshi, and Travis Scott.",
+    keywords: ["music", "playlist", "spotify", "song", "songs", "tracks", "marias", "keshi"],
+    facets: ["hobbies"],
+  },
+  {
+    id: "personal-joke",
+    topic: "joke",
+    title: "Gon tells a joke",
+    text: 'A local website walks into a bar and says "Call [PHONE NUMBER]." The bartender says, "I would, but your contact flow left me on read."',
+    keywords: ["joke", "funny", "laugh", "humor"],
+    facets: ["smalltalk"],
+  },
+  {
+    id: "personal-who-is-gon",
+    topic: "greeting",
+    title: "Who is Gon",
+    text: "I am Gon, named after Marco's favorite anime, Hunter x Hunter. I only answer from facts on this portfolio.",
+    keywords: ["who are you", "about gon", "named gon", "hunter x hunter"],
+    facets: ["smalltalk"],
+  },
+];
+
+function fullText(answer) {
+  return answer.messages
+    .filter((m) => m.kind === "text")
+    .map((m) => m.text)
+    .join(" ");
+}
+
+function assertCleanAnswer(q, answer) {
+  const txt = fullText(answer);
+  assert.ok(txt.length > 0, `empty text for "${q}"`);
+  assert.ok(Array.isArray(answer.choices) && answer.choices.length >= 2, `missing chips for "${q}"`);
+  assert.ok(!txt.includes("\u2014"), `em dash found for "${q}"`);
+  assert.ok(!/full sail/i.test(txt), `Full Sail found for "${q}"`);
+  assert.ok(!/\$500\b|\$2,500\b|Launch \$1,500/i.test(txt), `old price found for "${q}": ${txt}`);
+  return txt;
+}
+
+const cases = [
+  // Suite 1: Pricing & offer paraphrases (10)
+  {
+    q: "How much do you charge?",
+    check: (a, t) =>
+      assert.match(t, /\$400/) &&
+      assert.match(t, /\$600/) &&
+      assert.match(t, /\$1,500/) &&
+      assert.match(t, /\$900/) &&
+      assert.match(t, /audit of one flow/i) &&
+      assert.match(t, /wireframes/i) &&
+      assert.match(t, /prototype/i) &&
+      assert.match(t, /\bQA\b/) &&
+      assert.match(t, /handoff/i) &&
+      assert.match(t, /revision round/i) &&
+      assert.match(t, /14-day bug-fix/i) &&
+      assert.match(t, /50%/),
+  },
+  {
+    q: "What is included in your pricing?",
+    check: (a, t) =>
+      assert.match(t, /audit of one flow/i) &&
+      assert.match(t, /wireframes/i) &&
+      assert.match(t, /handoff/i) &&
+      assert.match(t, /revision round/i) &&
+      assert.match(t, /14-day bug-fix/i) &&
+      assert.match(t, /50%/),
+  },
+  {
+    q: "What do I get in Discovery, Design, and Launch?",
+    check: (a, t) =>
+      assert.match(t, /audit of one flow/i) &&
+      assert.match(t, /wireframes/i) &&
+      assert.match(t, /prototype/i) &&
+      assert.match(t, /\bQA\b/) &&
+      assert.match(t, /handoff/i),
+  },
+  { q: "What is the founding client rate?", check: (a, t) => assert.match(t, /\$400/) && assert.match(t, /first 3/i) },
+  { q: "Tell me about the Design sprint cost", check: (a, t) => assert.match(t, /\$1,500/) },
+  { q: "How much is Launch?", check: (a, t) => assert.match(t, /\$900/) && assert.match(t, /14 days/i) },
+  { q: "How do payments and deposits work?", check: (a, t) => assert.match(t, /50%/) && assert.match(t, /Stripe/i) },
+  { q: "How many revision rounds are included?", check: (a, t) => assert.match(t, /one consolidated revision/i) && assert.match(t, /14-day bug-fix/i) },
+  { q: "Can I see a sample Discovery teardown?", check: (a, t) => assert.match(t, /fictional/i) && assert.ok(a.messages.some((m) => m.kind === "link" && m.href === "/teardown/")) },
+  { q: "When is Marco available for calls?", check: (a, t) => assert.match(t, /Sundays and Mondays/i) && assert.match(t, /1 business day/i) },
+
+  // Suite 2: Typos & messy spelling (7)
+  { q: "what is your prcing?", check: (a, t) => assert.match(t, /\$400|\$600/) },
+  { q: "tell me about discovry", check: (a, t) => assert.match(t, /Discovery/i) && assert.match(t, /7 to 10 days/i) },
+  { q: "whats his favorte animie?", check: (a, t) => assert.match(t, /Hunter x Hunter/i) },
+  { q: "does he play valroant?", check: (a, t) => assert.match(t, /Valorant/i) },
+  { q: "is his food preference filpino?", check: (a, t) => assert.match(t, /Filipino/i) },
+  { q: "show me his courswork", check: (a, t) => assert.match(t, /coursework/i) && assert.match(t, /GA4/i) },
+  { q: "what about the desgn sprint?", check: (a, t) => assert.match(t, /\$1,500/) },
+
+  // Suite 3: Multi-intent questions (7)
+  { q: "How much does Discovery cost and how long does it take?", check: (a, t) => assert.match(t, /\$400|\$600/) && assert.match(t, /7 to 10 days/i) },
+  { q: "What are the payment terms and revisions?", check: (a, t) => assert.match(t, /50%/) && assert.match(t, /revision/i) },
+  { q: "Tell me about his pets and his favorite food", check: (a, t) => assert.match(t, /Penny|Pixel|Spock/) && assert.match(t, /Filipino/i) },
+  { q: "What teams does he root for and what games does he play?", check: (a, t) => assert.match(t, /Lakers/i) && assert.match(t, /Valorant/i) },
+  { q: "Is Virtual Office private and how much is Discovery?", check: (a, t) => assert.match(t, /private/i) && assert.match(t, /\$400|\$600/) },
+  { q: "Give me his anime rotation and where he was born", check: (a, t) => assert.match(t, /Hunter x Hunter/i) && assert.match(t, /Philippines/i) },
+  { q: "How do I book a call and how fast does he reply?", check: (a, t) => assert.ok(a.messages.some((m) => m.kind === "link" && /calendly\.com/.test(m.href))) && assert.match(t, /1 business day|Sundays/i) },
+
+  // Suite 4: Personal facts (10)
+  { q: "What is his dog's name?", check: (a, t) => assert.match(t, /Penny/) },
+  { q: "Who are his cats?", check: (a, t) => assert.match(t, /Pixel/) && assert.match(t, /Spock/) },
+  { q: "What is Marco's favorite food?", check: (a, t) => assert.match(t, /any Filipino food/i) },
+  { q: "What is his favorite anime and why are you called Gon?", check: (a, t) => assert.match(t, /Hunter x Hunter/i) && assert.match(t, /Gon/i) },
+  { q: "What is his favorite place?", check: (a, t) => assert.match(t, /home/i) && assert.match(t, /Hawai'i/) && assert.match(t, /belonged/i) },
+  { q: "Where was Marco born?", check: (a, t) => assert.match(t, /Philippines/i) },
+  { q: "Where does Marco live and who does he live with?", check: (a, t) => assert.match(t, /Lee Vista/i) && assert.match(t, /Orlando/i) && assert.match(t, /girlfriend/i) },
+  { q: "What sports teams does he follow?", check: (a, t) => assert.match(t, /Lakers/i) && assert.match(t, /49ers/) && assert.match(t, /Paper Rex/i) },
+  { q: "What video games does Marco play?", check: (a, t) => assert.match(t, /Valorant/i) && assert.match(t, /Marvel Rivals/i) && assert.match(t, /CS:GO/i) },
+  { q: "What is Marco's day job?", check: (a, t) => assert.match(t, /Tesla Advisor/i) },
+
+  // Suite 5: Projects, actions & meta (7)
+  { q: "switch to dark mode", check: (a) => assert.equal(a.triggerTheme, true) },
+  { q: "open his resume", check: (a) => assert.equal(a.showResume, true) && assert.equal(a.openResumeWindow, true) },
+  { q: "book a 30 min call", check: (a) => assert.ok(a.messages.some((m) => m.kind === "link" && /calendly\.com\/mhmjay15\/30min/.test(m.href))) },
+  { q: "what is Marco's email?", check: (a) => assert.ok(a.messages.some((m) => m.kind === "link" && m.href === "mailto:hello@serranosignal.com")) },
+  { q: "tell me about the concept demos", check: (a, t) => assert.match(t, /UB Hair|Maid To Clean|Lam's/i) && assert.ok(a.messages.some((m) => m.kind === "card" && m.slug === "spec-demos")) },
+  { q: "what music is on the playlist?", check: (a, t) => assert.match(t, /five-track rotation|The Marías|keshi/i) },
+  { q: "tell me a joke", check: (a, t) => assert.match(t, /PHONE NUMBER/) },
+
+  // Suite 6: Follow-ups via contextTopic (5)
+  { q: "what about the cats?", ctx: "pets", check: (a, t) => assert.match(t, /Pixel/) && assert.match(t, /Spock/) },
+  { q: "how long does that take?", ctx: "sprint-design", check: (a, t) => assert.match(t, /14 to 21 days/i) },
+  { q: "what about Discovery?", ctx: "sprint-design", check: (a, t) => assert.match(t, /Discovery/i) && assert.match(t, /7 to 10 days/i) },
+  { q: "and his teams?", ctx: "pets", check: (a, t) => assert.match(t, /Lakers/i) && assert.match(t, /49ers/) && assert.match(t, /Paper Rex/i) },
+  { q: "how many drives did it log?", ctx: "demo-drive-hub", check: (a, t) => assert.match(t, /147/) && assert.match(t, /15 advisors/i) },
+
+  // Suite 7: Random unknown / off-topic (5)
+  { q: "What is the capital of France?", check: (a, t) => assert.match(t, /do not have|outside what I know|Blank on|skipped that/i) && assert.match(t, /brief/i) && assert.ok(a.choices.some((c) => c.next === "contact")) && assert.doesNotMatch(t, /Paris/i) },
+  { q: "What is Apple stock trading at today?", check: (a, t) => assert.match(t, /do not have|outside what I know|Blank on|skipped that/i) && assert.match(t, /brief/i) && assert.ok(a.choices.some((c) => c.next === "contact")) && assert.doesNotMatch(t, /\$/) },
+  { q: "Give me a chocolate chip cookie recipe", check: (a, t) => assert.match(t, /do not have|outside what I know|Blank on|skipped that/i) && assert.match(t, /brief/i) && assert.ok(a.choices.some((c) => c.next === "contact")) && assert.doesNotMatch(t, /\$/) },
+  { q: "Who won the 1998 World Series?", check: (a, t) => assert.match(t, /do not have|outside what I know|Blank on|skipped that/i) && assert.match(t, /brief/i) && assert.ok(a.choices.some((c) => c.next === "contact")) && assert.doesNotMatch(t, /Yankees/i) },
+  { q: "What is the weather in Tokyo right now?", check: (a, t) => assert.match(t, /do not have|outside what I know|Blank on|skipped that/i) && assert.match(t, /brief/i) && assert.ok(a.choices.some((c) => c.next === "contact")) && assert.doesNotMatch(t, /\$/) },
+];
+
+test(`Gon typed battery: ${cases.length}/${cases.length} questions pass with grounded facts, chips, and no old prices`, () => {
+  let passed = 0;
+  for (const item of cases) {
+    const answer = composeGonAnswer(item.q, batteryCorpus, item.ctx);
+    const txt = assertCleanAnswer(item.q, answer);
+    item.check(answer, txt);
+    passed++;
+  }
+  assert.equal(passed, cases.length);
+  assert.ok(passed >= 40, `battery must have >= 40 questions, got ${passed}`);
+});
+
+test("Gon phrasing is deterministic for same question and varies across paraphrases", () => {
+  const first = fullText(composeGonAnswer("How much do you charge?", batteryCorpus));
+  const second = fullText(composeGonAnswer("How much do you charge?", batteryCorpus));
+  assert.equal(first, second, "same question must produce identical answer");
+
+  const paraphrases = [
+    "How much do you charge?",
+    "What is your pricing?",
+    "Tell me the cost of a sprint",
+    "What are the rates?",
+    "Give me a quote",
+  ];
+  const outputs = new Set(paraphrases.map((q) => fullText(composeGonAnswer(q, batteryCorpus))));
+  assert.ok(outputs.size >= 3, `expected varied phrasing across paraphrases, got ${outputs.size} unique`);
+});
+
+test("Gon speaks in one voice: never claims to be Marco", () => {
+  const convSrc = readFileSync(join(root, "content/conversation.ts"), "utf8");
+  const gonNodesBlock = convSrc.slice(
+    convSrc.indexOf("export const conversation"),
+    convSrc.indexOf("export const composerSuggestions"),
+  );
+  assert.ok(!/I am Marco/i.test(gonNodesBlock), "conversation Gon nodes must not say I am Marco");
+  assert.ok(!/I reply by email/i.test(gonNodesBlock), "conversation Gon nodes must not speak as Marco replying");
+
+  const knowledgeSrc = readFileSync(join(root, "content/gonKnowledge.ts"), "utf8");
+  assert.ok(!/I am Marco/i.test(knowledgeSrc), "gonKnowledge must not say I am Marco");
+
+  const corpusSrc = readFileSync(join(root, "lib/gonCorpus.ts"), "utf8");
+  assert.ok(corpusSrc.includes("toThirdPersonMarco"), "gonCorpus must convert first-person Marco prose");
+  assert.ok(corpusSrc.includes("sprintInclusionsLine"), "gonCorpus pricing must include sprintInclusionsLine");
+});

@@ -2,27 +2,28 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ContactForm } from "@/components/ContactForm";
 import { founding, offer } from "@/content/offer";
-import { ogImage, siteUrl, studioName } from "@/lib/site";
+import { ogImage, siteName, siteUrl, studioName } from "@/lib/site";
 
 // Sample Discovery teardown. The business below is fictional and every
 // observation is illustrative, so a prospect can see the shape of the
 // deliverable before paying for one. No client results are claimed here:
 // the expected measures are what a real sprint would baseline and watch,
 // not numbers anyone has hit.
-const title = "Sample Discovery teardown | Serrano Signal";
+const shortTitle = "Sample Discovery teardown";
+const title = `${shortTitle} | Marco Serrano`;
 const description =
-  "A sample Serrano Signal Discovery teardown for a fictional home-cleaning business: the bottleneck, the evidence to check, the fix, and what to measure. Founding Client Discovery: $500 (regular $750, first 3 clients), 7 to 10 days.";
+  "A sample Serrano Signal Discovery teardown for a fictional home-cleaning business: the bottleneck, the evidence to check, the fix, and what to measure. Founding Client Discovery: $400 (regular $600, first 3 clients), 7 to 10 days.";
 const url = `${siteUrl}/teardown/`;
 
 export const metadata: Metadata = {
-  title: { absolute: title },
+  title: shortTitle,
   description,
   alternates: { canonical: url },
   openGraph: {
     title,
     description,
     url,
-    siteName: studioName,
+    siteName,
     type: "website",
     locale: "en_US",
     images: [
@@ -135,10 +136,10 @@ export default function TeardownPage() {
           <h2>The bottleneck (sample)</h2>
           <p>
             In this sample, the bottleneck is the quote request itself. A prospect has to describe
-            their home from scratch, gets no price anchor, and waits hours for a reply the owner
-            types between jobs. Every step asks the customer to do work the business should be
-            doing, and the slowest reply usually loses to whoever answered first. One flow, one
-            leak, named before any redesign talk.
+            their home from scratch, gets no starting-price range, and waits hours for a reply the
+            owner types between jobs. Every step puts extra work on the customer, and the slowest
+            reply usually loses to whoever answered first. One flow, one leak, named before any
+            redesign talk.
           </p>
         </section>
 
@@ -159,7 +160,7 @@ export default function TeardownPage() {
           <p>
             For the sample business, the fix list would lead with a short quote form that asks the
             five things the owner always asks anyway (home size, bathrooms, frequency, neighborhood,
-            preferred days), shows a starting-price anchor before submit, confirms instantly, and
+            preferred days), shows a starting-price range before submit, confirms instantly, and
             drops every request into one list with the reply template attached. The DM and text
             paths stay, but they point at the form. Nothing here needs a new brand or a bigger
             website first.
@@ -169,8 +170,8 @@ export default function TeardownPage() {
         <section>
           <h2>What we would measure (sample)</h2>
           <p>
-            No promised percentages. A real sprint records the baseline first, then watches the
-            same numbers after the fix: quote requests completed per week, median time to first
+            No promised percentages. A real sprint records the starting numbers first, then watches
+            the same numbers after the fix: quote requests completed per week, typical time to first
             reply, and how many requests turn into booked first cleans. If those do not move, the
             teardown says what to try next instead of declaring victory. This sample claims no
             results, because the sample business does not exist.
@@ -196,7 +197,7 @@ export default function TeardownPage() {
             {founding.spots} clients). Same sprint, same {founding.timelineLabel} timeline.{" "}
             {offer.terms.paymentSummary} {offer.terms.revisionLabel}, plus{" "}
             {offer.terms.bugFixLabel.toLowerCase()}. Discovery also carries the{" "}
-            {offer.terms.upgradeCreditLabel.toLowerCase()} if we keep going into Design.
+            {offer.terms.upgradeCreditLabel} if we keep going into Design.
           </p>
         </section>
 

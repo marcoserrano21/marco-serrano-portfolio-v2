@@ -81,7 +81,7 @@ test("sample teardown route is fictional, labeled, priced, and linked", () => {
   assert.match(read("app/sitemap.ts"), /\/teardown\//, "sitemap lists teardown");
   assert.match(read("components/DesktopExperience.tsx"), /href="\/teardown\/"/, "founding offer links teardown");
   assert.match(read("content/gonKnowledge.ts"), /teardownAnswer/);
-  assert.match(read("lib/gonMatcher.ts"), /id: "teardown"/);
+  assert.match(read("lib/gonCompose.mjs"), /ACTION_TEARDOWN_RE/);
   assert.match(read("lib/gonCorpus.ts"), /offer-teardown/);
 });
 

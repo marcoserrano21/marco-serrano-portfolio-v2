@@ -1,5 +1,5 @@
 import type { Choice, Message, NodeId } from "./conversation";
-import { founding, getSprint, offer, offerTermsLine, pricingLine, type SprintId } from "./offer";
+import { founding, getSprint, offer, offerTermsLine, pricingLine, sprintInclusionsLine, type SprintId } from "./offer";
 import { COURSEWORK_DRIVE_URL } from "./resume";
 
 export type GonAnswer = {
@@ -39,7 +39,7 @@ export function servicesAnswer(): GonAnswer {
     messages: [
       text(offer.oneLiner),
       text(
-        `Three sprints, priced in the open. ${pricingLine} Discovery is the recommended starting point.`,
+        `Three sprints, priced in the open. ${pricingLine} Discovery is the recommended starting point. ${sprintInclusionsLine}`,
       ),
       text(offerTermsLine),
     ],
@@ -51,8 +51,8 @@ export function pricingAnswer(): GonAnswer {
   return {
     nodeId: "services",
     messages: [
-      text(`Here is the full price list. ${pricingLine}`),
-      text(`${offer.terms.paymentSummary} ${founding.summary}`),
+      text(`Here is the full price list. ${pricingLine} ${sprintInclusionsLine}`),
+      text(`${offer.terms.paymentSummary} ${offer.terms.summary} ${founding.summary}`),
     ],
     choices: briefChoices,
   };
@@ -64,7 +64,7 @@ export function foundingAnswer(): GonAnswer {
     messages: [
       text(founding.summary),
       text(
-        `Want one built for your business? Start with Founding Client Discovery, ${founding.priceLabel}. ${offer.terms.paymentSummary} ${offer.terms.revisionLabel}, plus ${offer.terms.bugFixLabel.toLowerCase()}.`,
+        `Includes ${getSprint("discovery").includes}. Want one built for your business? Start with Founding Client Discovery, ${founding.priceLabel}. ${offer.terms.paymentSummary} ${offer.terms.revisionLabel}, plus ${offer.terms.bugFixLabel.toLowerCase()}.`,
       ),
     ],
     choices: briefChoices,
@@ -78,7 +78,7 @@ export function sprintAnswer(id: SprintId): GonAnswer {
       ? ` Founding Client Discovery: ${founding.priceLabel} (regular ${founding.regularPriceLabel}, first ${founding.spots} clients).`
       : "";
   const creditNote =
-    id === "design" ? ` Discovery carries the ${offer.terms.upgradeCreditLabel.toLowerCase()}.` : "";
+    id === "design" ? ` Discovery carries the ${offer.terms.upgradeCreditLabel}.` : "";
   return {
     nodeId: "services",
     messages: [
@@ -181,7 +181,7 @@ export function paymentAnswer(): GonAnswer {
     nodeId: "services",
     messages: [
       text(
-        `${offer.terms.paymentSummary} ${pricingLine} Discovery also carries the ${offer.terms.upgradeCreditLabel.toLowerCase()}.`,
+        `${offer.terms.paymentSummary} ${pricingLine} Discovery also carries the ${offer.terms.upgradeCreditLabel}.`,
       ),
     ],
     choices: briefChoices,
@@ -199,7 +199,7 @@ export function greetingAnswer(): GonAnswer {
     topic: "greeting",
     messages: [
       text(
-        "Hey, glad you dropped in. I am Gon, Marco's slightly over-caffeinated portfolio guide. I keep it strictly to real facts from this site, zero fluff.",
+        "Hey, glad you stopped by. I am Gon, Marco's portfolio guide. I stick strictly to real facts from this site, zero fluff.",
       ),
       text(
         "Want to talk work (Founding Client Discovery, shipped apps, concept demos), or get to know Marco (pets, anime rotation, teams, games)?",
@@ -219,10 +219,10 @@ export function whoAreYouAnswer(): GonAnswer {
     topic: "greeting",
     messages: [
       text(
-        "I am Gon, named as a quiet nod to Hunter x Hunter in Marco's anime rotation. Think of me as the front desk for Serrano Signal with a better sense of humor.",
+        "I am Gon, named after Marco's favorite anime, Hunter x Hunter. Think of me as the front desk for Serrano Signal with a better sense of humor.",
       ),
       text(
-        "My one strict rule: I only answer from facts on this site. Prices come straight from the offer sheet, demos stay labeled as concepts, and if I do not know Marco's favorite food, I will not fake it.",
+        "My one strict rule: I only answer from facts on this site. Prices come straight from the offer sheet, demos stay labeled as concepts, and favorites come from Marco himself. Filipino food, for the record.",
       ),
     ],
     choices: mixedChoices,
@@ -268,10 +268,10 @@ export function animeAnswer(): GonAnswer {
     topic: "anime",
     messages: [
       text(
-        "He has not crowned a number one yet. His anime rotation is Jujutsu Kaisen, Hunter x Hunter, One Punch Man, and Code Geass.",
+        "Hunter x Hunter is the favorite. That is literally why I am called Gon.",
       ),
       text(
-        "Four very different vibes, zero official crown, and yes, I know I share a name with one of them. No favoritism promised.",
+        "The rest of the rotation: Jujutsu Kaisen, One Punch Man, and Code Geass. Strong bench, clear starter.",
       ),
     ],
     choices: mixedChoices,
@@ -313,10 +313,10 @@ export function foodAnswer(): GonAnswer {
     topic: "food",
     messages: [
       text(
-        "He has not put a favorite food on file yet, and I am strictly forbidden from guessing tacos or ramen on his behalf.",
+        "Any Filipino food, honestly. That is the whole answer and he stands by it.",
       ),
       text(
-        "What I can tell you for sure: Penny the dog, Pixel and Spock the cats, and his anime rotation of Jujutsu Kaisen, Hunter x Hunter, One Punch Man, and Code Geass. Or we can jump back to pricing.",
+        "Born in the Philippines, so this is not a phase. It is heritage with seasoning.",
       ),
     ],
     choices: mixedChoices,
@@ -328,7 +328,7 @@ export function birthplaceAnswer(): GonAnswer {
     topic: "origin",
     messages: [
       text(
-        "Birthplace is not on file, so I will not guess it. Here is what is confirmed: Marco is Filipino, has family in California, and moved from California to Florida in 2021.",
+        "Marco was born in the Philippines. He is Filipino, has family in California, and moved from California to Florida in 2021.",
       ),
       text(
         "Today he lives in Lee Vista, Orlando with his girlfriend, dog Penny, and cats Pixel and Spock.",
@@ -343,7 +343,7 @@ export function favoritePlaceAnswer(): GonAnswer {
     topic: "origin",
     messages: [
       text(
-        "No single favorite place is on file, and I do not invent favorites. What I know for real: he lives in Lee Vista, Orlando with his girlfriend, has family in California, and moved from California to Florida in 2021.",
+        "Home, first answer, no hesitation. Seriously though, Hawai'i. He felt like he belonged there, and that kind of feeling sticks.",
       ),
     ],
     choices: mixedChoices,
@@ -370,7 +370,7 @@ export function dayJobAnswer(): GonAnswer {
     topic: "day-job",
     messages: [
       text(
-        "By day, Marco is a Tesla Advisor in Orlando. Seeing real customers hesitate, ask questions, and move through real booking flows every shift is basically live UX research.",
+        "By day, Marco is a Tesla Advisor in Orlando. Watching real customers hesitate, ask questions, and move through real booking flows every shift is basically everyday UX research.",
       ),
       text(
         "Outside shifts, he runs Serrano Signal and builds practical tools like Demo Drive Hub and the concept demos.",

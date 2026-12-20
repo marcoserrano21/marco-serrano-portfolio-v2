@@ -92,7 +92,7 @@ export const projects: Project[] = [
       },
     ],
     story: {
-      lede: "When vehicle checkouts live on a dry-erase whiteboard, two advisors can promise the same car before anyone notices.",
+      lede: "When vehicle checkouts live on a whiteboard, two advisors can accidentally promise the same car.",
       metrics: [
         { value: "147", label: "Drives logged in about 6 weeks" },
         { value: "15", label: "Advisors onboarded in 2 weeks" },
@@ -100,7 +100,7 @@ export const projects: Project[] = [
         { value: "57 min", label: "Actual average drive, vs the assumed 30" },
       ],
       friction:
-        "Every demo booking burned 3 to 5 minutes on marker updates and hunting for keys. The floor needed one shared schedule everyone trusted, not a bigger system.",
+        "Every demo booking took 3 to 5 minutes of updating markers and chasing down keys. The floor did not need a huge app, just one live schedule everyone could trust.",
       shipped:
         "I designed a fast shared booking app with one flow, live vehicle availability, and a handoff log that works on a tablet. It piloted at one Orlando location, onboarded 15 advisors in 2 weeks, and was presented to two more locations.",
       decisions: [
@@ -151,9 +151,9 @@ export const projects: Project[] = [
       },
     ],
     story: {
-      lede: "A one-person studio still needs an operations desk. Mine just happens to be software I built.",
+      lede: "Even a one-person studio needs a desk to keep track of work. Mine happens to be software I built.",
       friction:
-        "Client work, project state, and daily tasks scattered across tabs and notes is how small studios drop things. I wanted one calm surface that shows what needs attention today.",
+        "When client notes, project status, and daily tasks live across ten different tabs, things slip. I wanted one calm screen that shows what actually needs attention today.",
       shipped:
         "Virtual Office is my private Serrano Signal dashboard for clients, projects, and getting work done. The real dashboard stays private. A public demo runs on sample data, and the code is public on GitHub.",
       decisions: [
@@ -206,7 +206,7 @@ export const projects: Project[] = [
     story: {
       lede: "A $180 price tag looks the same to everyone until you translate it into shifts worked.",
       friction:
-        "People already send product links to gut-check a purchase. They had no way to compare effort without telling friends what they earn.",
+        "People already text product links to friends to gut-check a purchase, with no easy way to compare effort without sharing what they make.",
       shipped:
         "I built a calculator that converts prices into work hours and saves Bought, Thinking, and Skipped decisions on your device. Share links carry the price plus an approximate hours band, so a friend can compare effort without seeing your exact wage. No account required.",
       decisions: [
@@ -347,7 +347,7 @@ export const projects: Project[] = [
         { value: "< 60s", label: "Target simulated booking flow" },
       ],
       friction:
-        "Local businesses lose ready buyers to small, visible website leaks: missing prices, unfilled phone placeholders, buried booking links, or forms that promise 60-second booking and make customers wait for a text back.",
+        "Local businesses lose ready buyers to small, easy-to-spot website leaks: missing prices, unfilled phone placeholders, buried booking links, or forms that promise 60-second booking and still make people wait for a text back.",
       shipped:
         "Three interactive concept demos built speculatively before any pitch. Every demo uses sample data labeled clearly and simulates booking or quoting without sending a real reservation. None of the businesses are clients, none endorsed these demos, and no results are claimed.",
       decisions: [
@@ -366,7 +366,7 @@ export const projects: Project[] = [
       ],
       changed:
         "Three live, inspectable concept demos showing how Serrano Signal turns real local-business website friction into faster booking flows. Zero clients claimed, zero results invented.",
-      next: "Build the next flow around a real client brief through Founding Client Discovery: $500 (regular $750, first 3 clients).",
+      next: "Build the next flow around a real client brief through Founding Client Discovery: $400 (regular $600, first 3 clients).",
     },
   },
   {

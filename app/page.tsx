@@ -9,6 +9,7 @@ import {
   projectTitles,
   selectedProjectSlugs,
   siteDescription,
+  siteName,
   siteTitle,
   siteUrl,
   studioName,
@@ -22,7 +23,7 @@ export const metadata: Metadata = {
     title: siteTitle,
     description: siteDescription,
     url: `${siteUrl}/`,
-    siteName: studioName,
+    siteName,
     type: "website",
     locale: "en_US",
     images: [

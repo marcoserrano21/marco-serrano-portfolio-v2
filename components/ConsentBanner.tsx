@@ -59,9 +59,8 @@ export function ConsentBanner() {
       aria-describedby="consent-banner-note"
     >
       <p id="consent-banner-note" className="consent-banner-note">
-        Serrano Signal uses Google Analytics 4 to count page views and actions like pricing views
-        and brief submissions. No personal information goes in analytics events and nothing is
-        sold. Decline and analytics never loads. <a href="/privacy/">Privacy note</a>
+        Google Analytics only if you accept. No personal data in events, nothing sold.{" "}
+        <a href="/privacy/">Privacy note</a>
       </p>
       <div className="consent-banner-actions">
         <button type="button" className="consent-banner-decline" onClick={decline}>

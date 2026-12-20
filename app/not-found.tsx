@@ -3,7 +3,7 @@ import Link from "next/link";
 import { contactEmail } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: { absolute: "Page not found | Serrano Signal" },
+  title: "Page not found",
   description: "That page does not exist on the Serrano Signal portfolio.",
   robots: { index: false, follow: false },
 };

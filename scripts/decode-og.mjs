@@ -13,3 +13,13 @@ for (const name of readdirSync(workDir)) {
   writeFileSync(new URL(name.slice(0, -".b64".length), workDir), Buffer.from(encoded, "base64"));
   console.log(`public/work/${name.slice(0, -".b64".length)} decoded`);
 }
+
+// Brand icons travel the same way: lime M mark PNGs and favicon.ico.
+const publicDir = new URL("../public/", import.meta.url);
+for (const name of readdirSync(publicDir)) {
+  if (!name.endsWith(".png.b64") && !name.endsWith(".ico.b64")) continue;
+  if (name === "og.png.b64") continue;
+  const encoded = readFileSync(new URL(name, publicDir), "utf8");
+  writeFileSync(new URL(name.slice(0, -".b64".length), publicDir), Buffer.from(encoded, "base64"));
+  console.log(`public/${name.slice(0, -".b64".length)} decoded`);
+}

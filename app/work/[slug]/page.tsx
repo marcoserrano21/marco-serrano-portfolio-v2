@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { CaseStudyView } from "@/components/CaseStudyView";
 import { ReadingProgress } from "@/components/ReadingProgress";
 import { getProject, projects } from "@/content/projects";
-import { ogImage, siteUrl, studioName } from "@/lib/site";
+import { ogImage, siteName, siteUrl, studioName } from "@/lib/site";
 
 export const dynamicParams = false;
 
@@ -35,18 +35,19 @@ function shareImage(project: { title: string; visual?: string }) {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const project = getProject((await params).slug);
   if (!project) return { robots: { index: false, follow: false } };
-  const title = `${project.title} case study | Marco Serrano`;
+  const shortTitle = `${project.title} case study`;
+  const title = `${shortTitle} | Marco Serrano`;
   const url = `${siteUrl}/work/${project.slug}/`;
   const image = shareImage(project);
   return {
-    title: { absolute: title },
+    title: shortTitle,
     description: project.summary,
     alternates: { canonical: url },
     openGraph: {
       title,
       description: project.summary,
       url,
-      siteName: studioName,
+      siteName,
       type: "article",
       locale: "en_US",
       images: [image],

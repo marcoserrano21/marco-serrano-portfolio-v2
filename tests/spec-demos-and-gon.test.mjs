@@ -71,7 +71,7 @@ test("spec-demos is wired into stage, sitemap, conversation, and CaseStudyView C
   assert.match(view, /width=\{demo\.visual\.width\}/);
   assert.match(view, /height=\{demo\.visual\.height\}/);
   assert.match(view, /aspectRatio:\s*`\$\{demo\.visual\.width\} \/ \$\{demo\.visual\.height\}`/);
-  assert.match(view, /Want one built for your business\? Start with Founding Client Discovery, \$500\./);
+  assert.match(view, /Want one built for your business\? Start with Founding Client Discovery, \$400\./);
   assert.match(view, /onContact/);
   assert.match(view, /mailto:\$\{contactEmail\}/);
   assert.match(view, /calendlyUrl/);
@@ -98,7 +98,7 @@ test("Founding Client Discovery rename is applied and old phrasing is removed", 
 
   const oldHits = [];
   for (const [file, text] of sourceByFile) {
-    if (/\$500 founding/i.test(text)) oldHits.push(`${file}: "$500 founding"`);
+    if (/\$400 founding/i.test(text)) oldHits.push(`${file}: "$400 founding"`);
     if (/founding Discovery/i.test(text)) oldHits.push(`${file}: "founding Discovery"`);
   }
   assert.deepEqual(oldHits, [], `old unclear founding phrasing remains:\n${oldHits.join("\n")}`);
@@ -118,7 +118,7 @@ const personalAndOfferChunks = [
     id: "offer-pricing",
     topic: "services",
     title: "Serrano Signal pricing",
-    text: "Here is the full price list. Founding Client Discovery: $500 (regular $750, first 3 clients, 7 to 10 days), Design $2,500 (14 to 21 days), Launch $1,500 (14 days).",
+    text: "Here is the full price list. Founding Client Discovery: $400 (regular $600, first 3 clients, 7 to 10 days), Design $1,500 (14 to 21 days), Launch $900 (14 days).",
     keywords: ["price", "pricing", "cost", "rate", "how much", "founding", "discovery"],
     facets: ["price"],
   },
@@ -149,8 +149,8 @@ const personalAndOfferChunks = [
   {
     id: "personal-anime",
     topic: "anime",
-    title: "Marco's anime rotation",
-    text: "He has not crowned a number one yet. His anime rotation is Jujutsu Kaisen, Hunter x Hunter, One Punch Man, and Code Geass.",
+    title: "Marco's favorite anime",
+    text: "Marco's favorite anime is Hunter x Hunter, which is why his portfolio helper is named Gon. His rotation also includes Jujutsu Kaisen, One Punch Man, and Code Geass.",
     keywords: ["anime", "favorite anime", "jujutsu kaisen", "hunter x hunter", "one punch man", "code geass"],
     facets: ["anime"],
   },
@@ -174,16 +174,24 @@ const personalAndOfferChunks = [
     id: "personal-food",
     topic: "food",
     title: "Marco's favorite food",
-    text: "Marco has not put a favorite food on file yet, and I will not guess or invent one.",
-    keywords: ["food", "favorite food", "eat", "meal", "dish"],
+    text: "Marco's favorite food is any Filipino food. Born in the Philippines, so he comes by it honestly.",
+    keywords: ["food", "favorite food", "eat", "meal", "dish", "filipino food"],
     facets: ["food"],
   },
   {
     id: "personal-origin",
     topic: "origin",
     title: "Marco's background and birthplace",
-    text: "Marco's birthplace is not on file, so I will not guess it. Confirmed facts: he is Filipino, his family is in California, and he moved from California to Florida in 2021.",
-    keywords: ["birthplace", "born", "origin", "from", "hometown", "filipino", "california", "florida", "2021"],
+    text: "Marco was born in the Philippines. He is Filipino, his family is in California, and he moved from California to Florida in 2021.",
+    keywords: ["birthplace", "born", "origin", "from", "hometown", "filipino", "philippines", "california", "florida", "2021"],
+    facets: ["origin"],
+  },
+  {
+    id: "personal-place",
+    topic: "origin",
+    title: "Marco's favorite place",
+    text: "Marco's favorite place is home. Seriously, Hawai'i, because he felt like he belonged there. He lives in Lee Vista, Orlando with his girlfriend.",
+    keywords: ["favorite place", "place", "travel", "city", "hawaii", "hawai'i", "home"],
     facets: ["origin"],
   },
   {
@@ -223,19 +231,25 @@ test("Gon retrieval handles personal Q&A, follow-ups, honest non-invention, and 
   assert.match(teamFollow.text, /Paper Rex/);
 
   const anime = answerQuery("What is his favorite anime?", personalAndOfferChunks);
-  assert.match(anime.text, /not crowned a number one/i);
+  assert.match(anime.text, /favorite anime is Hunter x Hunter/i);
+  assert.match(anime.text, /named Gon/i);
   for (const show of ["Jujutsu Kaisen", "Hunter x Hunter", "One Punch Man", "Code Geass"]) {
     assert.ok(anime.text.includes(show), `anime answer missing ${show}`);
   }
 
   const food = answerQuery("What is Marco's favorite food?", personalAndOfferChunks);
-  assert.match(food.text, /not put a favorite food on file|will not guess|will not invent/i);
+  assert.match(food.text, /any Filipino food/i);
 
   const birthplace = answerQuery("Where was Marco born?", personalAndOfferChunks);
-  assert.match(birthplace.text, /birthplace is not on file/i);
+  assert.match(birthplace.text, /born in the Philippines/i);
   assert.match(birthplace.text, /Filipino/);
   assert.match(birthplace.text, /California/);
   assert.match(birthplace.text, /2021/);
+
+  const place = answerQuery("What is Marco's favorite place?", personalAndOfferChunks);
+  assert.match(place.text, /favorite place is home/i);
+  assert.match(place.text, /Hawai'i/);
+  assert.match(place.text, /belonged there/i);
 
   const greeting = answerQuery("hello", personalAndOfferChunks);
   assert.equal(greeting.unknown, false);
@@ -246,14 +260,15 @@ test("Gon retrieval handles personal Q&A, follow-ups, honest non-invention, and 
   assert.match(joke.text, /PHONE NUMBER/);
 
   const price = answerQuery("How much does Discovery cost?", personalAndOfferChunks);
-  assert.match(price.text, /\$500/);
-  assert.match(price.text, /\$750/);
+  assert.match(price.text, /\$400/);
+  assert.match(price.text, /\$600/);
   assert.match(price.text, /first 3/);
 });
 
-test("Gon knowledge, matcher, corpus, and conversation enforce approved facts and chips", () => {
+test("Gon knowledge, compose, corpus, and conversation enforce approved facts and chips", () => {
   const knowledge = read("content/gonKnowledge.ts");
   const corpus = read("lib/gonCorpus.ts");
+  const compose = read("lib/gonCompose.mjs");
   const matcher = read("lib/gonMatcher.ts");
   const conversation = read("content/conversation.ts");
 
@@ -279,32 +294,87 @@ test("Gon knowledge, matcher, corpus, and conversation enforce approved facts an
     "Tesla Advisor",
     "minimalist",
     "across decades",
+    "any Filipino food",
+    "born in the Philippines",
+    "Hawai'i",
+    "belonged there",
   ]) {
     assert.ok(knowledge.includes(fact) || conversation.includes(fact), `missing personal fact: ${fact}`);
     assert.ok(corpus.includes(fact), `corpus missing personal fact: ${fact}`);
   }
 
-  for (const ruleId of [
-    "spec-demos",
-    "food",
-    "birthplace",
-    "favorite-place",
-    "pets",
-    "anime",
-    "teams",
-    "games",
-    "girlfriend-home",
-    "day-job",
-    "design-taste",
-    "joke",
-    "who-are-you",
-    "hi",
+  for (const hintId of [
+    "personal-food",
+    "personal-origin",
+    "personal-place",
+    "personal-pets",
+    "personal-cats",
+    "personal-dog",
+    "personal-anime",
+    "personal-teams",
+    "personal-games",
+    "location-remote",
+    "personal-dayjob",
+    "personal-taste",
+    "personal-joke",
+    "personal-who-is-gon",
+    "personal-greeting",
   ]) {
-    assert.match(matcher, new RegExp(`id:\\s*"${ruleId}"`), `matcher missing rule ${ruleId}`);
+    assert.ok(compose.includes(`"${hintId}"`), `compose missing entity hint for ${hintId}`);
+    assert.ok(corpus.includes(`"${hintId}"`), `corpus missing chunk ${hintId}`);
   }
+  assert.ok(compose.includes('"spec-demos-overview"'), "compose missing spec-demos entity hint");
+  assert.ok(corpus.includes("`${project.slug}-overview`"), "corpus must generate project overview chunks");
 
+  assert.match(matcher, /composeGonAnswer\(text,\s*gonCorpus,\s*contextTopic\)/);
   assert.ok(conversation.includes('"Ask about Marco"'), "missing Ask about Marco chip");
   assert.ok(!conversation.includes("lived in the Philippines"), "unapproved Philippines residence claim removed");
   assert.ok(!conversation.includes("rank Hunter x Hunter at the top"), "no #1 anime claim");
   assert.ok(!conversation.includes("best power system in anime"), "no #1 anime claim in notes");
+});
+
+test("main stage stays minimal: plain-English hero, price-free Discovery tile, and row copy", () => {
+  const stage = read("components/DesktopExperience.tsx");
+  assert.ok(!stage.includes("<span>SERRANO SIGNAL</span>"), "header eyebrow drops Serrano Signal");
+  assert.ok(stage.includes("ORLANDO, FL") && stage.includes("DIGITAL MARKETING"));
+  assert.ok(
+    stage.includes("I watch how people actually get work done, find the part that wastes everyone&apos;s time, and build the simpler version. Then I check if it actually worked."),
+    "hero subtext updated to plain English",
+  );
+  assert.ok(stage.includes("Manual whiteboard to shared booking in 30 to 60 seconds."));
+  assert.ok(stage.includes("Start with Discovery"));
+  assert.ok(stage.includes("We find the bottleneck first, before anyone builds the wrong thing."));
+  assert.ok(stage.includes("See how it works"));
+  assert.ok(stage.includes("Start a brief"));
+  assert.ok(stage.includes("See a sample teardown →"));
+
+  const offerStart = stage.indexOf('aria-label="Serrano Signal founding offer"');
+  assert.ok(offerStart >= 0, "stage offer aside must keep aria-label for analytics");
+  const offerEnd = stage.indexOf("</aside>", offerStart);
+  const offerTile = stage.slice(offerStart, offerEnd);
+  assert.ok(!offerTile.includes("offerCopy.founding"), "stage offer tile must not show founding price");
+  assert.ok(!offerTile.includes("offerCopy.discovery"), "stage offer tile must not show discovery price");
+  assert.ok(!/\$\d/.test(offerTile), "stage offer tile must be price-free");
+
+  assert.ok(!stage.includes("if we keep going"), "Design/Launch sentence off the stage");
+  for (const sub of ["3 live concept demos", "Private app · sample-data demo", "Live app · wage stays on device", "Live app · works offline"]) {
+    assert.ok(stage.includes(sub), `stage subtitle missing: ${sub}`);
+  }
+});
+
+test("Message window stacks below 860px and Notes maximized is single-column ~72ch", () => {
+  const css = read("app/globals.css");
+  const conv = read("content/conversation.ts");
+
+  assert.match(css, /\.contact-app-inner \{[^}]*width:\s*min\(1120px,\s*100%\)/s);
+  assert.match(css, /@container \(min-width:\s*860px\)\s*\{\s*\.contact-app-inner/);
+  assert.ok(!/@container \(min-width:\s*720px\)\s*\{[^}]*\.contact-app/s.test(css), "contact-app must not split at 720px");
+  assert.ok(!/\.note-body\s*\{\s*columns:\s*2/.test(css), "Notes maximized must not use 2-column note-body");
+  assert.match(css, /\.note-paper-inner\s*\{[^}]*width:\s*min\(72ch,\s*100%\)/s);
+
+  const introMatch = conv.match(/contactIntro:\s*`([^`]+)`/);
+  assert.ok(introMatch, "missing contactIntro");
+  assert.ok(!/\$\d/.test(introMatch[1]) && !introMatch[1].includes("priceLabel"), "contactIntro must be price-free");
+  assert.match(introMatch[1], /offer\.email/);
+  assert.match(introMatch[1], /not Gon/i);
 });

@@ -118,7 +118,7 @@ function formatPrice(value: string | number | undefined, fallback: string): stri
   const trimmed = value.trim();
   return trimmed.startsWith("$") ? trimmed : `$${trimmed}`;
 }
-const offerBubble = `Founding Client Discovery: ${formatPrice(foundingOffer.foundingPrice, "$500")} (regular ${formatPrice(foundingOffer.discoveryPrice, "$750")}, first ${foundingOffer.foundingSpots ?? 3} clients), ${foundingOffer.discoveryTimeline ?? "7 to 10 days"}. Design ${formatPrice(foundingOffer.designPrice, "$2,500")} and Launch ${formatPrice(foundingOffer.launchPrice, "$1,500")} after that.`;
+const offerBubble = `Founding Client Discovery: ${formatPrice(foundingOffer.foundingPrice, "$400")} (regular ${formatPrice(foundingOffer.discoveryPrice, "$600")}, first ${foundingOffer.foundingSpots ?? 3} clients), ${foundingOffer.discoveryTimeline ?? "7 to 10 days"}. Design ${formatPrice(foundingOffer.designPrice, "$1,500")} and Launch ${formatPrice(foundingOffer.launchPrice, "$900")} after that.`;
 
 // Pricing lives in its own Gon node when content provides one; fall back to
 // the services node, then the brief, so the choice never dead-ends.
@@ -300,12 +300,28 @@ export function Chat({
     };
   }, [menu]);
 
-  function scrollToLatestTurn() {
-    requestAnimationFrame(() => {
-      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      latestTurnRef.current?.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
+  // Scroll only the chat container (never the outer page) so the latest turn,
+  // including choice sheet and follow-ups, sits fully above the composer after
+  // append, typing resolution, and on-device AI updates.
+  useEffect(() => {
+    if (state.turns.length <= 1) return;
+    const container = scrollRef.current;
+    if (!container) return;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let raf2 = 0;
+    const raf1 = requestAnimationFrame(() => {
+      raf2 = requestAnimationFrame(() => {
+        container.scrollTo({
+          top: container.scrollHeight,
+          behavior: reduced ? "auto" : "smooth",
+        });
+      });
     });
-  }
+    return () => {
+      cancelAnimationFrame(raf1);
+      cancelAnimationFrame(raf2);
+    };
+  }, [state.turns]);
 
   function pushAnswer(userPrompt: string | undefined, answer: GonAnswer, delay = 0) {
     const id = `turn-${turnCount.current++}`;
@@ -329,18 +345,15 @@ export function Chat({
         },
       });
       if (answer.nodeId) history.replaceState(null, "", `#${answer.nodeId}`);
-      scrollToLatestTurn();
       return;
     }
     dispatch({
       type: "append",
       turn: { key: id, userPrompt, typing: true, messages: [], choices: [] },
     });
-    scrollToLatestTurn();
     window.setTimeout(() => {
       dispatch({ type: "resolve", key: id, answer });
       if (answer.nodeId) history.replaceState(null, "", `#${answer.nodeId}`);
-      scrollToLatestTurn();
     }, delay);
   }
 
@@ -397,10 +410,10 @@ export function Chat({
 
   const navLinks: [string, NodeId][] = [
     ["Pricing", pricingNodeId],
-    ["About me", "about"],
+    ["About Marco", "about"],
     ["Projects", "work"],
     ["Resume", "resume"],
-    ["Message me", "contact"],
+    ["Message Marco", "contact"],
   ];
 
   const showSuggestions = !text.trim();
@@ -482,7 +495,7 @@ export function Chat({
       </p>
       <section
         ref={scrollRef}
-        className="chat-scroll chat-column mx-auto flex min-h-0 w-full flex-1 flex-col gap-3 overflow-y-auto px-4 py-5 lg:px-6"
+        className="chat-scroll chat-column mx-auto flex min-h-0 w-full flex-1 flex-col gap-3 overflow-y-auto px-4 pt-5 pb-6 lg:px-6"
         aria-label="Conversation with Gon"
       >
         {displayTurns.map((turn, index) => {
@@ -576,10 +589,10 @@ export function Chat({
                       type="button"
                       key={choice.label}
                       onClick={() => visit(choice.next, choice.label)}
-                      className="choice-row flex min-h-12 w-full items-center justify-between border-b px-4 text-left text-sm font-medium last:border-b-0"
+                      className="choice-row flex min-h-12 w-full items-center justify-between gap-3 border-b px-4 py-2.5 text-left text-sm font-medium last:border-b-0"
                     >
-                      <span>{choice.label}</span>
-                      <span aria-hidden="true">›</span>
+                      <span className="min-w-0 flex-1 whitespace-normal break-words leading-snug">{choice.label}</span>
+                      <span className="shrink-0" aria-hidden="true">›</span>
                     </button>
                   ))}
                   {turn.followUps?.map((choice) => (
@@ -587,10 +600,10 @@ export function Chat({
                       type="button"
                       key={choice.label}
                       onClick={() => visit(choice.next, choice.label)}
-                      className="choice-row flex min-h-12 w-full items-center justify-between border-b px-4 text-left text-sm font-medium text-[var(--app-muted)] last:border-b-0"
+                      className="choice-row flex min-h-12 w-full items-center justify-between gap-3 border-b px-4 py-2.5 text-left text-sm font-medium text-[var(--app-muted)] last:border-b-0"
                     >
-                      <span>{choice.label}</span>
-                      <span aria-hidden="true">›</span>
+                      <span className="min-w-0 flex-1 whitespace-normal break-words leading-snug">{choice.label}</span>
+                      <span className="shrink-0" aria-hidden="true">›</span>
                     </button>
                   ))}
                 </div>
@@ -625,7 +638,7 @@ export function Chat({
             </div>
           ) : null}
           {showSuggestions && (
-            <div className="suggest-row flex gap-2 overflow-x-auto pb-1" aria-label={uiCopy.suggestionsLabel}>
+            <div className="suggest-row flex gap-2 overflow-x-auto" aria-label={uiCopy.suggestionsLabel}>
               {[
                 { label: "Pricing", next: pricingNodeId },
                 ...composerSuggestions.filter((item) => !/pricing/i.test(item.label)),

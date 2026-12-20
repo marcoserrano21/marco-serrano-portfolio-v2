@@ -201,8 +201,8 @@ export function CaseStudyView({
       <aside className="case-cta-block" aria-label="Start a project">
         <div className="case-cta-copy">
           <p className="case-kicker">Serrano Signal · Founding Client Discovery</p>
-          <Subheading>Want one built for your business? Start with Founding Client Discovery, $500.</Subheading>
-          <p>Founding Client Discovery: $500 (regular $750, first 3 clients), 7 to 10 days.</p>
+          <Subheading>Want one built for your business? Start with Founding Client Discovery, $400.</Subheading>
+          <p>Founding Client Discovery: $400 (regular $600, first 3 clients), 7 to 10 days.</p>
         </div>
         <div className="case-actions">
           {onContact ? (

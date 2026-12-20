@@ -62,17 +62,20 @@ export function ResumeView() {
 
       <section className="resume-education">
         <h3>Education</h3>
-        {resume.education.map((item) => (
-          <div key={item.credential} className="resume-block">
-            <strong>{item.credential}</strong>
-            <span className="resume-meta tabular-nums">
-              {item.org} · {item.dates}
-            </span>
-            {"detail" in item && item.detail ? (
-              <p className="mt-1.5 text-sm leading-6 text-[var(--muted)]">{item.detail}</p>
-            ) : null}
-          </div>
-        ))}
+        {resume.education.map((item) => {
+          const meta = [item.org, item.dates]
+            .filter((part, idx, arr) => Boolean(part) && arr.indexOf(part) === idx)
+            .join(" · ");
+          return (
+            <div key={item.credential} className="resume-block">
+              <strong>{item.credential}</strong>
+              {meta ? <span className="resume-meta tabular-nums">{meta}</span> : null}
+              {"detail" in item && item.detail ? (
+                <p className="mt-1.5 text-sm leading-6 text-[var(--muted)]">{item.detail}</p>
+              ) : null}
+            </div>
+          );
+        })}
       </section>
 
       <div className="resume-actions print-hide flex flex-wrap gap-2">

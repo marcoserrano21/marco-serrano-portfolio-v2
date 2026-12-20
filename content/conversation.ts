@@ -1,4 +1,4 @@
-import { founding, foundingOffer, getSprint, offer, pricingLine } from "./offer";
+import { founding, foundingOffer, getSprint, offer, pricingLine, sprintInclusionsLine } from "./offer";
 import type { Project } from "./projects";
 
 export { foundingOffer };
@@ -71,11 +71,11 @@ export const conversation: Record<NodeId, ConversationNode> = {
     messages: [
       {
         kind: "text",
-        text: "I am Marco Serrano, based in Orlando. I am earning a B.S. in Digital Marketing (expected 2027) and I am a growth-minded digital marketer and I build the smaller website or tool that removes a real bottleneck.",
+        text: "Marco Serrano is based in Orlando, working toward a B.S. in Digital Marketing (expected 2027). He designs and builds simpler websites and tools that fix real day-to-day bottlenecks.",
       },
       {
         kind: "text",
-        text: "Most of my work starts with watching real people hesitate, work around clunky tools, or repeat the same manual step five times a shift. Once you see the real bottleneck, the software usually gets smaller, not bigger.",
+        text: "Most projects start the same way: watching real people get stuck, work around clunky screens, or repeat the same manual step five times a shift. Once you see the real snag, the tool usually gets smaller, not bigger.",
       },
       {
         kind: "text",
@@ -94,15 +94,15 @@ export const conversation: Record<NodeId, ConversationNode> = {
     messages: [
       {
         kind: "text",
-        text: "Quick snapshot of Marco outside the Figma canvas: Filipino, family in California, moved from California to Florida in 2021. Now based in Lee Vista, Orlando with his girlfriend, dog Penny, and cats Pixel and Spock.",
+        text: "Quick snapshot of Marco outside the Figma canvas: born in the Philippines, family in California, moved from California to Florida in 2021. Now based in Lee Vista, Orlando with his girlfriend, dog Penny, and cats Pixel and Spock.",
       },
       {
         kind: "text",
-        text: "By day he is a Tesla Advisor. Off the clock: anime rotation (Jujutsu Kaisen, Hunter x Hunter, One Punch Man, Code Geass, no number one crowned yet), LA Lakers, 49ers, Paper Rex, plus Valorant, Marvel Rivals, and CS:GO.",
+        text: "By day he is a Tesla Advisor. Off the clock: favorite anime Hunter x Hunter (yes, that is why I am Gon), plus Jujutsu Kaisen, One Punch Man, and Code Geass. LA Lakers, 49ers, Paper Rex, Valorant, Marvel Rivals, and CS:GO.",
       },
       {
         kind: "text",
-        text: "Design taste is minimalist, music spans across decades, and I will not invent his favorite food, favorite place, or birthplace because those are not on file. Ask me about any of it, or pivot straight back to work.",
+        text: "Favorite food: any Filipino food. Favorite place: home, and seriously Hawai'i, because he felt like he belonged there. Design taste is minimalist, music spans across decades. Ask me about any of it, or pivot straight back to work.",
       },
     ],
     choices: [
@@ -137,7 +137,11 @@ export const conversation: Record<NodeId, ConversationNode> = {
       { kind: "text", text: offer.oneLiner },
       {
         kind: "text",
-        text: `${pricingLine} Discovery is the recommended starting point. ${offer.terms.paymentSummary} ${offer.terms.summary}`,
+        text: `${pricingLine} Discovery is the recommended starting point. ${sprintInclusionsLine}`,
+      },
+      {
+        kind: "text",
+        text: `${offer.terms.paymentSummary} ${offer.terms.summary}`,
       },
       {
         kind: "text",
@@ -223,7 +227,7 @@ export const conversation: Record<NodeId, ConversationNode> = {
     messages: [
       {
         kind: "text",
-        text: "Got it. I reply by email first. If a quick call is easier, grab 30 minutes on Calendly.",
+        text: "Got it, passed that straight to Marco. He replies by email first, or you can grab 30 minutes on Calendly if talking live is easier.",
       },
       {
         kind: "link",
@@ -303,7 +307,7 @@ export const uiCopy = {
     send: "Send message",
     sending: "Sending...",
     error: "That did not go through. Use the direct email link below instead.",
-    success: "Message received. I will follow up by email, or you can book 30 minutes directly.",
+    success: "Message received. Marco will follow up by email, or you can book 30 minutes directly.",
     fallback: "Email me instead",
     bookCall: "Book a call",
     skipForm: "Rather talk live?",
@@ -333,9 +337,9 @@ export const desktopCopy = {
   notesTitle: "About me",
   notesLabel: "Notes",
   projectsTitle: "Projects",
-  projectsIntro: "Real friction, smaller tools, live links. Start wherever the problem looks familiar.",
+  projectsIntro: "Real bottlenecks, simpler tools, and live links. Open whichever problem looks familiar.",
   contactTitle: "Message me",
-  contactIntro: `Want one built for your business? Start with Founding Client Discovery, ${founding.priceLabel} (regular ${founding.regularPriceLabel}, first ${founding.spots} clients, ${founding.timelineLabel}). Name your starting point, timeline, and the problem. This goes to Marco at ${offer.email}, not Gon.`,
+  contactIntro: `Tell me what is slowing things down, roughly when you want it fixed, and a link if you have one. Not sure which sprint fits? Pick "Not sure" and we will sort it out together. This goes straight to Marco at ${offer.email}, not Gon.`,
   backToProjects: "Back to projects",
   caseStudy: "Case study",
   discussCta: "Discuss a similar problem",
@@ -389,22 +393,22 @@ export const desktopNotes: DesktopNote[] = [
       { kind: "heading", text: `Founding Client Discovery: ${founding.priceLabel} (regular ${founding.regularPriceLabel}, first ${founding.spots} clients)` },
       {
         kind: "paragraph",
-        text: `Want one built for your business? Start with Founding Client Discovery, ${founding.priceLabel}. Regular price is ${founding.regularPriceLabel} after the first ${founding.spots} clients, same ${founding.timelineLabel} timeline. Discovery also carries the ${offer.terms.upgradeCreditLabel.toLowerCase()}.`,
+        text: `Want to see how a real sprint starts? Start with Founding Client Discovery, ${founding.priceLabel}. Regular price is ${founding.regularPriceLabel} after the first ${founding.spots} clients, same ${founding.timelineLabel} timeline. What you get: ${getSprint("discovery").includes}. Discovery also carries the ${offer.terms.upgradeCreditLabel}.`,
       },
       { kind: "heading", text: `Design: ${getSprint("design").priceLabel} (${getSprint("design").timelineLabel})` },
       {
         kind: "paragraph",
-        text: "The design sprint, priced and timed up front so you can plan around it instead of waiting on a quote.",
+        text: "Wireframes through a clickable prototype and build-ready specs for one core flow, priced and timed up front so you can plan around it instead of waiting on a quote.",
       },
       { kind: "heading", text: `Launch: ${getSprint("launch").priceLabel} (${getSprint("launch").timelineLabel})` },
       {
         kind: "paragraph",
-        text: "The launch sprint. The last step gets its own price and timeline, not a surprise at the end.",
+        text: "Build support, testing, and handoff for an approved design. The last step gets its own price and timeline, not a surprise at the end.",
       },
       { kind: "heading", text: "Digital marketing, measured" },
       {
         kind: "paragraph",
-        text: "Marco is a growth-minded digital marketer as well as a product designer: GA4 and Mixpanel analytics with KPI and SMART goals, A/B testing in Python and SQL, local SEO and citations, campaign development, and social media strategy. That training is coursework and academic practice, labeled as such, and it shapes how every sprint is measured: baseline first, then the fix, then the number that moved. No invented client marketing results.",
+        text: "Marco is a growth-minded digital marketer as well as a product designer: GA4 and Mixpanel analytics with KPI and SMART goals, A/B testing in Python and SQL, local SEO and citations, campaign planning, and social media strategy. That training is coursework and academic practice, labeled as such, and it shapes how every sprint is measured: record the starting number first, ship the fix, then check what moved. No invented client marketing results.",
       },
       { kind: "heading", text: "Terms, in the open" },
       {
@@ -442,7 +446,7 @@ export const desktopNotes: DesktopNote[] = [
       { kind: "heading", text: "The insight" },
       {
         kind: "paragraph",
-        text: "Instead of just accepting the broken workflow, I started building cleaner templates and small dashboards to cut the busywork. That was the first time I noticed how much I enjoy turning messy human processes into calm, obvious systems.",
+        text: "That moment stuck with me: most clunky routines are not a people problem, they are a setup problem. When the screen matches how someone already thinks, the busywork drops fast.",
       },
       {
         kind: "paragraph",
@@ -520,12 +524,12 @@ export const desktopNotes: DesktopNote[] = [
       { kind: "heading", text: "Start with behavior, not decoration" },
       {
         kind: "paragraph",
-        text: "Before sketching a screen, I look at what people already do, where they get stuck, and what workaround they invented. People pay for the outcome, not a feature list.",
+        text: "Good design starts by watching what people already do, where they get stuck, and what workaround they invented to cope. People pay for the job getting easier, not a long feature list.",
       },
       { kind: "heading", text: "Design is how a product thinks" },
       {
         kind: "paragraph",
-        text: "A clean visual layer cannot rescue a confused flow. Think of a Valorant comp with five duelists and no smokes: individually flashy, completely broken the second the round starts. Simplicity scales better than cleverness.",
+        text: "A clean visual layer cannot save a confusing flow. Think of a Valorant comp with five duelists and no smokes: flashy on paper, messy the second the round starts. Simple usually scales better than clever.",
       },
       { kind: "heading", text: "Privacy and accessibility belong in v1" },
       {

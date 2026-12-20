@@ -295,7 +295,7 @@ export const projects: Project[] = [
     visuals: [
       {
         src: "/work/easy-mode-hero.webp",
-        alt: "Easy Mode live demo hero reading Be easy, get rewarded, with an interactive concept demo and sample data badge",
+        alt: "Easy Mode live demo hero: a cafe counter photo with the headline Be easy. Get rewarded. and a Try the live demo button",
         caption:
           "Real screenshot of the live Easy Mode demo. Interactive concept with sample data only: no real businesses, members, or revenue.",
         width: 1200,

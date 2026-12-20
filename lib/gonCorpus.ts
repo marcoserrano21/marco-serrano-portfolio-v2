@@ -461,7 +461,7 @@ function personalChunks(): GonChunk[] {
       id: "personal-dayjob",
       topic: "day-job",
       title: "Marco's day job",
-      text: "By day, Marco is a Tesla Advisor in Orlando. Seeing real customers hesitate and move through live booking flows every shift is basically everyday UX research. Outside shifts he runs Serrano Signal.",
+      text: "By day, Marco works as a customer experience advisor at a major EV company in Orlando. Seeing real customers hesitate and move through live booking flows every shift is basically everyday UX research. Outside shifts he runs Serrano Signal.",
       keywords: ["tesla", "advisor", "day job", "full time", "work"],
       facets: ["hobbies"],
     },
@@ -508,10 +508,28 @@ function personalChunks(): GonChunk[] {
   ];
 }
 
+// Gon never names Marco's employers. Generalized, not vague: the EV
+// delivery context and advisor counts stay, company names do not.
+// Site case studies keep their own copy; this scrub is Gon-only and
+// covers chunks derived from projects/resume/notes too.
+export function scrubEmployerNames(text: string): string {
+  return text
+    .replace(/\bTesla Advisor\b/g, "customer experience advisor at a major EV company")
+    .replace(/\bTesla\b/g, "a major EV company")
+    .replace(/\bFedEx( Office)?\b/g, "a national shipping and print retailer")
+    .replace(/\bIntertek( PSI)?\b/g, "a testing and inspection firm")
+    .replace(/\bKPMG\b/g, "a major accounting firm")
+    .replace(/\bInnovations Design Group\b/g, "a design firm");
+}
+
 export const gonCorpus: GonChunk[] = [
   ...offerChunks(),
   ...projectChunks(),
   ...resumeChunks(),
   ...notesChunks(),
   ...personalChunks(),
-];
+].map((chunk) => ({
+  ...chunk,
+  title: scrubEmployerNames(chunk.title),
+  text: scrubEmployerNames(chunk.text),
+}));

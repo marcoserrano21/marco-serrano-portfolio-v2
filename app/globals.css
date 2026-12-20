@@ -1444,7 +1444,14 @@ html[data-palette="bone"] .status-dot {
   padding: 2px 4px 4px;
   border-radius: 14px;
   color: var(--desk-text);
-  transition: transform 0.16s ease;
+  transition: transform 0.22s cubic-bezier(0.22, 1.4, 0.36, 1), background 0.22s ease;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+.dock-slot:active {
+  transform: translateY(1px) scale(0.92);
+  transition-duration: 0.08s;
 }
 
 .dock-slot:hover,
@@ -1461,6 +1468,7 @@ html[data-palette="bone"] .status-dot {
   border-radius: 13px;
   color: #fafafa;
   box-shadow: 0 6px 14px rgba(0, 0, 0, 0.22);
+  transition: box-shadow 0.25s ease, transform 0.25s cubic-bezier(0.22, 1.4, 0.36, 1);
 }
 
 .dock-item svg {
@@ -1551,6 +1559,38 @@ html[data-palette="bone"] .status-dot {
   container-type: inline-size;
   min-width: 360px;
   min-height: 300px;
+  transform-origin: 50% 100%;
+  transition:
+    transform 0.34s cubic-bezier(0.22, 1.25, 0.36, 1),
+    opacity 0.26s ease,
+    visibility 0s linear 0s;
+  will-change: transform, opacity;
+}
+
+/* Dock toggle glide: windows rise out of the dock and sink back into
+   it, never snap. Entering/leaving share the dock-side pose. */
+.desk-window.is-entering,
+.desk-window.is-leaving {
+  opacity: 0;
+  transform: translateY(56px) scale(0.9);
+  pointer-events: none;
+}
+.desk-window.is-leaving {
+  transition:
+    transform 0.32s cubic-bezier(0.55, 0, 0.85, 0.36),
+    opacity 0.24s ease,
+    visibility 0s linear 0.32s;
+}
+.desk-window.is-open {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+.desk-window.is-closed {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(56px) scale(0.9);
+  pointer-events: none;
+  transition: none;
 }
 
 .desk-window.is-focused {

@@ -1,6 +1,6 @@
 "use client";
 
-import { PointerEvent as ReactPointerEvent, ReactNode, useEffect, useLayoutEffect, useRef } from "react";
+import { PointerEvent as ReactPointerEvent, ReactNode, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { desktopCopy } from "@/content/conversation";
 
 export type WindowRect = { x: number; y: number; w: number; h: number };
@@ -49,6 +49,39 @@ export function DesktopWindow({
   onMove,
   children,
 }: Props) {
+  const visible = open && !minimized;
+  // Phase drives the dock glide: entering (at dock) -> open -> leaving
+  // (back to dock) -> closed. Children stay mounted after first open so
+  // scroll, form, and chat state survive a dock close/reopen.
+  const [mounted, setMounted] = useState(visible);
+  const [phase, setPhase] = useState<"closed" | "entering" | "open" | "leaving">(
+    visible ? "open" : "closed",
+  );
+  useEffect(() => {
+    let raf1 = 0;
+    let raf2 = 0;
+    let timer = 0;
+    if (visible) {
+      setMounted(true);
+      setPhase((prev) => (prev === "open" ? "open" : "entering"));
+      // Hold the entering pose briefly so the browser paints it before
+      // transitioning to open; otherwise instant-content windows snap.
+      raf1 = requestAnimationFrame(() => {
+        raf2 = requestAnimationFrame(() => {
+          timer = window.setTimeout(() => setPhase("open"), 50);
+        });
+      });
+    } else {
+      setPhase((prev) => (prev === "closed" ? "closed" : "leaving"));
+      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      timer = window.setTimeout(() => setPhase("closed"), reduced ? 30 : 350);
+    }
+    return () => {
+      cancelAnimationFrame(raf1);
+      cancelAnimationFrame(raf2);
+      window.clearTimeout(timer);
+    };
+  }, [visible]);
   const nodeRef = useRef<HTMLElement>(null);
   const returnFocusRef = useRef<HTMLElement | null>(null);
   const wasVisibleRef = useRef(false);
@@ -137,7 +170,7 @@ export function DesktopWindow({
     paint(live.current);
   });
 
-  if (!open || minimized) return null;
+  if (!mounted) return null;
 
   function resized(edge: Edge, start: WindowRect, dx: number, dy: number): WindowRect {
     let { x, y, w, h } = start;
@@ -200,7 +233,9 @@ export function DesktopWindow({
       ref={nodeRef}
       id={`window-${id}`}
       tabIndex={-1}
-      className={`desk-window ${maximized ? "is-maximized" : "is-floating"} ${isFocused ? "is-focused" : ""} ${className}`}
+      className={`desk-window is-${phase} ${maximized ? "is-maximized" : "is-floating"} ${isFocused && phase === "open" ? "is-focused" : ""} ${className}`}
+      aria-hidden={phase === "leaving" || phase === "closed" ? true : undefined}
+      {...(phase === "leaving" || phase === "closed" ? ({ inert: true } as Record<string, unknown>) : {})}
       style={style}
       onMouseDown={onFocus}
       aria-label={title}

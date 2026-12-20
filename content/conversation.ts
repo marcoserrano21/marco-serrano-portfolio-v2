@@ -98,7 +98,7 @@ export const conversation: Record<NodeId, ConversationNode> = {
       },
       {
         kind: "text",
-        text: "By day he is a Tesla Advisor. Off the clock: favorite anime Hunter x Hunter (yes, that is why I am Gon), plus Jujutsu Kaisen, One Punch Man, and Code Geass. LA Lakers, 49ers, Paper Rex, Valorant, Marvel Rivals, and CS:GO.",
+        text: "By day he works as a customer experience advisor at a major EV company in Orlando. Off the clock: favorite anime Hunter x Hunter (yes, that is why I am Gon), plus Jujutsu Kaisen, One Punch Man, and Code Geass. LA Lakers, 49ers, Paper Rex, Valorant, Marvel Rivals, and CS:GO.",
       },
       {
         kind: "text",

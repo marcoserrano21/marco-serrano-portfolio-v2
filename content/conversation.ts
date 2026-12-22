@@ -1,4 +1,4 @@
-import { founding, foundingOffer, getSprint, offer, pricingLine, sprintInclusionsLine } from "./offer";
+import { founding, foundingOffer, getSprint, offer, pricingLine, processLine, sprintInclusionsLine } from "./offer";
 import type { Project } from "./projects";
 
 export { foundingOffer };
@@ -53,7 +53,7 @@ export const conversation: Record<NodeId, ConversationNode> = {
       },
       {
         kind: "text",
-        text: `Marco runs Serrano Signal: UI/UX, product, and digital marketing in Orlando and remote. Founding Client Discovery: ${founding.priceLabel} (regular ${founding.regularPriceLabel}, first ${founding.spots} clients), ${founding.timelineLabel}.`,
+        text: "Marco runs Serrano Signal: UI/UX, product, and digital marketing in Orlando and remote. Discovery is the recommended starting point, and Marco runs the client calls himself.",
       },
     ],
     choices: [
@@ -144,6 +144,7 @@ export const conversation: Record<NodeId, ConversationNode> = {
         kind: "text",
         text: `${offer.terms.paymentSummary} ${offer.terms.summary}`,
       },
+      { kind: "text", text: `${processLine} ${offer.terms.handoffLabel} ${offer.terms.carePlanLabel}` },
       {
         kind: "text",
         text: "Digital marketing is built into the measurement: GA4 and Mixpanel analytics, A/B testing, local SEO, and campaigns, from Marco's B.S. Digital Marketing coursework (expected 2027), labeled academic practice rather than client results.",
@@ -248,7 +249,7 @@ export const conversation: Record<NodeId, ConversationNode> = {
     messages: [
       {
         kind: "text",
-        text: `Welcome back. Founding Client Discovery: ${founding.priceLabel} (regular ${founding.regularPriceLabel}, first ${founding.spots} clients). Pick up where you left off or jump straight to pricing.`,
+        text: "Welcome back. Pick up where you left off, or jump straight to pricing and process.",
       },
     ],
     choices: [
@@ -263,7 +264,7 @@ export const conversation: Record<NodeId, ConversationNode> = {
     messages: [
       {
         kind: "text",
-        text: "I only answer from Marco's real portfolio facts, so I am skipping the guesswork on that one. Ask about Founding Client Discovery pricing, concept demos, shipped work, the resume, or Marco's pets, anime rotation, teams, and games.",
+        text: "I only answer from Marco's real portfolio facts, so I am skipping the guesswork on that one. Ask about Discovery pricing, concept demos, shipped work, the resume, or Marco's pets, anime rotation, teams, and games.",
       },
     ],
     choices: [
@@ -399,7 +400,7 @@ export const desktopNotes: DesktopNote[] = [
       { kind: "heading", text: `Founding Client Discovery: ${founding.priceLabel} (regular ${founding.regularPriceLabel}, first ${founding.spots} clients)` },
       {
         kind: "paragraph",
-        text: `Want to see how a real sprint starts? Start with Founding Client Discovery, ${founding.priceLabel}. Regular price is ${founding.regularPriceLabel} after the first ${founding.spots} clients, same ${founding.timelineLabel} timeline. What you get: ${getSprint("discovery").includes}. Discovery also carries the ${offer.terms.upgradeCreditLabel}.`,
+        text: `Same sprint, same ${founding.timelineLabel} timeline. What you get: ${getSprint("discovery").includes}, plus ${offer.terms.walkthroughLabel}. Discovery also carries the ${offer.terms.upgradeCreditLabel}.`,
       },
       { kind: "heading", text: `Design: ${getSprint("design").priceLabel} (${getSprint("design").timelineLabel})` },
       {
@@ -409,7 +410,7 @@ export const desktopNotes: DesktopNote[] = [
       { kind: "heading", text: `Launch: ${getSprint("launch").priceLabel} (${getSprint("launch").timelineLabel})` },
       {
         kind: "paragraph",
-        text: "Build support, testing, and handoff for an approved design. The last step gets its own price and timeline, not a surprise at the end.",
+        text: getSprint("launch").summary,
       },
       { kind: "heading", text: "Digital marketing, measured" },
       {
@@ -419,7 +420,7 @@ export const desktopNotes: DesktopNote[] = [
       { kind: "heading", text: "Terms, in the open" },
       {
         kind: "paragraph",
-        text: `${offer.terms.paymentSummary} ${offer.terms.summary} Exact dates are confirmed after kickoff.`,
+        text: `${offer.terms.paymentSummary} ${offer.terms.summary} ${offer.terms.handoffLabel} ${offer.terms.carePlanLabel} ${processLine} Exact dates are confirmed after kickoff.`,
       },
       { kind: "heading", text: "Availability" },
       {

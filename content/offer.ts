@@ -1,4 +1,4 @@
-// Single source of truth for the Serrano Signal offer (proposal v5.2).
+// Single source of truth for the Serrano Signal offer (proposal v5.4).
 // Every price, timeline, contact detail, and term shown on the site should
 // import from here so the tile, Notes, Gon, and contact copy cannot drift.
 
@@ -32,10 +32,10 @@ export const offer = {
   oneLiner:
     "Serrano Signal is Marco Serrano's studio for UI/UX, product, and digital marketing, built for startups, creators, and small business owners in Orlando and remote.",
   availability: {
-    callsLabel: "Calls Sundays and Mondays, plus Tuesdays to Saturdays after 8:00 PM ET, by appointment",
+    callsLabel: "Marco runs the calls: Sundays and Mondays, plus Tuesdays to Saturdays after 8:00 PM ET, by appointment",
     asyncLabel: "Async Tuesdays to Saturdays, reply within 1 business day",
     summary:
-      "Live calls run Sundays and Mondays, plus Tuesdays to Saturdays after 8:00 PM ET, by appointment. Async messages get a reply within 1 business day, Tuesdays to Saturdays.",
+      "Marco runs the kickoff, walkthrough, and close calls himself: Sundays and Mondays, plus Tuesdays to Saturdays after 8:00 PM ET, by appointment. Async messages get a reply within 1 business day, Tuesdays to Saturdays.",
   },
   terms: {
     paymentLabel: "50% upfront, 50% on delivery",
@@ -46,6 +46,11 @@ export const offer = {
     upgradeCreditLabel: "$400 upgrade credit toward Design only if booked within 30 days after Discovery",
     summary:
       "Each sprint includes one consolidated revision round and 14-day bug-fix support. Discovery carries a $400 upgrade credit toward Design only if booked within 30 days after Discovery.",
+    walkthroughLabel: "a recorded screen walkthrough, checked for smooth playback",
+    handoffLabel:
+      "At Launch the site is deployed to hosting you own, your domain is connected, and the source files are handed over with a handoff doc on final payment, so the site and domain stay yours if you ever leave.",
+    carePlanLabel:
+      "After launch, the optional Care Plan is $99/month via Stripe Subscription (hosting oversight, SSL and uptime checks, bug fixes, and 2 small updates a month, no rollover), cancel with 7 days notice. Or self-manage for $0 after handoff.",
   },
 } as const;
 
@@ -80,9 +85,10 @@ export const sprints: Sprint[] = [
     price: 900,
     priceLabel: money(900),
     timelineLabel: "14 days",
-    includes: "build and launch support, QA, and clean handoff",
+    includes:
+      "production build and deployment to client-owned hosting, domain connection, QA, and source handoff for one landing page (up to 8 sections) or an agreed small marketing site",
     summary:
-      "Build and launch support, QA, and clean handoff for an approved design, priced and timed on its own so the last step never becomes a surprise.",
+      "Production build and live deployment to hosting you own, domain connection, QA, and source handoff with a handoff doc on final payment. Launch covers one landing page (up to 8 sections) or an agreed small marketing site; ecommerce, member areas, custom booking, backend work, and complex migrations are quoted separately.",
   },
 ];
 
@@ -123,4 +129,6 @@ export const pricingLine =
 export const sprintInclusionsLine =
   `What you get: Discovery (${getSprint("discovery").includes}); Design (${getSprint("design").includes}); Launch (${getSprint("launch").includes}).`;
 
-export const offerTermsLine = `${offer.terms.paymentSummary} ${offer.terms.summary}`;
+export const offerTermsLine = `${offer.terms.paymentSummary} ${offer.terms.summary} ${offer.terms.handoffLabel} ${offer.terms.carePlanLabel}`;
+
+export const processLine = `Marco runs the kickoff, walkthrough, and close calls himself. Walkthroughs also come as ${offer.terms.walkthroughLabel}, so you can replay every decision.`;

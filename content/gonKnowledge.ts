@@ -1,5 +1,5 @@
 import type { Choice, Message, NodeId } from "./conversation";
-import { founding, getSprint, offer, offerTermsLine, pricingLine, sprintInclusionsLine, type SprintId } from "./offer";
+import { founding, getSprint, offer, offerTermsLine, pricingLine, processLine, sprintInclusionsLine, type SprintId } from "./offer";
 import { COURSEWORK_DRIVE_URL } from "./resume";
 
 export type GonAnswer = {
@@ -141,7 +141,7 @@ export function availabilityAnswer(): GonAnswer {
 export function bookingAnswer(): GonAnswer {
   return {
     messages: [
-      text(`Book 30 minutes here. ${offer.availability.callsLabel}.`),
+      text(`Book 30 minutes with Marco here. ${offer.availability.callsLabel}.`),
       { kind: "link", label: "Book a 30-min call", href: offer.calendlyUrl },
     ],
     choices: [
@@ -169,7 +169,7 @@ export function audienceAnswer(): GonAnswer {
     nodeId: "services",
     messages: [
       text(
-        `Serrano Signal is built for ${offer.audience}. ${offer.disciplines}, from Orlando and remote. Want one built for your business? Start with Founding Client Discovery, ${founding.priceLabel} (regular ${founding.regularPriceLabel}, first ${founding.spots} clients).`,
+        `Serrano Signal is built for ${offer.audience}. ${offer.disciplines}, from Orlando and remote. Discovery is the recommended starting point, and Marco runs the client calls himself.`,
       ),
     ],
     choices: briefChoices,
@@ -202,7 +202,7 @@ export function greetingAnswer(): GonAnswer {
         "Hey, glad you stopped by. I am Gon, Marco's portfolio guide. I stick strictly to real facts from this site, zero fluff.",
       ),
       text(
-        "Want to talk work (Founding Client Discovery, shipped apps, concept demos), or get to know Marco (pets, anime rotation, teams, games)?",
+        "Want to talk work (Discovery, shipped apps, concept demos), or get to know Marco (pets, anime rotation, teams, games)?",
       ),
     ],
     choices: [

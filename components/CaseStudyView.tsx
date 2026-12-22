@@ -200,13 +200,20 @@ export function CaseStudyView({
 
       <aside className="case-cta-block" aria-label="Start a project">
         <div className="case-cta-copy">
-          <p className="case-kicker">Serrano Signal · Founding Client Discovery</p>
+          <p className="case-kicker">Serrano Signal · Discovery</p>
           <Subheading>Want one built for your business? Start with Founding Client Discovery, $400.</Subheading>
           <p>Founding Client Discovery: $400 (regular $600, first 3 clients), 7 to 10 days.</p>
           <p>
             Includes a marketing audit (local SEO check, funnel leak map, data snapshot where
-            visible, 3 ranked growth moves) and a clickable working preview of the key fix. No
-            rankings or traffic promised.
+            visible, 3 ranked growth moves), a clickable working preview of the key fix, and a
+            recorded screen walkthrough. Marco runs the calls himself. No rankings or traffic
+            promised.
+          </p>
+          <p>
+            Launch deploys to hosting you own with your domain connected and source handed over
+            (one landing page up to 8 sections, or an agreed small marketing site; bigger builds
+            quoted separately). Optional Care Plan $99/month via Stripe Subscription, cancel with
+            7 days notice, or self-manage for $0.
           </p>
         </div>
         <div className="case-actions">

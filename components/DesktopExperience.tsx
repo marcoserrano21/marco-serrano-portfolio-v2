@@ -958,7 +958,7 @@ export function DesktopExperience() {
                 We find the bottleneck first, before anyone builds the wrong thing.
               </p>
               <p className="bento-offer-meta tabular-nums">
-                {offerCopy.timeline} · First {offerCopy.spots} founding clients
+                {offerCopy.timeline} · Marco runs the calls
               </p>
             </div>
             <div className="bento-note-actions bento-offer-actions">

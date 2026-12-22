@@ -28,7 +28,7 @@ export const contactEmail = "hello@serranosignal.com";
 export const calendlyUrl = "https://calendly.com/mhmjay15/30min";
 
 // Update when indexable content changes. Used as sitemap lastModified.
-export const siteLastModified = "2026-12-20";
+export const siteLastModified = "2026-12-22";
 
 export type Offer = {
   id: string;
@@ -71,7 +71,7 @@ export const offers: Offer[] = [
     priceLabel: "$900",
     timeline: "14 calendar days",
     description:
-      "Build and launch support for an approved design, including QA and handoff. Price $900.",
+      "Production build and deployment to client-owned hosting, domain connection, QA, and source handoff for one landing page (up to 8 sections) or an agreed small marketing site. Ecommerce, member areas, custom booking, backend work, and complex migrations quoted separately. Optional Care Plan $99/month via Stripe Subscription, cancel with 7 days notice, or self-manage for $0. Price $900.",
   },
 ];
 

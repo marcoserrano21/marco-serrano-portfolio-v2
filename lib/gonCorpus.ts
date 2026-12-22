@@ -1,5 +1,5 @@
 import { conversation, desktopNotes } from "@/content/conversation";
-import { founding, offer, offerTermsLine, pricingLine, sprintInclusionsLine, sprints } from "@/content/offer";
+import { founding, offer, offerTermsLine, pricingLine, processLine, sprintInclusionsLine, sprints } from "@/content/offer";
 import { projects } from "@/content/projects";
 import { certifications, COURSEWORK_DRIVE_URL, resume, skillGroups } from "@/content/resume";
 import type { GonChunk } from "./gonBrain";
@@ -96,7 +96,7 @@ function offerChunks(): GonChunk[] {
       id: "offer-process",
       topic: "services",
       title: "How Marco works (Discovery process)",
-      text: `Discovery starts by watching where your flow wastes time or loses people, before anyone builds the wrong thing. It runs ${founding.timelineLabel} and gives you a clear fix list and plan. If you want to keep going, Design and Launch are priced up front with no mystery quotes.`,
+      text: `Discovery starts by watching where your flow wastes time or loses people, before anyone builds the wrong thing. It runs ${founding.timelineLabel} and gives you a clear fix list, a clickable working preview, and ${offer.terms.walkthroughLabel}. ${processLine} If you want to keep going, Design and Launch are priced up front with no mystery quotes.`,
       keywords: ["process", "approach", "how do you work", "how does it work", "steps", "get started", "start a project", "bottleneck"],
       facets: ["timeline"],
       ...brief,
@@ -105,7 +105,7 @@ function offerChunks(): GonChunk[] {
       id: "offer-teardown",
       topic: "services",
       title: "Sample Discovery teardown",
-      text: `A sample Discovery teardown for a fictional home-cleaning business lives at /teardown/ on this site, labeled as a sample the whole way through. It shows the bottleneck, the evidence to check, the fix, the deliverables in ${founding.timelineLabel}, and what to measure, with no invented client results. Founding Client Discovery: ${founding.priceLabel} (regular ${founding.regularPriceLabel}, first ${founding.spots} clients).`,
+      text: `A sample Discovery teardown for a fictional home-cleaning business lives at /teardown/ on this site, labeled as a sample the whole way through. It shows the bottleneck, the marketing audit, the clickable working preview, ${offer.terms.walkthroughLabel}, and what to measure, with no invented client results and no rankings or traffic promised. Discovery is ${founding.regularPriceLabel}, or ${founding.priceLabel} for the first ${founding.spots} clients, over ${founding.timelineLabel}.`,
       keywords: ["teardown", "sample", "example", "audit", "deliverable", "discovery", "fictional"],
       facets: ["price"],
       href: "/teardown/",
@@ -160,10 +160,28 @@ function offerChunks(): GonChunk[] {
       id: "offer-audience",
       topic: "services",
       title: "Who Serrano Signal is for",
-      text: `Serrano Signal is built for ${offer.audience}. ${offer.disciplines}, from Orlando and remote. Want one built for your business? Start with Founding Client Discovery, ${founding.priceLabel} (regular ${founding.regularPriceLabel}, first ${founding.spots} clients).`,
+      text: `Serrano Signal is built for ${offer.audience}. ${offer.disciplines}, from Orlando and remote. Discovery is the recommended starting point, and Marco runs the client calls himself.`,
       keywords: ["who for", "startups", "creators", "small business", "hire", "services"],
       facets: ["price"],
       ...brief,
+    },
+    {
+      id: "offer-handoff-care",
+      topic: "services",
+      title: "Launch handoff and Care Plan",
+      text: `${offer.terms.handoffLabel} ${offer.terms.carePlanLabel}`,
+      keywords: ["handoff", "own", "ownership", "domain", "hosting", "source", "files", "care plan", "maintenance", "monthly", "subscription", "cancel", "self-manage", "after launch", "support plan"],
+      facets: ["payment"],
+      ...brief,
+    },
+    {
+      id: "offer-calls",
+      topic: "services",
+      title: "Who runs the calls",
+      text: `${processLine} ${offer.availability.summary}`,
+      keywords: ["who runs", "calls", "kickoff", "walkthrough", "close call", "meet", "talk to marco", "recorded", "recording"],
+      facets: ["availability"],
+      ...book,
     },
     {
       id: "offer-overview",
@@ -501,7 +519,7 @@ function personalChunks(): GonChunk[] {
       id: "personal-greeting",
       topic: "greeting",
       title: "Hello from Gon",
-      text: "Hey, I am Gon, Marco's portfolio guide. Ask about Founding Client Discovery pricing, the concept demos, shipped work, or Marco himself (pets, anime rotation, teams, games).",
+      text: "Hey, I am Gon, Marco's portfolio guide. Ask about Discovery pricing, the concept demos, shipped work, or Marco himself (pets, anime rotation, teams, games).",
       keywords: ["hello", "hey", "hi", "how are you", "yo", "morning", "evening"],
       facets: ["smalltalk"],
     },

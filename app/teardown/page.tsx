@@ -74,7 +74,7 @@ const deliverables = [
   "A data snapshot where the numbers are visible, plus 3 ranked growth moves in the order I would do them.",
   "A prioritized fix list split into do-now, do-next, and skip, with rough effort for each.",
   "A clickable working preview of the key fix, one core flow with sample data labeled. A preview you can click, not a finished rebuild.",
-  "A measurement plan, a short recorded walkthrough, and the written teardown, yours either way.",
+  "A measurement plan, a recorded screen walkthrough checked for smooth playback, and the written teardown, yours either way. Marco runs the walkthrough call himself.",
 ];
 
 export default function TeardownPage() {
@@ -204,8 +204,9 @@ export default function TeardownPage() {
         <section id="brief">
           <h2>Start with your flow, not the sample</h2>
           <p>
-            Want one built for your business? Start with Founding Client Discovery, {founding.priceLabel}. Send
-            the brief below with the flow that wastes your time, or book 30 minutes and walk me through it live.{" "}
+            Want one built for your business? Start with Discovery, {founding.priceLabel} for the first{" "}
+            {founding.spots} clients. Send the brief below with the flow that wastes your time, or
+            book 30 minutes and walk Marco through it live.{" "}
             {offer.availability.summary}
           </p>
           <div className="teardown-brief">

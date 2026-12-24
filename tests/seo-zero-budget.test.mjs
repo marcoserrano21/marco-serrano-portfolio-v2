@@ -31,13 +31,18 @@ test("JSON-LD has Person, WebSite, and ProfessionalService with real facts", () 
   assert.ok(!/aggregateRating|reviewCount|ratingValue/.test(page), "no invented ratings");
 });
 
-test("homepage and case pages expose crawlable internal links", () => {
+test("homepage has no redundant footer link block; case pages keep crawlable links", () => {
+  // Marco Dec 24, 2026: the homepage footer Selected Work link block is
+  // redundant with Projects, so it stays removed. Case-study cross-links
+  // and the consent banner privacy link remain.
   const page = read("app/page.tsx");
-  assert.match(page, /aria-label="Selected work"/);
-  assert.match(page, /href=\{`\/work\/\$\{project\.slug\}\/`\}/);
+  assert.ok(!page.includes('aria-label="Selected work"'), "footer nav removed");
+  assert.ok(!page.includes("Selected work by Marco Serrano"), "footer heading removed");
+  assert.match(page, /"@type": "ItemList"/, "structured project list stays");
   const work = read("app/work/[slug]/page.tsx");
   assert.match(work, /aria-label="More selected work"/);
   assert.match(work, /function metaDescription/);
+  assert.match(read("components/ConsentBanner.tsx"), /href="\/privacy\/"/);
 });
 
 test("resume has one h1 and h2 sections; 404 does not canonicalize home", () => {

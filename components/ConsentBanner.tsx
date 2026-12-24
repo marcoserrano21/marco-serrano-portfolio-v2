@@ -2,6 +2,9 @@
 
 import { useEffect, useState } from "react";
 import {
+  ANALYTICS_CONSENT_RESET_EVENT,
+  analyticsBannerDismissedForSession,
+  dismissAnalyticsBannerForSession,
   loadGoogleTag,
   privacyBlocked,
   readAnalyticsConsent,
@@ -10,7 +13,9 @@ import {
 } from "@/lib/tracking";
 
 // First-visit analytics consent. GA4 loads only after Accept; Decline,
-// Escape, Do Not Track, or Global Privacy Control means it never loads.
+// Do Not Track, or Global Privacy Control means it never loads.
+// Escape dismisses for this session only and never stores a decline,
+// so a stray Escape cannot trap a visitor.
 // The banner is a fixed bottom overlay, so it cannot shift layout, and
 // it never steals focus: the page stays usable underneath it.
 export function ConsentBanner() {
@@ -24,17 +29,29 @@ export function ConsentBanner() {
       trackPageView(window.location.pathname);
       return;
     }
-    if (consent === null) setVisible(true);
+    if (consent === null && !analyticsBannerDismissedForSession()) setVisible(true);
+  }, []);
+
+  // The /privacy/ "Change analytics choice" control clears the stored
+  // choice and fires this event; re-show the banner so the visitor can
+  // accept or decline anew. DNT/GPC still wins: no banner, no tag.
+  useEffect(() => {
+    const onReset = () => {
+      if (privacyBlocked()) return;
+      if (readAnalyticsConsent() === null) setVisible(true);
+    };
+    window.addEventListener(ANALYTICS_CONSENT_RESET_EVENT, onReset);
+    return () =>
+      window.removeEventListener(ANALYTICS_CONSENT_RESET_EVENT, onReset);
   }, []);
 
   useEffect(() => {
     if (!visible) return;
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") decline();
+      if (event.key === "Escape") dismissForSession();
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [visible]);
 
   function accept() {
@@ -46,6 +63,12 @@ export function ConsentBanner() {
 
   function decline() {
     storeAnalyticsConsent("declined");
+    setVisible(false);
+  }
+
+  // Session-only dismissal. Deliberately stores no consent decision.
+  function dismissForSession() {
+    dismissAnalyticsBannerForSession();
     setVisible(false);
   }
 

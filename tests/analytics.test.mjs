@@ -37,7 +37,7 @@ test("no analytics script in initial HTML, GA4 loads only after consent", () => 
   assert.match(tracking, /!hasAnalyticsConsent\(\)/, "pre-consent events dropped");
 });
 
-test("consent banner is accessible, decline persists, Escape declines", () => {
+test("consent banner is accessible, decline persists, Escape only dismisses for the session", () => {
   const banner = read("components/ConsentBanner.tsx");
   assert.match(banner, /role="dialog"/);
   assert.match(banner, /aria-label="Analytics consent"/);
@@ -45,15 +45,69 @@ test("consent banner is accessible, decline persists, Escape declines", () => {
   assert.match(banner, /Decline/);
   assert.match(banner, /storeAnalyticsConsent\("declined"\)/);
   assert.match(banner, /storeAnalyticsConsent\("accepted"\)/);
-  assert.match(banner, /event\.key === "Escape"/);
+  assert.match(banner, /event\.key === "Escape"\) dismissForSession\(\)/);
+  assert.ok(
+    !/Escape"\) decline\(\)/.test(banner),
+    "Escape must never persist a decline",
+  );
+  const dismissBody = banner.match(
+    /function dismissForSession\(\) \{([\s\S]*?)\n  \}/,
+  )?.[1];
+  assert.ok(dismissBody, "dismissForSession exists");
+  assert.match(dismissBody, /dismissAnalyticsBannerForSession\(\)/);
+  assert.ok(
+    !dismissBody.includes("storeAnalyticsConsent"),
+    "session dismissal stores no consent decision",
+  );
+  assert.match(banner, /analyticsBannerDismissedForSession\(\)/);
   assert.match(banner, /href="\/privacy\/"/);
   assert.match(banner, /privacyBlocked\(\)/, "DNT/GPC visitors never see the banner or tag");
 });
 
+test("privacy page change-choice control clears stored consent and re-shows banner", () => {
+  const tracking = read("lib/tracking.ts");
+  assert.match(tracking, /export function clearAnalyticsConsent\(\)/);
+  assert.match(
+    tracking,
+    /localStorage\.removeItem\(ANALYTICS_CONSENT_KEY\)/,
+    "reset removes the stored choice",
+  );
+  assert.match(
+    tracking,
+    /sessionStorage\.removeItem\(ANALYTICS_DISMISSED_KEY\)/,
+    "reset also clears any session dismissal",
+  );
+  assert.match(tracking, /ANALYTICS_CONSENT_RESET_EVENT/);
+  const control = read("components/ConsentChoiceControl.tsx");
+  assert.match(control, /Change analytics choice/);
+  assert.match(control, /clearAnalyticsConsent\(\)/);
+  assert.match(control, /ANALYTICS_CONSENT_RESET_EVENT/);
+  assert.match(control, /aria-live="polite"/);
+  assert.match(control, /privacyBlocked\(\)/, "control names the DNT/GPC state");
+  const banner = read("components/ConsentBanner.tsx");
+  assert.match(
+    banner,
+    /addEventListener\(ANALYTICS_CONSENT_RESET_EVENT/,
+    "banner re-shows after a reset",
+  );
+  assert.match(read("app/privacy/page.tsx"), /ConsentChoiceControl/);
+});
+
 test("DNT and GPC guard blocks tag load and events", () => {
-  assert.match(read("lib/tracking.ts"), /doNotTrack/);
-  assert.match(read("lib/tracking.ts"), /globalPrivacyControl/);
-  assert.match(read("lib/tracking.ts"), /privacyBlocked/);
+  const tracking = read("lib/tracking.ts");
+  assert.match(tracking, /navigator\.doNotTrack === "1"/);
+  assert.match(tracking, /navigator\.globalPrivacyControl/);
+  assert.match(
+    tracking,
+    /readAnalyticsConsent\(\) === "accepted" && !privacyBlocked\(\)/,
+    "even a stored accept never loads the tag under DNT/GPC",
+  );
+  const banner = read("components/ConsentBanner.tsx");
+  assert.match(
+    banner,
+    /const onReset = \(\) => \{\s*if \(privacyBlocked\(\)\) return;/,
+    "reset never re-shows the banner under DNT/GPC",
+  );
 });
 
 test("SPA page_view wired with Suspense-safe analytics component", () => {

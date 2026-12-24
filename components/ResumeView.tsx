@@ -13,7 +13,7 @@ export function ResumeView() {
     <article className="resume-view">
       <header className="resume-header">
         <div>
-          <h2>{resume.name}</h2>
+          <h1>{resume.name}</h1>
           <p className="resume-contact-line">
             {resume.location}
             {" · "}
@@ -32,7 +32,7 @@ export function ResumeView() {
       <p className="resume-summary">{resume.summary}</p>
 
       <section className="resume-skills-section">
-        <h3>Skills</h3>
+        <h2>Skills</h2>
         <div className="resume-skills">
           {resume.skills.map((skill) => (
             <span key={skill}>{skill}</span>
@@ -41,7 +41,7 @@ export function ResumeView() {
       </section>
 
       <section className="resume-experience">
-        <h3>Experience</h3>
+        <h2>Experience</h2>
         {resume.experience.map((job) => (
           <div key={job.org} className="resume-block">
             <strong>
@@ -61,7 +61,7 @@ export function ResumeView() {
       </section>
 
       <section className="resume-education">
-        <h3>Education</h3>
+        <h2>Education</h2>
         {resume.education.map((item) => {
           const meta = [item.org, item.dates]
             .filter((part, idx, arr) => Boolean(part) && arr.indexOf(part) === idx)

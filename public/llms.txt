@@ -1,0 +1,31 @@
+# Marco Serrano / Serrano Signal
+
+> Marco Serrano is a UI/UX designer and digital marketing strategist in Orlando, Florida, working remote across the United States. He runs Serrano Signal, a studio for product design, websites, and growth measured with analytics. Contact: hello@serranosignal.com. Book a call: https://calendly.com/mhmjay15/30min
+
+## Offers (proposal v5.4, prices in USD)
+
+- Discovery sprint: $600, Founding Client Discovery $400 for the first 3 clients. 7 to 10 calendar days. Audit of one workflow, booking flow, signup, checkout, or landing page, plus a marketing audit, a clickable preview of the key fix, and a prioritized fix plan. No rankings or traffic promised.
+- Design sprint: $1,500. 14 to 21 calendar days. Product and web design for one core flow, wireframes to clickable prototype and build-ready specs.
+- Launch sprint: $900. 14 calendar days. Production build and deployment to client-owned hosting for one landing page (up to 8 sections) or an agreed small marketing site.
+- Optional Care Plan: $99/month via Stripe Subscription, cancel with 7 days notice, or self-manage for $0.
+- Terms: 50% upfront, 50% on delivery via Stripe Invoicing. $400 credit toward Design only if booked within 30 days after Discovery.
+
+## Key pages
+
+- [Home](https://marco-serrano.com/): portfolio, offers, and pricing
+- [Demo Drive Hub case study](https://marco-serrano.com/work/demo-drive-hub/)
+- [Virtual Office case study](https://marco-serrano.com/work/virtual-office/)
+- [RealCost case study](https://marco-serrano.com/work/realcost/)
+- [Locked-In case study](https://marco-serrano.com/work/locked-in/)
+- [Easy Mode case study](https://marco-serrano.com/work/easy-mode/)
+- [Concept demos case study](https://marco-serrano.com/work/spec-demos/): concept demos, labeled as concepts, not client results
+- [The Shape of AI Anxiety](https://marco-serrano.com/work/the-shape-of-ai-anxiety/)
+- [Sample Discovery teardown](https://marco-serrano.com/teardown/): fictional sample business, no client results claimed
+- [Resume](https://marco-serrano.com/resume/)
+
+## Facts
+
+- B.S. Digital Marketing, expected 2027. Business Certificate, May 2025. CS50P and Google Cybersecurity certificates.
+- Coursework and concept work are labeled as such. No client results, testimonials, or rankings are claimed where none exist.
+- LinkedIn: https://www.linkedin.com/in/marco-serrano25/
+- GitHub: https://github.com/marcoserrano21

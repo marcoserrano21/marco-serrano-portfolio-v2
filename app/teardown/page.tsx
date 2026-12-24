@@ -12,7 +12,7 @@ import { ogImage, siteName, siteUrl, studioName } from "@/lib/site";
 const shortTitle = "Sample Discovery teardown";
 const title = `${shortTitle} | Marco Serrano`;
 const description =
-  "A sample Serrano Signal Discovery teardown for a fictional home-cleaning business: the bottleneck, a marketing audit, a clickable working preview of the key fix, and what to measure. Founding Client Discovery: $400 (regular $600, first 3 clients), 7 to 10 days.";
+  "A sample Serrano Signal Discovery teardown for a fictional business: bottleneck, marketing audit, clickable preview of the key fix, and what to measure.";
 const url = `${siteUrl}/teardown/`;
 
 export const metadata: Metadata = {

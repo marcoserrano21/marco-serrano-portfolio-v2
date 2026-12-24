@@ -31,6 +31,8 @@ export const metadata: Metadata = {
   keywords: [
     "Serrano Signal",
     "Marco Serrano",
+    "UI/UX designer Orlando",
+    "digital marketing strategist Orlando",
     "product design Orlando",
     "web design Orlando",
     "UI UX design",

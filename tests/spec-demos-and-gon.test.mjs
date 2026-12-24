@@ -61,7 +61,7 @@ test("spec-demos project exists with 3 live concept demos, screenshots, and hone
 test("spec-demos is wired into stage, sitemap, conversation, and CaseStudyView CTA", () => {
   assert.match(read("lib/site.ts"), /"spec-demos"/);
   assert.match(read("app/sitemap.ts"), /selectedProjectSlugs/);
-  assert.match(read("components/DesktopExperience.tsx"), /moreShippedSlugs\s*=\s*\[[^\]]*"spec-demos"/);
+  assert.match(read("components/DesktopExperience.tsx"), /moreShippedSlugs = selectedProjectSlugs\.slice\(0, 4\)/);
   assert.match(read("content/conversation.ts"), /"spec-demos":\s*projectNode/);
 
   const view = read("components/CaseStudyView.tsx");

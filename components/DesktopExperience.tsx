@@ -5,7 +5,7 @@ import { useEffect, useMemo, useRef, useState, type KeyboardEvent as ReactKeyboa
 import { playlist } from "@/content/playlist";
 import { desktopCopy, desktopNotes, socialLinks } from "@/content/conversation";
 import * as offerModule from "@/content/offer";
-import { getProject, projects, type Project } from "@/content/projects";
+import { getProject, projects, selectedProjectSlugs, type Project } from "@/content/projects";
 import { useTheme } from "@/lib/theme";
 import { track } from "@/lib/tracking";
 import { BrandMark } from "./BrandMark";
@@ -61,11 +61,14 @@ const windowSizes: Record<WindowApp, { w: number; h: number }> = {
 };
 
 const flagshipProject = getProject("demo-drive-hub")!;
-const moreShippedSlugs = ["spec-demos", "virtual-office", "realcost", "locked-in"] as const;
+// Top four of the selected-work order; flagship Demo Drive Hub is the
+// separate unnumbered tile, so this list numbers 01 to 04.
+const moreShippedSlugs = selectedProjectSlugs.slice(0, 4);
 const stageSubtitles: Record<string, string> = {
-  "spec-demos": "3 live concept demos",
   "virtual-office": "Private app · sample-data demo",
+  "spec-demos": "3 live concept demos",
   realcost: "Live app · wage stays on device",
+  coursework: "Google Ads certified · coursework labeled",
   "locked-in": "Live app · works offline",
 };
 
@@ -229,7 +232,10 @@ function ProjectsApp({ onOpen }: { onOpen: (slug: Project["slug"]) => void }) {
         <span>{desktopCopy.projectsIntro}</span>
       </header>
       <div className="project-app-grid">
-        {projects.map((project, index) => {
+        {[...selectedProjectSlugs, "gon" as const]
+          .map((slug) => getProject(slug))
+          .filter((project): project is Project => Boolean(project))
+          .map((project, index) => {
           const thumb = project.visuals?.[0] ?? project.demos?.[0]?.visual;
           return (
             <article key={project.slug} className="project-app-card">
@@ -920,7 +926,7 @@ export function DesktopExperience() {
                     className="bento-shipped-main"
                     onClick={() => openWork(project.slug)}
                   >
-                    <span className="bento-shipped-idx tabular-nums">0{idx + 2}</span>
+                    <span className="bento-shipped-idx tabular-nums">{String(idx + 1).padStart(2, "0")}</span>
                     <span className="bento-shipped-text">
                       <strong>{project.title}</strong>
                       <span>{stageSubtitles[project.slug] ?? project.metric}</span>
@@ -937,7 +943,7 @@ export function DesktopExperience() {
                       className="bento-shipped-live"
                       aria-label={project.hrefLabel ? `${project.hrefLabel}: ${project.title}` : `Open live project: ${project.title}`}
                     >
-                      {project.hrefLabel?.includes("GitHub") ? "Code ↗" : "Live ↗"}
+                      {project.hrefLabel?.includes("GitHub") ? "Code ↗" : project.slug === "coursework" ? "Folder ↗" : "Live ↗"}
                     </a>
                   ) : null}
                 </div>

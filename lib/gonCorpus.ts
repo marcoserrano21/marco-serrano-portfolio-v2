@@ -221,7 +221,7 @@ function projectChunks(): GonChunk[] {
       id: "work-overview",
       topic: "work",
       title: "Selected projects",
-      text: "Selected work, live tools first: Demo Drive Hub, Virtual Office, RealCost, Locked-In, Easy Mode (live neighborhood rewards concept, sample data), Concept Demos: Built Before the Pitch (3 Orlando-area businesses), The Shape of AI Anxiety, and digital marketing coursework. Gon (this portfolio) sits in the archive.",
+      text: "Selected work, in order: Virtual Office, Concept Demos: Built Before the Pitch (3 Orlando-area businesses, concept demos, not clients), RealCost, digital marketing coursework (labeled coursework), Demo Drive Hub, Locked-In, Easy Mode (live neighborhood rewards concept, sample data), and The Shape of AI Anxiety. Gon (this portfolio) sits in the archive.",
       keywords: ["projects", "portfolio", "work", "built", "shipped", "case study", "case studies"],
       facets: ["metrics"],
     },

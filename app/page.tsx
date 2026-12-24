@@ -99,7 +99,7 @@ const jsonLd = {
       name: "Marco Serrano",
       url: `${siteUrl}/`,
       email: contactEmail,
-      jobTitle: "Product and UI/UX designer and digital marketer, founder of Serrano Signal",
+      jobTitle: "UI/UX Designer and Digital Marketing Strategist, founder of Serrano Signal",
       knowsAbout: [
         "Product design",
         "UI/UX design",
@@ -132,7 +132,7 @@ const jsonLd = {
       ],
     },
     {
-      "@type": "Organization",
+      "@type": ["Organization", "ProfessionalService"],
       "@id": organizationId,
       name: studioName,
       url: `${siteUrl}/`,
@@ -163,8 +163,8 @@ const jsonLd = {
     {
       "@type": "WebSite",
       "@id": websiteId,
-      name: studioName,
-      alternateName: "Marco Serrano portfolio",
+      name: siteName,
+      alternateName: studioName,
       url: `${siteUrl}/`,
       description: siteDescription,
       publisher: { "@id": organizationId },
@@ -210,6 +210,36 @@ export default function Home() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
       />
       <PortfolioShell />
+      {/* Crawlable internal links: the desktop/mobile shells navigate by
+          interaction, so selected work also gets plain anchors here. */}
+      <footer className="border-t border-[var(--border)] px-5 py-10">
+        <nav aria-label="Selected work" className="mx-auto max-w-[1120px]">
+          <h2 className="text-sm font-semibold uppercase tracking-widest">Selected work by Marco Serrano</h2>
+          <ul className="mt-4 flex flex-wrap gap-x-6 gap-y-3">
+            {selectedProjects.map((project) => (
+              <li key={project.slug}>
+                <a className="underline" href={`/work/${project.slug}/`}>
+                  {project.title} case study
+                </a>
+              </li>
+            ))}
+            <li>
+              <a className="underline" href="/teardown/">
+                Sample Discovery teardown
+              </a>
+            </li>
+            <li>
+              <a className="underline" href="/resume/">
+                Marco Serrano resume
+              </a>
+            </li>
+          </ul>
+          <p className="mt-4 text-sm">
+            Serrano Signal is the Orlando studio of Marco Serrano, UI/UX designer and digital marketing
+            strategist, working remote across the United States.
+          </p>
+        </nav>
+      </footer>
     </>
   );
 }

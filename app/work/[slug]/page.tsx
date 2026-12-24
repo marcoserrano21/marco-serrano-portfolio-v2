@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { CaseStudyView } from "@/components/CaseStudyView";
 import { ReadingProgress } from "@/components/ReadingProgress";
 import { getProject, projects } from "@/content/projects";
-import { ogImage, siteName, siteUrl, studioName } from "@/lib/site";
+import { ogImage, selectedProjectSlugs, siteName, siteUrl, studioName } from "@/lib/site";
 
 export const dynamicParams = false;
 
@@ -32,6 +32,14 @@ function shareImage(project: { title: string; visual?: string }) {
   };
 }
 
+// Meta descriptions get truncated in results past roughly 160 characters;
+// clamp at a word boundary for metadata only, visible copy stays full.
+function metaDescription(text: string) {
+  if (text.length <= 160) return text;
+  const cut = text.slice(0, 157);
+  return `${cut.slice(0, cut.lastIndexOf(" "))}...`;
+}
+
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const project = getProject((await params).slug);
   if (!project) return { robots: { index: false, follow: false } };
@@ -41,11 +49,11 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const image = shareImage(project);
   return {
     title: shortTitle,
-    description: project.summary,
+    description: metaDescription(project.summary),
     alternates: { canonical: url },
     openGraph: {
       title,
-      description: project.summary,
+      description: metaDescription(project.summary),
       url,
       siteName,
       type: "article",
@@ -55,7 +63,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     twitter: {
       card: "summary_large_image",
       title,
-      description: project.summary,
+      description: metaDescription(project.summary),
       images: [{ url: image.url, alt: image.alt }],
     },
   };
@@ -110,6 +118,24 @@ export default async function CaseStudy({ params }: { params: Promise<{ slug: st
         <Link href="/" className="case-secondary-btn mt-8">
           ‹ Back to portfolio
         </Link>
+        <nav aria-label="More selected work" className="mt-10">
+          <h2 className="text-sm font-semibold uppercase tracking-widest">More selected work</h2>
+          <ul className="mt-4 flex flex-wrap gap-x-6 gap-y-3">
+            {selectedProjectSlugs
+              .filter((slug) => slug !== project.slug)
+              .slice(0, 4)
+              .map((slug) => {
+                const other = projects.find((entry) => entry.slug === slug);
+                return (
+                  <li key={slug}>
+                    <Link className="underline" href={`/work/${slug}/`}>
+                      {other?.title ?? slug} case study
+                    </Link>
+                  </li>
+                );
+              })}
+          </ul>
+        </nav>
       </article>
     </main>
   );

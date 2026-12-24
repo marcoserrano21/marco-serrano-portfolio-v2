@@ -6,6 +6,7 @@ export const metadata: Metadata = {
   title: "Page not found",
   description: "That page does not exist on the Serrano Signal portfolio.",
   robots: { index: false, follow: false },
+  alternates: { canonical: null },
 };
 
 export default function NotFound() {

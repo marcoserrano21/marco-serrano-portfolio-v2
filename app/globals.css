@@ -2517,7 +2517,7 @@ html[data-palette="bone"] .status-dot {
   gap: 12px;
 }
 
-.resume-view h2 {
+.resume-view h1 {
   font-size: clamp(28px, 4vw, 42px);
   font-weight: 700;
   line-height: 1.05;
@@ -2545,7 +2545,7 @@ html[data-palette="bone"] .status-dot {
   color: var(--app-muted);
 }
 
-.resume-view h3 {
+.resume-view h2 {
   margin-bottom: 10px;
   font-size: 12px;
   font-weight: 700;

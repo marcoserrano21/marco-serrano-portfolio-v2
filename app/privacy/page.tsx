@@ -6,7 +6,7 @@ import { ogImage, siteName, siteUrl } from "@/lib/site";
 const shortTitle = "Privacy note";
 const title = `${shortTitle} | Marco Serrano`;
 const description =
-  "How Serrano Signal handles analytics and briefs: Google Analytics 4 only with your consent, no personal information in analytics events, nothing sold, Do Not Track and Global Privacy Control respected.";
+  "How Serrano Signal handles analytics and briefs: GA4 only with your consent, no personal information in events, nothing sold, DNT and GPC respected.";
 const url = `${siteUrl}/privacy/`;
 
 export const metadata: Metadata = {

@@ -126,7 +126,7 @@ test("sitemap lists home, resume, and every project route with trailing slashes"
 
 test("schema names Serrano Signal and digital marketing, no school", () => {
   const page = read("app/page.tsx");
-  assert.match(page, /digital marketer/);
+  assert.match(page, /Digital Marketing Strategist/);
   assert.match(page, /knowsAbout/);
   assert.match(page, /Google Analytics 4/);
   assert.match(page, /Organization/);
@@ -204,7 +204,7 @@ test("netlify config pins Node 22 and has no SPA fallback", () => {
 });
 
 test("exact home title, Marco Serrano siteName, and unified lime M brand mark", () => {
-  const expectedTitle = "Marco Serrano | UI/UX | Product Design | Digital Marketing";
+  const expectedTitle = "Marco Serrano | UI/UX Designer & Digital Marketing Strategist";
   const site = read("lib/site.ts");
   assert.ok(
     site.includes(`export const siteTitle = "${expectedTitle}";`),

@@ -6,7 +6,7 @@ import { ogImage, siteName, siteUrl, studioName } from "@/lib/site";
 const shortTitle = "Resume";
 const title = `${shortTitle} | Marco Serrano`;
 const description =
-  "Resume of Marco Serrano, founder of Serrano Signal in Orlando. Product design, websites, and workflow tools. CS50P and Google Cybersecurity certificates. B.S. Digital Marketing, expected 2027. Business Certificate, May 2025.";
+  "Resume of Marco Serrano, UI/UX designer and digital marketing strategist in Orlando, founder of Serrano Signal. B.S. Digital Marketing, expected 2027.";
 const url = `${siteUrl}/resume/`;
 
 export const metadata: Metadata = {

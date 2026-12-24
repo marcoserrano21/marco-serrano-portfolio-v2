@@ -3138,6 +3138,42 @@ html[data-palette="bone"] .lime-field [aria-invalid="true"] {
   }
 }
 
+/* Privacy page consent reset: spacing and surface only, no border. */
+.consent-choice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 20px;
+  margin: 24px 0 8px;
+  padding: 20px 22px;
+  border-radius: 18px;
+  background: var(--desk-ctrl-bg);
+}
+.consent-choice-status {
+  flex: 1 1 280px;
+  margin: 0;
+}
+.consent-choice-button {
+  min-height: 44px;
+  padding: 0 20px;
+  border: none;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--accent-ink);
+  background: var(--accent-bg);
+  cursor: pointer;
+}
+.consent-choice-button:focus-visible {
+  outline: 2px solid var(--accent-text);
+  outline-offset: 3px;
+}
+@media (max-width: 560px) {
+  .consent-choice-button {
+    width: 100%;
+  }
+}
+
 .case-demos-note {
   max-width: 72ch;
   margin-bottom: 18px;

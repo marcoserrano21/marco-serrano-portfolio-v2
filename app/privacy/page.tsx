@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ConsentChoiceControl } from "@/components/ConsentChoiceControl";
 import { offer } from "@/content/offer";
 import { ogImage, siteName, siteUrl } from "@/lib/site";
 
@@ -71,8 +72,10 @@ export default function PrivacyPage() {
           <p>
             If you decline, the analytics tag never loads. The same goes if your browser sends Do
             Not Track or Global Privacy Control: no banner, no tag, no events. Your choice is
-            stored in your browser on this device, and clearing site data resets it.
+            stored in your browser on this device. Pressing Escape only dismisses the banner for
+            that visit; it never stores a decline. Change your mind anytime below.
           </p>
+          <ConsentChoiceControl />
         </section>
 
         <section>

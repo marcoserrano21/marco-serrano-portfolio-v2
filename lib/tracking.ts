@@ -11,6 +11,15 @@ const SAFE_EVENT = /^[a-z0-9][a-z0-9/_-]*$/i;
 
 export const ANALYTICS_CONSENT_KEY = "serrano-analytics-consent";
 
+// Escape dismisses the banner for this browser session only. It must
+// never persist a decline: a stray Escape (closing a window or Gon)
+// is not a consent decision.
+export const ANALYTICS_DISMISSED_KEY = "serrano-analytics-dismissed";
+
+// Fired by the /privacy/ "Change analytics choice" control after it
+// clears the stored choice, so the banner re-shows immediately.
+export const ANALYTICS_CONSENT_RESET_EVENT = "serrano:consent-reset";
+
 export type AnalyticsConsent = "accepted" | "declined" | null;
 
 export function readAnalyticsConsent(): AnalyticsConsent {
@@ -28,6 +37,35 @@ export function storeAnalyticsConsent(value: Exclude<AnalyticsConsent, null>) {
     window.localStorage.setItem(ANALYTICS_CONSENT_KEY, value);
   } catch {
     // Consent still applies for this page load if storage is unavailable.
+  }
+}
+
+export function clearAnalyticsConsent() {
+  try {
+    window.localStorage.removeItem(ANALYTICS_CONSENT_KEY);
+  } catch {
+    // Storage unavailable: nothing stored to clear.
+  }
+  try {
+    window.sessionStorage.removeItem(ANALYTICS_DISMISSED_KEY);
+  } catch {
+    // Session dismissal simply stays for this tab.
+  }
+}
+
+export function dismissAnalyticsBannerForSession() {
+  try {
+    window.sessionStorage.setItem(ANALYTICS_DISMISSED_KEY, "1");
+  } catch {
+    // Dismissal still applies for this page load.
+  }
+}
+
+export function analyticsBannerDismissedForSession(): boolean {
+  try {
+    return window.sessionStorage.getItem(ANALYTICS_DISMISSED_KEY) === "1";
+  } catch {
+    return false;
   }
 }
 

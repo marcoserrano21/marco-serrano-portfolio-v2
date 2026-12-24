@@ -117,7 +117,7 @@ export const conversation: Record<NodeId, ConversationNode> = {
     messages: [
       {
         kind: "text",
-        text: "Selected work, in order: Demo Drive Hub, Virtual Office, RealCost, Locked-In, Easy Mode, Concept Demos: Built Before the Pitch, The Shape of AI Anxiety, and digital marketing coursework. Live tools first, concept demos and coursework labeled plainly.",
+        text: "Selected work, in order: Virtual Office, Concept Demos: Built Before the Pitch, RealCost, digital marketing coursework, Demo Drive Hub, Locked-In, Easy Mode, and The Shape of AI Anxiety. Concept demos and coursework labeled plainly.",
       },
     ],
     choices: [

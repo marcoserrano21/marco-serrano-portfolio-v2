@@ -18,7 +18,8 @@ function walk(rel) {
 const allSource = ["app", "components", "lib"].flatMap(walk).map(read).join("\n");
 
 test("GA4 measurement ID defined exactly once, no GTM double-tag", () => {
-  assert.equal(allSource.split("G-8X7WRBTH53").length - 1, 1);
+  assert.equal(allSource.split("G-L2WZXY7VXB").length - 1, 1);
+  assert.ok(!allSource.includes("G-8X7W" + "RBTH53"), "old GA4 ID must not return");
   assert.ok(!allSource.includes("GTM-556LD42H"), "do not double-tag GTM id");
   assert.match(read("lib/tracking.ts"), /googletagmanager\.com\/gtag\/js/);
   assert.match(read("lib/tracking.ts"), /send_page_view: false/);

@@ -3,7 +3,7 @@
 // values. If content/offer.ts lands in another batch, consolidate to one
 // source and keep the content-integrity tests green.
 
-export const siteUrl = "https://marco-serrano.netlify.app";
+export const siteUrl = "https://marco-serrano.com";
 
 export const siteName = "Marco Serrano";
 
@@ -28,7 +28,7 @@ export const contactEmail = "hello@serranosignal.com";
 export const calendlyUrl = "https://calendly.com/mhmjay15/30min";
 
 // Update when indexable content changes. Used as sitemap lastModified.
-export const siteLastModified = "2026-12-22";
+export const siteLastModified = "2026-12-23";
 
 export type Offer = {
   id: string;

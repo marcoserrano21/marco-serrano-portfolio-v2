@@ -78,14 +78,14 @@ export const offers: Offer[] = [
 // Selected work, in display order. Gon stays reachable as an archive route
 // but is not part of the selected ItemList.
 export const selectedProjectSlugs = [
-  "demo-drive-hub",
   "virtual-office",
+  "spec-demos",
   "realcost",
+  "coursework",
+  "demo-drive-hub",
   "locked-in",
   "easy-mode",
-  "spec-demos",
   "the-shape-of-ai-anxiety",
-  "coursework",
 ] as const;
 
 export const archiveProjectSlugs = ["gon"] as const;

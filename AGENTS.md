@@ -47,7 +47,7 @@ After merge, verify within 15 minutes: production deploy commit SHA equals the m
 - `components/ContactForm.tsx` - Netlify Forms brief form (`serrano-brief`, honeypot `bot-field`, hidden static detection form in `app/layout.tsx`); Formspree only when its env ID is set; direct-email and Calendly fallback on failure. `brief_submit` fires only after the server accepts the brief.
 - `app/teardown/page.tsx` - Sample Discovery teardown for a fictional business, labeled sample throughout, no invented client results. Linked from the founding offer tile, Services note, and Gon.
 - `components/Icons.tsx` - Single source of truth for app and social SVG glyphs
-- `content/projects.ts` - Project metadata, live URLs, and structured case studies. Selected order: Demo Drive Hub, Virtual Office, RealCost, Locked-In, AI Anxiety, Coursework. Gon is an archive route.
+- `content/projects.ts` - Project metadata, live URLs, and structured case studies. Selected order (Marco Dec 24, 2026): Virtual Office, Concept Demos, RealCost, Digital Marketing Coursework, Demo Drive Hub, Locked-In, Easy Mode, AI Anxiety. Demo Drive Hub stays the unnumbered Main Stage flagship tile. Gon is an archive route.
 - `content/conversation.ts` - Gon script nodes, desktop copy, Notes content, and social URLs
 - `content/resume.ts` - Resume data
 - `lib/site.ts` - Site identity, contact pair, offer prices, selected slugs, OG image constants. Visible copy and JSON-LD must match these values. If an offer content file lands, consolidate to one source.

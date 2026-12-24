@@ -52,16 +52,21 @@ export type Project = {
   };
 };
 
-// Selected work, in stage order. Gon stays last as an archive route only.
+// Selected work display order, Marco Dec 24, 2026: Virtual Office,
+// Concept Demos, RealCost, Digital Marketing Coursework, then the rest.
+// Demo Drive Hub stays the unnumbered Main Stage flagship tile; it sits
+// fifth here so All work and Gon read in the same sequence. Gon archive last.
+// This is the single source: stage tile, All work, and tests derive from it;
+// lib/site.ts mirrors it for metadata and a test pins the two equal.
 export const selectedProjectSlugs: ProjectSlug[] = [
-  "demo-drive-hub",
   "virtual-office",
+  "spec-demos",
   "realcost",
+  "coursework",
+  "demo-drive-hub",
   "locked-in",
   "easy-mode",
-  "spec-demos",
   "the-shape-of-ai-anxiety",
-  "coursework",
 ];
 
 export const projects: Project[] = [

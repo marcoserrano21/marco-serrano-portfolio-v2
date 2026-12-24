@@ -5,7 +5,7 @@
 // Never pass personal data in props: no names, emails, form contents, or
 // raw Gon question text. Topics, slugs, and labels only.
 
-export const GA_MEASUREMENT_ID = "G-8X7WRBTH53";
+export const GA_MEASUREMENT_ID = "G-L2WZXY7VXB";
 
 const SAFE_EVENT = /^[a-z0-9][a-z0-9/_-]*$/i;
 

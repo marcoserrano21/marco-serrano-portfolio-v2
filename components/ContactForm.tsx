@@ -277,7 +277,7 @@ export function ContactForm({ onSuccess }: { onSuccess?: () => void }) {
           type="email"
           name="email"
           autoComplete="email"
-          placeholder="Your work email"
+          placeholder="you@example.com"
           value={fields.email}
           onChange={(event) => update("email", event.target.value)}
           aria-invalid={errors.email ? true : undefined}
@@ -315,7 +315,7 @@ export function ContactForm({ onSuccess }: { onSuccess?: () => void }) {
           id={fieldId("timeline")}
           required
           name="timeline"
-          placeholder="When do you want this live?"
+          placeholder="When?"
           value={fields.timeline}
           onChange={(event) => update("timeline", event.target.value)}
           aria-invalid={errors.timeline ? true : undefined}
@@ -331,14 +331,14 @@ export function ContactForm({ onSuccess }: { onSuccess?: () => void }) {
           type="url"
           name="link"
           inputMode="url"
-          placeholder="Current site, doc, or example"
+          placeholder="Your site"
           value={fields.link}
           onChange={(event) => update("link", event.target.value)}
           aria-invalid={errors.link ? true : undefined}
           aria-describedby={describedBy("link", true)}
         />
         <span id={hintId("link")} className="lime-field-hint">
-          Optional. Anything that shows the current flow helps.
+          Optional.
         </span>
         {fieldError("link")}
       </label>
@@ -350,7 +350,7 @@ export function ContactForm({ onSuccess }: { onSuccess?: () => void }) {
           required
           name="message"
           rows={4}
-          placeholder="Where does the current flow waste time, lose people, or break down?"
+          placeholder="What is stuck?"
           value={fields.problem}
           onChange={(event) => update("problem", event.target.value)}
           aria-invalid={errors.problem ? true : undefined}
@@ -365,11 +365,11 @@ export function ContactForm({ onSuccess }: { onSuccess?: () => void }) {
       </label>
 
       <p className="lime-form-hint">
-        {uiCopy.form.cleanBriefs} Prefer email?{" "}
+        Goes straight to Marco. Prefer email?{" "}
         <a className="underline" href={`mailto:${contactEmail}`}>
           {contactEmail}
         </a>
-        {" Sending delivers this brief to Marco directly."}
+
       </p>
 
       {status === "error" && (

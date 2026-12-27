@@ -3451,3 +3451,49 @@ html[data-palette="bone"] .lime-field [aria-invalid="true"] {
     padding-bottom: 14px;
   }
 }
+
+/* Mobile Gon word budget: short bubbles, full text behind disclosure. */
+.gon-more summary {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 650;
+  color: var(--accent-text);
+}
+.gon-more p {
+  margin-top: 8px;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--app-muted);
+}
+.gon-more-turn {
+  align-self: flex-start;
+  max-width: min(88%, 46rem);
+  padding: 0 14px;
+  border: 1px solid var(--app-border);
+  border-radius: 18px;
+  background: var(--incoming);
+}
+.gon-more-turn[open] {
+  padding-bottom: 12px;
+}
+@media (max-width: 767px) {
+  .chat-project-summary {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+}
+@media (max-width: 380px) {
+  .gon-avatar { flex: none; }
+  .gon-header { padding-left: 12px; padding-right: 12px; }
+  .gon-header .lime-chip-btn { padding: 0 12px; }
+  .gon-ghost-btn { padding: 0 10px; }
+}
+@media (max-width: 380px) {
+  /* Theme toggle also lives in Everything > Appearance. */
+  .gon-header .gon-ghost-btn { display: none; }
+}

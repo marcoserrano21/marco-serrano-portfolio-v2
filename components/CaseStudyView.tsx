@@ -103,9 +103,9 @@ export function CaseStudyView({
 
       {project.demos && project.demos.length > 0 ? (
         <section className="case-wide case-demos">
-          <Subheading>The three concept demos</Subheading>
+          <Subheading>The seven concept demos</Subheading>
           <p className="case-demos-note">
-            Built speculatively from public web research (Dec 17 to 18, 2026). Simulated flows with sample data
+            Built speculatively from public web research (Dec 17 to 23, 2026). Simulated flows with sample data
             labeled. Not clients, no endorsement, no results claimed.
           </p>
           <div className="case-demos-list">

@@ -23,7 +23,7 @@ function walk(rel) {
 const sourceFiles = ["app", "content", "components", "lib"].flatMap(walk);
 const sourceByFile = new Map(sourceFiles.map((file) => [file, read(file)]));
 
-test("spec-demos project exists with 3 live concept demos, screenshots, and honest labels", () => {
+test("spec-demos project exists with 7 live concept demos, screenshots, and honest labels", () => {
   const projects = read("content/projects.ts");
   assert.match(projects, /\|\s*"spec-demos"/, "ProjectSlug union must include spec-demos");
   assert.match(projects, /slug:\s*"spec-demos"/, "projects array must include spec-demos");
@@ -33,13 +33,17 @@ test("spec-demos project exists with 3 live concept demos, screenshots, and hone
   const nextSlug = projects.indexOf('slug: "the-shape-of-ai-anxiety"', start);
   const block = projects.slice(start, nextSlug);
 
-  for (const name of ["UB Hair Salon & Spa", "Maid To Clean Orlando", "Lam's Mobile Detailing"]) {
+  for (const name of ["UB Hair Salon & Spa", "Maid To Clean Orlando", "Lam's Mobile Detailing", "AD Cleaning Orlando", "Trio Salon and Boutique", "FRBJJ Lake Nona", "Leal Marston Salon"]) {
     assert.ok(block.includes(name), `spec-demos missing demo ${name}`);
   }
   for (const url of [
-    "https://serrano-demo-ub-hair-578292.vercel.app/",
-    "https://serrano-demo-maid-clean-4f7995.vercel.app/",
-    "https://serrano-demo-lams-detail-d34bcb.vercel.app/",
+    "https://serrano-ub-hair.pages.dev/",
+    "https://serrano-maid-to-clean.pages.dev/",
+    "https://serrano-lams-detailing.pages.dev/",
+    "https://serrano-ad-cleaning.pages.dev/",
+    "https://serrano-trio.pages.dev/",
+    "https://serrano-frbjj.pages.dev/",
+    "https://serrano-leal-marston.pages.dev/",
   ]) {
     assert.ok(block.includes(url), `spec-demos missing live URL ${url}`);
   }
@@ -47,6 +51,10 @@ test("spec-demos project exists with 3 live concept demos, screenshots, and hone
     "/work/spec-demo-ub-hair.webp",
     "/work/spec-demo-maid-to-clean.webp",
     "/work/spec-demo-lams-detailing.webp",
+    "/work/spec-demo-ad-cleaning.webp",
+    "/work/spec-demo-trio.webp",
+    "/work/spec-demo-frbjj.webp",
+    "/work/spec-demo-leal-marston.webp",
   ]) {
     assert.ok(block.includes(src), `spec-demos missing screenshot path ${src}`);
     assert.ok(existsSync(join(root, "public", src)), `screenshot file missing on disk: ${src}`);
@@ -55,7 +63,7 @@ test("spec-demos project exists with 3 live concept demos, screenshots, and hone
   assert.match(block, /Not clients, no endorsement, no results claimed/i);
   assert.match(block, /0.*Clients claimed|0 clients claimed/i);
   assert.match(block, /sample data labeled/i);
-  assert.match(block, /Dec 17 to 18, 2026/);
+  assert.match(block, /Dec 17 to 23, 2026/);
 });
 
 test("spec-demos is wired into stage, sitemap, conversation, and CaseStudyView CTA", () => {
@@ -357,7 +365,7 @@ test("main stage stays minimal: plain-English hero, price-free Discovery tile, a
   assert.ok(!/\$\d/.test(offerTile), "stage offer tile must be price-free");
 
   assert.ok(!stage.includes("if we keep going"), "Design/Launch sentence off the stage");
-  for (const sub of ["3 live concept demos", "Private app · sample-data demo", "Live app · wage stays on device", "Live app · works offline"]) {
+  for (const sub of ["7 live concept demos", "Private app · sample-data demo", "Live app · wage stays on device", "Live app · works offline"]) {
     assert.ok(stage.includes(sub), `stage subtitle missing: ${sub}`);
   }
 });

@@ -358,8 +358,8 @@ export const projects: Project[] = [
     slug: "spec-demos",
     title: "Concept Demos: Built Before the Pitch",
     summary:
-      "Three real Orlando-area businesses researched from public websites (verified Dec 17 to 18, 2026), three working concept demos built speculatively before any pitch. Simulated booking flows with sample data labeled. Not clients, no endorsement, no results claimed.",
-    metric: "3 live concept demos · 3 real businesses researched · 0 clients claimed",
+      "Seven real Orlando-area businesses researched from public websites (verified Dec 17 to 23, 2026), seven working concept demos built speculatively before any pitch. Simulated booking flows with sample data labeled. Not clients, no endorsement, no results claimed.",
+    metric: "7 live concept demos · 7 real businesses researched · 0 clients claimed",
     tags: ["Concept demos", "Local business", "Booking", "Sample data"],
     status: "Speculative concept demos, not clients",
     visual: "/work/spec-demo-ub-hair.webp",
@@ -370,7 +370,7 @@ export const projects: Project[] = [
         friction:
           "Grand-opening salon listed 9 services with no prices, hours were not listed as times (the site said hours were shared on Instagram), and the booking link was buried in the footer.",
         fix: "Service menu with sample prices labeled, sample hours visible up front, and a 3-step simulated booking request that finishes in under a minute.",
-        href: "https://serrano-demo-ub-hair-578292.vercel.app/",
+        href: "https://serrano-ub-hair.pages.dev/",
         visual: {
           src: "/work/spec-demo-ub-hair.webp",
           alt: "Concept demo for UB Hair Salon and Spa showing a service menu with labeled sample prices, sample hours, and a 3-step booking flow",
@@ -386,7 +386,7 @@ export const projects: Project[] = [
         friction:
           'Main call CTA literally read "Call [PHONE NUMBER]", an unfilled template placeholder, and the page promised transparent upfront pricing with no dollar figure anywhere.',
         fix: "Working tap-to-call button (sample number labeled), starting-price cards labeled sample, and a 60-second instant quote flow with a live estimate range.",
-        href: "https://serrano-demo-maid-clean-4f7995.vercel.app/",
+        href: "https://serrano-maid-to-clean.pages.dev/",
         visual: {
           src: "/work/spec-demo-maid-to-clean.webp",
           alt: "Concept demo for Maid To Clean Orlando showing starting-price cards labeled sample and a 60-second instant quote calculator",
@@ -402,7 +402,7 @@ export const projects: Project[] = [
         friction:
           'Headline promised "Book Your Mobile Detail in 60 Seconds" while booking meant filling a form and waiting for a text back with no instant time selection, and the water spigot and power outlet requirement appeared late.',
         fix: "Package picker, tappable sample time slots, upfront water spigot and power outlet check, an on-screen 60-second timer, and instant simulated confirmation with no real booking sent.",
-        href: "https://serrano-demo-lams-detail-d34bcb.vercel.app/",
+        href: "https://serrano-lams-detailing.pages.dev/",
         visual: {
           src: "/work/spec-demo-lams-detailing.webp",
           alt: "Concept demo for Lam's Mobile Detailing showing a package picker, upfront water and power check, tappable sample time slots, and an on-screen 60-second timer",
@@ -412,19 +412,83 @@ export const projects: Project[] = [
           height: 844,
         },
       },
+      {
+        name: "AD Cleaning Orlando",
+        area: "Orlando · House Cleaning",
+        friction:
+          'Booking asked for date, time, and details before showing any price, and every service card said "Ask for a quote."',
+        fix: "Instant estimate first: labeled sample price ranges and time windows up front, then a 3-step request flow with a receipt-style summary.",
+        href: "https://serrano-ad-cleaning.pages.dev/",
+        visual: {
+          src: "/work/spec-demo-ad-cleaning.webp",
+          alt: "Concept demo for AD Cleaning Orlando showing an instant estimate prototype with labeled sample price ranges",
+          caption:
+            "Real screenshot of the speculative concept demo for AD Cleaning Orlando. Simulated estimate flow with sample price ranges and time windows labeled. Not a client, no endorsement.",
+          width: 1200,
+          height: 844,
+        },
+      },
+      {
+        name: "Trio Salon and Boutique",
+        area: "Downtown Orlando · Salon & Boutique",
+        friction:
+          "Booking meant calling or sending a DM, the contact page had no form, and hair services listed no starting prices.",
+        fix: "Request-a-time flow with labeled sample hair prices, real published lash prices credited, and a simulated confirmation that sends nothing.",
+        href: "https://serrano-trio.pages.dev/",
+        visual: {
+          src: "/work/spec-demo-trio.webp",
+          alt: "Concept demo for Trio Salon and Boutique showing a request-a-time booking flow with labeled sample prices",
+          caption:
+            "Real screenshot of the speculative concept demo for Trio Salon and Boutique (Downtown Orlando). Simulated booking flow with sample prices and availability labeled. Not a client, no endorsement.",
+          width: 1200,
+          height: 844,
+        },
+      },
+      {
+        name: "FRBJJ Lake Nona",
+        area: "Lake Nona · Brazilian Jiu-Jitsu",
+        friction:
+          "The free-week claim linked to a generic contact form with no track or first-class choice and no instant confirmation, and pricing was unpublished.",
+        fix: "Free-week claim built on their real published Mon-Sat schedule, with class choice, instant simulated pass preview, and sample pricing labeled.",
+        href: "https://serrano-frbjj.pages.dev/",
+        visual: {
+          src: "/work/spec-demo-frbjj.webp",
+          alt: "Concept demo for FRBJJ Lake Nona showing a free-week claim flow on the real published class schedule with sample pricing labeled",
+          caption:
+            "Real screenshot of the speculative concept demo for FRBJJ Lake Nona. Real published schedule, simulated pass preview, sample pricing labeled. Not a client, no endorsement.",
+          width: 1200,
+          height: 844,
+        },
+      },
+      {
+        name: "Leal Marston Salon",
+        area: "Downtown Orlando · Salon",
+        friction:
+          'A priced menu, then phone-only booking: no call to action above the fold, a literal "undefined" on the homepage, and a phone number that was not tappable.',
+        fix: "Published starting prices up front, a 3-step online request flow with labeled sample availability, and a tappable call button.",
+        href: "https://serrano-leal-marston.pages.dev/",
+        visual: {
+          src: "/work/spec-demo-leal-marston.webp",
+          alt: "Concept demo for Leal Marston Salon showing published starting prices and a 3-step online request flow",
+          caption:
+            "Real screenshot of the speculative concept demo for Leal Marston Salon (Downtown Orlando). Simulated request flow with sample availability labeled, nothing sent. Not a client, no endorsement.",
+          width: 1200,
+          height: 844,
+        },
+      },
     ],
     story: {
-      lede: "Three real Orlando-area businesses researched from public websites (verified Dec 17 to 18, 2026), three working concept demos built speculatively before any pitch. Simulated booking flows with sample data labeled. Not clients, no endorsement, no results claimed.",
+      lede: "Seven real Orlando-area businesses researched from public websites (verified Dec 17 to 23, 2026), seven working concept demos built speculatively before any pitch. Simulated booking flows with sample data labeled. Not clients, no endorsement, no results claimed.",
       metrics: [
-        { value: "3", label: "Live concept demos shipped" },
-        { value: "3", label: "Real businesses researched" },
+        { value: "7", label: "Live concept demos shipped" },
+        { value: "7", label: "Real businesses researched" },
         { value: "0", label: "Clients claimed (concept work only)" },
         { value: "< 60s", label: "Target simulated booking flow" },
       ],
       friction:
         "Local businesses lose ready buyers to small, easy-to-spot website leaks: missing prices, unfilled phone placeholders, buried booking links, or forms that promise 60-second booking and still make people wait for a text back.",
       shipped:
-        "Three interactive concept demos built speculatively before any pitch. Every demo uses sample data labeled clearly and simulates booking or quoting without sending a real reservation. None of the businesses are clients, none endorsed these demos, and no results are claimed.",
+        "Seven interactive concept demos built speculatively before any pitch. Every demo uses sample data labeled clearly and simulates booking or quoting without sending a real reservation. None of the businesses are clients, none endorsed these demos, and no results are claimed.",
       decisions: [
         {
           title: "Build first",
@@ -436,11 +500,11 @@ export const projects: Project[] = [
         },
         {
           title: "Friction from public evidence",
-          body: "Every change maps to real friction verified on each public website on Dec 17 to 18, 2026, never invented problems.",
+          body: "Every change maps to real friction verified on each public website on Dec 17 to 23, 2026, never invented problems.",
         },
       ],
       changed:
-        "Three live, inspectable concept demos showing how Serrano Signal turns real local-business website friction into faster booking flows. Zero clients claimed, zero results invented.",
+        "Seven live, inspectable concept demos showing how Serrano Signal turns real local-business website friction into faster booking flows. Zero clients claimed, zero results invented.",
       next: "Build the next flow around a real client brief through Founding Client Discovery: $400 (regular $600, first 3 clients).",
     },
   },

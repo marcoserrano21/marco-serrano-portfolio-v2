@@ -170,7 +170,7 @@ export const conversation: Record<NodeId, ConversationNode> = {
   realcost: projectNode(
     "realcost",
     "RealCost",
-    "Turns a price into hours of your work. Your exact wage stays on your device. Share links carry the price plus an approximate hours band, and limited allowlisted usage events go to first-party analytics. No account.",
+    "Turns any price into hours of your life, then lets you challenge someone else without sharing your wage. Rebuilt Dec 2026 from a simulated 10-user audit, labeled simulated. Share links carry price plus an hours band only. Real traffic and share-loop conversion are not yet measured.",
   ),
   "locked-in": projectNode(
     "locked-in",

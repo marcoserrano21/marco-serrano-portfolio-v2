@@ -2362,6 +2362,7 @@ html[data-palette="bone"] .status-dot {
 
 .case-study {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: clamp(28px, 3.5cqi, 40px);
   width: min(1120px, 100%);
   margin-inline: auto;
@@ -3096,6 +3097,7 @@ html[data-palette="bone"] .lime-field [aria-invalid="true"] {
    font or player arrival cannot move the bento grid. */
 .case-visuals {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: clamp(24px, 3.5cqi, 36px);
   width: min(880px, 100%);
   margin-inline: auto;

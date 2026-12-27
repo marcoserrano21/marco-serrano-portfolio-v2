@@ -335,7 +335,7 @@ test("Gon knowledge, compose, corpus, and conversation enforce approved facts an
   assert.ok(corpus.includes("`${project.slug}-overview`"), "corpus must generate project overview chunks");
 
   assert.match(matcher, /composeGonAnswer\(text,\s*gonCorpus,\s*contextTopic\)/);
-  assert.ok(conversation.includes('"Ask about Marco"'), "missing Ask about Marco chip");
+  assert.ok(conversation.includes('"Who is Marco?"'), "missing Who is Marco chip");
   assert.ok(!conversation.includes("lived in the Philippines"), "unapproved Philippines residence claim removed");
   assert.ok(!conversation.includes("rank Hunter x Hunter at the top"), "no #1 anime claim");
   assert.ok(!conversation.includes("best power system in anime"), "no #1 anime claim in notes");

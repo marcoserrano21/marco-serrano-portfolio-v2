@@ -33,13 +33,13 @@ export type ConversationNode = {
 const projectNode = (id: Project["slug"], title: string, blurb: string): ConversationNode => ({
   id,
   messages: [
-    { kind: "text", text: `Here is ${title}.` },
+    { kind: "text", text: `Okay, this one. ${title}.` },
     { kind: "text", text: blurb },
     { kind: "card", slug: id },
   ],
   choices: [
-    { label: "See another project", next: "work" },
-    { label: "Send a brief", next: "contact" },
+    { label: "Show me another one", next: "work" },
+    { label: "I have a problem like this", next: "contact" },
   ],
 });
 
@@ -49,21 +49,21 @@ export const conversation: Record<NodeId, ConversationNode> = {
     messages: [
       {
         kind: "text",
-        text: "Hey, I am Gon. I answer from Marco's portfolio only, keep the facts honest, and crack a light joke when the booking flow deserves it.",
+        text: "Yo, welcome in. I am Gon. Quick question before anything else: when was the last time a website actually made booking easy for you?",
       },
       {
         kind: "text",
-        text: "Marco runs Serrano Signal: UI/UX, product, and digital marketing in Orlando and remote. Discovery is the recommended starting point, and Marco runs the client calls himself.",
+        text: "Yeah, that pause is the whole job. Marco is the human behind Serrano Signal in Orlando. He watches where people get stuck, then builds the simpler version. My favorite proof started as a dry-erase whiteboard. Want that story, or should we look at what he has shipped?",
       },
     ],
     choices: [
-      { label: "See pricing", next: "services" },
-      { label: "See shipped work", next: "work" },
-      { label: "Send a brief", next: "contact" },
+      { label: "Tell me the whiteboard story", next: "demo-drive-hub" },
+      { label: "Show me the work", next: "work" },
+      { label: "Who is Marco?", next: "personal" },
     ],
     followUps: [
-      { label: "Ask about Marco", next: "personal" },
       { label: "Concept demos", next: "spec-demos" },
+      { label: "Okay, what does it cost?", next: "services" },
     ],
   },
   about: {
@@ -71,7 +71,7 @@ export const conversation: Record<NodeId, ConversationNode> = {
     messages: [
       {
         kind: "text",
-        text: "Marco Serrano is based in Orlando, working toward a B.S. in Digital Marketing (expected 2027). He designs and builds simpler websites and tools that fix real day-to-day bottlenecks.",
+        text: "Marco Serrano, Orlando based, B.S. in Digital Marketing expected 2027. The short version: he notices the step everyone quietly hates, then asks why it exists at all.",
       },
       {
         kind: "text",
@@ -79,15 +79,15 @@ export const conversation: Record<NodeId, ConversationNode> = {
       },
       {
         kind: "text",
-        text: `Client work runs through Serrano Signal. ${pricingLine} Discovery is the recommended starting point.`,
+        text: "Client work runs through Serrano Signal, his studio for UI/UX, product, and digital marketing. But honestly, the work explains him better than I can. Want to see it?",
       },
     ],
     choices: [
-      { label: "See pricing", next: "services" },
-      { label: "See shipped work", next: "work" },
-      { label: "Send a brief", next: "contact" },
+      { label: "Show me the work", next: "work" },
+      { label: "Tell me the whiteboard story", next: "demo-drive-hub" },
+      { label: "More personal context", next: "personal" },
     ],
-    followUps: [{ label: "More personal context", next: "personal" }],
+    followUps: [{ label: "Okay, what does it cost?", next: "services" }],
   },
   personal: {
     id: "personal",
@@ -106,18 +106,18 @@ export const conversation: Record<NodeId, ConversationNode> = {
       },
     ],
     choices: [
+      { label: "Show me the work", next: "work" },
       { label: "See concept demos", next: "spec-demos" },
-      { label: "See shipped work", next: "work" },
-      { label: "See pricing", next: "services" },
-      { label: "Send a brief", next: "contact" },
+      { label: "I have a problem like this", next: "contact" },
     ],
+    followUps: [{ label: "Okay, what does it cost?", next: "services" }],
   },
   work: {
     id: "work",
     messages: [
       {
         kind: "text",
-        text: "Selected work, in order: Virtual Office, Concept Demos: Built Before the Pitch, RealCost, digital marketing coursework, Demo Drive Hub, Locked-In, Easy Mode, and The Shape of AI Anxiety. Concept demos and coursework labeled plainly.",
+        text: "Here is the fun part. Eight projects, every one started with somebody getting stuck: Virtual Office, Concept Demos: Built Before the Pitch, RealCost, digital marketing coursework, Demo Drive Hub, Locked-In, Easy Mode, and The Shape of AI Anxiety. Concept demos and coursework labeled plainly. Which problem looks familiar?",
       },
     ],
     choices: [
@@ -135,6 +135,7 @@ export const conversation: Record<NodeId, ConversationNode> = {
   services: {
     id: "services",
     messages: [
+      { kind: "text", text: "Fair question. Here is the honest version, numbers in the open, no quote games." },
       { kind: "text", text: offer.oneLiner },
       {
         kind: "text",
@@ -154,7 +155,7 @@ export const conversation: Record<NodeId, ConversationNode> = {
     ],
     choices: [
       { label: "Send a brief", next: "contact" },
-      { label: "See shipped work", next: "work" },
+      { label: "Show me the work first", next: "work" },
     ],
   },
   "demo-drive-hub": projectNode(
@@ -207,12 +208,12 @@ export const conversation: Record<NodeId, ConversationNode> = {
     messages: [
       {
         kind: "text",
-        text: "Here is the resume. Serrano Signal, product tooling, operations, data analysis, CS50P and Google Cybersecurity, and a B.S. in Digital Marketing (expected 2027) plus a Business Certificate (May 2025). Use Print / Save PDF at the top if you want a clean copy.",
+        text: "The official version. Serrano Signal, product tooling, operations, data analysis, CS50P and Google Cybersecurity, and a B.S. in Digital Marketing (expected 2027) plus a Business Certificate (May 2025). Print / Save PDF at the top if you want a clean copy.",
       },
     ],
     choices: [
-      { label: "See shipped work", next: "work" },
-      { label: "Send a brief", next: "contact" },
+      { label: "Show me the work", next: "work" },
+      { label: "Who is Marco?", next: "personal" },
     ],
   },
   contact: {
@@ -220,12 +221,12 @@ export const conversation: Record<NodeId, ConversationNode> = {
     messages: [
       {
         kind: "text",
-        text: `Send a brief: your starting point (Discovery, Design, or Launch, or not sure), your timeline, a link if you have one, and the problem. This goes straight to Marco at ${offer.email}, not the script. ${offer.availability.asyncLabel}.`,
+        text: `Tell Marco what is stuck. Your timeline, a link if you have one, and the problem in your own words. Not sure where it fits? Say that, it is a fine starting point. This goes straight to Marco at ${offer.email}, not to me. ${offer.availability.asyncLabel}.`,
       },
       { kind: "form" },
     ],
     choices: [
-      { label: "See pricing first", next: "services" },
+      { label: "Wait, what does it cost?", next: "services" },
       { label: "Back to projects", next: "work" },
     ],
   },
@@ -234,7 +235,7 @@ export const conversation: Record<NodeId, ConversationNode> = {
     messages: [
       {
         kind: "text",
-        text: "Got it, passed that straight to Marco. He replies by email first, or you can grab 30 minutes on Calendly if talking live is easier.",
+        text: "Got it, that went straight to Marco. He replies by email first. If talking live is easier, grab 30 minutes on Calendly.",
       },
       {
         kind: "link",
@@ -249,47 +250,47 @@ export const conversation: Record<NodeId, ConversationNode> = {
     messages: [
       {
         kind: "text",
-        text: "Welcome back. Pick up where you left off, or jump straight to pricing and process.",
+        text: "Yo, welcome back. Good to see you again. Want the whiteboard story, the work, or Marco himself?",
       },
     ],
     choices: [
-      { label: "See pricing", next: "services" },
-      { label: "Browse projects", next: "work" },
-      { label: "Ask about Marco", next: "personal" },
-      { label: "Send a brief", next: "contact" },
+      { label: "Show me the work", next: "work" },
+      { label: "Tell me the whiteboard story", next: "demo-drive-hub" },
+      { label: "Who is Marco?", next: "personal" },
     ],
+    followUps: [{ label: "Okay, what does it cost?", next: "services" }],
   },
   fallback: {
     id: "fallback",
     messages: [
       {
         kind: "text",
-        text: "I only answer from Marco's real portfolio facts, so I am skipping the guesswork on that one. Ask about Discovery pricing, concept demos, shipped work, the resume, or Marco's pets, anime rotation, teams, and games.",
+        text: "That one is outside what I actually know, and I would rather say so than guess. Try me on the work, the whiteboard story, or Marco himself. Pets, anime, teams, games, all fair game.",
       },
     ],
     choices: [
-      { label: "See pricing", next: "services" },
+      { label: "Show me the work", next: "work" },
+      { label: "Who is Marco?", next: "personal" },
       { label: "Concept demos", next: "spec-demos" },
-      { label: "Ask about Marco", next: "personal" },
-      { label: "Send a brief", next: "contact" },
     ],
+    followUps: [{ label: "Okay, what does it cost?", next: "services" }],
   },
 };
 
 export const composerSuggestions: { label: string; next: NodeId }[] = [
-  { label: "Pricing", next: "services" },
-  { label: "Concept demos", next: "spec-demos" },
-  { label: "Ask about Marco", next: "personal" },
+  { label: "Whiteboard story", next: "demo-drive-hub" },
   { label: "Shipped work", next: "work" },
-  { label: "Send a brief", next: "contact" },
+  { label: "Who is Marco?", next: "personal" },
+  { label: "Concept demos", next: "spec-demos" },
   { label: "Resume", next: "resume" },
+  { label: "What does it cost?", next: "services" },
 ];
 
 export const uiCopy = {
   everything: "Everything",
   menuTitle: "Everything",
   close: "Close",
-  composerPlaceholder: "Ask about pricing, concept demos, or Marco (pets, anime, teams...)",
+  composerPlaceholder: "Ask Gon anything. The work, Marco, the whiteboard story...",
   send: "Send",
   privacy:
     "This site uses Google Analytics 4 to count page views and actions like pricing views and brief submissions, only after you accept analytics. No personal information is sent in analytics events, nothing is sold, and declining, Do Not Track, or Global Privacy Control means analytics never loads.",

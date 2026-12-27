@@ -127,16 +127,13 @@ function formatPrice(value: string | number | undefined, fallback: string): stri
 const mobileShort: Record<string, { messages: Message[]; choices?: Choice[] }> = {
   start: {
     messages: [
-      { kind: "text", text: "I'm Gon. Marco builds websites that win bookings." },
-      {
-        kind: "text",
-        text: `${formatPrice(foundingOffer.foundingPrice, "$400")} Founding Client Discovery · 7 to 10 days · first ${foundingOffer.foundingSpots ?? 3} clients.`,
-      },
+      { kind: "text", text: "Yo, welcome in. I am Gon." },
+      { kind: "text", text: "Quick one: when did a website last make booking easy?" },
     ],
     choices: [
-      { label: "Pricing", next: "services" },
-      { label: "Work", next: "work" },
-      { label: "Send a brief", next: "contact" },
+      { label: "Whiteboard story", next: "demo-drive-hub" },
+      { label: "Show the work", next: "work" },
+      { label: "Who is Marco?", next: "personal" },
     ],
   },
   services: {
@@ -151,29 +148,34 @@ const mobileShort: Record<string, { messages: Message[]; choices?: Choice[] }> =
       },
     ],
   },
-  work: { messages: [{ kind: "text", text: "Eight projects. Tap one." }] },
+  work: { messages: [{ kind: "text", text: "Eight projects. Which problem looks familiar?" }] },
   about: {
     messages: [
-      { kind: "text", text: "Marco: Orlando UI/UX and marketing. B.S. expected 2027." },
-      { kind: "text", text: "He fixes the step where customers get stuck." },
+      { kind: "text", text: "Marco, Orlando. UI/UX, product, digital marketing." },
+      { kind: "text", text: "He finds the step everyone hates. Then removes it." },
     ],
   },
   personal: {
     messages: [
-      { kind: "text", text: "Orlando, with his girlfriend, dog Penny, cats Pixel and Spock." },
-      { kind: "text", text: "Hunter x Hunter fan. That is why I am Gon." },
+      { kind: "text", text: "Orlando, girlfriend, dog Penny, cats Pixel and Spock." },
+      { kind: "text", text: "Hunter x Hunter fan. Yes, that is why I am Gon." },
     ],
   },
-  contact: { messages: [{ kind: "text", text: "Tell Marco what is stuck. He replies by email." }] },
-  resume: { messages: [{ kind: "text", text: "Resume below." }] },
-  returning: { messages: [{ kind: "text", text: "Welcome back. Pick one." }] },
-  fallback: { messages: [{ kind: "text", text: "I only answer from Marco's portfolio. Try pricing or work." }] },
-  thanks: { messages: [{ kind: "text", text: "Sent to Marco. He replies by email." }] },
+  contact: { messages: [{ kind: "text", text: "Tell Marco what is stuck, in your own words." }] },
+  resume: { messages: [{ kind: "text", text: "The official version, below." }] },
+  returning: { messages: [{ kind: "text", text: "Yo, welcome back. Where were we?" }] },
+  fallback: { messages: [{ kind: "text", text: "Outside what I know, so no guessing. Try the work." }] },
+  thanks: { messages: [{ kind: "text", text: "Got it. That went straight to Marco." }] },
 };
 
 const mobileChoiceLabels: Record<string, string> = {
-  "See pricing": "Pricing",
-  "See pricing first": "Pricing",
+  "Tell me the whiteboard story": "Whiteboard story",
+  "Show me the work": "Show the work",
+  "Show me the work first": "Show the work",
+  "Show me another one": "More work",
+  "I have a problem like this": "My problem",
+  "Okay, what does it cost?": "What does it cost?",
+  "Wait, what does it cost?": "What does it cost?",
   "See shipped work": "Work",
   "Back to projects": "Work",
   "See another project": "More work",
@@ -509,11 +511,11 @@ export function Chat({
   }
 
   const navLinks: [string, NodeId][] = [
-    ["Pricing", pricingNodeId],
-    [desktopFrame ? "About Marco" : "About", "about"],
     ["Projects", "work"],
+    [desktopFrame ? "About Marco" : "About", "about"],
     ["Resume", "resume"],
     [desktopFrame ? "Message Marco" : "Message", "contact"],
+    ["What does it cost?", pricingNodeId],
   ];
 
   const showSuggestions = !text.trim();
@@ -742,10 +744,7 @@ export function Chat({
           ) : null}
           {desktopFrame && showSuggestions && (
             <div className="suggest-row flex gap-2 overflow-x-auto" aria-label={uiCopy.suggestionsLabel}>
-              {[
-                { label: "Pricing", next: pricingNodeId },
-                ...composerSuggestions.filter((item) => !/pricing/i.test(item.label)),
-              ].map((item) => (
+              {composerSuggestions.map((item) => (
                 <button
                   key={item.label}
                   type="button"

@@ -122,7 +122,7 @@ export const conversation: Record<NodeId, ConversationNode> = {
     ],
     choices: [
       { label: "Virtual Office", next: "virtual-office" },
-      { label: "Concept demos (3 local businesses)", next: "spec-demos" },
+      { label: "Concept demos (7 local businesses)", next: "spec-demos" },
       { label: "RealCost", next: "realcost" },
       { label: "Digital marketing coursework", next: "coursework" },
       { label: "Demo Drive Hub", next: "demo-drive-hub" },
@@ -185,7 +185,7 @@ export const conversation: Record<NodeId, ConversationNode> = {
   "spec-demos": projectNode(
     "spec-demos",
     "Concept Demos: Built Before the Pitch",
-    "Three real Orlando-area businesses researched from public websites (verified Dec 17 to 18, 2026), three working concept demos built speculatively before any pitch: UB Hair Salon & Spa, Maid To Clean Orlando, and Lam's Mobile Detailing. Simulated booking flows with sample data labeled. Not clients, no endorsement, no results claimed.",
+    "Seven real Orlando-area businesses researched from public websites (verified Dec 17 to 23, 2026), seven working concept demos built speculatively before any pitch: UB Hair Salon & Spa, Maid To Clean Orlando, Lam's Mobile Detailing, AD Cleaning Orlando, Trio Salon and Boutique, FRBJJ Lake Nona, and Leal Marston Salon. Simulated booking flows with sample data labeled. Not clients, no endorsement, no results claimed.",
   ),
   "the-shape-of-ai-anxiety": projectNode(
     "the-shape-of-ai-anxiety",

@@ -189,7 +189,7 @@ const batteryCorpus = [
     id: "spec-demos-overview",
     topic: "spec-demos",
     title: "Concept Demos: Built Before the Pitch",
-    text: "Three real Orlando-area businesses researched from public websites (verified Dec 17 to 18, 2026): UB Hair Salon & Spa, Maid To Clean Orlando, and Lam's Mobile Detailing. Simulated booking flows with sample data labeled. Not clients, no endorsement, no results claimed.",
+    text: "Seven real Orlando-area businesses researched from public websites (verified Dec 17 to 23, 2026): UB Hair Salon & Spa, Maid To Clean Orlando, Lam's Mobile Detailing, AD Cleaning Orlando, Trio Salon and Boutique, FRBJJ Lake Nona, and Leal Marston Salon. Simulated booking flows with sample data labeled. Not clients, no endorsement, no results claimed.",
     keywords: ["spec demos", "concept demos", "ub hair", "maid to clean", "lam's", "mobile detailing"],
     facets: ["privacy", "metrics"],
     slug: "spec-demos",

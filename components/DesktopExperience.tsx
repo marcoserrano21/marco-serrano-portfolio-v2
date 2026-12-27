@@ -66,7 +66,7 @@ const flagshipProject = getProject("demo-drive-hub")!;
 const moreShippedSlugs = selectedProjectSlugs.slice(0, 4);
 const stageSubtitles: Record<string, string> = {
   "virtual-office": "Private app · sample-data demo",
-  "spec-demos": "3 live concept demos",
+  "spec-demos": "7 live concept demos",
   realcost: "Live app · wage stays on device",
   coursework: "Google Ads certified · coursework labeled",
   "locked-in": "Live app · works offline",

@@ -9,6 +9,7 @@ import { getProject, projects, selectedProjectSlugs, type Project } from "@/cont
 import { useTheme } from "@/lib/theme";
 import { track } from "@/lib/tracking";
 import { BrandMark } from "./BrandMark";
+import { ParticleWave } from "./ParticleWave";
 import { DesktopWindow, type WindowRect } from "./DesktopWindow";
 import { AppIcon, SocialIcon, type AppIconName } from "./Icons";
 
@@ -773,6 +774,8 @@ export function DesktopExperience() {
           <span className="menu-clock tabular-nums">{time}</span>
         </div>
       </header>
+
+      {stageHidden ? <ParticleWave /> : null}
 
       {/* Stage Hide / Show Control: sits above the Bento grid and reveals the full canvas */}
       {!focused ? (

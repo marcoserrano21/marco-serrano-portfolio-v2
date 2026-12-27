@@ -146,7 +146,7 @@ export function bookingAnswer(): GonAnswer {
     ],
     choices: [
       { label: "Send a brief instead", next: "contact" },
-      { label: "See pricing", next: "services" },
+      { label: "Okay, what does it cost?", next: "services" },
     ],
   };
 }
@@ -159,7 +159,7 @@ export function emailAnswer(): GonAnswer {
     ],
     choices: [
       { label: "Send a brief", next: "contact" },
-      { label: "See pricing", next: "services" },
+      { label: "Okay, what does it cost?", next: "services" },
     ],
   };
 }
@@ -189,9 +189,9 @@ export function paymentAnswer(): GonAnswer {
 }
 
 const mixedChoices: Choice[] = [
-  { label: "See concept demos", next: "spec-demos" },
-  { label: "Ask about Marco", next: "personal" },
-  { label: "See pricing", next: "services" },
+  { label: "Show me the work", next: "work" },
+  { label: "Who is Marco?", next: "personal" },
+  { label: "Concept demos", next: "spec-demos" },
 ];
 
 export function greetingAnswer(): GonAnswer {
@@ -199,17 +199,16 @@ export function greetingAnswer(): GonAnswer {
     topic: "greeting",
     messages: [
       text(
-        "Hey, glad you stopped by. I am Gon, Marco's portfolio guide. I stick strictly to real facts from this site, zero fluff.",
+        "Yo, welcome in. Glad you stopped by. I am Gon, Marco's guide around here, and I stick to real facts from this site. Zero fluff.",
       ),
       text(
-        "Want to talk work (Discovery, shipped apps, concept demos), or get to know Marco (pets, anime rotation, teams, games)?",
+        "Quick one: when was the last time a website actually made booking easy for you? While you think, want the whiteboard story, the shipped work, or Marco himself?",
       ),
     ],
     choices: [
-      { label: "See pricing", next: "services" },
-      { label: "See concept demos", next: "spec-demos" },
-      { label: "Ask about Marco", next: "personal" },
-      { label: "Send a brief", next: "contact" },
+      { label: "Tell me the whiteboard story", next: "demo-drive-hub" },
+      { label: "Show me the work", next: "work" },
+      { label: "Who is Marco?", next: "personal" },
     ],
   };
 }
@@ -222,7 +221,7 @@ export function whoAreYouAnswer(): GonAnswer {
         "I am Gon, named after Marco's favorite anime, Hunter x Hunter. Think of me as the front desk for Serrano Signal with a better sense of humor.",
       ),
       text(
-        "My one strict rule: I only answer from facts on this site. Prices come straight from the offer sheet, demos stay labeled as concepts, and favorites come from Marco himself. Filipino food, for the record.",
+        "My one strict rule: I only answer from facts on this site. Demos stay labeled as concepts, and favorites come from Marco himself. Filipino food, for the record.",
       ),
     ],
     choices: mixedChoices,
@@ -256,9 +255,9 @@ export function petsAnswer(): GonAnswer {
       ),
     ],
     choices: [
-      { label: "Ask about Marco", next: "personal" },
+      { label: "Who is Marco?", next: "personal" },
       { label: "See shipped work", next: "work" },
-      { label: "See pricing", next: "services" },
+      { label: "Okay, what does it cost?", next: "services" },
     ],
   };
 }
@@ -379,7 +378,7 @@ export function dayJobAnswer(): GonAnswer {
     choices: [
       { label: "Demo Drive Hub", next: "demo-drive-hub" },
       { label: "See concept demos", next: "spec-demos" },
-      { label: "See pricing", next: "services" },
+      { label: "Okay, what does it cost?", next: "services" },
     ],
   };
 }

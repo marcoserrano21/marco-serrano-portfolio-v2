@@ -427,8 +427,10 @@ html[data-palette="bone"] .status-dot {
 }
 
 .bento-hero {
+  /* One token so breathing space is equal on every side (Marco, Dec 27). */
+  --hero-pad: 26px;
   grid-column: span 7;
-  padding: 26px 28px;
+  padding: var(--hero-pad);
 }
 
 .bento-proof {
@@ -483,10 +485,13 @@ html[data-palette="bone"] .status-dot {
 .bento-hero-footer {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
+  /* Bottom-align so buttons and social icons share the same bottom gap. */
+  align-items: flex-end;
   justify-content: space-between;
   gap: 12px;
-  padding-top: 8px;
+  /* Card gap (16px) + this = --hero-pad, so the gap above the buttons
+     matches the space below, left, and right of them. */
+  padding-top: calc(var(--hero-pad) - 16px);
   border-top: 1px solid var(--desk-edge);
 }
 
@@ -3060,7 +3065,8 @@ html[data-palette="bone"] .lime-field [aria-invalid="true"] {
     padding: clamp(24px, 1.6vw, 28px) clamp(26px, 1.8vw, 32px);
   }
   .bento-hero {
-    padding: clamp(28px, 1.9vw, 34px) clamp(30px, 2vw, 36px);
+    --hero-pad: clamp(28px, 1.9vw, 34px);
+    padding: var(--hero-pad);
   }
   .studio-headline {
     font-size: clamp(36px, 2.7vw, 50px);

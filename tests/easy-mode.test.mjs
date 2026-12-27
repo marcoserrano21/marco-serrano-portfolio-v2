@@ -15,8 +15,8 @@ test("easy-mode project exists with live link, screenshots, honest labels", () =
   const end = projects.indexOf('slug: "spec-demos"', start);
   assert.ok(start > 0 && end > start);
   const block = projects.slice(start, end);
-  assert.ok(block.includes("https://easy-mode-marco-marcoserrano21s-projects.vercel.app/"));
-  for (const src of ["/work/easy-mode-hero.webp", "/work/easy-mode-customer.webp", "/work/easy-mode-business.webp"]) {
+  assert.ok(block.includes("https://serrano-easy-mode-club.pages.dev/"));
+  for (const src of ["/work/easy-mode-hero.webp", "/work/easy-mode-customer.webp", "/work/easy-mode-business.webp", "/work/easy-mode-mobile.webp"]) {
     assert.ok(block.includes(src), `missing visual ${src}`);
     assert.ok(existsSync(join(root, "public", src)) || existsSync(join(root, "public", `${src}.b64`)), `visual file missing ${src}`);
   }

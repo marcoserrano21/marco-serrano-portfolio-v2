@@ -294,7 +294,7 @@ export const projects: Project[] = [
     metric: "Live interactive demo · sample data only · 0 clients claimed",
     tags: ["Product", "Local business", "Rewards", "Concept demo"],
     status: "Live concept demo, sample data",
-    href: "https://easy-mode-marco-marcoserrano21s-projects.vercel.app/",
+    href: "https://serrano-easy-mode-club.pages.dev/",
     hrefLabel: "Open the live Easy Mode demo",
     visual: "/work/easy-mode-hero.webp",
     visuals: [
@@ -321,6 +321,14 @@ export const projects: Project[] = [
           "Real screenshot of the live demo, business view. Every figure is sample data; the model pays out only on verified outcomes, and a $0 outcomes toggle proves the floor.",
         width: 1200,
         height: 833,
+      },
+      {
+        src: "/work/easy-mode-mobile.webp",
+        alt: "Easy Mode live demo on mobile: cafe photo hero with the headline Be easy. Get rewarded. and a Try the live demo button",
+        caption:
+          "Real mobile screenshot of the live Easy Mode demo. Interactive concept with sample data only: no real businesses, members, or revenue.",
+        width: 390,
+        height: 844,
       },
     ],
     story: {

@@ -3,8 +3,11 @@
 import { useEffect, useRef } from "react";
 
 /**
- * Hide-stage backdrop: a slow cyan particle wave on black, inspired by
- * Marco's reference video (DNA borrowed, no asset copied). Desktop only:
+ * Hide-stage backdrop: a slow particle wave inspired by Marco's reference
+ * video (DNA borrowed, no asset copied). Colors come from the --wave-*
+ * tokens in app/globals.css, one set per theme mode (light, dark, and the
+ * porcelain/midnight/bone palettes), and update live if the theme changes
+ * while the stage is hidden. Desktop only:
  * this mounts inside DesktopExperience, never in the Gon tablet/mobile shell.
  *
  * Performance contract:
@@ -23,6 +26,24 @@ export function ParticleWave() {
     if (!canvas) return;
     const ctx = canvas.getContext("2d", { alpha: false });
     if (!ctx) return; // CSS gradient fallback on the wrapper stays visible.
+
+    // Theme-appropriate colors from CSS tokens; dark values are the
+    // fallback if a token is ever missing.
+    const readPalette = () => {
+      const styles = getComputedStyle(document.documentElement);
+      const triplet = (name: string, fallback: string) => {
+        const value = styles.getPropertyValue(name).trim();
+        return /^\d+ \d+ \d+$/.test(value) ? value.replaceAll(" ", ", ") : fallback;
+      };
+      const alphaScale = Number.parseFloat(styles.getPropertyValue("--wave-alpha"));
+      return {
+        bg: styles.getPropertyValue("--wave-bg").trim() || "#010409",
+        particle: triplet("--wave-particle", "34, 197, 235"),
+        crest: triplet("--wave-crest", "125, 249, 255"),
+        alphaScale: Number.isFinite(alphaScale) && alphaScale > 0 ? alphaScale : 1,
+      };
+    };
+    let palette = readPalette();
 
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
     let raf = 0;
@@ -44,7 +65,7 @@ export function ParticleWave() {
 
     const draw = (time: number) => {
       const t = time * 0.00016;
-      ctx.fillStyle = "#010409";
+      ctx.fillStyle = palette.bg;
       ctx.fillRect(0, 0, width, height);
 
       const cols = Math.min(220, Math.max(80, Math.floor(width / 6.5)));
@@ -65,12 +86,12 @@ export function ParticleWave() {
             (depth - 0.5) * height * 0.34 +
             wave * height * 0.125 * spread;
           const crest = Math.max(0, wave);
-          const alpha = 0.14 + depth * 0.42 + crest * crest * 0.6;
+          const alpha = (0.14 + depth * 0.42 + crest * crest * 0.6) * palette.alphaScale;
           const size = 0.8 + depth * 1.3 + crest * 0.9;
           ctx.fillStyle =
             crest > 0.72
-              ? `rgba(125, 249, 255, ${Math.min(0.95, alpha + 0.25)})`
-              : `rgba(34, 197, 235, ${Math.min(0.85, alpha)})`;
+              ? `rgba(${palette.crest}, ${Math.min(0.95, alpha + 0.25)})`
+              : `rgba(${palette.particle}, ${Math.min(0.85, alpha)})`;
           ctx.fillRect(x, y, size, size);
         }
       }
@@ -119,6 +140,15 @@ export function ParticleWave() {
       { threshold: 0.01 },
     );
     intersection.observe(canvas);
+    // Recolor live when theme/palette changes while the stage is hidden.
+    const themeObserver = new MutationObserver(() => {
+      palette = readPalette();
+      if (!running) draw(4200);
+    });
+    themeObserver.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["data-theme", "data-palette"],
+    });
     document.addEventListener("visibilitychange", onVisibility);
     reduced.addEventListener?.("change", onReduced);
 
@@ -127,6 +157,7 @@ export function ParticleWave() {
       cancelAnimationFrame(raf);
       resizeObserver.disconnect();
       intersection.disconnect();
+      themeObserver.disconnect();
       document.removeEventListener("visibilitychange", onVisibility);
       reduced.removeEventListener?.("change", onReduced);
     };

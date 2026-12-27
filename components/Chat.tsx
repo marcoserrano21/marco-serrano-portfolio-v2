@@ -45,6 +45,7 @@ type TranscriptTurn = {
   followUps?: Choice[];
   showResume?: boolean;
   aiLabel?: boolean;
+  mobileMore?: string[];
 };
 
 type State = {
@@ -118,7 +119,106 @@ function formatPrice(value: string | number | undefined, fallback: string): stri
   const trimmed = value.trim();
   return trimmed.startsWith("$") ? trimmed : `$${trimmed}`;
 }
-const offerBubble = `Founding Client Discovery: ${formatPrice(foundingOffer.foundingPrice, "$400")} (regular ${formatPrice(foundingOffer.discoveryPrice, "$600")}, first ${foundingOffer.foundingSpots ?? 3} clients), ${foundingOffer.discoveryTimeline ?? "7 to 10 days"}. Design ${formatPrice(foundingOffer.designPrice, "$1,500")} and Launch ${formatPrice(foundingOffer.launchPrice, "$900")} after that.`;
+
+
+// Mobile word budget (Marco, Dec 27 2026): phone screens carry one idea,
+// plain words, and a "More detail" disclosure for the full text. Desktop
+// Gon and Main Stage keep the long copy untouched.
+const mobileShort: Record<string, { messages: Message[]; choices?: Choice[] }> = {
+  start: {
+    messages: [
+      { kind: "text", text: "I'm Gon. Marco builds websites that win bookings." },
+      {
+        kind: "text",
+        text: `${formatPrice(foundingOffer.foundingPrice, "$400")} Founding Client Discovery · 7 to 10 days · first ${foundingOffer.foundingSpots ?? 3} clients.`,
+      },
+    ],
+    choices: [
+      { label: "Pricing", next: "services" },
+      { label: "Work", next: "work" },
+      { label: "Send a brief", next: "contact" },
+    ],
+  },
+  services: {
+    messages: [
+      {
+        kind: "text",
+        text: `Founding Client Discovery ${formatPrice(foundingOffer.foundingPrice, "$400")} (regular ${formatPrice(foundingOffer.discoveryPrice, "$600")}) · 7 to 10 days. Start here.`,
+      },
+      {
+        kind: "text",
+        text: `Design ${formatPrice(foundingOffer.designPrice, "$1,500")} · Launch ${formatPrice(foundingOffer.launchPrice, "$900")}. Pay 50/50. Marco runs the calls.`,
+      },
+    ],
+  },
+  work: { messages: [{ kind: "text", text: "Eight projects. Tap one." }] },
+  about: {
+    messages: [
+      { kind: "text", text: "Marco: Orlando UI/UX and marketing. B.S. expected 2027." },
+      { kind: "text", text: "He fixes the step where customers get stuck." },
+    ],
+  },
+  personal: {
+    messages: [
+      { kind: "text", text: "Orlando, with his girlfriend, dog Penny, cats Pixel and Spock." },
+      { kind: "text", text: "Hunter x Hunter fan. That is why I am Gon." },
+    ],
+  },
+  contact: { messages: [{ kind: "text", text: "Tell Marco what is stuck. He replies by email." }] },
+  resume: { messages: [{ kind: "text", text: "Resume below." }] },
+  returning: { messages: [{ kind: "text", text: "Welcome back. Pick one." }] },
+  fallback: { messages: [{ kind: "text", text: "I only answer from Marco's portfolio. Try pricing or work." }] },
+  thanks: { messages: [{ kind: "text", text: "Sent to Marco. He replies by email." }] },
+};
+
+const mobileChoiceLabels: Record<string, string> = {
+  "See pricing": "Pricing",
+  "See pricing first": "Pricing",
+  "See shipped work": "Work",
+  "Back to projects": "Work",
+  "See another project": "More work",
+  "Concept demos (7 local businesses)": "Concept demos",
+  "Digital marketing coursework": "Coursework",
+  "The Shape of AI Anxiety": "AI Anxiety",
+  "Gon, this portfolio (archive)": "Gon (archive)",
+  "More personal context": "Personal",
+};
+
+function mobileTurn(turn: TranscriptTurn): TranscriptTurn {
+  const node = turn.nodeId ? conversation[turn.nodeId] : undefined;
+  // Only scripted nodes get the short cut; typed Gon answers keep their
+  // facts and use the long-bubble disclosure in render instead.
+  if (!node || turn.messages !== node.messages) return turn;
+  const short = mobileShort[turn.nodeId as string];
+  const relabel = (choices: Choice[]) =>
+    choices.map((choice) => ({ ...choice, label: mobileChoiceLabels[choice.label] ?? choice.label }));
+  if (short) {
+    const extra: Message[] = turn.messages.filter((m) => m.kind === "form" || m.kind === "link");
+    return {
+      ...turn,
+      messages: [...short.messages, ...extra],
+      choices: relabel(short.choices ?? turn.choices),
+      followUps: undefined,
+      mobileMore: turn.messages
+        .filter((m): m is Extract<Message, { kind: "text" }> => m.kind === "text")
+        .map((m) => m.text),
+    };
+  }
+  // Project nodes: card carries title, summary, metric. Blurb goes to More.
+  if (turn.messages.some((m) => m.kind === "card")) {
+    return {
+      ...turn,
+      messages: turn.messages.filter((m) => m.kind === "card"),
+      choices: relabel(turn.choices),
+      followUps: undefined,
+      mobileMore: turn.messages
+        .filter((m): m is Extract<Message, { kind: "text" }> => m.kind === "text")
+        .map((m) => m.text)
+        .slice(1),
+    };
+  }
+  return { ...turn, choices: relabel(turn.choices), followUps: undefined };
+}
 
 // Pricing lives in its own Gon node when content provides one; fall back to
 // the services node, then the brief, so the choice never dead-ends.
@@ -410,31 +510,15 @@ export function Chat({
 
   const navLinks: [string, NodeId][] = [
     ["Pricing", pricingNodeId],
-    ["About Marco", "about"],
+    [desktopFrame ? "About Marco" : "About", "about"],
     ["Projects", "work"],
     ["Resume", "resume"],
-    ["Message Marco", "contact"],
+    [desktopFrame ? "Message Marco" : "Message", "contact"],
   ];
 
   const showSuggestions = !text.trim();
 
-  // Mobile first screen, no typing or scrolling: the founding offer in the
-  // start bubbles and a Pricing choice above the composer. Desktop Gon is
-  // unchanged. Skipped when the start node already carries the offer.
-  const displayTurns = state.turns.map((turn, index) => {
-    if (desktopFrame || index !== 0 || turn.nodeId !== "start") return turn;
-    const hasOffer = turn.messages.some(
-      (message) => message.kind === "text" && /serrano signal|founding/i.test(message.text),
-    );
-    const hasPricing = turn.choices.some((choice) => /pricing/i.test(choice.label));
-    return {
-      ...turn,
-      messages: hasOffer ? turn.messages : [...turn.messages, { kind: "text" as const, text: offerBubble }],
-      choices: hasPricing
-        ? turn.choices
-        : [{ label: "Pricing", next: pricingNodeId }, ...turn.choices],
-    };
-  });
+  const displayTurns = desktopFrame ? state.turns : state.turns.map(mobileTurn);
 
   const latestTurn = state.turns[state.turns.length - 1];
   const announcement = latestTurn?.typing
@@ -457,7 +541,7 @@ export function Chat({
             ) : (
               <h1 className="block text-sm font-semibold leading-snug">Gon</h1>
             )}
-            <span className="text-xs text-[var(--app-muted)]">
+            <span className="block whitespace-nowrap text-xs text-[var(--app-muted)]">
               {desktopFrame ? "Online · portfolio answers only" : "Serrano Signal · Remote"}
             </span>
           </div>
@@ -517,12 +601,29 @@ export function Chat({
                 </p>
               ) : null}
               {turn.messages.map((message, i) => {
-                if (message.kind === "text")
+                if (message.kind === "text") {
+                  const words = message.text.split(/\s+/).filter(Boolean);
+                  if (!desktopFrame && words.length > 42) {
+                    const sentences = message.text.match(/[^.!?]+[.!?]+/g) ?? [message.text];
+                    const head = sentences.slice(0, 2).join(" ").trim();
+                    const rest = sentences.slice(2).join(" ").trim();
+                    if (rest)
+                      return (
+                        <div key={i} className="bubble incoming">
+                          <p>{head}</p>
+                          <details className="gon-more">
+                            <summary>More</summary>
+                            <p>{rest}</p>
+                          </details>
+                        </div>
+                      );
+                  }
                   return (
                     <p key={i} className="bubble incoming">
                       {message.text}
                     </p>
                   );
+                }
                 if (message.kind === "form") return <ContactForm key={i} onSuccess={() => visit("thanks", "Sent")} />;
                 if (message.kind === "link")
                   return (
@@ -563,7 +664,7 @@ export function Chat({
                       Project
                     </p>
                     <h3 className="text-xl font-bold tracking-tight">{project.title}</h3>
-                    <p className="mt-2 text-sm text-[var(--app-muted)]">{project.summary}</p>
+                    <p className="chat-project-summary mt-2 text-sm text-[var(--app-muted)]">{project.summary}</p>
                     <p className="mt-2.5 text-xs font-semibold text-[var(--accent-text)]">{project.metric}</p>
                     <div className="mt-4 flex flex-wrap gap-2">
                       {caseAction}
@@ -576,6 +677,14 @@ export function Chat({
                   </article>
                 );
               })}
+              {!desktopFrame && turn.mobileMore && turn.mobileMore.length > 0 ? (
+                <details className="gon-more gon-more-turn">
+                  <summary>More detail</summary>
+                  {turn.mobileMore.map((text, i) => (
+                    <p key={i}>{text}</p>
+                  ))}
+                </details>
+              ) : null}
               {turn.aiLabel ? (
                 <p className="px-1 text-[11px] text-[var(--app-muted)]">
                   On-device AI, grounded in portfolio facts. No data left your device.
@@ -616,12 +725,6 @@ export function Chat({
 
       <footer className="composer-dock safe-bottom shrink-0 border-t px-3 py-3">
         <div className="chat-column mx-auto">
-          {!desktopFrame && (
-            <details className="music-mobile">
-              <summary>On rotation</summary>
-              <MusicPlayer />
-            </details>
-          )}
           {aiStatus === "downloadable" || aiStatus === "downloading" ? (
             <div className="flex pb-2">
               <button
@@ -637,7 +740,7 @@ export function Chat({
               </button>
             </div>
           ) : null}
-          {showSuggestions && (
+          {desktopFrame && showSuggestions && (
             <div className="suggest-row flex gap-2 overflow-x-auto" aria-label={uiCopy.suggestionsLabel}>
               {[
                 { label: "Pricing", next: pricingNodeId },
@@ -667,7 +770,7 @@ export function Chat({
               value={text}
               onFocus={() => void loadGonMatcher()}
               onChange={(e) => setText(e.target.value)}
-              placeholder={uiCopy.composerPlaceholder}
+              placeholder={desktopFrame ? uiCopy.composerPlaceholder : "Ask Gon"}
               className="min-h-11 min-w-0 flex-1 rounded-full border-0 bg-transparent px-3.5 text-sm outline-none"
             />
             <button
@@ -752,7 +855,22 @@ export function Chat({
                 <span>{theme === "ios" ? "Light" : "Dark"}</span>
               </button>
             </div>
-            <p className="px-1 text-xs leading-5 text-[var(--app-muted)]">{uiCopy.privacy}</p>
+            {!desktopFrame && (
+              <details className="music-mobile">
+                <summary>On rotation</summary>
+                <MusicPlayer />
+              </details>
+            )}
+            {desktopFrame ? (
+              <p className="px-1 text-xs leading-5 text-[var(--app-muted)]">{uiCopy.privacy}</p>
+            ) : (
+              <p className="px-1 text-xs leading-5 text-[var(--app-muted)]">
+                Analytics only after you accept.{" "}
+                <a className="underline" href="/privacy/">
+                  Privacy
+                </a>
+              </p>
+            )}
           </section>
         </div>
       )}

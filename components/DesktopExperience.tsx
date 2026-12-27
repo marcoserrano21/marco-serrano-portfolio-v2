@@ -200,7 +200,7 @@ function NotesApp({ activeId, onChange }: { activeId: string; onChange: (id: str
           </button>
         ))}
       </div>
-      <article className="note-paper" role="tabpanel" id="note-panel" aria-labelledby={`note-tab-${note.id}`}>
+      <article className={`note-paper ${note.id === "ideas" || note.id === "now" ? "is-handwritten" : ""}`} role="tabpanel" id="note-panel" aria-labelledby={`note-tab-${note.id}`}>
         <div className="note-paper-inner">
           <div className="note-meta">
             <p className="note-date">{desktopCopy.notesLabel}</p>

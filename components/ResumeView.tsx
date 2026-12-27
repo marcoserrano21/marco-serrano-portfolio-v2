@@ -33,24 +33,51 @@ export function ResumeView() {
 
       <section className="resume-skills-section">
         <h2>Skills</h2>
-        <div className="resume-skills">
-          {resume.skills.map((skill) => (
-            <span key={skill}>{skill}</span>
+        <dl className="resume-skill-groups">
+          {resume.skillGroups.map((group) => (
+            <div key={group.label} className="resume-skill-group">
+              <dt>{group.label}</dt>
+              <dd>
+                <ul className="resume-skills">
+                  {group.skills.map((skill) => (
+                    <li key={skill}>{skill}</li>
+                  ))}
+                </ul>
+              </dd>
+            </div>
           ))}
-        </div>
+        </dl>
+      </section>
+
+      <section className="resume-work">
+        <h2>Selected work</h2>
+        {resume.selectedWork.map((item) => (
+          <div key={item.title} className="resume-block">
+            <div className="resume-block-head">
+              <strong>{item.title}</strong>
+              {item.href ? (
+                <a className="resume-meta" href={item.href} target="_blank" rel="noopener noreferrer">
+                  Open ↗
+                </a>
+              ) : null}
+            </div>
+            <p className="resume-block-detail">{item.detail}</p>
+          </div>
+        ))}
       </section>
 
       <section className="resume-experience">
         <h2>Experience</h2>
         {resume.experience.map((job) => (
           <div key={job.org} className="resume-block">
-            <strong>
-              {job.role}, {job.org}
-            </strong>
-            <span className="resume-meta tabular-nums">
-              {job.place ? `${job.place} · ` : ""}
-              {job.dates}
-            </span>
+            <div className="resume-block-head">
+              <strong>
+                {job.role}
+                <span className="resume-org"> · {job.org}</span>
+              </strong>
+              <span className="resume-meta tabular-nums">{job.dates}</span>
+            </div>
+            {job.place ? <span className="resume-place">{job.place}</span> : null}
             <ul>
               {job.points.map((point) => (
                 <li key={point}>{point}</li>
@@ -68,8 +95,10 @@ export function ResumeView() {
             .join(" · ");
           return (
             <div key={item.credential} className="resume-block">
-              <strong>{item.credential}</strong>
-              {meta ? <span className="resume-meta tabular-nums">{meta}</span> : null}
+              <div className="resume-block-head">
+                <strong>{item.credential}</strong>
+                {meta ? <span className="resume-meta tabular-nums">{meta}</span> : null}
+              </div>
               {"detail" in item && item.detail ? (
                 <p className="mt-1.5 text-sm leading-6 text-[var(--muted)]">{item.detail}</p>
               ) : null}

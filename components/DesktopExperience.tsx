@@ -251,7 +251,11 @@ function ProjectsApp({ onOpen }: { onOpen: (slug: Project["slug"]) => void }) {
                       className="project-live-pill"
                       aria-label={project.hrefLabel ? `${project.hrefLabel}: ${project.title}` : `Open live project: ${project.title}`}
                     >
-                      {project.hrefLabel ? "Folder" : "Live"} ↗
+                      {project.hrefLabel?.includes("GitHub")
+                        ? `${project.title} code ↗`
+                        : project.slug === "coursework"
+                          ? "Coursework folder ↗"
+                          : `${project.slug === "the-shape-of-ai-anxiety" ? "AI Anxiety" : project.title} live ↗`}
                     </a>
                   ) : null}
                   <button
@@ -428,7 +432,7 @@ function CommandPalette({
             </p>
           ) : (
             grouped.map(([group, items]) => (
-              <div key={group}>
+              <div key={group} className="cmd-group">
                 <p className="cmd-group-label">{group}</p>
                 {items.map((item) => (
                   <button
@@ -882,7 +886,7 @@ export function DesktopExperience() {
                   className="project-live-pill"
                   aria-label="Open live Demo Drive Hub"
                 >
-                  Live ↗
+                  Demo Drive Hub live ↗
                 </a>
               ) : null}
             </div>
@@ -947,7 +951,7 @@ export function DesktopExperience() {
                       className="bento-shipped-live"
                       aria-label={project.hrefLabel ? `${project.hrefLabel}: ${project.title}` : `Open live project: ${project.title}`}
                     >
-                      {project.hrefLabel?.includes("GitHub") ? "Code ↗" : project.slug === "coursework" ? "Folder ↗" : "Live ↗"}
+                      {project.hrefLabel?.includes("GitHub") ? "Code ↗" : project.slug === "coursework" ? "Folder ↗" : `${project.title} live ↗`}
                     </a>
                   ) : null}
                 </div>

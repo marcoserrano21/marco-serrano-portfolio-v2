@@ -630,7 +630,7 @@ html[data-palette="bone"] .status-dot {
 .bento-socials {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
 }
 
 .bento-socials a {
@@ -1012,13 +1012,20 @@ html[data-palette="bone"] .status-dot {
 }
 
 .cmd-list {
+  display: grid;
+  gap: 8px;
   max-height: min(52dvh, 360px);
   overflow-y: auto;
   padding: 8px;
 }
 
+.cmd-group {
+  display: grid;
+  gap: 8px;
+}
+
 .cmd-group-label {
-  padding: 8px 10px 4px;
+  padding: 6px 10px 0;
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 0.1em;
@@ -1178,9 +1185,10 @@ html[data-palette="bone"] .status-dot {
   display: inline-flex;
   height: auto;
   min-height: 44px;
+  min-width: 148px;
   align-items: center;
-  padding: 0 4px 0 0;
-  gap: 0;
+  padding: 0 4px;
+  gap: 8px;
   border-radius: 999px;
   background: var(--desk-ctrl-bg);
   transition: background 0.15s ease;
@@ -1192,43 +1200,52 @@ html[data-palette="bone"] .status-dot {
 }
 
 .menubar-music-toggle {
-  display: grid;
-  width: 44px;
-  height: 44px;
-  place-items: center;
+  display: inline-flex;
+  min-width: 54px;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  padding: 0 10px;
   border-radius: 999px;
-  color: var(--accent-ink);
+  color: var(--desk-text);
   background: transparent;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+  transition: background 0.15s ease, color 0.15s ease;
 }
 
-.menubar-music-toggle svg {
-  width: 28px;
-  height: 28px;
-  padding: 7px;
-  border-radius: 999px;
-  background: var(--accent-bg);
+.menubar-music-toggle:hover,
+.menubar-music-toggle:focus-visible {
+  background: var(--desk-ctrl-hover);
+}
+
+.menubar-music-pill.is-playing .menubar-music-toggle {
   color: var(--accent-ink);
-  box-sizing: border-box;
+  background: var(--accent-bg);
 }
 
 .menubar-music-trigger {
   display: inline-flex;
   height: auto;
   min-height: 44px;
+  min-width: 74px;
   align-items: center;
+  justify-content: space-between;
   gap: 6px;
-  padding: 0 10px 0 4px;
+  padding: 0 10px;
   border-radius: 999px;
   color: var(--desk-text);
   font-size: 11px;
   font-weight: 600;
+  white-space: nowrap;
+  transition: background 0.15s ease;
 }
 
-.menubar-music-thumb {
-  width: 16px;
-  height: 16px;
-  border-radius: 4px;
-  object-fit: cover;
+.menubar-music-trigger:hover,
+.menubar-music-trigger:focus-visible {
+  background: var(--desk-ctrl-hover);
 }
 
 .menubar-music-title {
@@ -1241,10 +1258,6 @@ html[data-palette="bone"] .status-dot {
 .menubar-music-caret {
   font-size: 9px;
   color: var(--desk-muted);
-}
-
-.music-eq-xs {
-  height: 9px;
 }
 
 .menubar-music-popover {
@@ -1403,7 +1416,7 @@ html[data-palette="bone"] .status-dot {
 .music-transport {
   display: grid;
   grid-template-columns: 44px 1fr 44px;
-  gap: 6px;
+  gap: 8px;
 }
 
 .music-ctrl {
@@ -1448,7 +1461,7 @@ html[data-palette="bone"] .status-dot {
 
 .music-list {
   display: grid;
-  gap: 3px;
+  gap: 8px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -1544,7 +1557,7 @@ html[data-palette="bone"] .status-dot {
   left: 50%;
   display: flex;
   align-items: flex-end;
-  gap: 6px;
+  gap: 8px;
   padding: 8px 12px;
   border: 1px solid var(--desk-edge);
   border-radius: 22px;
@@ -1666,6 +1679,25 @@ html[data-palette="bone"] .status-dot {
 /* Multi-window desktop chrome */
 .desk-window {
   position: absolute;
+  overflow: visible;
+  border: 0;
+  border-radius: 16px;
+  background: transparent;
+  box-shadow: none;
+  color: var(--app-text);
+  min-width: 360px;
+  min-height: 300px;
+  transform-origin: 50% 100%;
+  transition:
+    transform 0.34s cubic-bezier(0.22, 1.25, 0.36, 1),
+    opacity 0.26s ease,
+    visibility 0s linear 0s;
+  will-change: transform, opacity;
+}
+
+.desk-window-inner {
+  position: absolute;
+  inset: 0;
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -1675,16 +1707,7 @@ html[data-palette="bone"] .status-dot {
   box-shadow: var(--glass-shadow);
   backdrop-filter: blur(28px) saturate(165%);
   -webkit-backdrop-filter: blur(28px) saturate(165%);
-  color: var(--app-text);
   container-type: inline-size;
-  min-width: 360px;
-  min-height: 300px;
-  transform-origin: 50% 100%;
-  transition:
-    transform 0.34s cubic-bezier(0.22, 1.25, 0.36, 1),
-    opacity 0.26s ease,
-    visibility 0s linear 0s;
-  will-change: transform, opacity;
 }
 
 /* Dock toggle glide: windows rise out of the dock and sink back into
@@ -1713,7 +1736,7 @@ html[data-palette="bone"] .status-dot {
   transition: none;
 }
 
-.desk-window.is-focused {
+.desk-window.is-focused .desk-window-inner {
   border-color: var(--glass-edge);
   box-shadow: 0 24px 64px rgba(0, 0, 0, 0.36), var(--glass-shadow);
 }
@@ -1729,41 +1752,30 @@ html[data-palette="bone"] .status-dot {
 
 .desk-window.is-maximized {
   border-radius: 0;
-  border-left: 0;
-  border-right: 0;
   min-width: 0;
   min-height: 0;
+}
+
+.desk-window.is-maximized .desk-window-inner {
+  border-radius: 0;
+  border-left: 0;
+  border-right: 0;
 }
 
 .desk-resize {
   position: absolute;
   z-index: 6;
   touch-action: none;
+  background: transparent;
 }
-.desk-resize-n { top: 0; left: 14px; right: 14px; height: 8px; cursor: ns-resize; }
-.desk-resize-s { bottom: 0; left: 14px; right: 14px; height: 8px; cursor: ns-resize; }
-.desk-resize-e { top: 14px; right: 0; bottom: 14px; width: 8px; cursor: ew-resize; }
-.desk-resize-w { top: 14px; left: 0; bottom: 14px; width: 8px; cursor: ew-resize; }
-.desk-resize-nw { top: 0; left: 0; width: 16px; height: 16px; cursor: nwse-resize; }
-.desk-resize-ne { top: 0; right: 0; width: 16px; height: 16px; cursor: nesw-resize; }
-.desk-resize-sw { bottom: 0; left: 0; width: 16px; height: 16px; cursor: nesw-resize; }
-.desk-resize-se { bottom: 0; right: 0; width: 16px; height: 16px; cursor: nwse-resize; }
-
-/* Keep bottom resize corners outside the desktop Ask Gon composer box (12px dock margin)
-   and raise the composer above resize handles over its own bounds so corner clicks focus. */
-.is-chat-window .desk-resize-sw,
-.is-chat-window .desk-resize-se {
-  width: 10px;
-  height: 10px;
-}
-.is-chat-window .desk-resize-s {
-  left: 10px;
-  right: 10px;
-}
-.is-chat-window .desk-resize-w,
-.is-chat-window .desk-resize-e {
-  bottom: 10px;
-}
+.desk-resize-n { top: -12px; left: 44px; right: 44px; height: 24px; cursor: ns-resize; }
+.desk-resize-s { bottom: -12px; left: 44px; right: 44px; height: 24px; cursor: ns-resize; }
+.desk-resize-e { top: 44px; right: -12px; bottom: 44px; width: 24px; cursor: ew-resize; }
+.desk-resize-w { top: 44px; left: -12px; bottom: 44px; width: 24px; cursor: ew-resize; }
+.desk-resize-nw { top: -30px; left: -30px; width: 44px; height: 44px; cursor: nwse-resize; }
+.desk-resize-ne { top: -30px; right: -30px; width: 44px; height: 44px; cursor: nesw-resize; }
+.desk-resize-sw { bottom: -30px; left: -30px; width: 44px; height: 44px; cursor: nesw-resize; }
+.desk-resize-se { bottom: -30px; right: -30px; width: 44px; height: 44px; cursor: nwse-resize; }
 
 .desk-window-titlebar {
   display: grid;
@@ -1792,7 +1804,8 @@ html[data-palette="bone"] .status-dot {
 
 .window-controls {
   display: flex;
-  gap: 0;
+  gap: 8px;
+  margin-left: 14px;
   align-items: center;
 }
 
@@ -1985,13 +1998,17 @@ html[data-palette="bone"] .status-dot {
 }
 
 .choice-sheet {
+  display: grid;
+  gap: 8px;
+  padding: 8px;
   max-width: 100%;
   background: var(--app-panel);
   border-color: var(--app-border);
 }
 
 .choice-row {
-  border-color: var(--app-border);
+  border: 1px solid var(--app-border);
+  border-radius: 12px;
   color: var(--app-text);
   white-space: normal;
   overflow-wrap: anywhere;
@@ -2032,6 +2049,10 @@ html[data-palette="bone"] .status-dot {
 
 .composer-bar:focus-within {
   outline: none;
+}
+
+.is-chat-window .composer-dock {
+  padding: 12px 14px max(14px, env(safe-area-inset-bottom));
 }
 
 .is-chat-window .composer-bar {
@@ -2137,7 +2158,9 @@ html[data-palette="bone"] .status-dot {
 }
 
 .everything-group {
-  overflow: hidden;
+  display: grid;
+  gap: 8px;
+  padding: 8px;
   border: 1px solid var(--app-border);
   border-radius: 14px;
   background: var(--app-bg);
@@ -2150,14 +2173,18 @@ html[data-palette="bone"] .status-dot {
   align-items: center;
   justify-content: space-between;
   padding: 0 14px;
-  border-bottom: 1px solid var(--app-border);
+  border: 1px solid var(--app-border);
+  border-radius: 10px;
+  background: var(--app-panel);
   text-align: left;
   font-size: 14px;
   font-weight: 500;
+  transition: background 0.14s ease;
 }
 
-.everything-row:last-child {
-  border-bottom: 0;
+.everything-row:hover,
+.everything-row:focus-visible {
+  background: var(--app-panel-2);
 }
 
 .everything-socials {
@@ -2199,7 +2226,7 @@ html[data-palette="bone"] .status-dot {
 .notes-sidebar {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 8px;
   padding: 20px 14px;
   background: var(--app-panel);
   border-right: 1px solid var(--app-border);
@@ -2403,6 +2430,7 @@ html[data-palette="bone"] .status-dot {
   background: var(--app-panel-2);
   font-size: 11px;
   font-weight: 600;
+  white-space: nowrap;
 }
 
 .project-live-pill:hover {
@@ -3241,7 +3269,8 @@ html[data-palette="bone"] .lime-field [aria-invalid="true"] {
   .mac-menu,
   .desktop-socials,
   .music-player,
-  .desk-window {
+  .desk-window,
+  .desk-window-inner {
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
     box-shadow: none;
@@ -3255,7 +3284,8 @@ html[data-palette="bone"] .lime-field [aria-invalid="true"] {
   .resume-app,
   .resume-view,
   .resume-block,
-  .resume-skills li {
+  .resume-skills li,
+  .desk-window-inner {
     background: #ffffff;
     color: #000000;
     box-shadow: none;
@@ -3272,7 +3302,8 @@ html[data-palette="bone"] .lime-field [aria-invalid="true"] {
   .mac-menu,
   .dock,
   .desktop-rail,
-  .desk-window-titlebar {
+  .desk-window-titlebar,
+  .desk-resize {
     display: none;
   }
 }
@@ -3342,7 +3373,7 @@ html[data-palette="bone"] .lime-field [aria-invalid="true"] {
 }
 .menubar-music-placeholder {
   display: inline-block;
-  width: 156px;
+  width: 148px;
   height: 44px;
   border-radius: 999px;
   background: var(--desk-ctrl-bg);
@@ -3351,15 +3382,8 @@ html[data-palette="bone"] .lime-field [aria-invalid="true"] {
   min-height: 300px;
 }
 .menubar-music {
-  min-width: 156px;
+  min-width: 148px;
   min-height: 44px;
-}
-.menubar-music-pill {
-  min-width: 138px;
-}
-.menubar-music-thumb {
-  aspect-ratio: 1;
-  flex: none;
 }
 .music-cover {
   aspect-ratio: 1;
@@ -3515,7 +3539,7 @@ html[data-palette="bone"] .lime-field [aria-invalid="true"] {
     padding: 0 6px;
   }
   .consent-banner-actions {
-    gap: 6px;
+    gap: 8px;
   }
   .consent-banner-accept,
   .consent-banner-decline {
@@ -4606,7 +4630,7 @@ a.min-h-11 {
 
   .menu-left,
   .menu-right {
-    gap: 6px;
+    gap: 8px;
   }
 
   .menu-home-btn {
@@ -4654,6 +4678,11 @@ a.min-h-11 {
     height: auto !important;
     min-width: 0;
     min-height: 0;
+    border-radius: 20px;
+  }
+
+  .desk-window .desk-window-inner,
+  .desk-window.is-maximized .desk-window-inner {
     border-radius: 20px;
     border: 1px solid var(--glass-edge);
   }
@@ -4713,10 +4742,161 @@ a.min-h-11 {
   }
 
   .bento-shipped-list {
-    gap: 6px;
+    gap: 8px;
   }
 
   .bento-offer-copy {
     gap: 6px;
+  }
+}
+
+/* Compact desktop stage for short desktop heights (1440x700, 1280x720).
+   Fits all 4 stage tiles and CTAs with zero scroll or dock overlap while
+   keeping every tap target >= 44px and every adjacent-control gap >= 8px. */
+@media (min-width: 1025px) and (max-height: 780px) {
+  .stage-toggle-wrap {
+    top: 52px;
+  }
+
+  .studio-wall {
+    inset: 100px 24px 84px 24px;
+  }
+
+  .bento-stage {
+    gap: 10px;
+    min-height: 0;
+  }
+
+  .bento-card {
+    padding: 12px 18px;
+    gap: 8px;
+    min-height: 0;
+  }
+
+  .bento-hero {
+    --hero-pad: 12px;
+    padding: var(--hero-pad);
+    gap: 8px;
+  }
+
+  .bento-hero-top {
+    gap: 6px;
+  }
+
+  .studio-meta {
+    min-height: 14px;
+    font-size: 10.5px;
+    line-height: 1.2;
+  }
+
+  .studio-headline {
+    font-size: clamp(22px, 2vw, 28px);
+    line-height: 1.04;
+  }
+
+  .studio-sub {
+    max-width: none;
+    font-size: 12.5px;
+    line-height: 1.38;
+  }
+
+  .bento-hero-footer {
+    padding-top: 8px;
+    gap: 8px;
+  }
+
+  .bento-primary-btn,
+  .bento-secondary-btn,
+  .bento-card-link,
+  .studio-note-next,
+  .bento-offer-cta {
+    min-height: 44px;
+  }
+
+  .bento-socials a {
+    width: 44px;
+    height: 44px;
+  }
+
+  .project-live-pill,
+  .bento-ghost-link,
+  .bento-offer-sample a {
+    min-height: 44px;
+  }
+
+  .bento-proof-copy {
+    gap: 2px;
+  }
+
+  .bento-proof-copy h2,
+  .bento-offer-heading {
+    font-size: 17px;
+    line-height: 1.15;
+  }
+
+  .bento-proof-copy p {
+    font-size: 12px;
+    line-height: 1.35;
+  }
+
+  .bento-proof-stats > div {
+    padding: 5px 10px;
+    gap: 1px;
+  }
+
+  .bento-proof-stats strong {
+    font-size: 17px;
+  }
+
+  .bento-proof-stats span {
+    font-size: 10.5px;
+  }
+
+  .bento-shipped-list {
+    gap: 8px;
+  }
+
+  .bento-shipped-main {
+    min-height: 44px;
+    padding: 4px 10px;
+  }
+
+  .bento-shipped-text strong {
+    font-size: 12.5px;
+    line-height: 1.2;
+  }
+
+  .bento-shipped-text span {
+    font-size: 11px;
+    line-height: 1.2;
+  }
+
+  .bento-shipped-live {
+    height: 44px;
+  }
+
+  .bento-offer-copy {
+    gap: 4px;
+  }
+
+  .bento-note-quote {
+    font-size: 12.5px;
+    line-height: 1.38;
+  }
+
+  .bento-offer-meta {
+    font-size: 11.5px;
+    line-height: 1.3;
+  }
+
+  .dock {
+    bottom: 8px;
+    padding: 5px 10px;
+    border-radius: 18px;
+  }
+
+  .dock-slot {
+    gap: 2px;
+    padding: 1px 4px 2px;
   }
 }

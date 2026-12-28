@@ -27,8 +27,9 @@ test("mobile Gon opener hook stays short while personal, about, and services sho
   const shortBranch = chat.slice(chat.indexOf("if (short) {"), chat.indexOf("// Project nodes:"));
   assert.match(shortBranch, /mobileMore:\s*undefined/);
 
-  // Duplicate suggestion chips stay off mobile; choices carry the actions.
-  assert.match(chat, /desktopFrame && showSuggestions && composerChips\.length > 0/);
+  // Suggestions live in the choice sheet only (no composer chip row on desktop or mobile).
+  assert.ok(!chat.includes("composerChips"), "Chat.tsx must not render composerChips");
+  assert.ok(!chat.includes("suggest-row"), "Chat.tsx must not render the composer suggest-row");
   assert.match(chat, /"Ask Gon"/);
   assert.match(css, /\.gon-more summary/);
   assert.match(css, /-webkit-line-clamp: 2/);

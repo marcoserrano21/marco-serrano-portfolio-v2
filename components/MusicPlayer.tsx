@@ -406,15 +406,7 @@ export function MusicPlayer({ variant = "inline" }: MusicPlayerProps) {
           onClick={() => void toggle()}
           aria-label={playing ? `Pause ${track.title}` : `Play ${track.title}`}
         >
-          {playing ? (
-            <svg viewBox="0 0 16 16" aria-hidden="true">
-              <path d="M4.2 3.2h2.4v9.6H4.2V3.2Zm5.2 0h2.4v9.6H9.4V3.2Z" fill="currentColor" />
-            </svg>
-          ) : (
-            <svg viewBox="0 0 16 16" aria-hidden="true">
-              <path d="M4.5 3.1 12.6 8l-8.1 4.9V3.1Z" fill="currentColor" />
-            </svg>
-          )}
+          {playing ? "Pause" : "Play"}
         </button>
         <button
           type="button"
@@ -424,16 +416,10 @@ export function MusicPlayer({ variant = "inline" }: MusicPlayerProps) {
           aria-label={`On rotation: ${track.title} by ${track.artist}. Open player`}
           onClick={() => setPopoverOpen((open) => !open)}
         >
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img className="menubar-music-thumb" src={track.cover} alt="" width={18} height={18} />
           <span className="menubar-music-title">{track.title}</span>
-          {playing ? (
-            <EqualizerBars levels={bars} size="xs" />
-          ) : (
-            <span className="menubar-music-caret" aria-hidden="true">
-              ▾
-            </span>
-          )}
+          <span className="menubar-music-caret" aria-hidden="true">
+            ▾
+          </span>
         </button>
       </div>
 

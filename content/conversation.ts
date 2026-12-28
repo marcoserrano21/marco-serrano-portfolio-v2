@@ -61,10 +61,7 @@ export const conversation: Record<NodeId, ConversationNode> = {
       { label: "Show me the work", next: "work" },
       { label: "Who is Marco?", next: "personal" },
     ],
-    followUps: [
-      { label: "Concept demos", next: "spec-demos" },
-      { label: "Okay, what does it cost?", next: "services" },
-    ],
+    followUps: [{ label: "Okay, what does it cost?", next: "services" }],
   },
   about: {
     id: "about",
@@ -121,7 +118,7 @@ export const conversation: Record<NodeId, ConversationNode> = {
     messages: [
       {
         kind: "text",
-        text: "Here is the fun part. Eight projects, every one started with somebody getting stuck: Virtual Office, Concept Demos: Built Before the Pitch, RealCost, digital marketing coursework, Demo Drive Hub, Locked-In, Easy Mode (killed concept, kept as portfolio proof only), and The Shape of AI Anxiety. Concept demos and coursework labeled plainly, and Easy Mode is not a live or selected product. Which problem looks familiar?",
+        text: "Here is the fun part. Every project started with somebody getting stuck, from a whiteboard nobody trusted to a wage nobody should have to share. Concept demos are concepts, not clients, and coursework is labeled plainly, and Easy Mode (killed concept, kept as portfolio proof only) is not a live product. Which problem looks familiar?",
       },
     ],
     choices: [

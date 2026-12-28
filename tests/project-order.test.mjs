@@ -44,21 +44,26 @@ test("More Shipped Work tile renders the top four, numbered 01 to 04", () => {
 });
 
 test("Gon speaks the same order everywhere", () => {
-  const names = [
+  // Marco Dec 28 ranked fix: the work answer text is a short paragraph,
+  // not an 8-project wall. Order lives in the directory choices (next
+  // test); the text names its projects once and keeps honesty labels.
+  const conversation = read("content/conversation.ts");
+  const workBlock = conversation.slice(conversation.indexOf("  work: {"), conversation.indexOf("  services: {"));
+  const labels = [...workBlock.matchAll(/label: "([^"]+)", next:/g)].map((entry) => entry[1]).slice(0, 8);
+  assert.deepEqual(labels, [
     "Virtual Office",
-    "Concept Demos: Built Before the Pitch",
+    "Concept demos (7 local businesses)",
     "RealCost",
-    "digital marketing coursework",
+    "Digital marketing coursework",
     "Demo Drive Hub",
     "Locked-In",
-    "Easy Mode",
+    "Easy Mode (killed concept)",
     "The Shape of AI Anxiety",
-  ];
+  ]);
   for (const path of ["content/conversation.ts", "lib/gonCorpus.ts"]) {
     const source = read(path);
-    const positions = names.map((name) => source.indexOf(name, source.indexOf("Selected work")));
-    assert.ok(positions.every((position) => position >= 0), `${path} names every project`);
-    assert.deepEqual(positions, [...positions].sort((a, b) => a - b), `${path} order`);
+    assert.match(source, /Easy Mode \(killed concept, kept as portfolio proof only/, `${path} keeps killed label`);
+    assert.match(source, /concepts, not clients/i, `${path} keeps concept label`);
   }
 });
 

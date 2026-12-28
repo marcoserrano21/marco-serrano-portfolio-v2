@@ -43,13 +43,13 @@ test("menu bar and DesktopWindow MENU constant are 48px with >= 44px targets", (
   }
 
   const toggle = rule(css, ".menubar-music-toggle");
-  assert.match(toggle, /width:\s*44px;/);
-  assert.match(toggle, /height:\s*44px;/);
+  assert.match(toggle, /min-width:\s*54px;/);
+  assert.match(toggle, /min-height:\s*44px;/);
   assert.match(toggle, /background:\s*transparent;/);
+  assert.ok(!/\.menubar-music-toggle\s+svg\s*\{/.test(css), "menubar music toggle must be text-only with no svg icon rule");
 
-  const toggleSvg = rule(css, ".menubar-music-toggle svg");
-  assert.match(toggleSvg, /width:\s*28px;/);
-  assert.match(toggleSvg, /height:\s*28px;/);
+  const pill = rule(css, ".menubar-music-pill");
+  assert.match(pill, /gap:\s*8px;/);
 
   assert.match(rule(css, ".menubar-music-placeholder"), /height:\s*44px;/);
   assert.match(rule(css, ".menubar-music-popover"), /top:\s*50px;/);
@@ -82,7 +82,8 @@ test("stage toggle, studio wall, and bento controls stay >= 44px even at receded
 
 test("windows, projects, Gon chat, music player, and Jump palette meet >= 44px targets", () => {
   assert.match(rule(css, ".desk-window-titlebar"), /height:\s*52px;/);
-  assert.match(rule(css, ".window-controls"), /gap:\s*0;/);
+  assert.match(rule(css, ".window-controls"), /gap:\s*8px;/);
+  assert.match(rule(css, ".window-controls"), /margin-left:\s*14px;/);
 
   const winCtrl = rule(css, ".window-ctrl");
   assert.match(winCtrl, /width:\s*44px;/);

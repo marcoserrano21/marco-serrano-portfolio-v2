@@ -2,12 +2,12 @@
 
 import dynamic from "next/dynamic";
 import Link from "next/link";
-import { FormEvent, MouseEvent, PointerEvent, useEffect, useMemo, useReducer, useRef, useState } from "react";
+import { FormEvent, MouseEvent, PointerEvent, useEffect, useReducer, useRef, useState } from "react";
 import { conversation, type Choice, type Message, type NodeId, socialLinks, uiCopy } from "@/content/conversation";
 import { getProject, type Project } from "@/content/projects";
 import type { GonAnswer } from "@/lib/gonMatcher";
 import type { OnDeviceStatus } from "@/lib/gonOnDevice";
-import { pickComposerChips, pickTurnChoices } from "@/lib/gonSuggestions.mjs";
+import { pickTurnChoices } from "@/lib/gonSuggestions.mjs";
 import { useTheme } from "@/lib/theme";
 import { track } from "@/lib/tracking";
 import { SocialIcon } from "./Icons";
@@ -516,43 +516,16 @@ export function Chat({
   }
 
   const navLinks: [string, NodeId][] = [
-    ["Projects", "work"],
+    [desktopFrame ? "All projects" : "Projects", "work"],
     [desktopFrame ? "About Marco" : "About", "about"],
-    ["Resume", "resume"],
+    ["Marco's resume", "resume"],
     [desktopFrame ? "Message Marco" : "Message", "contact"],
     ["What does it cost?", pricingNodeId],
   ];
 
-  const showSuggestions = !text.trim();
-
   const displayTurns = desktopFrame ? state.turns : state.turns.map(mobileTurn);
 
   const latestTurn = displayTurns[displayTurns.length - 1];
-  const composerChips = useMemo(() => {
-    if (!desktopFrame) return [];
-    let previousChipSetKey = "";
-    let currentChips: ReturnType<typeof pickComposerChips>["chips"] = [];
-    const seen: string[] = [];
-    for (let i = 0; i < displayTurns.length; i++) {
-      const turn = displayTurns[i];
-      if (turn.typing) continue;
-      if (turn.nodeId) seen.push(turn.nodeId);
-      if (turn.topic && !seen.includes(turn.topic)) seen.push(turn.topic);
-      const result = pickComposerChips({
-        activeChoices: turn.choices,
-        activeFollowUps: turn.followUps,
-        visitedNodes: seen,
-        currentNodeId: turn.nodeId,
-        currentTopic: turn.topic,
-        previousChipSetKey,
-        turnIndex: i,
-        maxChips: 3,
-      });
-      previousChipSetKey = result.setKey;
-      currentChips = result.chips;
-    }
-    return currentChips;
-  }, [desktopFrame, displayTurns]);
 
   function focusComposerFromBox(event: PointerEvent<HTMLFormElement> | MouseEvent<HTMLFormElement>) {
     const target = event.target as HTMLElement | null;
@@ -723,7 +696,7 @@ export function Chat({
                       type="button"
                       key={choice.label}
                       onClick={() => visit(choice.next, choice.label)}
-                      className="choice-row flex min-h-12 w-full items-center justify-between gap-3 border-b px-4 py-2.5 text-left text-sm font-medium last:border-b-0"
+                      className="choice-row flex min-h-12 w-full items-center justify-between gap-3 px-4 py-2.5 text-left text-sm font-medium"
                     >
                       <span className="min-w-0 flex-1 whitespace-normal break-words leading-snug">{choice.label}</span>
                       <span className="shrink-0" aria-hidden="true">›</span>
@@ -734,7 +707,7 @@ export function Chat({
                       type="button"
                       key={choice.label}
                       onClick={() => visit(choice.next, choice.label)}
-                      className="choice-row flex min-h-12 w-full items-center justify-between gap-3 border-b px-4 py-2.5 text-left text-sm font-medium text-[var(--app-muted)] last:border-b-0"
+                      className="choice-row flex min-h-12 w-full items-center justify-between gap-3 px-4 py-2.5 text-left text-sm font-medium text-[var(--app-muted)]"
                     >
                       <span className="min-w-0 flex-1 whitespace-normal break-words leading-snug">{choice.label}</span>
                       <span className="shrink-0" aria-hidden="true">›</span>
@@ -765,24 +738,6 @@ export function Chat({
               </button>
             </div>
           ) : null}
-          {desktopFrame && showSuggestions && composerChips.length > 0 && (
-            <div className="suggest-row flex flex-wrap gap-2" aria-label={uiCopy.suggestionsLabel}>
-              {composerChips.map((item) => (
-                <button
-                  key={item.next}
-                  type="button"
-                  className="suggest-chip"
-                  onMouseDown={(e) => e.preventDefault()}
-                  onClick={() => {
-                    setText("");
-                    visit(item.next, item.label);
-                  }}
-                >
-                  {item.label}
-                </button>
-              ))}
-            </div>
-          )}
           <form
             onSubmit={send}
             onPointerDown={focusComposerFromBox}

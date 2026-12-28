@@ -244,7 +244,7 @@ function projectChunks(): GonChunk[] {
       topic: "work",
       standalone: true,
       title: "Shipped work and projects",
-      text: "Shipped work and portfolio proof, in order: Virtual Office, Concept Demos: Built Before the Pitch (7 Orlando-area businesses, concept demos, not clients), RealCost, digital marketing coursework (labeled coursework), Demo Drive Hub, Locked-In, Easy Mode (killed concept, kept as portfolio proof only, sample data, not a live or selected product), and The Shape of AI Anxiety. Gon (this portfolio) sits in the archive.",
+      text: "Start with Demo Drive Hub, the whiteboard fix people adopted. Virtual Office, RealCost, and Locked-In are shipped tools too. Concept Demos are concepts, not clients; coursework is labeled coursework; Easy Mode (killed concept, kept as portfolio proof only, sample data, not a live or selected product). Which one sounds like your problem?",
       keywords: ["projects", "portfolio", "work", "best work", "best projects", "shipped work", "built", "shipped", "case study", "case studies"],
       facets: ["metrics"],
     },

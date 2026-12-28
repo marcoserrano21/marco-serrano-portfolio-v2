@@ -258,7 +258,7 @@ const batteryCorpus = [
     topic: "work",
     standalone: true,
     title: "Shipped work and projects",
-    text: "Shipped work and portfolio proof, in order: Virtual Office, Concept Demos: Built Before the Pitch (7 Orlando-area businesses, concept demos, not clients), RealCost, digital marketing coursework (labeled coursework), Demo Drive Hub, Locked-In, Easy Mode (killed concept, kept as portfolio proof only, sample data, not a live or selected product), and The Shape of AI Anxiety. Gon (this portfolio) sits in the archive.",
+    text: "Start with Demo Drive Hub, the whiteboard fix people adopted. Virtual Office, RealCost, and Locked-In are shipped tools too. Concept Demos are concepts, not clients; coursework is labeled coursework; Easy Mode (killed concept, kept as portfolio proof only, sample data, not a live or selected product). Which one sounds like your problem?",
     keywords: ["projects", "portfolio", "work", "best work", "best projects", "shipped work", "built", "shipped", "case study", "case studies"],
     facets: ["metrics"],
   },
@@ -679,22 +679,18 @@ test("Gon re-audit fixes: pets > scheduling, business vs pricing distinct, work 
     assert.ok(pricingText.includes(figure), `pricing answer missing v5.4 term: ${figure}`);
   }
 
-  // 4. Work/projects answer lists every project name from content/projects.ts ONCE only.
+  // 4. Work/projects answer is a low-to-medium paragraph (Marco Dec 28
+  // ranked fix): projects named at most once, honesty labels kept, the
+  // full directory lives in the choices, not a dense text wall.
   const work = composeGonAnswer("show me his work", batteryCorpus);
   const workTxt = fullText(work);
-  for (const name of [
-    "Virtual Office",
-    "Concept Demos: Built Before the Pitch",
-    "RealCost",
-    "digital marketing coursework",
-    "Demo Drive Hub",
-    "Locked-In",
-    "Easy Mode",
-    "The Shape of AI Anxiety",
-  ]) {
-    const count = workTxt.split(name).length - 1;
-    assert.equal(count, 1, `expected "${name}" once in work answer, got ${count}: ${workTxt}`);
+  assert.ok(workTxt.split(/\s+/).filter(Boolean).length <= 60, `work answer too dense: ${workTxt}`);
+  for (const name of ["Demo Drive Hub", "Virtual Office", "Easy Mode"]) {
+    assert.equal(workTxt.split(name).length - 1, 1, `expected "${name}" once in work answer: ${workTxt}`);
   }
+  assert.match(workTxt, /concepts, not clients/i);
+  assert.match(workTxt, /labeled coursework/i);
+  assert.match(workTxt, /Easy Mode \(killed concept, kept as portfolio proof only/);
 
   // 5. Real corpus skips duplicate conversation nodes for work/services/personal.
   const corpusSrc = readFileSync(join(root, "lib/gonCorpus.ts"), "utf8");
@@ -707,7 +703,16 @@ test("UI re-audit fixes: single stage Start a brief, chat SW resize clearance, d
   assert.equal(startBriefCount, 1, `DesktopExperience stage must render only one "Start a brief" CTA, found ${startBriefCount}`);
 
   const css = readFileSync(join(root, "app/globals.css"), "utf8");
-  assert.match(css, /\.is-chat-window \.desk-resize-sw,\s*\.is-chat-window \.desk-resize-se\s*\{[^}]*width:\s*10px;[^}]*height:\s*10px;/);
+  assert.ok(!/\.is-chat-window\s+\.desk-resize/.test(css), "chat window must not override resize handle dimensions");
+  assert.match(css, /\.desk-resize-n\s*\{[^}]*top:\s*-12px;[^}]*height:\s*24px;/);
+  assert.match(css, /\.desk-resize-s\s*\{[^}]*bottom:\s*-12px;[^}]*height:\s*24px;/);
+  assert.match(css, /\.desk-resize-e\s*\{[^}]*right:\s*-12px;[^}]*width:\s*24px;/);
+  assert.match(css, /\.desk-resize-w\s*\{[^}]*left:\s*-12px;[^}]*width:\s*24px;/);
+  assert.match(css, /\.desk-resize-nw\s*\{[^}]*top:\s*-30px;[^}]*left:\s*-30px;[^}]*width:\s*44px;[^}]*height:\s*44px;/);
+  assert.match(css, /\.desk-resize-ne\s*\{[^}]*top:\s*-30px;[^}]*right:\s*-30px;[^}]*width:\s*44px;[^}]*height:\s*44px;/);
+  assert.match(css, /\.desk-resize-sw\s*\{[^}]*bottom:\s*-30px;[^}]*left:\s*-30px;[^}]*width:\s*44px;[^}]*height:\s*44px;/);
+  assert.match(css, /\.desk-resize-se\s*\{[^}]*bottom:\s*-30px;[^}]*right:\s*-30px;[^}]*width:\s*44px;[^}]*height:\s*44px;/);
+  assert.match(css, /\.is-chat-window \.composer-dock\s*\{[^}]*padding:\s*12px 14px max\(14px, env\(safe-area-inset-bottom\)\);/);
   assert.match(css, /\.is-chat-window \.composer-bar\s*\{[^}]*z-index:\s*7;/);
   assert.match(css, /@media \(min-width: 1260px\)\s*\{\s*\.consent-banner\s*\{\s*bottom:\s*calc\(12px \+ env\(safe-area-inset-bottom\)\);/);
 });

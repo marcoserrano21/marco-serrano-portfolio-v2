@@ -17,7 +17,7 @@ const corpus = [
     topic: "work",
     standalone: true,
     title: "Shipped work and projects",
-    text: "Shipped work and portfolio proof, in order: Virtual Office, Concept Demos: Built Before the Pitch (7 Orlando-area businesses, concept demos, not clients), RealCost, digital marketing coursework (labeled coursework), Demo Drive Hub, Locked-In, Easy Mode (killed concept, kept as portfolio proof only, sample data, not a live or selected product), and The Shape of AI Anxiety. Gon (this portfolio) sits in the archive.",
+    text: "Start with Demo Drive Hub, the whiteboard fix people adopted. Virtual Office, RealCost, and Locked-In are shipped tools too. Concept Demos are concepts, not clients; coursework is labeled coursework; Easy Mode (killed concept, kept as portfolio proof only, sample data, not a live or selected product). Which one sounds like your problem?",
     keywords: ["projects", "portfolio", "work", "best work", "best projects", "shipped work", "built", "shipped", "case study", "case studies"],
     facets: ["metrics"],
   },
@@ -70,20 +70,35 @@ test("Gon 'best work' asks route to shipped work/projects, not personal or fallb
     // Full project directory, same targets on mobile and desktop.
     assert.deepEqual(answer.choices.map((c) => c.next), PROJECT_NEXTS, `"${q}" choices must be the project directory`);
     for (const mobile of [true, false]) {
-      const picked = pickTurnChoices({
+      const first = pickTurnChoices({
         topic: answer.topic,
         nodeId: answer.nodeId,
         baseChoices: answer.choices,
+        turnIndex: 1,
+        mobile,
+      });
+      const second = pickTurnChoices({
+        topic: answer.topic,
+        nodeId: answer.nodeId,
+        baseChoices: answer.choices,
+        previousChoiceSetKey: first.setKey,
         turnIndex: 2,
         mobile,
       });
+      assert.equal(first.choices.length, 4, `"${q}" work turn must cap at 4 choices (${mobile ? "mobile" : "desktop"})`);
+      assert.equal(second.choices.length, 4, `"${q}" second work turn must cap at 4 choices (${mobile ? "mobile" : "desktop"})`);
+      assert.equal(first.followUps, undefined, `"${q}" work turn must have no extra follow-ups`);
+      assert.equal(second.followUps, undefined, `"${q}" second work turn must have no extra follow-ups`);
+      assert.notEqual(second.setKey, first.setKey, `"${q}" consecutive work turns must differ (${mobile ? "mobile" : "desktop"})`);
+      const combined = [...first.choices, ...second.choices];
       assert.deepEqual(
-        picked.choices.map((c) => c.next),
-        PROJECT_NEXTS,
-        `"${q}" directory must survive ${mobile ? "mobile" : "desktop"} choice picking`,
+        [...new Set(combined.map((c) => c.next))].sort(),
+        [...PROJECT_NEXTS].sort(),
+        `"${q}" rotating work windows must cover all 8 projects (${mobile ? "mobile" : "desktop"})`,
       );
+      const easy = combined.find((c) => c.next === "easy-mode");
       assert.ok(
-        picked.choices.some((c) => c.next === "easy-mode" && /killed concept/i.test(c.label)),
+        easy && /killed concept/i.test(easy.label),
         `"${q}" Easy Mode choice must carry the killed-concept label (${mobile ? "mobile" : "desktop"})`,
       );
     }

@@ -241,6 +241,38 @@ export function DesktopWindow({
       onMouseDown={onFocus}
       aria-label={title}
     >
+      <div className="desk-window-inner">
+        <div
+          className="desk-window-titlebar"
+          onDoubleClick={onToggleMaximize}
+          onPointerDown={(event) => begin("move", event)}
+        >
+          <div className="window-controls">
+            <button type="button" className="window-ctrl window-close" onClick={onClose} aria-label={`${desktopCopy.close}: ${title}`}>
+              <span aria-hidden="true">×</span>
+            </button>
+            <button
+              type="button"
+              className="window-ctrl window-minimize"
+              onClick={onMinimize}
+              aria-label={`${desktopCopy.minimize}: ${title}`}
+            >
+              <span aria-hidden="true">−</span>
+            </button>
+            <button
+              type="button"
+              className="window-ctrl window-maximize"
+              onClick={onToggleMaximize}
+              aria-label={`${maximized ? desktopCopy.restore : desktopCopy.maximize}: ${title}`}
+            >
+              <span aria-hidden="true">{maximized ? "↙" : "+"}</span>
+            </button>
+          </div>
+          <strong>{title}</strong>
+          <span aria-hidden="true" />
+        </div>
+        <div className="desk-window-body">{children}</div>
+      </div>
       {!maximized &&
         edges.map((edge) => (
           <div
@@ -250,36 +282,6 @@ export function DesktopWindow({
             onPointerDown={(event) => begin(edge, event)}
           />
         ))}
-      <div
-        className="desk-window-titlebar"
-        onDoubleClick={onToggleMaximize}
-        onPointerDown={(event) => begin("move", event)}
-      >
-        <div className="window-controls">
-          <button type="button" className="window-ctrl window-close" onClick={onClose} aria-label={`${desktopCopy.close}: ${title}`}>
-            <span aria-hidden="true">×</span>
-          </button>
-          <button
-            type="button"
-            className="window-ctrl window-minimize"
-            onClick={onMinimize}
-            aria-label={`${desktopCopy.minimize}: ${title}`}
-          >
-            <span aria-hidden="true">−</span>
-          </button>
-          <button
-            type="button"
-            className="window-ctrl window-maximize"
-            onClick={onToggleMaximize}
-            aria-label={`${maximized ? desktopCopy.restore : desktopCopy.maximize}: ${title}`}
-          >
-            <span aria-hidden="true">{maximized ? "↙" : "+"}</span>
-          </button>
-        </div>
-        <strong>{title}</strong>
-        <span aria-hidden="true" />
-      </div>
-      <div className="desk-window-body">{children}</div>
     </section>
   );
 }

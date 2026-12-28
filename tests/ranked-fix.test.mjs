@@ -77,6 +77,59 @@ test("item 1: window resize handles extend outward with 24px edges and 44x44 cor
   assert.match(rule(css, ".desk-resize-sw"), /bottom:\s*-30px;[^}]*left:\s*-30px;[^}]*width:\s*44px;[^}]*height:\s*44px;[^}]*cursor:\s*nesw-resize;/);
   assert.match(rule(css, ".desk-resize-se"), /bottom:\s*-30px;[^}]*right:\s*-30px;[^}]*width:\s*44px;[^}]*height:\s*44px;[^}]*cursor:\s*nwse-resize;/);
 
+  // Derived north-handle notch geometry must clear the full 44px traffic cluster.
+  const pxNum = (body, re, label) => {
+    const m = body.match(re);
+    assert.ok(m, `missing ${label} in CSS rule`);
+    return Number(m[1]);
+  };
+  const titlebar = rule(css, ".desk-window-titlebar");
+  const controls = rule(css, ".window-controls");
+  const ctrl = rule(css, ".window-ctrl");
+  const north = rule(css, ".desk-resize-n");
+
+  const innerBorder = pxNum(inner, /border:\s*(\d+)px\b/, ".desk-window-inner border");
+  const titlebarHeight = pxNum(titlebar, /height:\s*(\d+)px;/, ".desk-window-titlebar height");
+  const titlebarPadX = pxNum(titlebar, /padding:\s*\d+(?:px)?\s+(\d+)px;/, ".desk-window-titlebar horizontal padding");
+  const titlebarBorderBottom = pxNum(titlebar, /border-bottom:\s*(\d+)px\b/, ".desk-window-titlebar border-bottom");
+  const controlsMarginLeft = pxNum(controls, /margin-left:\s*(\d+)px;/, ".window-controls margin-left");
+  const controlsGap = pxNum(controls, /gap:\s*(\d+)px;/, ".window-controls gap");
+  const btnWidth = pxNum(ctrl, /width:\s*(\d+)px;/, ".window-ctrl width");
+  const btnHeight = pxNum(ctrl, /height:\s*(\d+)px;/, ".window-ctrl height");
+  const handleTop = pxNum(north, /top:\s*(-?\d+)px;/, ".desk-resize-n top");
+  const handleLeft = pxNum(north, /left:\s*(\d+)px;/, ".desk-resize-n left");
+  const handleHeight = pxNum(north, /height:\s*(\d+)px;/, ".desk-resize-n height");
+
+  const clipMatch = north.match(
+    /clip-path:\s*polygon\(\s*0 0,\s*100% 0,\s*100% 100%,\s*(\d+)px 100%,\s*(\d+)px (\d+)px,\s*0 (\d+)px\s*\);/,
+  );
+  assert.ok(clipMatch, ".desk-resize-n must define a polygon clip-path notch over the traffic cluster");
+  const [, notchEndRaw, notchEnd2Raw, notchFloorRaw, notchFloor2Raw] = clipMatch;
+  const notchEnd = Number(notchEndRaw);
+  const notchEnd2 = Number(notchEnd2Raw);
+  const notchFloor = Number(notchFloorRaw);
+  const notchFloor2 = Number(notchFloor2Raw);
+  assert.equal(notchEnd, notchEnd2, ".desk-resize-n notch vertical edge must align");
+  assert.equal(notchFloor, notchFloor2, ".desk-resize-n notch horizontal edge must align");
+
+  const trafficClusterEnd = innerBorder + titlebarPadX + controlsMarginLeft + 3 * btnWidth + 2 * controlsGap;
+  assert.ok(
+    handleLeft + notchEnd >= trafficClusterEnd,
+    `notch end (${handleLeft + notchEnd}px) must be >= traffic cluster end (${trafficClusterEnd}px)`,
+  );
+  assert.ok(
+    notchEnd < 360 - 2 * handleLeft,
+    `notch end (${notchEnd}px) must leave north edge draggable at min window width 360px`,
+  );
+
+  const buttonTop = innerBorder + (titlebarHeight - titlebarBorderBottom - btnHeight) / 2;
+  assert.ok(
+    handleTop + notchFloor <= buttonTop,
+    `notch floor (${handleTop + notchFloor}px) must be <= traffic button top (${buttonTop}px)`,
+  );
+  assert.ok(notchFloor >= Math.abs(handleTop), `notch floor (${notchFloor}px) must cover the strip above the window top`);
+  assert.ok(notchFloor < handleHeight, `notch floor (${notchFloor}px) must be < handle height (${handleHeight}px)`);
+
   assert.ok(!/\.is-chat-window\s+\.desk-resize/.test(css), "old 10px chat resize overrides must be removed");
   assert.match(rule(css, ".window-controls"), /margin-left:\s*14px;/);
   assert.match(rule(css, ".is-chat-window .composer-bar"), /z-index:\s*7;/);
@@ -287,4 +340,24 @@ test("item 6: short desktop viewports fit all stage tiles without shrinking targ
   // Existing 1440x900 compact block stays intact.
   const mid = mediaBlock(css, "@media (min-width: 768px) and (max-height: 940px)");
   assert.match(mid, /\.studio-wall\s*\{[^}]*top:\s*108px;/);
+});
+
+test("item 7: Everything sheet caps max-height to scrim container and clears desktop bottom margin", () => {
+  const base = rule(css, ".everything-sheet");
+  assert.match(base, /max-height:\s*min\(86dvh,\s*640px,\s*100%\);/);
+  assert.match(base, /overflow-y:\s*auto;/);
+
+  const media701 = mediaBlock(css, "@media (min-width: 701px)");
+  const desktopSheet = rule(media701, ".everything-sheet");
+  const marginMatch = desktopSheet.match(/margin:\s*0 auto (\d+)px;/);
+  assert.ok(marginMatch, "desktop .everything-sheet must declare margin: 0 auto <bottom>px;");
+  const bottomMargin = Number(marginMatch[1]);
+
+  const capMatch = desktopSheet.match(/max-height:\s*min\(86dvh,\s*640px,\s*calc\(100% - (\d+)px\)\);/);
+  assert.ok(capMatch, "desktop .everything-sheet must cap max-height by calc(100% - <inset>px)");
+  const insetPx = Number(capMatch[1]);
+  assert.ok(
+    insetPx >= bottomMargin,
+    `desktop .everything-sheet container inset (${insetPx}px) must be >= bottom margin (${bottomMargin}px)`,
+  );
 });

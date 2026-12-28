@@ -2551,6 +2551,13 @@ html[data-palette="bone"] .status-dot {
   text-wrap: pretty;
 }
 
+.case-study p + p,
+.case-study p + ul,
+.case-study ul + p,
+.case-study li + li {
+  margin-top: 14px;
+}
+
 .case-decisions {
   display: grid;
   gap: 12px;
@@ -3515,6 +3522,10 @@ html[data-consent-banner="visible"] body {
 
 /* On /apply the banner speaks Serrano Signal, never portfolio lime/Gon. */
 html:has(.apply-shell) .consent-banner {
+  left: 16px; right: 16px; width: auto; max-width: 680px; margin-inline: auto; transform: none;
+  bottom: calc(16px + env(safe-area-inset-bottom));
+  gap: 14px 18px;
+  padding: 18px 20px;
   font-family: Satoshi, system-ui, sans-serif;
   background: #f7f6f3; color: #141416; border-color: rgba(20,20,22,.14);
   box-shadow: 0 18px 44px rgba(20,20,22,.16); backdrop-filter: none;
@@ -3525,6 +3536,9 @@ html[data-theme="dark"]:has(.apply-shell) .consent-banner {
 html:has(.apply-shell) .consent-banner-note { color: inherit; opacity: .78; }
 html:has(.apply-shell) .consent-banner-note a { color: #b54426; }
 html[data-theme="dark"]:has(.apply-shell) .consent-banner-note a { color: #f0937a; }
+html:has(.apply-shell) .consent-banner-actions { gap: 12px; }
+html:has(.apply-shell) .consent-banner-accept,
+html:has(.apply-shell) .consent-banner-decline { padding: 0 20px; }
 html:has(.apply-shell) .consent-banner-accept {
   background: #d85a38; color: #fff; border: 1px solid #d85a38; border-radius: 14px;
 }

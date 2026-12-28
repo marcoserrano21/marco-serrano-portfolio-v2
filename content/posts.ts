@@ -2,6 +2,10 @@
 // Nothing publishes without Marco's approval at least 24 hours before it
 // goes out. Facts only: real journey, labeled sample/simulated where used,
 // no invented clients, revenue, or results.
+// Co-creation gate (Marco Dec 28, 2026): before release, Iggy asks Marco
+// questions/ideas/concepts and they generate the note together; his answers
+// are source material. Storytelling: Kurzgesagt in-a-nutshell clarity +
+// Fireship cadence, always Marco's voice/tone. No release without both.
 
 export type Pillar =
   | "Building in public"
@@ -20,6 +24,7 @@ export type Post = {
   slug: string;
   title: string;
   dek: string;
+  hook: string;
   pillar: Pillar;
   status: "draft" | "approved" | "published";
   plannedDate: string;
@@ -32,9 +37,10 @@ export const posts: Post[] = [
     slug: "whiteboard-that-started-it",
     title: "The whiteboard that started it",
     dek: "A dry-erase board, double-booked demo drives, and the first tool I built because the problem would not leave me alone.",
+    hook: "147 demo drives. Zero double-bookings. One whiteboard started it.",
     pillar: "Building in public",
     status: "draft",
-    plannedDate: "2026-12-30",
+    plannedDate: "2026-12-29",
     readMinutes: 4,
     body: [
       "Yo, welcome in. This is the first note, so let me start where the work actually started: a dry-erase whiteboard.",
@@ -49,9 +55,10 @@ export const posts: Post[] = [
     slug: "build-the-fix-first",
     title: "Build the fix first, pitch second",
     dek: "Seven concept demos, zero clients claimed. Why showing the work beats describing it, and what honesty costs and buys.",
+    hook: "Seven demos built. Zero clients claimed. Revenue still zero.",
     pillar: "Marketing notes",
     status: "draft",
-    plannedDate: "2027-01-01",
+    plannedDate: "2027-01-02",
     readMinutes: 4,
     body: [
       "Most outreach asks a business owner to imagine. Imagine a better booking page. Imagine fewer missed calls. Imagination is expensive when you are busy running a salon, a detailing crew, or a gym.",
@@ -65,9 +72,10 @@ export const posts: Post[] = [
     slug: "gon-learned-manners",
     title: "Gon learned some manners",
     dek: "A friend told me my portfolio sounded like a sales pitch on the phone. They were right. Here is what changed.",
+    hook: "My portfolio sounded like a sales pitch. Gon changed.",
     pillar: "Design lessons",
     status: "draft",
-    plannedDate: "2027-01-03",
+    plannedDate: "2027-01-05",
     readMinutes: 3,
     body: [
       "Feedback I did not want to hear: on the phone, my portfolio was a lot of words, and Gon, the guide who greets visitors, sounded like he was selling something.",

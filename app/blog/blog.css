@@ -30,3 +30,38 @@
 .blog-back{color:#b6f09c;font-weight:700}
 @media(max-width:560px){.blog-card{grid-template-columns:44px 1fr;gap:14px}.blog-num{font-size:24px}}
 @media(prefers-reduced-motion:reduce){.blog-card{transition:none}}
+
+/* Marco Dec 28, 2026: no visible scrollbars on mobile, ever. Scroll stays,
+   the bar goes; a swipe indicator and progress hairline replace it. */
+@media(max-width:820px){
+  html,body{scrollbar-width:none;-ms-overflow-style:none}
+  html::-webkit-scrollbar,body::-webkit-scrollbar{display:none;width:0;height:0}
+}
+.blog-progress{position:fixed;inset:0 auto auto 0;height:3px;width:100%;z-index:40;background:transparent}
+.blog-progress span{display:block;height:100%;background:#b6f09c;transform-origin:0 50%;transform:scaleX(0)}
+.blog-swipe{display:none}
+@media(max-width:820px){
+  .blog-swipe{position:fixed;z-index:60;left:50%;bottom:calc(96px + env(safe-area-inset-bottom) + var(--consent-banner-height,0px));transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;color:#b6f09c;font-size:13px;font-weight:700;letter-spacing:.04em;pointer-events:none;transition:opacity .45s ease;background:rgba(5,8,7,.72);padding:10px 16px;border-radius:999px;backdrop-filter:blur(8px)}
+  .blog-swipe-hidden{opacity:0}
+  .blog-swipe-chevron{width:14px;height:14px;border-right:3px solid #b6f09c;border-bottom:3px solid #b6f09c;transform:rotate(45deg);animation:blog-swipe-bob 1.6s ease-in-out infinite}
+}
+@keyframes blog-swipe-bob{0%,100%{transform:rotate(45deg) translate(0,0)}50%{transform:rotate(45deg) translate(4px,4px)}}
+@keyframes blog-title-in{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+.blog-title{animation:blog-title-in .8s cubic-bezier(.2,.8,.2,1) both}
+.blog-hook{color:#f2f5ef;font-weight:700;font-size:clamp(18px,2.6vw,22px);line-height:1.35;margin:0 0 8px}
+.blog-hook-lead{font-size:clamp(22px,4vw,30px);margin:20px 0 12px}
+.blog-card{transition:transform .35s cubic-bezier(.2,.8,.2,1),background .35s}
+.blog-card:hover,.blog-card:focus-within{transform:translateX(8px)}
+.blog-readmore{display:inline-flex;align-items:center;min-height:44px;margin-top:14px;color:#b6f09c;font-weight:800;text-decoration:none}
+.blog-readmore:focus-visible,.blog-back:focus-visible{outline:2px solid #b6f09c;outline-offset:4px;border-radius:6px}
+@media(max-width:560px){
+  .blog-pillars{display:flex;overflow-x:auto;scrollbar-width:none;padding-bottom:6px;margin:28px -20px 28px;padding-left:20px;padding-right:20px}
+  .blog-pillars::-webkit-scrollbar{display:none}
+  .blog-pillar{flex:0 0 72%}
+  .blog-card:hover{transform:none}
+  .blog-card:active{transform:scale(.99)}
+}
+@media(prefers-reduced-motion:reduce){
+  .blog-title,.blog-swipe-chevron{animation:none}
+  .blog-card{transition:none}
+}

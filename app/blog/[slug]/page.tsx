@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { BlogChrome } from "@/components/BlogChrome";
 import { NewsletterSignup } from "@/components/NewsletterSignup";
 import { posts } from "@/content/posts";
 import { ogImage, siteName, siteUrl } from "@/lib/site";
@@ -41,6 +42,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
   };
   return (
     <main className="blog-shell">
+      <BlogChrome />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <article className="blog-inner blog-article">
         <p><Link className="blog-back" href="/blog/">Signal Notes</Link></p>
@@ -50,6 +52,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
           {post.status === "draft" ? <span className="blog-draft">Draft preview, not published</span> : null}
         </p>
         <h1 className="blog-title">{post.title}</h1>
+        <p className="blog-hook blog-hook-lead">{post.hook}</p>
         <p className="blog-dek">{post.dek}</p>
         <div style={{ marginTop: 36 }}>
           {post.body.map((paragraph) => (

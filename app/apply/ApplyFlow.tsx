@@ -57,33 +57,6 @@ interface ApplicationAnswers {
 
 type Screen = "start" | "question" | "contact" | "review" | "done";
 
-const GUIDE = [
-  "Start with the business itself. Plain words win.",
-  "Got it. Now, where can customers see you?",
-  "Good. Next, how do people find you?",
-  "That is the map. Now follow one customer.",
-  "Clear so far. Where does confidence drop?",
-  "Useful. What have you already tried?",
-  "Honest answer. Now, what do you measure?",
-  "Almost through the hard part. What works?",
-  "Protect that. Now, what help fits?",
-  "Good direction. What would make this worth it?",
-  "That is the target. When could we start?",
-  "Last one. Anything we should not miss?",
-];
-
-const GUIDE_ACK = {
-  social: "Social is doing real work. We will use that.",
-  none: "No presence yet is a fine starting point.",
-  referrals: "Referrals mean trust is already there. Good sign.",
-  google: "Google visibility matters. We will check that path.",
-  numbersNone: "No numbers yet. That itself is useful signal.",
-  numbersSome: "Measuring something beats guessing. Good.",
-  exploring: "Exploring is fine. Honest beats rushed.",
-  budgetNo: "Thanks for saying so. Honesty helps both sides.",
-  helpUnsure: "Not sure is exactly what Discovery is for.",
-};
-
 const STARTERS: Record<number, string[]> = {
   0: ["We help ", "Our best customers are "],
   3: ["We want them to ", "Instead, they usually "],
@@ -288,6 +261,15 @@ function validateStep(i: number, a: ApplicationAnswers): string {
   }
 }
 
+function validateContactFields(c: ApplicationContact): Record<string, string> {
+  const errs: Record<string, string> = {};
+  if (!c.name.trim()) errs.cName = "Please add your name.";
+  if (!c.email.trim() || !isValidEmail(c.email)) errs.cEmail = "Please enter a valid email address.";
+  if (!c.phone.trim() || !isValidPhone(c.phone)) errs.cPhone = "Please enter a valid phone number (10 to 15 digits).";
+  if (!c.consent) errs.consentBox = "Please select the consent line.";
+  return errs;
+}
+
 function validateContact(c: ApplicationContact): [string, string] | null {
   if (!c.name.trim()) return ["Please add your name.", "cName"];
   if (!c.email.trim() || !isValidEmail(c.email)) return ["Please enter a valid email address.", "cEmail"];
@@ -368,25 +350,6 @@ function answerSummary(i: number, a: ApplicationAnswers): string {
     default:
       return "";
   }
-}
-
-function ackFor(i: number, a: ApplicationAnswers): string {
-  if (i === 1 && a.q2.none) return GUIDE_ACK.none;
-  if (i === 2) {
-    if (a.q3.picked.includes("Social media")) return GUIDE_ACK.social;
-    if (a.q3.picked.includes("Referrals")) return GUIDE_ACK.referrals;
-    if (a.q3.picked.includes("Google / Maps")) return GUIDE_ACK.google;
-  }
-  if (i === 6) {
-    if (a.q7.tracked.includes("None yet") || a.q7.tracked.includes("Not sure")) return GUIDE_ACK.numbersNone;
-    if (a.q7.tracked.length) return GUIDE_ACK.numbersSome;
-  }
-  if (i === 8 && a.q9.picked.includes("Not sure yet")) return GUIDE_ACK.helpUnsure;
-  if (i === 10) {
-    if (a.q11.budget === "No") return GUIDE_ACK.budgetNo;
-    if (a.q11.when === "Just exploring") return GUIDE_ACK.exploring;
-  }
-  return "";
 }
 
 function ProgressHeader({
@@ -592,6 +555,15 @@ function SocialPanel({
   );
 }
 
+function FieldError({ id, msg }: { id: string; msg?: string }) {
+  if (!msg) return null;
+  return (
+    <p className="apply-field-error" id={`${id}-error`} role="alert">
+      {msg}
+    </p>
+  );
+}
+
 export function ApplyFlow() {
   const [skeletonDone, setSkeletonDone] = useState(false);
   const [screen, setScreen] = useState<Screen>("start");
@@ -601,9 +573,10 @@ export function ApplyFlow() {
   const [social, setSocial] = useState<ApplicationSocial>(blankSocial);
   const [contact, setContact] = useState<ApplicationContact>(blankContact);
   const [hp, setHp] = useState("");
-  const [guideAck, setGuideAck] = useState("");
   const [questionError, setQuestionError] = useState("");
   const [contactError, setContactError] = useState("");
+  const [contactFieldErrors, setContactFieldErrors] = useState<Record<string, string>>({});
+  const [contactAttempt, setContactAttempt] = useState(0);
   const [submitState, setSubmitState] = useState<"idle" | "loading" | "success" | "error">("idle");
   const [submitStatus, setSubmitStatus] = useState("");
   const [submitErrorCode, setSubmitErrorCode] = useState("");
@@ -621,6 +594,16 @@ export function ApplyFlow() {
   }, []);
 
   useEffect(() => {
+    if (!contactAttempt) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    document.querySelectorAll(".apply-contact-screen .apply-field.is-invalid, .apply-contact-screen .apply-consent-wrap.is-invalid").forEach((el) => {
+      el.classList.remove("apply-shake");
+      void (el as HTMLElement).offsetWidth;
+      el.classList.add("apply-shake");
+    });
+  }, [contactAttempt]);
+
+  useEffect(() => {
     window.scrollTo(0, 0);
     headingRef.current?.focus({ preventScroll: true });
     if (screen === "question") {
@@ -632,6 +615,49 @@ export function ApplyFlow() {
     }
   }, [screen, index]);
 
+  // Mobile: tapping a field scrolls it above keyboard + sticky footer.
+  const scrollFieldIntoView = useCallback((el: HTMLElement) => {
+    const run = () => {
+      if (!document.contains(el)) return;
+      const vv = window.visualViewport;
+      const viewTop = vv ? vv.offsetTop : 0;
+      const viewBottom = vv ? vv.offsetTop + vv.height : window.innerHeight;
+      const nav = document.querySelector(".apply-nav-row");
+      const navH = nav ? nav.getBoundingClientRect().height : 0;
+      const rect = el.getBoundingClientRect();
+      const margin = 16;
+      const limit = viewBottom - navH - margin;
+      let delta = 0;
+      if (rect.bottom > limit) delta = rect.bottom - limit;
+      else if (rect.top < viewTop + margin) delta = rect.top - (viewTop + margin);
+      if (delta) {
+        const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        window.scrollBy({ top: delta, behavior: reduced ? "auto" : "smooth" });
+      }
+    };
+    window.setTimeout(run, 320);
+    window.setTimeout(run, 650);
+  }, []);
+
+  const handleShellFocus = useCallback(
+    (ev: React.FocusEvent) => {
+      const t = ev.target as HTMLElement;
+      const isText =
+        t.tagName === "TEXTAREA" ||
+        (t.tagName === "INPUT" && !["checkbox", "radio", "hidden"].includes((t as HTMLInputElement).type));
+      if (!isText) return;
+      if (!window.matchMedia("(max-width: 959px)").matches) return;
+      scrollFieldIntoView(t);
+      const vv = window.visualViewport;
+      if (vv) {
+        const onResize = () => scrollFieldIntoView(t);
+        vv.addEventListener("resize", onResize);
+        window.setTimeout(() => vv.removeEventListener("resize", onResize), 1200);
+      }
+    },
+    [scrollFieldIntoView],
+  );
+
   const handleNext = useCallback(() => {
     const err = validateStep(index, answers);
     if (err) {
@@ -639,11 +665,11 @@ export function ApplyFlow() {
       const firstInput = answerAreaRef.current?.querySelector<HTMLElement>(
         "textarea, input:not([disabled])",
       );
-      firstInput?.focus();
+      firstInput?.focus({ preventScroll: true });
+      if (firstInput) scrollFieldIntoView(firstInput);
       return;
     }
     setQuestionError("");
-    setGuideAck(ackFor(index, answers));
     if (returnToReview) {
       setReturnToReview(false);
       setScreen("review");
@@ -652,7 +678,7 @@ export function ApplyFlow() {
     } else {
       setScreen("contact");
     }
-  }, [index, answers, returnToReview]);
+  }, [index, answers, returnToReview, scrollFieldIntoView]);
 
   useEffect(() => {
     const onKeyDown = (ev: KeyboardEvent) => {
@@ -692,7 +718,6 @@ export function ApplyFlow() {
     setIndex(0);
     setReturnToReview(false);
     setQuestionError("");
-    setGuideAck("");
     setScreen("question");
   }
 
@@ -710,12 +735,18 @@ export function ApplyFlow() {
 
   function handleContactSubmit(ev: FormEvent) {
     ev.preventDefault();
-    const prob = validateContact(contact);
-    if (prob) {
-      setContactError(prob[0]);
-      document.getElementById(prob[1])?.focus();
+    const fieldErrs = validateContactFields(contact);
+    const firstId = ["cName", "cEmail", "cPhone", "consentBox"].find((id) => fieldErrs[id]);
+    if (firstId) {
+      setContactFieldErrors(fieldErrs);
+      setContactError("");
+      setContactAttempt((n) => n + 1);
+      const el = document.getElementById(firstId);
+      el?.focus({ preventScroll: true });
+      if (el) scrollFieldIntoView(el);
       return;
     }
+    setContactFieldErrors({});
     setContactError("");
     setReturnToReview(false);
     setScreen("review");
@@ -818,7 +849,6 @@ export function ApplyFlow() {
     setHp("");
     setIndex(0);
     setReturnToReview(false);
-    setGuideAck("");
     setQuestionError("");
     setContactError("");
     setSubmitState("idle");
@@ -903,7 +933,7 @@ export function ApplyFlow() {
           : "Marco reviews at hello@serranosignal.com and replies with fit and the Discovery next step.";
 
   return (
-    <div className="apply-shell">
+    <div className="apply-shell" onFocusCapture={handleShellFocus}>
       <div className={`apply-skeleton${skeletonDone ? " is-done" : ""}`} aria-hidden="true">
         <div className="apply-sk-wrap">
           <div className="apply-sk apply-sk-photo" />
@@ -963,22 +993,9 @@ export function ApplyFlow() {
           <section className="apply-screen apply-question-screen" aria-labelledby="apply-q-h">
             <div className="apply-q-rail">
               <ProgressHeader label={PARTS[item.m]} currentStep={index + 1} mode="question" />
-              <div className="apply-guide">
-                <p>{guideAck || GUIDE[index]}</p>
-              </div>
             </div>
 
             <div key={index}>
-              {index === 3 ? (
-                <p className="apply-chapter-note">
-                  Part 2 of 3 · Where it stalls<span>: the honest part. This is where the money leaks.</span>
-                </p>
-              ) : null}
-              {index === 8 ? (
-                <p className="apply-chapter-note">
-                  Part 3 of 3 · What better looks like<span>: now we aim at the result.</span>
-                </p>
-              ) : null}
               <h2 id="apply-q-h" ref={headingRef} tabIndex={-1} className="apply-question">
                 {item.q}
               </h2>
@@ -1041,7 +1058,6 @@ export function ApplyFlow() {
 
                 {item.type === "links" ? (
                   <>
-                    <p className="apply-answer-label">Add any you have. Leave the rest blank.</p>
                     <label className="apply-check-row" htmlFor="linkNone">
                       <input
                         type="checkbox"
@@ -1165,7 +1181,6 @@ export function ApplyFlow() {
 
                 {item.type === "channels" ? (
                   <>
-                    <p className="apply-pick-hint">Pick any that apply.</p>
                     <fieldset>
                       <legend className="apply-sr-only">{item.q}</legend>
                       <div className="apply-choices">
@@ -1212,7 +1227,6 @@ export function ApplyFlow() {
 
                 {item.type === "journey" ? (
                   <>
-                    <p className="apply-pick-hint">Pick the main next step.</p>
                     <fieldset>
                       <legend className="apply-sr-only">{item.q}</legend>
                       <div className="apply-choices compact">
@@ -1252,7 +1266,6 @@ export function ApplyFlow() {
 
                 {item.type === "leak" ? (
                   <>
-                    <p className="apply-pick-hint">Pick any that apply.</p>
                     <fieldset>
                       <legend className="apply-sr-only">{item.q}</legend>
                       <div className="apply-choices compact">
@@ -1370,7 +1383,6 @@ export function ApplyFlow() {
 
                 {item.type === "numbers" ? (
                   <>
-                    <p className="apply-pick-hint">Pick any that apply.</p>
                     <fieldset>
                       <legend className="apply-sr-only">{item.q}</legend>
                       <div className="apply-choices">
@@ -1420,7 +1432,6 @@ export function ApplyFlow() {
                     !answers.q7.tracked.includes("None yet") &&
                     !answers.q7.tracked.includes("Not sure") ? (
                       <div className="apply-sub-fields">
-                        <p className="apply-pick-hint">Optional. Rough numbers are fine.</p>
                         <div className="apply-sub-grid">
                           <div className="apply-field">
                             <label htmlFor="numInquiries">Monthly inquiries</label>
@@ -1497,7 +1508,6 @@ export function ApplyFlow() {
 
                 {item.type === "multi" ? (
                   <>
-                    <p className="apply-pick-hint">Pick any that apply.</p>
                     <fieldset>
                       <legend className="apply-sr-only">{item.q}</legend>
                       {(item.groups as Array<[string, string[]]> | undefined || []).map((g) => (
@@ -1614,9 +1624,6 @@ export function ApplyFlow() {
                       <legend className="apply-field-label">
                         Who can say yes to Discovery? <span className="apply-optional">Pick one.</span>
                       </legend>
-                      <p className="apply-hint">
-                        Founding Client Discovery $400 / standard Discovery $600. No charge without written confirmation.
-                      </p>
                       <div className="apply-choices compact">
                         {Q11_DECIDER.map((o) => (
                           <ChoiceTile
@@ -1699,11 +1706,6 @@ export function ApplyFlow() {
                   {returnToReview ? "Save to summary" : "Continue"}
                 </button>
               </div>
-              {index === 2 ? (
-                <p className="apply-kbd-hint" aria-hidden="true">
-                  Keyboard: <b>1-9</b> picks a choice, <b>Enter</b> continues.
-                </p>
-              ) : null}
             </div>
           </section>
         ) : null}
@@ -1714,13 +1716,10 @@ export function ApplyFlow() {
             <h2 id="apply-contact-h" ref={headingRef} tabIndex={-1} className="apply-page-h">
               Where should Marco reply?
             </h2>
-            <div className="apply-guide">
-              <p>Almost there. This is only for the reply.</p>
-            </div>
             <form onSubmit={handleContactSubmit} noValidate>
               <div className="apply-answer">
                 <div className="apply-pair-grid">
-                  <div className="apply-field">
+                  <div className={`apply-field${contactFieldErrors.cName ? " is-invalid" : ""}`}>
                     <label htmlFor="cName">Your name</label>
                     <input
                       type="text"
@@ -1730,8 +1729,14 @@ export function ApplyFlow() {
                       maxLength={LIMITS.name}
                       required
                       value={contact.name}
-                      onChange={(e) => setContact({ ...contact, name: e.target.value })}
+                      aria-invalid={Boolean(contactFieldErrors.cName)}
+                      aria-describedby={contactFieldErrors.cName ? "cName-error" : undefined}
+                      onChange={(e) => {
+                        setContact({ ...contact, name: e.target.value });
+                        setContactFieldErrors((p) => ({ ...p, cName: "" }));
+                      }}
                     />
+                    <FieldError id="cName" msg={contactFieldErrors.cName} />
                   </div>
                   <div className="apply-field">
                     <label htmlFor="cBusiness">
@@ -1748,7 +1753,7 @@ export function ApplyFlow() {
                     />
                   </div>
                 </div>
-                <div className="apply-field">
+                <div className={`apply-field${contactFieldErrors.cEmail ? " is-invalid" : ""}`}>
                   <label htmlFor="cEmail">Email</label>
                   <input
                     type="email"
@@ -1761,10 +1766,16 @@ export function ApplyFlow() {
                     maxLength={LIMITS.email}
                     required
                     value={contact.email}
-                    onChange={(e) => setContact({ ...contact, email: e.target.value })}
+                    aria-invalid={Boolean(contactFieldErrors.cEmail)}
+                    aria-describedby={contactFieldErrors.cEmail ? "cEmail-error" : undefined}
+                    onChange={(e) => {
+                      setContact({ ...contact, email: e.target.value });
+                      setContactFieldErrors((p) => ({ ...p, cEmail: "" }));
+                    }}
                   />
+                  <FieldError id="cEmail" msg={contactFieldErrors.cEmail} />
                 </div>
-                <div className="apply-field">
+                <div className={`apply-field${contactFieldErrors.cPhone ? " is-invalid" : ""}`}>
                   <label htmlFor="cPhone">Phone</label>
                   <input
                     type="tel"
@@ -1774,8 +1785,14 @@ export function ApplyFlow() {
                     maxLength={LIMITS.phone}
                     required
                     value={contact.phone}
-                    onChange={(e) => setContact({ ...contact, phone: e.target.value })}
+                    aria-invalid={Boolean(contactFieldErrors.cPhone)}
+                    aria-describedby={contactFieldErrors.cPhone ? "cPhone-error" : undefined}
+                    onChange={(e) => {
+                      setContact({ ...contact, phone: e.target.value });
+                      setContactFieldErrors((p) => ({ ...p, cPhone: "" }));
+                    }}
                   />
+                  <FieldError id="cPhone" msg={contactFieldErrors.cPhone} />
                 </div>
                 <fieldset className="apply-field">
                   <legend className="apply-field-label">
@@ -1825,18 +1842,26 @@ export function ApplyFlow() {
                   Only to review fit and reply. Never sold. Read our <Link href="/privacy/">Privacy note</Link> and{" "}
                   <Link href="/terms/">Terms</Link>.
                 </p>
+                <div className={`apply-consent-wrap${contactFieldErrors.consentBox ? " is-invalid" : ""}`}>
                 <label className="apply-check-row" htmlFor="consentBox">
                   <input
                     type="checkbox"
                     id="consentBox"
                     checked={contact.consent}
-                    onChange={(e) => setContact({ ...contact, consent: e.target.checked })}
+                    aria-invalid={Boolean(contactFieldErrors.consentBox)}
+                    aria-describedby={contactFieldErrors.consentBox ? "consentBox-error" : undefined}
+                    onChange={(e) => {
+                      setContact({ ...contact, consent: e.target.checked });
+                      setContactFieldErrors((p) => ({ ...p, consentBox: "" }));
+                    }}
                   />
                   <span className="apply-check-box" aria-hidden="true">
                     <CheckIcon />
                   </span>
                   <span>Marco may review my application and reply.</span>
                 </label>
+                <FieldError id="consentBox" msg={contactFieldErrors.consentBox} />
+                </div>
               </div>
 
               {contactError ? (
@@ -1879,14 +1904,9 @@ export function ApplyFlow() {
             <h2 id="apply-review-h" ref={headingRef} tabIndex={-1} className="apply-page-h">
               Check your answers
             </h2>
-            <p className="apply-lede">Edit anything that doesn&apos;t sound like you, right inside the summary below.</p>
-            <div className="apply-guide">
-              <p>
-                {unansweredCount
-                  ? "Some answers are still open. Edit any of them."
-                  : "Here is your whole signal, in one place."}
-              </p>
-            </div>
+            {unansweredCount ? (
+              <p className="apply-lede">Some answers are still open. Edit any of them.</p>
+            ) : null}
 
             <section className="apply-summary" aria-labelledby="apply-summary-h">
               <div className="apply-brand compact">
@@ -1902,9 +1922,7 @@ export function ApplyFlow() {
                 Application summary
               </h3>
               <p className="apply-summary-note">
-                Edit any answer here. Founding Client Discovery is $400 / standard Discovery $600, no charge without written
-                confirmation. Complex custom builds, backend or email migrations are scoped separately, never promised
-                here. Submitted answers go to Marco at{" "}
+                Founding Client Discovery $400 / standard $600. No charge without written confirmation. Answers go to{" "}
                 <a href="mailto:hello@serranosignal.com">hello@serranosignal.com</a>.
               </p>
 

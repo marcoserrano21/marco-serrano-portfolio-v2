@@ -121,7 +121,7 @@ export const conversation: Record<NodeId, ConversationNode> = {
     messages: [
       {
         kind: "text",
-        text: "Here is the fun part. Eight projects, every one started with somebody getting stuck: Virtual Office, Concept Demos: Built Before the Pitch, RealCost, digital marketing coursework, Demo Drive Hub, Locked-In, Easy Mode, and The Shape of AI Anxiety. Concept demos and coursework labeled plainly. Which problem looks familiar?",
+        text: "Here is the fun part. Eight projects, every one started with somebody getting stuck: Virtual Office, Concept Demos: Built Before the Pitch, RealCost, digital marketing coursework, Demo Drive Hub, Locked-In, Easy Mode (killed concept, kept as portfolio proof only), and The Shape of AI Anxiety. Concept demos and coursework labeled plainly, and Easy Mode is not a live or selected product. Which problem looks familiar?",
       },
     ],
     choices: [
@@ -131,7 +131,7 @@ export const conversation: Record<NodeId, ConversationNode> = {
       { label: "Digital marketing coursework", next: "coursework" },
       { label: "Demo Drive Hub", next: "demo-drive-hub" },
       { label: "Locked-In", next: "locked-in" },
-      { label: "Easy Mode", next: "easy-mode" },
+      { label: "Easy Mode (killed concept)", next: "easy-mode" },
       { label: "The Shape of AI Anxiety", next: "the-shape-of-ai-anxiety" },
     ],
     followUps: [{ label: "Gon, this portfolio (archive)", next: "gon" }],
@@ -182,7 +182,7 @@ export const conversation: Record<NodeId, ConversationNode> = {
   "easy-mode": projectNode(
     "easy-mode",
     "Easy Mode",
-    "A live neighborhood rewards club concept: customers earn shared points for off-peak visits, preorders, and direct pickup, verified by sample QR codes, and local businesses pay $0 until extra sales or savings are verified. Customer and business views share one state. All sample data, no clients or revenue claimed.",
+    "A killed neighborhood rewards club concept, kept as portfolio proof only: customers earn shared points for off-peak visits, preorders, and direct pickup, verified by sample QR codes, and local businesses pay $0 until extra sales or savings are verified. Customer and business views share one state. All sample data, no clients or revenue claimed, and not a live or selected product.",
   ),
   "spec-demos": projectNode(
     "spec-demos",

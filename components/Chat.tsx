@@ -441,12 +441,31 @@ export function Chat({
   function visit(next: NodeId, userPrompt?: string) {
     if (next === "resume" && onOpenResume) onOpenResume();
     const node = conversation[next] ?? conversation.contact;
+    // Repeat "Who is Marco?" chip taps vary instead of replaying verbatim:
+    // rotate the personal paragraphs and vary the opener, sharing the
+    // typed-question repeat counter so chip-then-type varies too.
+    let messages = node.messages;
+    if (next === "personal") {
+      const prior = askedCountsRef.current.get("who is marco?") ?? 0;
+      askedCountsRef.current.set("who is marco?", prior + 1);
+      if (prior > 0) {
+        const texts = node.messages.filter(
+          (m): m is Extract<Message, { kind: "text" }> => m.kind === "text",
+        );
+        const shift = texts.length > 1 ? prior % texts.length : 0;
+        const rotated = [...texts.slice(shift), ...texts.slice(0, shift)];
+        const openers = ["Same Marco, fresh angle: ", "Quick recap, different order: ", "One more look at that: "];
+        messages = rotated.map((m, i) =>
+          i === 0 ? { kind: "text" as const, text: `${openers[prior % openers.length]}${m.text}` } : m,
+        );
+      }
+    }
     pushAnswer(
       userPrompt,
       {
         nodeId: next,
         topic: next,
-        messages: node.messages,
+        messages,
         choices: node.choices,
         followUps: node.followUps,
         showResume: next === "resume",

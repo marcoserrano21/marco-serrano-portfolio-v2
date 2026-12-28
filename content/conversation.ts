@@ -94,23 +94,27 @@ export const conversation: Record<NodeId, ConversationNode> = {
     messages: [
       {
         kind: "text",
-        text: "Quick snapshot of Marco outside the Figma canvas: born in the Philippines, family in California, moved from California to Florida in 2021. Now based in Lee Vista, Orlando with his girlfriend, dog Penny, and cats Pixel and Spock.",
+        text: "Marco Serrano is based in Lee Vista, Orlando with his girlfriend, his dog Penny, and two cats, Pixel and Spock. Born in the Philippines, family in California, he moved from California to Florida in 2021.",
       },
       {
         kind: "text",
-        text: "By day he works as a customer experience advisor at a major EV company in Orlando. Off the clock: favorite anime Hunter x Hunter (yes, that is why I am Gon), plus Jujutsu Kaisen, One Punch Man, and Code Geass. LA Lakers, 49ers, Paper Rex, Valorant, Marvel Rivals, and CS:GO.",
+        text: "Favorite food: any Filipino food. Favorite place: home, and seriously Hawai'i because he felt like he belonged there. Music spans across decades and his design taste stays minimalist.",
       },
       {
         kind: "text",
-        text: "Favorite food: any Filipino food. Favorite place: home, and seriously Hawai'i, because he felt like he belonged there. Design taste is minimalist, music spans across decades. Ask me about any of it, or pivot straight back to work.",
+        text: "Off the clock: favorite anime is Hunter x Hunter (yes, that is why I am Gon), plus Jujutsu Kaisen, One Punch Man, and Code Geass. Teams: LA Lakers, 49ers, and Paper Rex. Games: Valorant, Marvel Rivals, and CS:GO.",
+      },
+      {
+        kind: "text",
+        text: "By day he is a customer experience advisor at a major EV company in Orlando. His work through Serrano Signal turns clunky flows into calmer tools. Curious about any part of that, or want to see what he has built?",
       },
     ],
     choices: [
-      { label: "Show me the work", next: "work" },
+      { label: "Tell me the whiteboard story", next: "demo-drive-hub" },
       { label: "See concept demos", next: "spec-demos" },
-      { label: "I have a problem like this", next: "contact" },
+      { label: "Show me the work", next: "work" },
     ],
-    followUps: [{ label: "Okay, what does it cost?", next: "services" }],
+    followUps: [{ label: "Marco's resume", next: "resume" }],
   },
   work: {
     id: "work",
@@ -137,10 +141,8 @@ export const conversation: Record<NodeId, ConversationNode> = {
     messages: [
       { kind: "text", text: "Fair question. Here is the honest version, numbers in the open, no quote games." },
       { kind: "text", text: offer.oneLiner },
-      {
-        kind: "text",
-        text: `${pricingLine} Discovery is the recommended starting point. ${sprintInclusionsLine}`,
-      },
+      { kind: "text", text: `${pricingLine} Discovery is the recommended starting point.` },
+      { kind: "text", text: sprintInclusionsLine },
       {
         kind: "text",
         text: `${offer.terms.paymentSummary} ${offer.terms.summary}`,

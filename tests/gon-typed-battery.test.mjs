@@ -213,6 +213,34 @@ const batteryCorpus = [
     keywords: ["resume", "cv", "experience", "certifications", "cs50p", "cybersecurity"],
   },
   {
+    id: "work-overview",
+    topic: "work",
+    title: "Selected projects",
+    text: "Selected work, in order: Virtual Office, Concept Demos: Built Before the Pitch (7 Orlando-area businesses, concept demos, not clients), RealCost, digital marketing coursework (labeled coursework), Demo Drive Hub, Locked-In, Easy Mode (live neighborhood rewards concept, sample data), and The Shape of AI Anxiety. Gon (this portfolio) sits in the archive.",
+    keywords: ["projects", "portfolio", "work", "built", "shipped", "case study", "case studies"],
+    facets: ["metrics"],
+  },
+  {
+    id: "personal-who-is-marco",
+    topic: "personal",
+    title: "Who is Marco Serrano",
+    text: [
+      "Marco Serrano is the designer and digital marketer behind Serrano Signal in Orlando. Born in the Philippines, with family in California, he moved from California to Florida in 2021 to reset and focus on building simpler tools.",
+      "He lives in Lee Vista, Orlando with his girlfriend, his dog Penny, and two cats, Pixel and Spock. His favorite food is any Filipino food, and his favorite place is home, plus seriously Hawai'i because he felt like he belonged there.",
+      "By day he works as a customer experience advisor at a major EV company in Orlando. Off the clock: favorite anime is Hunter x Hunter (yes, that is why I am Gon), alongside Jujutsu Kaisen, One Punch Man, and Code Geass. He roots for the LA Lakers, 49ers, and Paper Rex, and plays Valorant, Marvel Rivals, and CS:GO.",
+      "Design taste is minimalist, music spans across decades, and his work through Serrano Signal focuses on turning clunky flows into calm ones. Curious about any part of that, or want to see what he has built?",
+    ].join("\n\n"),
+    keywords: ["who is marco", "about marco", "marco serrano", "who is he", "bio", "introduce", "personal"],
+  },
+  {
+    id: "personal-girlfriend",
+    topic: "girlfriend",
+    title: "Marco's girlfriend and home life",
+    text: "Marco lives in Lee Vista, Orlando with his girlfriend, dog Penny, and cats Pixel and Spock. I keep her privacy respected and skip inventing details I do not have, so what I can share is the home life around them: home is his favorite place, Filipino food is always on the table, and music across decades runs in the background.",
+    keywords: ["girlfriend", "partner", "dating", "relationship", "live with", "home life"],
+    facets: ["home"],
+  },
+  {
     id: "personal-pets",
     topic: "pets",
     title: "Marco's pets",
@@ -486,4 +514,54 @@ test("Gon speaks in one voice: never claims to be Marco", () => {
   const corpusSrc = readFileSync(join(root, "lib/gonCorpus.ts"), "utf8");
   assert.ok(corpusSrc.includes("toThirdPersonMarco"), "gonCorpus must convert first-person Marco prose");
   assert.ok(corpusSrc.includes("sprintInclusionsLine"), "gonCorpus pricing must include sprintInclusionsLine");
+});
+
+test("typed audit regressions: who is Marco, girlfriend, show work, nonsense fallback, repeat variation", () => {
+  const who = composeGonAnswer("Who is Marco?", batteryCorpus);
+  const whoTexts = who.messages.filter((m) => m.kind === "text").map((m) => m.text);
+  const whoJoined = whoTexts.join(" ");
+  assert.ok(whoTexts.length >= 2 && whoTexts.length <= 4, `expected 2-4 bubbles, got ${whoTexts.length}`);
+  for (const fact of ["Lee Vista", "girlfriend", "Penny", "Pixel", "Spock", "Hunter x Hunter", "Gon", "Filipino food", "Hawai'i", "Philippines", "California", "2021", "Serrano Signal"]) {
+    assert.ok(whoJoined.includes(fact), `typed Who is Marco missing ${fact}`);
+  }
+  assert.doesNotMatch(whoJoined, /\$\d|Tesla|FedEx|Intertek|KPMG|Full Sail/i);
+
+  const gf = composeGonAnswer("Tell me about his girlfriend", batteryCorpus, "pets");
+  const gfText = fullText(gf);
+  assert.match(gfText, /girlfriend/i);
+  assert.match(gfText, /Lee Vista/i);
+  assert.doesNotMatch(gfText, /Serrano Signal|Founding Client|Discovery|\$\d/i);
+
+  const work = composeGonAnswer("Show me his work", batteryCorpus);
+  const workText = fullText(work);
+  assert.match(workText, /Demo Drive Hub|Virtual Office|RealCost|Concept Demos/i);
+  assert.ok(work.choices.some((c) => ["demo-drive-hub", "spec-demos", "virtual-office", "realcost"].includes(c.next)));
+
+  const nonsense = composeGonAnswer("asdf qwer zxcv", batteryCorpus, "pets");
+  const nonsenseText = fullText(nonsense);
+  assert.match(nonsenseText, /do not have|outside what I know|Blank on|skipped that/i);
+  assert.doesNotMatch(nonsenseText, /Penny|Pixel|Spock/);
+
+  const first = fullText(composeGonAnswer("Who is Marco?", batteryCorpus, undefined, { repeatCount: 0 }));
+  const repeat = fullText(composeGonAnswer("Who is Marco?", batteryCorpus, undefined, { repeatCount: 1 }));
+  assert.notEqual(first, repeat, "repeat question must vary opener/phrasing");
+  assert.match(repeat, /Lee Vista/);
+  assert.match(repeat, /Penny/);
+});
+
+test("ContactForm enforces maxLength, 16px inputs, no field helper text, Purpose kept, AA errors", () => {
+  const form = readFileSync(join(root, "components/ContactForm.tsx"), "utf8");
+  const css = readFileSync(join(root, "app/globals.css"), "utf8");
+  assert.match(form, /name="name"[\s\S]*?maxLength=\{80\}/);
+  assert.match(form, /name="email"[\s\S]*?maxLength=\{254\}/);
+  assert.match(form, /name="message"[\s\S]*?maxLength=\{500\}/);
+  assert.ok(!form.includes("lime-field-hint"), "helper text under Link field must be removed");
+  assert.match(form, /Purpose: your brief goes straight to Marco so he can reply about your project\. Prefer email\?/);
+  assert.match(form, /role="alert" className="lime-field-error"/);
+
+  const fieldRule = css.match(/\.lime-field input,\s*\.lime-field select,\s*\.lime-field textarea\s*\{[^}]*\}/)?.[0] ?? "";
+  assert.match(fieldRule, /font-size:\s*16px/);
+  const errRule = css.match(/\.lime-field-error\s*\{[^}]*\}/)?.[0] ?? "";
+  assert.match(errRule, /font-size:\s*14px/);
+  assert.match(errRule, /color:\s*#b42318/);
 });

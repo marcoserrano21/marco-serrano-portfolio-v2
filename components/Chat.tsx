@@ -2,14 +2,14 @@
 
 import dynamic from "next/dynamic";
 import Link from "next/link";
-import { FormEvent, useEffect, useReducer, useRef, useState } from "react";
-import { composerSuggestions, conversation, type Choice, type Message, type NodeId, socialLinks, uiCopy } from "@/content/conversation";
+import { FormEvent, MouseEvent, PointerEvent, useEffect, useMemo, useReducer, useRef, useState } from "react";
+import { conversation, type Choice, type Message, type NodeId, socialLinks, uiCopy } from "@/content/conversation";
 import { getProject, type Project } from "@/content/projects";
 import type { GonAnswer } from "@/lib/gonMatcher";
 import type { OnDeviceStatus } from "@/lib/gonOnDevice";
+import { pickComposerChips, pickTurnChoices } from "@/lib/gonSuggestions.mjs";
 import { useTheme } from "@/lib/theme";
 import { track } from "@/lib/tracking";
-import * as offerModule from "@/content/offer";
 import { SocialIcon } from "./Icons";
 
 // Brief form and resume load when a visitor actually reaches them.
@@ -40,6 +40,8 @@ type TranscriptTurn = {
   userPrompt?: string;
   typing?: boolean;
   nodeId?: NodeId;
+  topic?: string;
+  choiceSetKey?: string;
   messages: Message[];
   choices: Choice[];
   followUps?: Choice[];
@@ -58,72 +60,10 @@ type State = {
 
 const storageKey = "marco-portfolio-v1";
 
-// Founding offer, single-sourced from content/offer.ts (either a
-// `foundingOffer` or an `offer` export; prices may be numbers or strings).
-type OfferData = {
-  foundingPrice?: string | number;
-  discoveryPrice?: string | number;
-  designPrice?: string | number;
-  launchPrice?: string | number;
-  foundingSpots?: string | number;
-  discoveryTimeline?: string;
-  email?: string;
-  contactEmail?: string;
-  studioEmail?: string;
-  calendly?: string;
-  calendlyUrl?: string;
-  bookingUrl?: string;
-};
-const offerRecord = offerModule as unknown as Record<string, unknown>;
-// Merge every shape content/offer.ts may export: `offer` (brand, email,
-// calendlyUrl), `foundingOffer` (priceLabel, regularPriceLabel,
-// timelineLabel), `founding` (spots, price), and `sprints` (Design and
-// Launch prices). The flat contract fields (foundingPrice, discoveryPrice,
-// designPrice, launchPrice, foundingSpots, discoveryTimeline) win when
-// present, so this stays correct if the content shape is simplified later.
-const offerMerged = {
-  ...((offerRecord.offer as Record<string, unknown> | undefined) ?? {}),
-  ...((offerRecord.founding as Record<string, unknown> | undefined) ?? {}),
-  ...((offerRecord.foundingOffer as Record<string, unknown> | undefined) ?? {}),
-  ...((offerRecord.default as Record<string, unknown> | undefined) ?? {}),
-} as Record<string, unknown>;
-const sprintPrice = (id: string) =>
-  (offerRecord.sprints as { id: string; priceLabel?: string; price?: number }[] | undefined)?.find(
-    (sprint) => sprint.id === id,
-  )?.priceLabel;
-const foundingOffer: OfferData = {
-  foundingPrice:
-    (offerMerged.foundingPrice as string | number | undefined) ??
-    (offerMerged.priceLabel as string | undefined) ??
-    (offerMerged.price as number | undefined),
-  discoveryPrice:
-    (offerMerged.discoveryPrice as string | number | undefined) ??
-    (offerMerged.regularPriceLabel as string | undefined) ??
-    (offerMerged.regularPrice as number | undefined),
-  designPrice: (offerMerged.designPrice as string | number | undefined) ?? sprintPrice("design"),
-  launchPrice: (offerMerged.launchPrice as string | number | undefined) ?? sprintPrice("launch"),
-  foundingSpots:
-    (offerMerged.foundingSpots as string | number | undefined) ?? (offerMerged.spots as number | undefined),
-  discoveryTimeline:
-    (offerMerged.discoveryTimeline as string | undefined) ?? (offerMerged.timelineLabel as string | undefined),
-  email: offerMerged.email as string | undefined,
-  contactEmail: offerMerged.contactEmail as string | undefined,
-  studioEmail: offerMerged.studioEmail as string | undefined,
-  calendly: offerMerged.calendly as string | undefined,
-  calendlyUrl: offerMerged.calendlyUrl as string | undefined,
-  bookingUrl: offerMerged.bookingUrl as string | undefined,
-};
-function formatPrice(value: string | number | undefined, fallback: string): string {
-  if (value === undefined || value === null || value === "") return fallback;
-  if (typeof value === "number") return `$${value.toLocaleString("en-US")}`;
-  const trimmed = value.trim();
-  return trimmed.startsWith("$") ? trimmed : `$${trimmed}`;
-}
-
-
-// Mobile word budget (Marco, Dec 27 2026): phone screens carry one idea,
-// plain words, and a "More detail" disclosure for the full text. Desktop
-// Gon and Main Stage keep the long copy untouched.
+// Full multi-bubble copy shows on mobile for personal, about, and services
+// (including Founding Client Discovery pricing) so nothing important is
+// hidden behind "More detail". Only the initial hook and short utility turns
+// stay trimmed here.
 const mobileShort: Record<string, { messages: Message[]; choices?: Choice[] }> = {
   start: {
     messages: [
@@ -136,31 +76,7 @@ const mobileShort: Record<string, { messages: Message[]; choices?: Choice[] }> =
       { label: "Who is Marco?", next: "personal" },
     ],
   },
-  services: {
-    messages: [
-      {
-        kind: "text",
-        text: `Founding Client Discovery ${formatPrice(foundingOffer.foundingPrice, "$400")} (regular ${formatPrice(foundingOffer.discoveryPrice, "$600")}) · 7 to 10 days. Start here.`,
-      },
-      {
-        kind: "text",
-        text: `Design ${formatPrice(foundingOffer.designPrice, "$1,500")} · Launch ${formatPrice(foundingOffer.launchPrice, "$900")}. Pay 50/50. Marco runs the calls.`,
-      },
-    ],
-  },
   work: { messages: [{ kind: "text", text: "Eight projects. Which problem looks familiar?" }] },
-  about: {
-    messages: [
-      { kind: "text", text: "Marco, Orlando. UI/UX, product, digital marketing." },
-      { kind: "text", text: "He finds the step everyone hates. Then removes it." },
-    ],
-  },
-  personal: {
-    messages: [
-      { kind: "text", text: "Orlando, girlfriend, dog Penny, cats Pixel and Spock." },
-      { kind: "text", text: "Hunter x Hunter fan. Yes, that is why I am Gon." },
-    ],
-  },
   contact: { messages: [{ kind: "text", text: "Tell Marco what is stuck, in your own words." }] },
   resume: { messages: [{ kind: "text", text: "The official version, below." }] },
   returning: { messages: [{ kind: "text", text: "Yo, welcome back. Where were we?" }] },
@@ -172,13 +88,10 @@ const mobileChoiceLabels: Record<string, string> = {
   "Tell me the whiteboard story": "Whiteboard story",
   "Show me the work": "Show the work",
   "Show me the work first": "Show the work",
-  "Show me another one": "More work",
-  "I have a problem like this": "My problem",
   "Okay, what does it cost?": "What does it cost?",
   "Wait, what does it cost?": "What does it cost?",
-  "See shipped work": "Work",
-  "Back to projects": "Work",
-  "See another project": "More work",
+  "See shipped work": "Shipped work",
+  "Back to projects": "All projects",
   "Concept demos (7 local businesses)": "Concept demos",
   "Digital marketing coursework": "Coursework",
   "The Shape of AI Anxiety": "AI Anxiety",
@@ -188,38 +101,30 @@ const mobileChoiceLabels: Record<string, string> = {
 
 function mobileTurn(turn: TranscriptTurn): TranscriptTurn {
   const node = turn.nodeId ? conversation[turn.nodeId] : undefined;
-  // Only scripted nodes get the short cut; typed Gon answers keep their
-  // facts and use the long-bubble disclosure in render instead.
+  // Only scripted short-hook and utility nodes get the compact cut.
+  // Personal, about, services, and typed answers show in full on mobile.
   if (!node || turn.messages !== node.messages) return turn;
   const short = mobileShort[turn.nodeId as string];
-  const relabel = (choices: Choice[]) =>
-    choices.map((choice) => ({ ...choice, label: mobileChoiceLabels[choice.label] ?? choice.label }));
   if (short) {
     const extra: Message[] = turn.messages.filter((m) => m.kind === "form" || m.kind === "link");
     return {
       ...turn,
       messages: [...short.messages, ...extra],
-      choices: relabel(short.choices ?? turn.choices),
-      followUps: undefined,
-      mobileMore: turn.messages
-        .filter((m): m is Extract<Message, { kind: "text" }> => m.kind === "text")
-        .map((m) => m.text),
+      mobileMore: undefined,
     };
   }
-  // Project nodes: card carries title, summary, metric. Blurb goes to More.
+  // Project nodes: card carries title, summary, metric. Narrative blurb goes to More.
   if (turn.messages.some((m) => m.kind === "card")) {
     return {
       ...turn,
       messages: turn.messages.filter((m) => m.kind === "card"),
-      choices: relabel(turn.choices),
-      followUps: undefined,
       mobileMore: turn.messages
         .filter((m): m is Extract<Message, { kind: "text" }> => m.kind === "text")
         .map((m) => m.text)
         .slice(1),
     };
   }
-  return { ...turn, choices: relabel(turn.choices), followUps: undefined };
+  return turn;
 }
 
 // Pricing lives in its own Gon node when content provides one; fall back to
@@ -249,9 +154,20 @@ const initial: State = {
 
 type Action =
   | { type: "load"; state: Partial<State> }
-  | { type: "append"; turn: TranscriptTurn }
-  | { type: "resolve"; key: string; answer: GonAnswer }
+  | { type: "append"; turn: TranscriptTurn; mobile: boolean }
+  | { type: "resolve"; key: string; answer: GonAnswer; mobile: boolean }
   | { type: "aiText"; key: string; text: string };
+
+function visitedTargets(turns: TranscriptTurn[]): string[] {
+  return [...new Set(turns.flatMap((t) => [t.nodeId, t.topic]).filter((v): v is string => Boolean(v)))];
+}
+
+function lastChoiceSetKey(turns: TranscriptTurn[]): string {
+  for (let i = turns.length - 1; i >= 0; i--) {
+    if (turns[i].choiceSetKey) return turns[i].choiceSetKey!;
+  }
+  return "";
+}
 
 function reducer(state: State, action: Action): State {
   if (action.type === "load") return { ...state, ...action.state, ready: true };
@@ -274,6 +190,17 @@ function reducer(state: State, action: Action): State {
     };
   }
   if (action.type === "resolve") {
+    const priorTurns = state.turns.filter((t) => t.key !== action.key);
+    const picked = pickTurnChoices({
+      topic: action.answer.topic,
+      nodeId: action.answer.nodeId,
+      baseChoices: action.answer.choices,
+      baseFollowUps: action.answer.followUps,
+      visitedNodes: visitedTargets(priorTurns),
+      previousChoiceSetKey: lastChoiceSetKey(priorTurns),
+      turnIndex: priorTurns.length,
+      mobile: action.mobile,
+    });
     return {
       ...state,
       turns: state.turns.map((turn) =>
@@ -282,9 +209,11 @@ function reducer(state: State, action: Action): State {
               ...turn,
               typing: false,
               nodeId: action.answer.nodeId,
+              topic: action.answer.topic,
+              choiceSetKey: picked.setKey,
               messages: action.answer.messages,
-              choices: action.answer.choices,
-              followUps: action.answer.followUps,
+              choices: picked.choices,
+              followUps: picked.followUps,
               showResume: action.answer.showResume,
             }
           : turn,
@@ -294,9 +223,28 @@ function reducer(state: State, action: Action): State {
     };
   }
   const project = action.turn.nodeId ? getProject(action.turn.nodeId) : undefined;
+  let nextTurn = action.turn;
+  if (!action.turn.typing) {
+    const picked = pickTurnChoices({
+      topic: action.turn.topic,
+      nodeId: action.turn.nodeId,
+      baseChoices: action.turn.choices,
+      baseFollowUps: action.turn.followUps,
+      visitedNodes: visitedTargets(state.turns),
+      previousChoiceSetKey: lastChoiceSetKey(state.turns),
+      turnIndex: state.turns.length,
+      mobile: action.mobile,
+    });
+    nextTurn = {
+      ...action.turn,
+      choiceSetKey: picked.setKey,
+      choices: picked.choices,
+      followUps: picked.followUps,
+    };
+  }
   return {
     ...state,
-    turns: [...state.turns, action.turn].slice(-24),
+    turns: [...state.turns, nextTurn].slice(-24),
     lastProject: project?.title ?? state.lastProject,
     lastSeen: new Date().toISOString(),
   };
@@ -319,10 +267,25 @@ export function Chat({
   const latestTurnRef = useRef<HTMLDivElement>(null);
   const menuTriggerRef = useRef<HTMLButtonElement>(null);
   const dialogRef = useRef<HTMLElement>(null);
+  const composerInputRef = useRef<HTMLInputElement>(null);
   const turnCount = useRef(1);
   const lastTopic = useRef<string | undefined>(undefined);
+  const askedCountsRef = useRef<Map<string, number>>(new Map());
   const [aiStatus, setAiStatus] = useState<OnDeviceStatus>("unavailable");
   const [aiProgress, setAiProgress] = useState<number | null>(null);
+
+  // Sync AI chip visibility to root attribute so mobile consent banner clears it.
+  useEffect(() => {
+    const showAiChip = aiStatus === "downloadable" || aiStatus === "downloading";
+    if (showAiChip) {
+      document.documentElement.dataset.gonAiChip = "1";
+    } else {
+      delete document.documentElement.dataset.gonAiChip;
+    }
+    return () => {
+      delete document.documentElement.dataset.gonAiChip;
+    };
+  }, [aiStatus]);
 
   // Availability check only. No session, no model download on load.
   useEffect(() => {
@@ -347,9 +310,22 @@ export function Chat({
   }
 
   useEffect(() => {
-    dispatch({ type: "load", state: { turns: [turnFromNode("start", "start")] } });
+    const startTurn = turnFromNode("start", "start");
+    const picked = pickTurnChoices({
+      nodeId: "start",
+      baseChoices: startTurn.choices,
+      baseFollowUps: startTurn.followUps,
+      turnIndex: 0,
+      mobile: !desktopFrame,
+    });
+    dispatch({
+      type: "load",
+      state: {
+        turns: [{ ...startTurn, choices: picked.choices, followUps: picked.followUps, choiceSetKey: picked.setKey }],
+      },
+    });
     track("chat_start");
-  }, []);
+  }, [desktopFrame]);
 
   useEffect(() => {
     if (!state.ready) return;
@@ -436,10 +412,12 @@ export function Chat({
     if (delay <= 0) {
       dispatch({
         type: "append",
+        mobile: !desktopFrame,
         turn: {
           key: id,
           userPrompt,
           nodeId: answer.nodeId,
+          topic: answer.topic,
           messages: answer.messages,
           choices: answer.choices,
           followUps: answer.followUps,
@@ -451,10 +429,11 @@ export function Chat({
     }
     dispatch({
       type: "append",
+      mobile: !desktopFrame,
       turn: { key: id, userPrompt, typing: true, messages: [], choices: [] },
     });
     window.setTimeout(() => {
-      dispatch({ type: "resolve", key: id, answer });
+      dispatch({ type: "resolve", key: id, answer, mobile: !desktopFrame });
       if (answer.nodeId) history.replaceState(null, "", `#${answer.nodeId}`);
     }, delay);
   }
@@ -466,6 +445,7 @@ export function Chat({
       userPrompt,
       {
         nodeId: next,
+        topic: next,
         messages: node.messages,
         choices: node.choices,
         followUps: node.followUps,
@@ -484,8 +464,14 @@ export function Chat({
     const trimmed = text.trim();
     if (!trimmed) return;
     setText("");
-    const { matchGonQuery } = await loadGonMatcher();
-    const answer = matchGonQuery(trimmed, lastTopic.current);
+    const normalized = trimmed.toLowerCase().replace(/\s+/g, " ");
+    const repeatCount = askedCountsRef.current.get(normalized) ?? 0;
+    askedCountsRef.current.set(normalized, repeatCount + 1);
+    const { matchGonQueryWithState } = await loadGonMatcher();
+    const answer = matchGonQueryWithState(trimmed, lastTopic.current, {
+      turnIndex: turnCount.current,
+      repeatCount,
+    });
     if (answer.topic) lastTopic.current = answer.topic;
     pushAnswer(trimmed, answer, 680);
     track("gon_question", { topic: answer.topic ?? answer.nodeId ?? "custom_query" });
@@ -522,7 +508,41 @@ export function Chat({
 
   const displayTurns = desktopFrame ? state.turns : state.turns.map(mobileTurn);
 
-  const latestTurn = state.turns[state.turns.length - 1];
+  const latestTurn = displayTurns[displayTurns.length - 1];
+  const composerChips = useMemo(() => {
+    if (!desktopFrame) return [];
+    let previousChipSetKey = "";
+    let currentChips: ReturnType<typeof pickComposerChips>["chips"] = [];
+    const seen: string[] = [];
+    for (let i = 0; i < displayTurns.length; i++) {
+      const turn = displayTurns[i];
+      if (turn.typing) continue;
+      if (turn.nodeId) seen.push(turn.nodeId);
+      if (turn.topic && !seen.includes(turn.topic)) seen.push(turn.topic);
+      const result = pickComposerChips({
+        activeChoices: turn.choices,
+        activeFollowUps: turn.followUps,
+        visitedNodes: seen,
+        currentNodeId: turn.nodeId,
+        currentTopic: turn.topic,
+        previousChipSetKey,
+        turnIndex: i,
+        maxChips: 3,
+      });
+      previousChipSetKey = result.setKey;
+      currentChips = result.chips;
+    }
+    return currentChips;
+  }, [desktopFrame, displayTurns]);
+
+  function focusComposerFromBox(event: PointerEvent<HTMLFormElement> | MouseEvent<HTMLFormElement>) {
+    const target = event.target as HTMLElement | null;
+    if (!target) return;
+    if (target.closest("button") || target === composerInputRef.current) return;
+    if (event.type === "pointerdown") event.preventDefault();
+    composerInputRef.current?.focus();
+  }
+
   const announcement = latestTurn?.typing
     ? "Gon is typing"
     : (latestTurn?.messages
@@ -604,22 +624,6 @@ export function Chat({
               ) : null}
               {turn.messages.map((message, i) => {
                 if (message.kind === "text") {
-                  const words = message.text.split(/\s+/).filter(Boolean);
-                  if (!desktopFrame && words.length > 42) {
-                    const sentences = message.text.match(/[^.!?]+[.!?]+/g) ?? [message.text];
-                    const head = sentences.slice(0, 2).join(" ").trim();
-                    const rest = sentences.slice(2).join(" ").trim();
-                    if (rest)
-                      return (
-                        <div key={i} className="bubble incoming">
-                          <p>{head}</p>
-                          <details className="gon-more">
-                            <summary>More</summary>
-                            <p>{rest}</p>
-                          </details>
-                        </div>
-                      );
-                  }
                   return (
                     <p key={i} className="bubble incoming">
                       {message.text}
@@ -738,15 +742,15 @@ export function Chat({
               >
                 {aiStatus === "downloading"
                   ? `Enabling on-device AI${aiProgress !== null ? ` ${aiProgress}%` : "..."}`
-                  : "Enable on-device AI (free, runs on your device)"}
+                  : "Enable on-device AI (local, free)"}
               </button>
             </div>
           ) : null}
-          {desktopFrame && showSuggestions && (
-            <div className="suggest-row flex gap-2 overflow-x-auto" aria-label={uiCopy.suggestionsLabel}>
-              {composerSuggestions.map((item) => (
+          {desktopFrame && showSuggestions && composerChips.length > 0 && (
+            <div className="suggest-row flex flex-wrap gap-2" aria-label={uiCopy.suggestionsLabel}>
+              {composerChips.map((item) => (
                 <button
-                  key={item.label}
+                  key={item.next}
                   type="button"
                   className="suggest-chip"
                   onMouseDown={(e) => e.preventDefault()}
@@ -760,17 +764,23 @@ export function Chat({
               ))}
             </div>
           )}
-          <form onSubmit={send} className="composer-bar flex gap-2 rounded-[22px] border p-1.5">
+          <form
+            onSubmit={send}
+            onPointerDown={focusComposerFromBox}
+            onClick={focusComposerFromBox}
+            className="composer-bar flex gap-2 p-1.5"
+          >
             <label className="sr-only" htmlFor="composer">
               {uiCopy.composerPlaceholder}
             </label>
             <input
+              ref={composerInputRef}
               id="composer"
               value={text}
               onFocus={() => void loadGonMatcher()}
               onChange={(e) => setText(e.target.value)}
               placeholder={desktopFrame ? uiCopy.composerPlaceholder : "Ask Gon"}
-              className="min-h-11 min-w-0 flex-1 rounded-full border-0 bg-transparent px-3.5 text-sm outline-none"
+              className="composer-input min-w-0 flex-1 rounded-full border-0 bg-transparent px-3.5"
             />
             <button
               type="submit"

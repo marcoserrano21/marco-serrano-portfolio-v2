@@ -396,6 +396,26 @@ function notesChunks(): GonChunk[] {
 function personalChunks(): GonChunk[] {
   return [
     {
+      id: "personal-who-is-marco",
+      topic: "personal",
+      title: "Who is Marco Serrano",
+      text: [
+        "Marco Serrano is the designer and digital marketer behind Serrano Signal in Orlando. Born in the Philippines, with family in California, he moved from California to Florida in 2021 to reset and focus on building simpler tools.",
+        "He lives in Lee Vista, Orlando with his girlfriend, his dog Penny, and two cats, Pixel and Spock. His favorite food is any Filipino food, and his favorite place is home, plus seriously Hawai'i because he felt like he belonged there.",
+        "By day he works as a customer experience advisor at a major EV company in Orlando. Off the clock: favorite anime is Hunter x Hunter (yes, that is why I am Gon), alongside Jujutsu Kaisen, One Punch Man, and Code Geass. He roots for the LA Lakers, 49ers, and Paper Rex, and plays Valorant, Marvel Rivals, and CS:GO.",
+        "Design taste is minimalist, music spans across decades, and his work through Serrano Signal focuses on turning clunky flows into calm ones. Curious about any part of that, or want to see what he has built?",
+      ].join("\n\n"),
+      keywords: ["who is marco", "about marco", "marco serrano", "who is he", "bio", "introduce", "personal"],
+    },
+    {
+      id: "personal-girlfriend",
+      topic: "girlfriend",
+      title: "Marco's girlfriend and home life",
+      text: "Marco lives in Lee Vista, Orlando with his girlfriend, dog Penny, and cats Pixel and Spock. I keep her privacy respected and skip inventing details I do not have, so what I can share is the home life around them: home is his favorite place, Filipino food is always on the table, and music across decades runs in the background.",
+      keywords: ["girlfriend", "partner", "dating", "relationship", "live with", "home life"],
+      facets: ["home"],
+    },
+    {
       id: "personal-pets",
       topic: "pets",
       title: "Marco's pets",

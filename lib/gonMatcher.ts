@@ -4,6 +4,10 @@ import { composeGonAnswer } from "./gonCompose.mjs";
 import { gonCorpus } from "./gonCorpus";
 
 export type { GonAnswer };
+export type GonComposeOptions = {
+  turnIndex?: number;
+  repeatCount?: number;
+};
 
 // All typed questions flow through the dynamic retrieval composer:
 // intent & entity extraction -> BM25 retrieval (lib/gonBrain.mjs over
@@ -26,4 +30,14 @@ export function matchGonQuery(raw: string, contextTopic?: string): GonAnswer {
     };
   }
   return composeGonAnswer(text, gonCorpus, contextTopic) as GonAnswer;
+}
+
+export function matchGonQueryWithState(
+  raw: string,
+  contextTopic?: string,
+  options?: GonComposeOptions,
+): GonAnswer {
+  const text = raw.trim();
+  if (!text) return matchGonQuery(raw, contextTopic);
+  return composeGonAnswer(text, gonCorpus, contextTopic, options) as GonAnswer;
 }

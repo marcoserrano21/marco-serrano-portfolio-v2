@@ -71,3 +71,5 @@ Never commit secret values to git, chat, or logs. Set these in Cloudflare Pages 
 1. Cutover (only after Marco approves preview): point `marco-serrano.com` DNS records to Cloudflare Pages and verify the post-merge checks within 15 minutes.
 2. Rollback: switch DNS records back to Netlify's recorded targets. Netlify config, function, and static form detection remain untouched in this repo.
 3. Post-migration security: after cutover is verified and Netlify no longer needs outbound mail, rotate `RESEND_API_KEY` in Resend, update the Cloudflare Pages Production secret, and trigger a fresh deploy.
+
+Preview deployment triggered after Cloudflare GitHub installation repair on 2026-12-28.

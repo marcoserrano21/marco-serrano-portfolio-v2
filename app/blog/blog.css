@@ -1,0 +1,32 @@
+/* Signal Notes: editorial column on Gon lime-on-black, ruled margin echo
+   of Notes, distinct from case studies (numbered index, pillar rail). */
+.blog-shell{min-height:100dvh;background:#050807;color:#f2f5ef;padding:clamp(20px,5vw,56px)}
+.blog-inner{max-width:880px;margin:0 auto}
+.blog-kicker{color:#b6f09c;letter-spacing:.14em;text-transform:uppercase;font-size:13px;font-weight:700}
+.blog-title{font-size:clamp(40px,8vw,76px);line-height:.98;margin:16px 0}
+.blog-dek{font-size:clamp(17px,2.4vw,21px);line-height:1.55;color:#c9d4c5;max-width:62ch}
+.blog-pillars{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;margin:36px 0}
+.blog-pillar{border-top:3px solid #b6f09c;padding-top:12px}
+.blog-pillar h2{font-size:17px;margin:0 0 6px}
+.blog-pillar p{color:#c9d4c5;line-height:1.5;margin:0}
+.blog-list{display:grid;gap:0;margin:40px 0}
+.blog-card{display:grid;grid-template-columns:64px 1fr;gap:20px;padding:28px 0;border-top:1px solid #2a352c;text-decoration:none;color:inherit}
+.blog-num{font-size:32px;font-weight:800;color:#b6f09c}
+.blog-card h2{font-size:clamp(24px,4vw,36px);line-height:1.1;margin:4px 0 10px}
+.blog-card p{color:#c9d4c5;line-height:1.55;margin:0;max-width:62ch}
+.blog-meta{display:flex;flex-wrap:wrap;gap:10px;align-items:center;color:#9fb39b;font-size:14px}
+.blog-draft{background:#b6f09c;color:#0a120a;font-weight:800;padding:2px 10px;border-radius:999px}
+.blog-signup{margin:44px 0;padding:28px;border:1px solid #2a352c;border-radius:20px}
+.blog-signup-label{font-weight:700;display:block;margin-bottom:14px}
+.blog-signup-row{display:flex;gap:12px;flex-wrap:wrap}
+.blog-signup-row input{flex:1 1 240px;min-height:52px;border-radius:14px;border:1px solid #435244;background:#0b100c;color:#f2f5ef;padding:0 16px;font-size:16px}
+.blog-signup-row button{min-height:52px;padding:0 26px;border:0;border-radius:14px;background:#b6f09c;color:#0a120a;font-weight:800;cursor:pointer}
+.blog-consent{display:flex;gap:12px;align-items:flex-start;margin-top:16px;line-height:1.5;color:#c9d4c5}
+.blog-consent input{width:24px;height:24px;flex:none;margin-top:2px}
+.blog-consent a{color:#b6f09c}
+.blog-signup-error{color:#ffb4a2}
+.blog-article{max-width:72ch}
+.blog-article p{font-size:19px;line-height:1.75;margin:0 0 24px}
+.blog-back{color:#b6f09c;font-weight:700}
+@media(max-width:560px){.blog-card{grid-template-columns:44px 1fr;gap:14px}.blog-num{font-size:24px}}
+@media(prefers-reduced-motion:reduce){.blog-card{transition:none}}

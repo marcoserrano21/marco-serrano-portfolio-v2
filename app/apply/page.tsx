@@ -1,0 +1,37 @@
+import type { Metadata } from "next";
+import { siteName, siteUrl } from "@/lib/site";
+import { ApplyFlow } from "./ApplyFlow";
+import "./apply.css";
+
+const url = `${siteUrl}/apply/`;
+
+export const metadata: Metadata = {
+  title: { absolute: "Apply to work with Serrano Signal" },
+  description:
+    "Tell Marco Serrano where customers hesitate and what better would look like. 12 questions, about 4 minutes.",
+  alternates: { canonical: url },
+  icons: {
+    icon: [{ url: "/apply/favicon.svg", type: "image/svg+xml" }],
+    shortcut: [{ url: "/apply/favicon.svg", type: "image/svg+xml" }],
+    apple: [{ url: "/apply/favicon.svg", type: "image/svg+xml" }],
+  },
+  openGraph: {
+    title: "Apply to work with Serrano Signal",
+    description:
+      "Tell Marco Serrano where customers hesitate and what better would look like. 12 questions, about 4 minutes.",
+    url,
+    siteName,
+    type: "website",
+    locale: "en_US",
+  },
+  twitter: {
+    card: "summary",
+    title: "Apply to work with Serrano Signal",
+    description:
+      "Tell Marco Serrano where customers hesitate and what better would look like. 12 questions, about 4 minutes.",
+  },
+};
+
+export default function ApplyPage() {
+  return <ApplyFlow />;
+}

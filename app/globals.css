@@ -2720,6 +2720,13 @@ html[data-palette="bone"] .status-dot {
   text-wrap: pretty;
 }
 
+.case-study p + p,
+.case-study p + ul,
+.case-study ul + p,
+.case-study li + li {
+  margin-top: 14px;
+}
+
 .case-decisions {
   display: grid;
   gap: 12px;
@@ -4915,4 +4922,45 @@ a.min-h-11 {
     gap: 2px;
     padding: 1px 4px 2px;
   }
+}
+
+/* Consent banner reserves page space: never covers CTA/links/controls. */
+html[data-consent-banner="visible"] body {
+  padding-bottom: calc(var(--consent-banner-height, 0px) + env(safe-area-inset-bottom, 0px));
+  scroll-padding-bottom: calc(var(--consent-banner-height, 0px) + 24px);
+}
+.consent-banner { max-height: calc(100dvh - 28px); overflow-y: auto; }
+.consent-banner-accept, .consent-banner-decline { min-height: 48px; flex: 1 1 0; }
+.consent-banner-actions { flex: 1 1 240px; }
+.consent-banner button:focus-visible, .consent-banner a:focus-visible {
+  outline: 2px solid currentColor; outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .consent-banner, .consent-banner * { transition: none !important; animation: none !important; }
+}
+
+/* On /apply the banner speaks Serrano Signal, never portfolio lime/Gon. */
+html:has(.apply-shell) .consent-banner {
+  left: 16px; right: 16px; width: auto; max-width: 680px; margin-inline: auto; transform: none;
+  bottom: calc(16px + env(safe-area-inset-bottom));
+  gap: 14px 18px;
+  padding: 18px 20px;
+  font-family: Satoshi, system-ui, sans-serif;
+  background: #f7f6f3; color: #141416; border-color: rgba(20,20,22,.14);
+  box-shadow: 0 18px 44px rgba(20,20,22,.16); backdrop-filter: none;
+}
+html[data-theme="dark"]:has(.apply-shell) .consent-banner {
+  background: #1c1c1f; color: #f7f6f3; border-color: rgba(247,246,243,.16);
+}
+html:has(.apply-shell) .consent-banner-note { color: inherit; opacity: .78; }
+html:has(.apply-shell) .consent-banner-note a { color: #b54426; }
+html[data-theme="dark"]:has(.apply-shell) .consent-banner-note a { color: #f0937a; }
+html:has(.apply-shell) .consent-banner-actions { gap: 12px; }
+html:has(.apply-shell) .consent-banner-accept,
+html:has(.apply-shell) .consent-banner-decline { padding: 0 20px; }
+html:has(.apply-shell) .consent-banner-accept {
+  background: #d85a38; color: #fff; border: 1px solid #d85a38; border-radius: 14px;
+}
+html:has(.apply-shell) .consent-banner-decline {
+  background: transparent; color: inherit; border: 1px solid rgba(128,128,128,.45); border-radius: 14px;
 }

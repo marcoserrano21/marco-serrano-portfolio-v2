@@ -23,3 +23,10 @@ for (const name of readdirSync(publicDir)) {
   writeFileSync(new URL(name.slice(0, -".b64".length), publicDir), Buffer.from(encoded, "base64"));
   console.log(`public/${name.slice(0, -".b64".length)} decoded`);
 }
+
+// Apply flow binaries (coffee photo + Satoshi) travel as .b64 too.
+for (const rel of ["public/apply/coffee-croissant.webp", "public/apply/fonts/satoshi-400.woff2", "public/apply/fonts/satoshi-500.woff2", "public/apply/fonts/satoshi-700.woff2", "public/apply/fonts/satoshi-900.woff2"]) {
+  const encoded = readFileSync(new URL(`../${rel}.b64`, import.meta.url), "utf8");
+  writeFileSync(new URL(`../${rel}`, import.meta.url), Buffer.from(encoded, "base64"));
+  console.log(`${rel} decoded`);
+}

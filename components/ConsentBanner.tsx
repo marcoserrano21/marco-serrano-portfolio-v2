@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   ANALYTICS_CONSENT_RESET_EVENT,
   analyticsBannerDismissedForSession,
@@ -20,6 +20,7 @@ import {
 // it never steals focus: the page stays usable underneath it.
 export function ConsentBanner() {
   const [visible, setVisible] = useState(false);
+  const bannerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (privacyBlocked()) return;
@@ -72,10 +73,35 @@ export function ConsentBanner() {
     setVisible(false);
   }
 
+  // Reserve page space equal to the banner height so it never covers
+  // CTAs, links, or controls underneath it.
+  useEffect(() => {
+    const root = document.documentElement;
+    if (!visible || !bannerRef.current) {
+      root.style.removeProperty("--consent-banner-height");
+      delete root.dataset.consentBanner;
+      return;
+    }
+    const el = bannerRef.current;
+    const apply = () => {
+      root.style.setProperty("--consent-banner-height", `${el.offsetHeight + 28}px`);
+      root.dataset.consentBanner = "visible";
+    };
+    apply();
+    const ro = new ResizeObserver(apply);
+    ro.observe(el);
+    return () => {
+      ro.disconnect();
+      root.style.removeProperty("--consent-banner-height");
+      delete root.dataset.consentBanner;
+    };
+  }, [visible]);
+
   if (!visible) return null;
 
   return (
     <div
+      ref={bannerRef}
       className="consent-banner"
       role="dialog"
       aria-label="Analytics consent"

@@ -199,7 +199,12 @@ test("package manifest is renamed, motion-free, and pinned to Node 22", () => {
 test("netlify config pins Node 22 and has no SPA fallback", () => {
   const toml = read("netlify.toml");
   assert.match(toml, /NODE_VERSION = "22"/);
-  assert.ok(!/\[\[redirects\]\]/.test(toml), "no redirects, unknown paths must 404 for real");
+  const redirects = [...toml.matchAll(/\[\[redirects\]\][\s\S]*?(?=\[\[|\[|$)/g)].map((m) => m[0]);
+  assert.equal(redirects.length, 1, "only /api/applications redirect is allowed");
+  assert.match(redirects[0], /from = "\/api\/applications"/);
+  assert.match(redirects[0], /to = "\/.netlify\/functions\/applications"/);
+  assert.match(redirects[0], /status = 200/);
+  assert.ok(!toml.includes('from = "/*"'), "no catch-all redirect");
   assert.ok(!toml.includes('to = "/index.html"'));
 });
 

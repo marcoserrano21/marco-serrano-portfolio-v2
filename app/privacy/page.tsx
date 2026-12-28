@@ -79,6 +79,43 @@ export default function PrivacyPage() {
         </section>
 
         <section>
+          <h2>Applications (/apply/)</h2>
+          <p>
+            When you submit the application at{" "}
+            <Link className="underline" href="/apply/">
+              /apply/
+            </Link>
+            , we collect your name, optional business name, email address, phone number, preferred
+            contact method, consent confirmation, and your answers to the 12 discovery questions
+            (including optional links, social details, and notes).
+          </p>
+          <p>
+            Purpose: solely to review project fit, prepare a useful response, and reply to you.
+            Submitted applications are delivered by email via Resend to{" "}
+            <a className="underline" href={offer.emailHref}>
+              {offer.email}
+            </a>{" "}
+            and, when configured, copied to Marco&apos;s private internal Applications review queue.
+            We never sell your information or share it for advertising.
+          </p>
+          <p>
+            Retention and deletion: applications are kept only as long as needed to evaluate fit,
+            communicate with you, or maintain client records if we work together. To request a copy
+            or deletion of your application data, email{" "}
+            <a className="underline" href={offer.emailHref}>
+              {offer.email}
+            </a>
+            .
+          </p>
+          <p>
+            Analytics on /apply/ follow the same consent gate above. If you accept analytics, GA4
+            receives only step numbers and submission/error events (never your answers, name, email,
+            phone, or links). If you decline, or send Do Not Track / Global Privacy Control, nothing
+            fires.
+          </p>
+        </section>
+
+        <section>
           <h2>Briefs and email</h2>
           <p>
             The brief form delivers what you type to Marco so he can reply. That is the whole job
@@ -97,7 +134,11 @@ export default function PrivacyPage() {
             <a className="underline" href={offer.emailHref}>
               {offer.email}
             </a>
-            . {offer.availability.asyncLabel}.
+            . {offer.availability.asyncLabel}. Also see the{" "}
+            <Link className="underline" href="/terms/">
+              Terms of use
+            </Link>
+            .
           </p>
         </section>
 

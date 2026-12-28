@@ -582,7 +582,7 @@ export function Chat({
             ) : (
               <h1 className="block text-sm font-semibold leading-snug">Gon</h1>
             )}
-            <span className="block whitespace-nowrap text-xs text-[var(--app-muted)]">
+            <span className="gon-header-sub block whitespace-nowrap text-xs text-[var(--app-muted)]">
               {desktopFrame ? "Online · portfolio answers only" : "Serrano Signal · Remote"}
             </span>
           </div>

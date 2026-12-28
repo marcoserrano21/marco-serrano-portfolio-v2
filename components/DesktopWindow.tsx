@@ -25,7 +25,7 @@ type Props = {
   children: ReactNode;
 };
 
-const MENU = 36;
+const MENU = 48;
 const DOCK = 104;
 const MIN_W = 360;
 const MIN_H = 300;
@@ -189,6 +189,7 @@ export function DesktopWindow({
 
   function begin(edge: Edge, event: ReactPointerEvent<HTMLElement>) {
     if (maximized) return;
+    if (window.matchMedia("(min-width: 768px) and (max-width: 1024px)").matches) return;
     if (edge === "move" && (event.target as HTMLElement).closest("button")) return;
     event.preventDefault();
     event.stopPropagation();

@@ -298,8 +298,8 @@ html[data-palette="bone"] .status-dot {
     color: var(--app-text);
   }
   :focus-visible {
-    outline: 2px solid var(--accent-text);
-    outline-offset: 2px;
+    outline: 2px solid var(--text);
+    outline-offset: -3px;
   }
 }
 
@@ -341,10 +341,10 @@ html[data-palette="bone"] .status-dot {
 
 .menu-cmd-btn {
   display: inline-flex;
-  min-height: 24px;
+  min-height: 44px;
   align-items: center;
   gap: 6px;
-  padding: 0 9px;
+  padding: 0 12px;
   border: 1px solid var(--desk-edge);
   border-radius: 7px;
   color: var(--desk-muted);
@@ -417,17 +417,17 @@ html[data-palette="bone"] .status-dot {
 .stage-toggle-wrap {
   position: absolute;
   z-index: 30;
-  top: 48px;
+  top: 56px;
   left: 50%;
   transform: translateX(-50%);
 }
 
 .stage-toggle-btn {
   display: inline-flex;
-  min-height: 28px;
+  min-height: 44px;
   align-items: center;
   gap: 6px;
-  padding: 0 12px;
+  padding: 0 16px;
   border: 1px solid var(--desk-edge);
   border-radius: 999px;
   background: var(--desk-surface);
@@ -440,8 +440,8 @@ html[data-palette="bone"] .status-dot {
 }
 
 .stage-toggle-btn.is-stage-hidden {
-  min-height: 36px;
-  padding: 0 16px;
+  min-height: 48px;
+  padding: 0 18px;
   color: var(--accent-ink);
   background: var(--accent-bg);
   border-color: transparent;
@@ -471,9 +471,9 @@ html[data-palette="bone"] .status-dot {
 .studio-wall {
   position: absolute;
   z-index: 2;
-  inset: 78px 24px 104px 24px;
+  inset: 116px 24px 104px 24px;
   display: grid;
-  place-items: center;
+  place-items: safe center;
   overflow-y: auto;
   transition: opacity 0.24s ease, transform 0.24s ease, filter 0.24s ease;
 }
@@ -591,7 +591,7 @@ html[data-palette="bone"] .status-dot {
 
 .bento-primary-btn {
   display: inline-flex;
-  min-height: 44px;
+  min-height: 48px;
   align-items: center;
   padding: 0 18px;
   border-radius: 999px;
@@ -610,7 +610,7 @@ html[data-palette="bone"] .status-dot {
 
 .bento-secondary-btn {
   display: inline-flex;
-  min-height: 44px;
+  min-height: 48px;
   align-items: center;
   padding: 0 16px;
   border: 1px solid var(--desk-edge);
@@ -630,13 +630,13 @@ html[data-palette="bone"] .status-dot {
 .bento-socials {
   display: flex;
   align-items: center;
-  gap: 5px;
+  gap: 6px;
 }
 
 .bento-socials a {
   display: grid;
-  width: 34px;
-  height: 34px;
+  width: 46px;
+  height: 46px;
   place-items: center;
   border-radius: 9px;
   color: var(--desk-muted);
@@ -672,6 +672,12 @@ html[data-palette="bone"] .status-dot {
 }
 
 .bento-ghost-link {
+  display: inline-flex;
+  min-height: 46px;
+  min-width: 46px;
+  align-items: center;
+  justify-content: center;
+  padding-inline: 4px;
   color: var(--desk-muted);
   font-size: 12px;
   font-weight: 600;
@@ -729,7 +735,7 @@ html[data-palette="bone"] .status-dot {
 
 .bento-card-link {
   display: flex;
-  min-height: 44px;
+  min-height: 48px;
   align-items: center;
   justify-content: space-between;
   padding: 0 14px;
@@ -881,7 +887,7 @@ html[data-palette="bone"] .status-dot {
 
 .studio-note-next {
   display: inline-flex;
-  min-height: 44px;
+  min-height: 48px;
   align-items: center;
   padding: 0 15px;
   border-radius: 999px;
@@ -942,7 +948,7 @@ html[data-palette="bone"] .status-dot {
 }
 
 .bento-offer-cta {
-  min-height: 44px;
+  min-height: 48px;
   padding: 0 15px;
   font-size: 12.5px;
 }
@@ -974,13 +980,13 @@ html[data-palette="bone"] .status-dot {
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 12px 16px;
+  padding: 8px 12px 8px 16px;
   border-bottom: 1px solid var(--app-border);
 }
 
 .cmd-input-row input {
   flex: 1;
-  min-height: 32px;
+  min-height: 44px;
   background: transparent;
   font-size: 14px;
   color: var(--app-text);
@@ -992,7 +998,12 @@ html[data-palette="bone"] .status-dot {
 }
 
 .cmd-esc {
-  padding: 3px 7px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 10px;
   border: 1px solid var(--app-border);
   border-radius: 6px;
   font-size: 10px;
@@ -1018,7 +1029,7 @@ html[data-palette="bone"] .status-dot {
 .cmd-item {
   display: flex;
   width: 100%;
-  min-height: 40px;
+  min-height: 48px;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
@@ -1067,7 +1078,7 @@ html[data-palette="bone"] .status-dot {
   z-index: 60;
   inset: 0 0 auto;
   display: flex;
-  height: 36px;
+  height: 48px;
   align-items: center;
   justify-content: space-between;
   padding: 0 16px;
@@ -1116,10 +1127,10 @@ html[data-palette="bone"] .status-dot {
 
 .menu-status-btn {
   display: inline-flex;
-  min-height: 26px;
+  min-height: 44px;
   align-items: center;
   gap: 6px;
-  padding: 0 10px;
+  padding: 0 12px;
   border: 1px solid var(--desk-edge);
   border-radius: 999px;
   color: var(--desk-text);
@@ -1150,8 +1161,11 @@ html[data-palette="bone"] .status-dot {
 
 .menu-home-btn {
   display: inline-flex;
+  min-height: 44px;
   align-items: center;
   gap: 8px;
+  padding-inline: 8px;
+  border-radius: 10px;
   color: var(--desk-text);
 }
 
@@ -1162,10 +1176,11 @@ html[data-palette="bone"] .status-dot {
 
 .menubar-music-pill {
   display: inline-flex;
-  height: 26px;
+  height: auto;
+  min-height: 44px;
   align-items: center;
-  padding: 0 3px 0 3px;
-  gap: 2px;
+  padding: 0 4px 0 0;
+  gap: 0;
   border-radius: 999px;
   background: var(--desk-ctrl-bg);
   transition: background 0.15s ease;
@@ -1178,25 +1193,31 @@ html[data-palette="bone"] .status-dot {
 
 .menubar-music-toggle {
   display: grid;
-  width: 20px;
-  height: 20px;
+  width: 44px;
+  height: 44px;
   place-items: center;
   border-radius: 999px;
   color: var(--accent-ink);
-  background: var(--accent-bg);
+  background: transparent;
 }
 
 .menubar-music-toggle svg {
-  width: 10px;
-  height: 10px;
+  width: 28px;
+  height: 28px;
+  padding: 7px;
+  border-radius: 999px;
+  background: var(--accent-bg);
+  color: var(--accent-ink);
+  box-sizing: border-box;
 }
 
 .menubar-music-trigger {
   display: inline-flex;
-  height: 22px;
+  height: auto;
+  min-height: 44px;
   align-items: center;
   gap: 6px;
-  padding: 0 8px 0 5px;
+  padding: 0 10px 0 4px;
   border-radius: 999px;
   color: var(--desk-text);
   font-size: 11px;
@@ -1228,10 +1249,12 @@ html[data-palette="bone"] .status-dot {
 
 .menubar-music-popover {
   position: absolute;
-  top: 34px;
+  top: 50px;
   right: 0;
   z-index: 90;
   width: 276px;
+  max-height: calc(100dvh - 70px);
+  overflow-y: auto;
   animation: popover-in 0.16s ease-out;
 }
 
@@ -1340,6 +1363,10 @@ html[data-palette="bone"] .status-dot {
 }
 
 .music-meta a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding-inline: 2px;
   width: fit-content;
   text-decoration: underline;
   text-underline-offset: 2px;
@@ -1368,7 +1395,7 @@ html[data-palette="bone"] .status-dot {
 }
 
 .music-player input[type="range"] {
-  min-height: 28px;
+  min-height: 44px;
   width: 100%;
   accent-color: var(--accent-bg);
 }
@@ -1381,7 +1408,8 @@ html[data-palette="bone"] .status-dot {
 
 .music-ctrl {
   display: grid;
-  min-height: 36px;
+  min-height: 44px;
+  min-width: 44px;
   place-items: center;
   border: none;
   border-radius: 10px;
@@ -1401,11 +1429,11 @@ html[data-palette="bone"] .status-dot {
 }
 
 .music-volume-btn {
-  width: 36px;
+  width: 44px;
 }
 
 .music-play {
-  min-height: 36px;
+  min-height: 44px;
   border-radius: 10px;
   color: var(--accent-ink);
   background: var(--accent-bg);
@@ -1430,10 +1458,10 @@ html[data-palette="bone"] .status-dot {
   display: grid;
   grid-template-columns: 24px 1fr auto;
   width: 100%;
-  min-height: 36px;
+  min-height: 48px;
   gap: 8px;
   align-items: center;
-  padding: 5px 8px;
+  padding: 6px 8px;
   border: none;
   border-radius: 10px;
   color: var(--desk-text);
@@ -1580,7 +1608,7 @@ html[data-palette="bone"] .status-dot {
 }
 
 .dock-slot.is-active .dock-item {
-  box-shadow: 0 0 0 2px var(--accent-text), 0 8px 18px rgba(0, 0, 0, 0.28);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.28);
 }
 
 .dock-slot.is-active .dock-label {
@@ -1686,7 +1714,7 @@ html[data-palette="bone"] .status-dot {
 }
 
 .desk-window.is-focused {
-  border-color: color-mix(in srgb, var(--accent-text) 35%, var(--glass-edge));
+  border-color: var(--glass-edge);
   box-shadow: 0 24px 64px rgba(0, 0, 0, 0.36), var(--glass-shadow);
 }
 
@@ -1695,8 +1723,8 @@ html[data-palette="bone"] .status-dot {
 }
 
 .desk-window:focus-visible {
-  outline: 2px solid var(--accent-text);
-  outline-offset: -2px;
+  outline: 2px solid var(--app-text);
+  outline-offset: -3px;
 }
 
 .desk-window.is-maximized {
@@ -1740,9 +1768,9 @@ html[data-palette="bone"] .status-dot {
 .desk-window-titlebar {
   display: grid;
   grid-template-columns: 1fr auto 1fr;
-  height: 40px;
+  height: 52px;
   align-items: center;
-  padding: 0 10px;
+  padding: 0 8px;
   cursor: grab;
   color: var(--app-text);
   background: var(--app-panel);
@@ -1764,13 +1792,14 @@ html[data-palette="bone"] .status-dot {
 
 .window-controls {
   display: flex;
-  gap: 4px;
+  gap: 0;
+  align-items: center;
 }
 
 .window-ctrl {
   display: grid;
-  width: 24px;
-  height: 24px;
+  width: 44px;
+  height: 44px;
   place-items: center;
   border-radius: 999px;
   font-size: 12px;
@@ -1852,7 +1881,11 @@ html[data-palette="bone"] .status-dot {
 }
 
 .gon-ghost-btn {
-  min-height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  min-width: 44px;
   padding: 0 12px;
   border: 1px solid var(--app-border);
   border-radius: 999px;
@@ -2051,10 +2084,12 @@ html[data-palette="bone"] .status-dot {
 }
 
 .suggest-chip {
+  display: inline-flex;
+  align-items: center;
   flex: 0 1 auto;
-  min-height: 36px;
+  min-height: 44px;
   max-width: 100%;
-  padding: 6px 12px;
+  padding: 8px 14px;
   border: 1px solid var(--app-border);
   border-radius: 999px;
   color: var(--app-text);
@@ -2338,7 +2373,7 @@ html[data-palette="bone"] .status-dot {
 }
 
 .project-app-card:hover {
-  border-color: var(--accent-text);
+  background: var(--app-panel-2);
   transform: translateY(-2px);
 }
 
@@ -2352,14 +2387,16 @@ html[data-palette="bone"] .status-dot {
 .project-card-actions {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
 }
 
 .project-live-pill {
   display: inline-flex;
-  min-height: 30px;
+  min-height: 46px;
+  min-width: 46px;
   align-items: center;
-  padding: 0 10px;
+  justify-content: center;
+  padding: 0 14px;
   border: 1px solid var(--app-border);
   border-radius: 999px;
   color: var(--app-text);
@@ -2369,7 +2406,7 @@ html[data-palette="bone"] .status-dot {
 }
 
 .project-live-pill:hover {
-  border-color: var(--accent-text);
+  background: var(--desk-ctrl-hover);
 }
 
 .project-number {
@@ -2380,8 +2417,8 @@ html[data-palette="bone"] .status-dot {
 
 .project-arrow {
   display: grid;
-  width: 30px;
-  height: 30px;
+  width: 44px;
+  height: 44px;
   place-items: center;
   border-radius: 999px;
   color: var(--accent-ink);
@@ -2672,8 +2709,8 @@ html[data-palette="bone"] .status-dot {
 .case-secondary-btn:focus-visible,
 .case-actions a:focus-visible,
 .case-actions button:focus-visible {
-  outline: 2px solid var(--accent-text);
-  outline-offset: 3px;
+  outline: 2px solid var(--app-text);
+  outline-offset: -3px;
 }
 
 /* Resume */
@@ -2713,14 +2750,18 @@ html[data-palette="bone"] .status-dot {
 }
 
 .resume-contact-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 6px;
   margin-top: 6px;
   color: var(--app-muted);
   font-size: 14px;
 }
 
 .resume-print-btn {
-  min-height: 40px;
-  padding: 0 14px;
+  min-height: 48px;
+  padding: 0 16px;
   border: 1px solid var(--app-border);
   border-radius: 10px;
   color: var(--app-text);
@@ -2743,9 +2784,27 @@ html[data-palette="bone"] .status-dot {
 }
 
 .resume-view a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  min-width: 44px;
   color: var(--app-text);
   text-decoration: underline;
   text-underline-offset: 2px;
+}
+
+.resume-view a:not(.lime-chip-btn):not(.case-secondary-btn) {
+  padding-inline: 4px;
+}
+
+.resume-view a.lime-chip-btn {
+  color: var(--accent-ink);
+  text-decoration: none;
+}
+
+.resume-view a.case-secondary-btn {
+  text-decoration: none;
 }
 
 .resume-skill-groups {
@@ -2787,7 +2846,7 @@ html[data-palette="bone"] .status-dot {
 .resume-block-head {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
   gap: 4px 16px;
 }
@@ -3268,7 +3327,7 @@ html[data-palette="bone"] .lime-field [aria-invalid="true"] {
 }
 .bento-offer-sample a {
   display: inline-flex;
-  min-height: 44px;
+  min-height: 46px;
   align-items: center;
   color: var(--accent-text);
   font-weight: 700;
@@ -3283,8 +3342,8 @@ html[data-palette="bone"] .lime-field [aria-invalid="true"] {
 }
 .menubar-music-placeholder {
   display: inline-block;
-  width: 138px;
-  height: 26px;
+  width: 156px;
+  height: 44px;
   border-radius: 999px;
   background: var(--desk-ctrl-bg);
 }
@@ -3292,8 +3351,8 @@ html[data-palette="bone"] .lime-field [aria-invalid="true"] {
   min-height: 300px;
 }
 .menubar-music {
-  min-width: 138px;
-  min-height: 26px;
+  min-width: 156px;
+  min-height: 44px;
 }
 .menubar-music-pill {
   min-width: 138px;
@@ -3493,8 +3552,8 @@ html[data-palette="bone"] .lime-field [aria-invalid="true"] {
   cursor: pointer;
 }
 .consent-choice-button:focus-visible {
-  outline: 2px solid var(--accent-text);
-  outline-offset: 3px;
+  outline: 2px solid var(--accent-ink);
+  outline-offset: -3px;
 }
 @media (max-width: 560px) {
   .consent-choice-button {
@@ -3671,14 +3730,30 @@ html[data-palette="bone"] .lime-field [aria-invalid="true"] {
   }
 }
 @media (max-width: 380px) {
-  .gon-avatar { flex: none; }
-  .gon-header { padding-left: 12px; padding-right: 12px; }
-  .gon-header .lime-chip-btn { padding: 0 12px; }
-  .gon-ghost-btn { padding: 0 10px; }
-}
-@media (max-width: 380px) {
-  /* Theme toggle also lives in Everything > Appearance. */
-  .gon-header .gon-ghost-btn { display: none; }
+  .gon-header {
+    padding-inline: 12px;
+    gap: 8px;
+  }
+  .gon-header > div {
+    gap: 8px;
+  }
+  .gon-avatar {
+    width: 36px;
+    height: 36px;
+    flex: none;
+  }
+  .gon-header-sub {
+    display: none;
+  }
+  .gon-ghost-btn {
+    min-height: 44px;
+    min-width: 52px;
+    padding-inline: 10px;
+  }
+  .gon-header .lime-chip-btn {
+    min-height: 44px;
+    padding-inline: 12px;
+  }
 }
 
 /* ==========================================================================
@@ -3755,9 +3830,11 @@ html[data-palette="bone"] .lime-field [aria-invalid="true"] {
 .op-nav-back,
 .op-nav-link {
   min-height: 44px;
+  min-width: 44px;
   display: inline-flex;
   align-items: center;
-  padding-inline: 2px;
+  justify-content: center;
+  padding-inline: 6px;
   font-size: 14px;
   line-height: 1.2;
   color: var(--muted);
@@ -4245,8 +4322,11 @@ html[data-palette="bone"] .lime-field [aria-invalid="true"] {
 
 .op-footer-links a {
   min-height: 44px;
+  min-width: 44px;
   display: inline-flex;
   align-items: center;
+  justify-content: center;
+  padding-inline: 6px;
   font-size: 14px;
   color: var(--muted);
   text-decoration: underline;
@@ -4472,5 +4552,171 @@ html[data-palette="bone"] .lime-field [aria-invalid="true"] {
   .op-signal-sweep,
   .op-skel-bar::after {
     display: none;
+  }
+}
+
+/* ==========================================================================
+   Grouped tap-target & neutral inset focus overrides (PR #29 residuals)
+   ========================================================================== */
+a.underline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  min-width: 44px;
+  max-width: 100%;
+  vertical-align: baseline;
+}
+
+a.underline:not(.bubble) {
+  padding-inline: 4px;
+}
+
+a.min-h-11 {
+  display: inline-flex;
+  align-items: center;
+  min-width: 44px;
+}
+
+.bento-primary-btn:focus-visible,
+.lime-chip-btn:focus-visible,
+.case-live-btn:focus-visible,
+.lime-btn-primary:focus-visible,
+.music-play:focus-visible,
+.stage-toggle-btn.is-stage-hidden:focus-visible,
+.project-arrow:focus-visible,
+.op-btn-primary:focus-visible {
+  outline: 2px solid var(--accent-ink);
+  outline-offset: -3px;
+}
+
+/* ==========================================================================
+   Tablet OS (768px - 1024px): stage visible, labeled dock, windows as sheets
+   ========================================================================== */
+@media (min-width: 768px) and (max-width: 1024px) {
+  .mac-menu {
+    padding: 0 12px;
+    gap: 8px;
+  }
+
+  .menu-sep,
+  .menu-active {
+    display: none;
+  }
+
+  .menu-left,
+  .menu-right {
+    gap: 6px;
+  }
+
+  .menu-home-btn {
+    padding-inline: 6px;
+    white-space: nowrap;
+  }
+
+  .menubar-music,
+  .menubar-music-pill {
+    min-width: 0;
+  }
+
+  .menubar-music-title {
+    max-width: 76px;
+  }
+
+  .menu-cmd-btn,
+  .menu-status-btn {
+    padding: 0 10px;
+    white-space: nowrap;
+  }
+
+  .menu-clock {
+    min-width: 56px;
+    white-space: nowrap;
+  }
+
+  .studio-wall {
+    inset: 116px 16px 104px 16px;
+    place-items: safe center;
+    padding-bottom: 120px;
+  }
+
+  .dock-slot {
+    min-width: 60px;
+  }
+
+  .desk-window,
+  .desk-window.is-maximized {
+    left: 12px !important;
+    right: 12px !important;
+    top: 60px !important;
+    bottom: 104px !important;
+    width: auto !important;
+    height: auto !important;
+    min-width: 0;
+    min-height: 0;
+    border-radius: 20px;
+    border: 1px solid var(--glass-edge);
+  }
+
+  .desk-resize {
+    display: none;
+  }
+
+  .desk-window-titlebar,
+  .desk-window-titlebar:active {
+    cursor: default;
+  }
+
+  .consent-banner {
+    right: 16px;
+    bottom: calc(108px + env(safe-area-inset-bottom));
+    width: min(380px, calc(100vw - 32px));
+  }
+}
+
+@media (min-width: 768px) and (max-width: 960px) {
+  .studio-wall {
+    place-items: start center;
+    padding: 12px 0 120px;
+  }
+}
+
+/* Compact stage on short desktop/tablet viewports (e.g. 1440x900) so bottom
+   tiles keep breathing space above the dock without shrinking any tap target. */
+@media (min-width: 768px) and (max-height: 940px) {
+  .studio-wall {
+    top: 108px;
+  }
+
+  .bento-stage {
+    gap: 12px;
+    min-height: 0;
+  }
+
+  .bento-card {
+    padding: 18px 22px;
+    gap: 12px;
+    min-height: 0;
+  }
+
+  .bento-hero {
+    --hero-pad: 22px;
+    padding: var(--hero-pad);
+  }
+
+  .bento-hero-top {
+    gap: 10px;
+  }
+
+  .bento-proof-stats > div {
+    padding: 8px 12px;
+  }
+
+  .bento-shipped-list {
+    gap: 6px;
+  }
+
+  .bento-offer-copy {
+    gap: 6px;
   }
 }

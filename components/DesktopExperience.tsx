@@ -154,9 +154,9 @@ function centeredRect(id: WindowApp, cascade = 0): WindowRect {
   const vw = window.innerWidth;
   const vh = window.innerHeight;
   const cw = Math.min(w, vw - 40);
-  const ch = Math.min(h, vh - 160);
+  const ch = Math.min(h, vh - 168);
   const x = Math.max(20, Math.round((vw - cw) / 2) + cascade * 18);
-  const y = Math.max(52, Math.round((vh - ch - 76) / 2) + cascade * 14);
+  const y = Math.max(56, Math.round((vh - ch - 76) / 2) + cascade * 14);
   return { x, y, w: cw, h: ch };
 }
 

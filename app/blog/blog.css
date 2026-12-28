@@ -41,7 +41,7 @@
 .blog-progress span{display:block;height:100%;background:#b6f09c;transform-origin:0 50%;transform:scaleX(0)}
 .blog-swipe{display:none}
 @media(max-width:820px){
-  .blog-swipe{position:fixed;z-index:60;left:50%;bottom:calc(96px + env(safe-area-inset-bottom) + var(--consent-banner-height,0px));transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;color:#b6f09c;font-size:13px;font-weight:700;letter-spacing:.04em;pointer-events:none;transition:opacity .45s ease;background:rgba(5,8,7,.72);padding:10px 16px;border-radius:999px;backdrop-filter:blur(8px)}
+  .blog-swipe{white-space:nowrap;position:fixed;z-index:60;left:50%;bottom:calc(24px + env(safe-area-inset-bottom) + var(--consent-banner-height,0px));transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;color:#b6f09c;font-size:13px;font-weight:700;letter-spacing:.04em;pointer-events:none;transition:opacity .45s ease;background:rgba(5,8,7,.72);padding:10px 16px;border-radius:999px;backdrop-filter:blur(8px)}
   .blog-swipe-hidden{opacity:0}
   .blog-swipe-chevron{width:14px;height:14px;border-right:3px solid #b6f09c;border-bottom:3px solid #b6f09c;transform:rotate(45deg);animation:blog-swipe-bob 1.6s ease-in-out infinite}
 }

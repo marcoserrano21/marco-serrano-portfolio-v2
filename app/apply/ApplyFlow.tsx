@@ -949,7 +949,7 @@ export function ApplyFlow() {
               <p className="apply-quiet">12 questions, about 4 minutes.</p>
             </div>
             <p className="apply-price-line">
-              Discovery $400 founding / $600 standard. Nothing charged before written confirmation.
+              Founding Client Discovery $400 / standard Discovery $600. Nothing charged before written confirmation.
             </p>
             <div className="apply-start-links">
               <Link href="/privacy/">Privacy</Link>
@@ -1615,7 +1615,7 @@ export function ApplyFlow() {
                         Who can say yes to Discovery? <span className="apply-optional">Pick one.</span>
                       </legend>
                       <p className="apply-hint">
-                        Discovery $400 founding / $600 standard. No charge without written confirmation.
+                        Founding Client Discovery $400 / standard Discovery $600. No charge without written confirmation.
                       </p>
                       <div className="apply-choices compact">
                         {Q11_DECIDER.map((o) => (
@@ -1902,7 +1902,7 @@ export function ApplyFlow() {
                 Application summary
               </h3>
               <p className="apply-summary-note">
-                Edit any answer here. Discovery is $400 founding / $600 standard, no charge without written
+                Edit any answer here. Founding Client Discovery is $400 / standard Discovery $600, no charge without written
                 confirmation. Complex custom builds, backend or email migrations are scoped separately, never promised
                 here. Submitted answers go to Marco at{" "}
                 <a href="mailto:hello@serranosignal.com">hello@serranosignal.com</a>.

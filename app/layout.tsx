@@ -156,6 +156,19 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           <textarea name="message" />
           <input type="text" name="bot-field" />
         </form>
+        <form
+          name="serrano-newsletter"
+          method="POST"
+          data-netlify="true"
+          {...{ "netlify-honeypot": "bot-field" }}
+          hidden
+          aria-hidden="true"
+        >
+          <input type="hidden" name="form-name" value="serrano-newsletter" />
+          <input type="email" name="email" />
+          <input type="checkbox" name="consent" value="yes" />
+          <input type="text" name="bot-field" />
+        </form>
         {children}
         <Analytics />
         <ConsentBanner />

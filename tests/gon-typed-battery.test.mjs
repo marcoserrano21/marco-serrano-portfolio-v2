@@ -268,7 +268,7 @@ const batteryCorpus = [
     title: "Who is Marco Serrano",
     text: [
       "Marco Serrano is the designer and digital marketer behind Serrano Signal in Orlando. Born in the Philippines, with family in California, he moved from California to Florida in 2021 to reset and focus on building simpler tools.",
-      "He lives in Lee Vista, Orlando with his girlfriend, his dog Penny, and two cats, Pixel and Spock. His favorite food is any Filipino food, and his favorite place is home, plus seriously Hawai'i because he felt like he belonged there.",
+      "He lives in Orlando, Florida with his girlfriend, his dog Penny, and two cats, Pixel and Spock. His favorite food is any Filipino food, and his favorite place is home, plus seriously Hawai'i because he felt like he belonged there.",
       "By day he works as a customer experience advisor at a major EV company in Orlando. Off the clock: favorite anime is Hunter x Hunter (yes, that is why I am Gon), alongside Jujutsu Kaisen, One Punch Man, and Code Geass. He roots for the LA Lakers, 49ers, and Paper Rex, and plays Valorant, Marvel Rivals, and CS:GO.",
       "Design taste is minimalist, music spans across decades, and his work through Serrano Signal focuses on turning clunky flows into calm ones. Curious about any part of that, or want to see what he has built?",
     ].join("\n\n"),
@@ -278,7 +278,7 @@ const batteryCorpus = [
     id: "personal-girlfriend",
     topic: "girlfriend",
     title: "Marco's girlfriend and home life",
-    text: "Marco lives in Lee Vista, Orlando with his girlfriend, dog Penny, and cats Pixel and Spock. I keep her privacy respected and skip inventing details I do not have, so what I can share is the home life around them: home is his favorite place, Filipino food is always on the table, and music across decades runs in the background.",
+    text: "Marco lives in Orlando, Florida with his girlfriend, dog Penny, and cats Pixel and Spock. I keep her privacy respected and skip inventing details I do not have, so what I can share is the home life around them: home is his favorite place, Filipino food is always on the table, and music across decades runs in the background.",
     keywords: ["girlfriend", "partner", "dating", "relationship", "live with", "home life"],
     facets: ["home"],
   },
@@ -287,7 +287,7 @@ const batteryCorpus = [
     topic: "pets",
     standalone: true,
     title: "Marco's pets",
-    text: "Penny the dog, plus Pixel and Spock the cats. That is Marco's three-pet crew at home in Lee Vista, Orlando.",
+    text: "Penny the dog, plus Pixel and Spock the cats. That is Marco's three-pet crew at home in Orlando, Florida.",
     keywords: ["pet", "pets", "penny", "pixel", "spock", "dog", "cats"],
     facets: ["pets"],
   },
@@ -311,8 +311,8 @@ const batteryCorpus = [
     id: "location-remote",
     topic: "home",
     title: "Where Marco lives and works",
-    text: "Marco lives in Lee Vista, Orlando with his girlfriend, dog Penny, and cats Pixel and Spock. He works in Orlando and remote.",
-    keywords: ["lee vista", "orlando", "girlfriend", "partner", "home", "lives", "remote"],
+    text: "Marco lives in Orlando, Florida with his girlfriend, dog Penny, and cats Pixel and Spock. He works in Orlando and remote.",
+    keywords: ["orlando", "girlfriend", "partner", "home", "lives", "remote"],
     facets: ["home"],
   },
   {
@@ -484,7 +484,7 @@ const cases = [
   { q: "What is his favorite anime and why are you called Gon?", check: (a, t) => assert.match(t, /Hunter x Hunter/i) && assert.match(t, /Gon/i) },
   { q: "What is his favorite place?", check: (a, t) => assert.match(t, /home/i) && assert.match(t, /Hawai'i/) && assert.match(t, /belonged/i) },
   { q: "Where was Marco born?", check: (a, t) => assert.match(t, /Philippines/i) },
-  { q: "Where does Marco live and who does he live with?", check: (a, t) => assert.match(t, /Lee Vista/i) && assert.match(t, /Orlando/i) && assert.match(t, /girlfriend/i) },
+  { q: "Where does Marco live and who does he live with?", check: (a, t) => assert.match(t, /Orlando, Florida/i) && assert.match(t, /Orlando/i) && assert.match(t, /girlfriend/i) },
   { q: "What sports teams does he follow?", check: (a, t) => assert.match(t, /Lakers/i) && assert.match(t, /49ers/) && assert.match(t, /Paper Rex/i) },
   { q: "What video games does Marco play?", check: (a, t) => assert.match(t, /Valorant/i) && assert.match(t, /Marvel Rivals/i) && assert.match(t, /CS:GO/i) },
   { q: "What is Marco's day job?", check: (a, t) => assert.match(t, /customer experience advisor at a major EV company/i) && assert.doesNotMatch(t, /Tesla|FedEx|Intertek|KPMG|Innovations Design Group/i) },
@@ -564,7 +564,7 @@ test("typed audit regressions: who is Marco, girlfriend, show work, nonsense fal
   const whoTexts = who.messages.filter((m) => m.kind === "text").map((m) => m.text);
   const whoJoined = whoTexts.join(" ");
   assert.ok(whoTexts.length >= 2 && whoTexts.length <= 4, `expected 2-4 bubbles, got ${whoTexts.length}`);
-  for (const fact of ["Lee Vista", "girlfriend", "Penny", "Pixel", "Spock", "Hunter x Hunter", "Gon", "Filipino food", "Hawai'i", "Philippines", "California", "2021", "Serrano Signal"]) {
+  for (const fact of ["Orlando, Florida", "girlfriend", "Penny", "Pixel", "Spock", "Hunter x Hunter", "Gon", "Filipino food", "Hawai'i", "Philippines", "California", "2021", "Serrano Signal"]) {
     assert.ok(whoJoined.includes(fact), `typed Who is Marco missing ${fact}`);
   }
   assert.doesNotMatch(whoJoined, /\$\d|Tesla|FedEx|Intertek|KPMG|Full Sail/i);
@@ -572,7 +572,7 @@ test("typed audit regressions: who is Marco, girlfriend, show work, nonsense fal
   const gf = composeGonAnswer("Tell me about his girlfriend", batteryCorpus, "pets");
   const gfText = fullText(gf);
   assert.match(gfText, /girlfriend/i);
-  assert.match(gfText, /Lee Vista/i);
+  assert.match(gfText, /Orlando, Florida/i);
   assert.doesNotMatch(gfText, /Serrano Signal|Founding Client|Discovery|\$\d/i);
 
   const work = composeGonAnswer("Show me his work", batteryCorpus);
@@ -588,7 +588,7 @@ test("typed audit regressions: who is Marco, girlfriend, show work, nonsense fal
   const first = fullText(composeGonAnswer("Who is Marco?", batteryCorpus, undefined, { repeatCount: 0 }));
   const repeat = fullText(composeGonAnswer("Who is Marco?", batteryCorpus, undefined, { repeatCount: 1 }));
   assert.notEqual(first, repeat, "repeat question must vary opener/phrasing");
-  assert.match(repeat, /Lee Vista/);
+  assert.match(repeat, /Orlando, Florida/);
   assert.match(repeat, /Penny/);
 });
 

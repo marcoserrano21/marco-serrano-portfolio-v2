@@ -206,12 +206,12 @@ export default function PromisePage() {
       <section className="op-section op-close" style={{ "--op-step": 6 } as CSSProperties}>
         <h2 className="op-h2">Still reading? Good. That means the terms work for you.</h2>
         <OfferCtaPair
-          primaryLabel="Send a brief"
-          primaryHref={offer.emailHref}
+          primaryLabel="Start with a few questions"
+          primaryHref={offer.applyHref}
           secondaryLabel="Book a 30-minute call"
           secondaryHref={offer.calendlyUrl}
           secondaryExternal={true}
-          purposeLine={`Email goes straight to Marco at ${offer.email}. Replies within one business day, Tuesday to Saturday.`}
+          purposeLine={`Prefer email? ${offer.email} goes straight to Marco. Replies within one business day, Tuesday to Saturday.`}
         />
       </section>
     </OfferPageShell>

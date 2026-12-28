@@ -38,7 +38,19 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.7,
     },
     {
+      url: `${siteUrl}/apply/`,
+      lastModified: siteLastModified,
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
+    {
       url: `${siteUrl}/privacy/`,
+      lastModified: siteLastModified,
+      changeFrequency: "yearly",
+      priority: 0.3,
+    },
+    {
+      url: `${siteUrl}/terms/`,
       lastModified: siteLastModified,
       changeFrequency: "yearly",
       priority: 0.3,

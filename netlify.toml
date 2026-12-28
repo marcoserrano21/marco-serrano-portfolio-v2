@@ -1,6 +1,14 @@
 # Static export. No SPA fallback redirect on purpose: unknown paths must
 # return the real 404 page, and /sitemap.xml plus /robots.txt must serve
-# their own files. Do not add a catch-all redirect to /index.html.
+# their own files. Only /api/applications routes to its Netlify Function.
+
+[functions]
+  directory = "netlify/functions"
+
+[[redirects]]
+  from = "/api/applications"
+  to = "/.netlify/functions/applications"
+  status = 200
 
 [build]
   command = "node scripts/decode-og.mjs && npm run build"

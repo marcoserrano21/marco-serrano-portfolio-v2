@@ -108,7 +108,8 @@ html[data-theme="dark"] .apply-shell {
 html:has(.apply-shell),
 html:has(.apply-shell) body {
   background: #f7f6f3;
-  scroll-padding-bottom: 104px;
+  /* Sticky footer is 82px + safe area; keep 32px clear above it. */
+  scroll-padding-bottom: calc(114px + env(safe-area-inset-bottom, 0px));
   scrollbar-gutter: stable;
 }
 
@@ -213,9 +214,11 @@ html[data-theme="dark"]:has(.apply-shell) body {
 .apply-choice,
 .apply-check-row,
 .apply-field,
+.apply-consent-wrap,
+.apply-field-error,
 .apply-shell textarea,
 .apply-shell input {
-  scroll-margin-bottom: 104px;
+  scroll-margin-bottom: calc(114px + env(safe-area-inset-bottom, 0px));
 }
 
 /* Skeleton loading: delayed >200ms, reduced-motion static, never traps */
@@ -1523,6 +1526,11 @@ html[data-theme="dark"]:has(.apply-shell) body {
 }
 .apply-consent-wrap {
   margin-bottom: 24px;
+}
+/* Extra scroll room so consent + its error can rest fully above the
+   sticky Back/Review footer instead of sliding underneath it. */
+.apply-contact-screen {
+  padding-bottom: calc(144px + env(safe-area-inset-bottom, 0px));
 }
 .apply-consent-wrap.is-invalid .apply-check-row {
   border-color: var(--apply-error);

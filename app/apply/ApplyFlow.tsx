@@ -743,7 +743,10 @@ export function ApplyFlow() {
       setContactAttempt((n) => n + 1);
       const el = document.getElementById(firstId);
       el?.focus({ preventScroll: true });
-      if (el) scrollFieldIntoView(el);
+      // Scroll the whole field/consent wrap (label + error), not just the
+      // input, so the error text clears the sticky footer too.
+      const wrap = el?.closest<HTMLElement>(".apply-field, .apply-consent-wrap");
+      if (wrap ?? el) scrollFieldIntoView((wrap ?? el) as HTMLElement);
       return;
     }
     setContactFieldErrors({});

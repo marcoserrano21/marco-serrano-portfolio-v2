@@ -61,10 +61,7 @@ export const conversation: Record<NodeId, ConversationNode> = {
       { label: "Show me the work", next: "work" },
       { label: "Who is Marco?", next: "personal" },
     ],
-    followUps: [
-      { label: "Concept demos", next: "spec-demos" },
-      { label: "Okay, what does it cost?", next: "services" },
-    ],
+    followUps: [{ label: "Okay, what does it cost?", next: "services" }],
   },
   about: {
     id: "about",
@@ -94,30 +91,34 @@ export const conversation: Record<NodeId, ConversationNode> = {
     messages: [
       {
         kind: "text",
-        text: "Quick snapshot of Marco outside the Figma canvas: born in the Philippines, family in California, moved from California to Florida in 2021. Now based in Lee Vista, Orlando with his girlfriend, dog Penny, and cats Pixel and Spock.",
+        text: "Marco Serrano is based in Lee Vista, Orlando with his girlfriend, his dog Penny, and two cats, Pixel and Spock. Born in the Philippines, family in California, he moved from California to Florida in 2021.",
       },
       {
         kind: "text",
-        text: "By day he works as a customer experience advisor at a major EV company in Orlando. Off the clock: favorite anime Hunter x Hunter (yes, that is why I am Gon), plus Jujutsu Kaisen, One Punch Man, and Code Geass. LA Lakers, 49ers, Paper Rex, Valorant, Marvel Rivals, and CS:GO.",
+        text: "Favorite food: any Filipino food. Favorite place: home, and seriously Hawai'i because he felt like he belonged there. Music spans across decades and his design taste stays minimalist.",
       },
       {
         kind: "text",
-        text: "Favorite food: any Filipino food. Favorite place: home, and seriously Hawai'i, because he felt like he belonged there. Design taste is minimalist, music spans across decades. Ask me about any of it, or pivot straight back to work.",
+        text: "Off the clock: favorite anime is Hunter x Hunter (yes, that is why I am Gon), plus Jujutsu Kaisen, One Punch Man, and Code Geass. Teams: LA Lakers, 49ers, and Paper Rex. Games: Valorant, Marvel Rivals, and CS:GO.",
+      },
+      {
+        kind: "text",
+        text: "By day he is a customer experience advisor at a major EV company in Orlando. His work through Serrano Signal turns clunky flows into calmer tools. Curious about any part of that, or want to see what he has built?",
       },
     ],
     choices: [
-      { label: "Show me the work", next: "work" },
+      { label: "Tell me the whiteboard story", next: "demo-drive-hub" },
       { label: "See concept demos", next: "spec-demos" },
-      { label: "I have a problem like this", next: "contact" },
+      { label: "Show me the work", next: "work" },
     ],
-    followUps: [{ label: "Okay, what does it cost?", next: "services" }],
+    followUps: [{ label: "Marco's resume", next: "resume" }],
   },
   work: {
     id: "work",
     messages: [
       {
         kind: "text",
-        text: "Here is the fun part. Eight projects, every one started with somebody getting stuck: Virtual Office, Concept Demos: Built Before the Pitch, RealCost, digital marketing coursework, Demo Drive Hub, Locked-In, Easy Mode, and The Shape of AI Anxiety. Concept demos and coursework labeled plainly. Which problem looks familiar?",
+        text: "Here is the fun part. Every project started with somebody getting stuck, from a whiteboard nobody trusted to a wage nobody should have to share. Concept demos are concepts, not clients, and coursework is labeled plainly, and Easy Mode (killed concept, kept as portfolio proof only) is not a live product. Which problem looks familiar?",
       },
     ],
     choices: [
@@ -127,7 +128,7 @@ export const conversation: Record<NodeId, ConversationNode> = {
       { label: "Digital marketing coursework", next: "coursework" },
       { label: "Demo Drive Hub", next: "demo-drive-hub" },
       { label: "Locked-In", next: "locked-in" },
-      { label: "Easy Mode", next: "easy-mode" },
+      { label: "Easy Mode (killed concept)", next: "easy-mode" },
       { label: "The Shape of AI Anxiety", next: "the-shape-of-ai-anxiety" },
     ],
     followUps: [{ label: "Gon, this portfolio (archive)", next: "gon" }],
@@ -135,22 +136,19 @@ export const conversation: Record<NodeId, ConversationNode> = {
   services: {
     id: "services",
     messages: [
-      { kind: "text", text: "Fair question. Here is the honest version, numbers in the open, no quote games." },
-      { kind: "text", text: offer.oneLiner },
+      { kind: "text", text: `${pricingLine} Discovery is the recommended starting point.` },
       {
         kind: "text",
-        text: `${pricingLine} Discovery is the recommended starting point. ${sprintInclusionsLine}`,
+        text: "Discovery covers an audit of one flow, a marketing check, a clickable preview of the key fix, and a fix plan. Design covers wireframes, a clickable prototype, and build-ready specs. Launch covers production build, QA, client-owned hosting, domain connection, and source handoff.",
       },
       {
         kind: "text",
         text: `${offer.terms.paymentSummary} ${offer.terms.summary}`,
       },
-      { kind: "text", text: `${processLine} ${offer.terms.handoffLabel} ${offer.terms.carePlanLabel}` },
       {
         kind: "text",
-        text: "Digital marketing is built into the measurement: GA4 and Mixpanel analytics, A/B testing, local SEO, and campaigns, from Marco's B.S. Digital Marketing coursework (expected 2027), labeled academic practice rather than client results.",
+        text: "After launch: optional Care Plan is $99/month via Stripe Subscription (cancel with 7 days notice), or self-manage for $0 with full ownership. Marco runs the calls himself.",
       },
-      { kind: "text", text: offer.availability.summary },
       { kind: "link", label: "Book a 30-min call", href: offer.calendlyUrl },
     ],
     choices: [
@@ -181,7 +179,7 @@ export const conversation: Record<NodeId, ConversationNode> = {
   "easy-mode": projectNode(
     "easy-mode",
     "Easy Mode",
-    "A live neighborhood rewards club concept: customers earn shared points for off-peak visits, preorders, and direct pickup, verified by sample QR codes, and local businesses pay $0 until extra sales or savings are verified. Customer and business views share one state. All sample data, no clients or revenue claimed.",
+    "A killed neighborhood rewards club concept, kept as portfolio proof only: customers earn shared points for off-peak visits, preorders, and direct pickup, verified by sample QR codes, and local businesses pay $0 until extra sales or savings are verified. Customer and business views share one state. All sample data, no clients or revenue claimed, and not a live or selected product.",
   ),
   "spec-demos": projectNode(
     "spec-demos",

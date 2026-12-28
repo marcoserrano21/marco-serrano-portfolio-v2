@@ -108,7 +108,6 @@ export function ContactForm({ onSuccess }: { onSuccess?: () => void }) {
   const uid = useId().replace(/[^a-zA-Z0-9]/g, "");
   const fieldId = (name: keyof Fields) => `brief-${uid}-${name}`;
   const errorId = (name: keyof Fields) => `brief-${uid}-${name}-error`;
-  const hintId = (name: keyof Fields) => `brief-${uid}-${name}-hint`;
 
   useEffect(() => {
     if (status === "error") statusRef.current?.focus({ preventScroll: false });
@@ -220,12 +219,11 @@ export function ContactForm({ onSuccess }: { onSuccess?: () => void }) {
     }
   }
 
-  const describedBy = (name: keyof Fields, hasHint = false) =>
-    [hasHint ? hintId(name) : null, errors[name] ? errorId(name) : null].filter(Boolean).join(" ") || undefined;
+  const describedBy = (name: keyof Fields) => (errors[name] ? errorId(name) : undefined);
 
   const fieldError = (name: keyof Fields) =>
     errors[name] ? (
-      <span id={errorId(name)} className="lime-field-error">
+      <span id={errorId(name)} role="alert" className="lime-field-error">
         {errors[name]}
       </span>
     ) : null;
@@ -260,6 +258,7 @@ export function ContactForm({ onSuccess }: { onSuccess?: () => void }) {
           required
           name="name"
           autoComplete="name"
+          maxLength={80}
           placeholder="Your name"
           value={fields.name}
           onChange={(event) => update("name", event.target.value)}
@@ -277,6 +276,7 @@ export function ContactForm({ onSuccess }: { onSuccess?: () => void }) {
           type="email"
           name="email"
           autoComplete="email"
+          maxLength={254}
           placeholder="you@example.com"
           value={fields.email}
           onChange={(event) => update("email", event.target.value)}
@@ -315,6 +315,7 @@ export function ContactForm({ onSuccess }: { onSuccess?: () => void }) {
           id={fieldId("timeline")}
           required
           name="timeline"
+          maxLength={80}
           placeholder="When?"
           value={fields.timeline}
           onChange={(event) => update("timeline", event.target.value)}
@@ -331,15 +332,13 @@ export function ContactForm({ onSuccess }: { onSuccess?: () => void }) {
           type="url"
           name="link"
           inputMode="url"
+          maxLength={254}
           placeholder="Your site"
           value={fields.link}
           onChange={(event) => update("link", event.target.value)}
           aria-invalid={errors.link ? true : undefined}
-          aria-describedby={describedBy("link", true)}
+          aria-describedby={describedBy("link")}
         />
-        <span id={hintId("link")} className="lime-field-hint">
-          Optional.
-        </span>
         {fieldError("link")}
       </label>
 
@@ -350,6 +349,7 @@ export function ContactForm({ onSuccess }: { onSuccess?: () => void }) {
           required
           name="message"
           rows={4}
+          maxLength={500}
           placeholder="What is stuck?"
           value={fields.problem}
           onChange={(event) => update("problem", event.target.value)}
@@ -365,7 +365,7 @@ export function ContactForm({ onSuccess }: { onSuccess?: () => void }) {
       </label>
 
       <p className="lime-form-hint">
-        Goes straight to Marco. Prefer email?{" "}
+        Purpose: your brief goes straight to Marco so he can reply about your project. Prefer email?{" "}
         <a className="underline" href={`mailto:${contactEmail}`}>
           {contactEmail}
         </a>

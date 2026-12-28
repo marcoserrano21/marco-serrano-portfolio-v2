@@ -11,7 +11,7 @@ import type { GonChunk } from "./gonBrain";
 
 const brief = { href: offer.emailHref, hrefLabel: "Email Marco" };
 const book = { href: offer.calendlyUrl, hrefLabel: "Book a 30-min call" };
-const META_NODE_IDS = new Set(["start", "fallback", "returning", "thanks"]);
+const META_NODE_IDS = new Set(["start", "fallback", "returning", "thanks", "work", "services", "personal"]);
 
 // Keep Gon speaking about Marco in one warm, consistent third-person voice
 // even when deriving corpus chunks from Marco's first-person notes/resume.
@@ -77,10 +77,25 @@ function offerChunks(): GonChunk[] {
     {
       id: "offer-pricing",
       topic: "services",
+      standalone: true,
       title: "Serrano Signal pricing",
-      text: `Here is the full price list. ${pricingLine} Discovery is the recommended starting point. ${sprintInclusionsLine} ${offerTermsLine}`,
+      text: [
+        `${pricingLine} Discovery is the recommended starting point.`,
+        "Discovery covers an audit of one flow, a marketing check, a clickable preview of the key fix, and a fix plan. Design covers wireframes, a clickable prototype, and build-ready specs. Launch covers production build, QA, client-owned hosting, domain connection, and source handoff.",
+        `${offer.terms.paymentSummary} ${offer.terms.summary}`,
+        "After launch: optional Care Plan is $99/month via Stripe Subscription (cancel with 7 days notice), or self-manage for $0 with full ownership.",
+      ].join("\n\n"),
       keywords: ["price", "pricing", "cost", "rate", "budget", "quote", "how much", "sprints", "charge", "included", "inclusions", "what do i get"],
       facets: ["price", "payment", "revisions"],
+      ...brief,
+    },
+    {
+      id: "offer-inclusions",
+      topic: "services",
+      title: "Sprint deliverables and inclusions",
+      text: `${sprintInclusionsLine} ${offer.terms.revisionLabel}, plus ${offer.terms.bugFixLabel.toLowerCase()}.`,
+      keywords: ["deliverables", "inclusions", "scope", "included"],
+      facets: ["revisions"],
       ...brief,
     },
     {
@@ -158,12 +173,14 @@ function offerChunks(): GonChunk[] {
     },
     {
       id: "offer-audience",
-      topic: "services",
+      topic: "business",
+      standalone: true,
       title: "Who Serrano Signal is for",
       text: `Serrano Signal is built for ${offer.audience}. ${offer.disciplines}, from Orlando and remote. Discovery is the recommended starting point, and Marco runs the client calls himself.`,
       keywords: ["who for", "startups", "creators", "small business", "hire", "services"],
-      facets: ["price"],
-      ...brief,
+      facets: [],
+      href: "/promise/",
+      hrefLabel: "See pricing & written promise",
     },
     {
       id: "offer-handoff-care",
@@ -185,12 +202,17 @@ function offerChunks(): GonChunk[] {
     },
     {
       id: "offer-overview",
-      topic: "services",
+      topic: "business",
+      standalone: true,
       title: "Serrano Signal",
-      text: `${offer.oneLiner} Three sprints, priced in the open. ${pricingLine} ${sprintInclusionsLine} ${offerTermsLine}`,
-      keywords: ["serrano signal", "services", "freelance", "studio", "offer", "website", "redesign", "mvp", "hire"],
-      facets: ["price"],
-      ...brief,
+      text: [
+        `Serrano Signal is ${offer.owner}'s UI/UX, product, and digital marketing studio for ${offer.audience} in Orlando and remote. The focus is simple: spot where customers hesitate or drop off in a real booking or site flow, then build the smaller, clearer fix.`,
+        "Every project starts with a short Discovery sprint (audit of one flow, marketing check, and a clickable working preview of the key fix) before anyone builds the wrong thing. Marco runs the calls himself, and you own your hosting, domain, and source files. Want the exact prices and written terms, or a sample teardown?",
+      ].join("\n\n"),
+      keywords: ["serrano signal", "business", "orlando business", "small business", "services", "freelance", "studio", "offer", "website", "redesign", "mvp", "hire", "what do you do"],
+      facets: [],
+      href: "/promise/",
+      hrefLabel: "See pricing & written promise",
     },
   ];
   for (const sprint of sprints) {
@@ -220,9 +242,10 @@ function projectChunks(): GonChunk[] {
     {
       id: "work-overview",
       topic: "work",
-      title: "Selected projects",
-      text: "Selected work, in order: Virtual Office, Concept Demos: Built Before the Pitch (7 Orlando-area businesses, concept demos, not clients), RealCost, digital marketing coursework (labeled coursework), Demo Drive Hub, Locked-In, Easy Mode (live neighborhood rewards concept, sample data), and The Shape of AI Anxiety. Gon (this portfolio) sits in the archive.",
-      keywords: ["projects", "portfolio", "work", "built", "shipped", "case study", "case studies"],
+      standalone: true,
+      title: "Shipped work and projects",
+      text: "Start with Demo Drive Hub, the whiteboard fix people adopted. Virtual Office, RealCost, and Locked-In are shipped tools too. Concept Demos are concepts, not clients; coursework is labeled coursework; Easy Mode (killed concept, kept as portfolio proof only, sample data, not a live or selected product). Which one sounds like your problem?",
+      keywords: ["projects", "portfolio", "work", "best work", "best projects", "shipped work", "built", "shipped", "case study", "case studies"],
       facets: ["metrics"],
     },
     {
@@ -396,10 +419,32 @@ function notesChunks(): GonChunk[] {
 function personalChunks(): GonChunk[] {
   return [
     {
+      id: "personal-who-is-marco",
+      topic: "personal",
+      standalone: true,
+      title: "Who is Marco Serrano",
+      text: [
+        "Marco Serrano is the designer and digital marketer behind Serrano Signal in Orlando. Born in the Philippines, with family in California, he moved from California to Florida in 2021 to reset and focus on building simpler tools.",
+        "He lives in Lee Vista, Orlando with his girlfriend, his dog Penny, and two cats, Pixel and Spock. His favorite food is any Filipino food, and his favorite place is home, plus seriously Hawai'i because he felt like he belonged there.",
+        "By day he works as a customer experience advisor at a major EV company in Orlando. Off the clock: favorite anime is Hunter x Hunter (yes, that is why I am Gon), alongside Jujutsu Kaisen, One Punch Man, and Code Geass. He roots for the LA Lakers, 49ers, and Paper Rex, and plays Valorant, Marvel Rivals, and CS:GO.",
+        "Design taste is minimalist, music spans across decades, and his work through Serrano Signal focuses on turning clunky flows into calm ones. Curious about any part of that, or want to see what he has built?",
+      ].join("\n\n"),
+      keywords: ["who is marco", "about marco", "marco serrano", "who is he", "bio", "introduce", "personal"],
+    },
+    {
+      id: "personal-girlfriend",
+      topic: "girlfriend",
+      title: "Marco's girlfriend and home life",
+      text: "Marco lives in Lee Vista, Orlando with his girlfriend, dog Penny, and cats Pixel and Spock. I keep her privacy respected and skip inventing details I do not have, so what I can share is the home life around them: home is his favorite place, Filipino food is always on the table, and music across decades runs in the background.",
+      keywords: ["girlfriend", "partner", "dating", "relationship", "live with", "home life"],
+      facets: ["home"],
+    },
+    {
       id: "personal-pets",
       topic: "pets",
+      standalone: true,
       title: "Marco's pets",
-      text: "Marco has three pets at home in Lee Vista, Orlando: Penny the dog, plus Pixel and Spock the cats.",
+      text: "Penny the dog, plus Pixel and Spock the cats. That is Marco's three-pet crew at home in Lee Vista, Orlando.",
       keywords: ["pet", "pets", "animals", "penny", "pixel", "spock", "dog", "cats"],
       facets: ["pets"],
     },

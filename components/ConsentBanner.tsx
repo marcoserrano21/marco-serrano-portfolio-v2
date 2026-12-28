@@ -108,10 +108,12 @@ export function ConsentBanner() {
       aria-describedby="consent-banner-note"
     >
       <p id="consent-banner-note" className="consent-banner-note">
-        Google Analytics only if you accept. No personal data in events, nothing sold.{" "}
-        <a href="/privacy/">Privacy note</a>
+        Google Analytics only if you accept. No personal data.
       </p>
       <div className="consent-banner-actions">
+        <a className="consent-banner-privacy" href="/privacy/">
+          Privacy
+        </a>
         <button type="button" className="consent-banner-decline" onClick={decline}>
           Decline
         </button>

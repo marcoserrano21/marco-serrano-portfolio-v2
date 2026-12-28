@@ -20,10 +20,16 @@ export type GonQuerySignals = {
   followUpContext?: string;
 };
 
+export type GonComposeOptions = {
+  turnIndex?: number;
+  repeatCount?: number;
+};
+
 export function extractQuerySignals(raw: string, contextTopic?: string): GonQuerySignals;
 
 export function composeGonAnswer(
   raw: string,
   corpus: GonChunk[],
   contextTopic?: string,
+  options?: GonComposeOptions,
 ): GonAnswer;

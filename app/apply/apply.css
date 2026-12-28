@@ -1506,3 +1506,51 @@ html[data-theme="dark"]:has(.apply-shell) body {
     color: HighlightText;
   }
 }
+
+/* Inline field errors directly under the box */
+.apply-field-error {
+  color: var(--apply-error);
+  font-weight: 700;
+  font-size: 0.95rem;
+  margin-top: 10px;
+}
+.apply-field.is-invalid input,
+.apply-field.is-invalid textarea {
+  border-color: var(--apply-error);
+}
+.apply-consent-wrap .apply-check-row {
+  margin-bottom: 0;
+}
+.apply-consent-wrap {
+  margin-bottom: 24px;
+}
+.apply-consent-wrap.is-invalid .apply-check-row {
+  border-color: var(--apply-error);
+}
+.apply-error-msg {
+  margin-top: 20px;
+}
+
+/* Contact-only shake on submit attempt; never Q1-12 */
+@keyframes applyShake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-6px); }
+  40% { transform: translateX(6px); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(4px); }
+}
+.apply-shake {
+  animation: applyShake 0.4s ease;
+}
+@media (prefers-reduced-motion: reduce) {
+  .apply-shake {
+    animation: none;
+  }
+}
+
+/* Focused field clears sticky footer + keyboard */
+.apply-shell input,
+.apply-shell textarea {
+  scroll-margin-top: 24px;
+  scroll-margin-bottom: 120px;
+}

@@ -411,6 +411,7 @@ function CommandPalette({
           <input
             ref={inputRef}
             type="text"
+            maxLength={80}
             value={query}
             onChange={(event) => setQuery(event.target.value)}
             placeholder="Jump to a project, note, or theme..."
@@ -973,9 +974,6 @@ export function DesktopExperience() {
             <div className="bento-note-actions bento-offer-actions">
               <button type="button" className="studio-note-next" onClick={() => openNote("services")}>
                 See how it works
-              </button>
-              <button type="button" className="bento-primary-btn bento-offer-cta" onClick={openContact}>
-                Start a brief
               </button>
             </div>
             <p className="bento-offer-sample">

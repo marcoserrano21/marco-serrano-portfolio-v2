@@ -35,15 +35,21 @@ export const gonFacts = {
 
 export function servicesAnswer(): GonAnswer {
   return {
-    nodeId: "services",
+    topic: "business",
     messages: [
-      text(offer.oneLiner),
       text(
-        `Three sprints, priced in the open. ${pricingLine} Discovery is the recommended starting point. ${sprintInclusionsLine}`,
+        `Serrano Signal is ${offer.owner}'s UI/UX, product, and digital marketing studio for ${offer.audience} in Orlando and remote. The focus is simple: spot where customers hesitate or drop off in a real booking or site flow, then build the smaller, clearer fix.`,
       ),
-      text(offerTermsLine),
+      text(
+        "Every project starts with a short Discovery sprint (audit of one flow, marketing check, and a clickable working preview of the key fix) before anyone builds the wrong thing. Marco runs the calls himself, and you own your hosting, domain, and source files.",
+      ),
+      { kind: "link", label: "See pricing & written promise", href: "/promise/" },
     ],
-    choices: briefChoices,
+    choices: [
+      { label: "Okay, what does it cost?", next: "services" },
+      { label: "Send a brief", next: "contact" },
+      { label: "See shipped work", next: "work" },
+    ],
   };
 }
 
@@ -51,8 +57,16 @@ export function pricingAnswer(): GonAnswer {
   return {
     nodeId: "services",
     messages: [
-      text(`Here is the full price list. ${pricingLine} ${sprintInclusionsLine}`),
-      text(`${offer.terms.paymentSummary} ${offer.terms.summary} ${founding.summary}`),
+      text(`${pricingLine} Discovery is the recommended starting point.`),
+      text(
+        "Discovery covers an audit of one flow, a marketing check, a clickable preview of the key fix, and a fix plan. Design covers wireframes, a clickable prototype, and build-ready specs. Launch covers production build, QA, client-owned hosting, domain connection, and source handoff.",
+      ),
+      text(
+        `Terms: ${offer.terms.paymentSummary} ${offer.terms.summary}`,
+      ),
+      text(
+        "After launch: optional Care Plan is $99/month via Stripe Subscription (cancel with 7 days notice), or self-manage for $0 with full ownership.",
+      ),
     ],
     choices: briefChoices,
   };
@@ -248,7 +262,7 @@ export function petsAnswer(): GonAnswer {
     topic: "pets",
     messages: [
       text(
-        "Home in Lee Vista, Orlando has a proper three-pet crew: Penny the dog, plus Pixel and Spock the cats.",
+        "Penny the dog, plus Pixel and Spock the cats. That is Marco's three-pet crew at home in Lee Vista, Orlando.",
       ),
       text(
         "Two cat supervisors and one dog QA tester. Honestly a stronger review panel than most slide decks.",

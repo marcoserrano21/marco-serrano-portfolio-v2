@@ -38,12 +38,53 @@ const batteryCorpus = [
   {
     id: "offer-pricing",
     topic: "services",
+    standalone: true,
     title: "Serrano Signal pricing",
-    text: `Here is the full price list. ${pricingSummary} Discovery is the recommended starting point. ${inclusionsSummary} ${termsSummary}`,
+    text: [
+      `${pricingSummary} Discovery is the recommended starting point.`,
+      "Discovery covers an audit of one flow, a marketing check, a clickable preview of the key fix, and a fix plan. Design covers wireframes, a clickable prototype, and build-ready specs. Launch covers production build, QA, client-owned hosting, domain connection, and source handoff.",
+      `Terms: ${termsSummary}`,
+      "After launch: optional Care Plan is $99/month via Stripe Subscription (cancel with 7 days notice), or self-manage for $0 with full ownership.",
+    ].join("\n\n"),
     keywords: ["price", "pricing", "cost", "rate", "budget", "quote", "how much", "sprints", "charge", "included", "inclusions", "what do i get"],
     facets: ["price", "payment", "revisions"],
     href: "mailto:hello@serranosignal.com",
     hrefLabel: "Email Marco",
+  },
+  {
+    id: "offer-overview",
+    topic: "business",
+    standalone: true,
+    title: "Serrano Signal",
+    text: [
+      "Serrano Signal is Marco Serrano's UI/UX, product, and digital marketing studio for startups, creators, and small business owners in Orlando and remote. The focus is simple: spot where customers hesitate or drop off in a real booking or site flow, then build the smaller, clearer fix.",
+      "Every project starts with a short Discovery sprint (audit of one flow, marketing check, and a clickable working preview of the key fix) before anyone builds the wrong thing. Marco runs the calls himself, and you own your hosting, domain, and source files. Want the exact prices and written terms, or a sample teardown?",
+    ].join("\n\n"),
+    keywords: ["serrano signal", "business", "orlando business", "small business", "services", "freelance", "studio", "offer", "website", "redesign", "mvp", "hire", "what do you do"],
+    facets: [],
+    href: "/promise/",
+    hrefLabel: "See pricing & written promise",
+  },
+  {
+    id: "offer-audience",
+    topic: "business",
+    standalone: true,
+    title: "Who Serrano Signal is for",
+    text: "Serrano Signal is built for startups, creators, and small business owners. UI/UX, product, and digital marketing, from Orlando and remote. Discovery is the recommended starting point, and Marco runs the client calls himself.",
+    keywords: ["who for", "startups", "creators", "small business", "hire", "services"],
+    facets: [],
+    href: "/promise/",
+    hrefLabel: "See pricing & written promise",
+  },
+  {
+    id: "offer-calls",
+    topic: "services",
+    title: "Who runs the calls",
+    text: "Marco runs the kickoff, walkthrough, and close calls himself. Walkthroughs also come as a recorded screen walkthrough, checked for smooth playback, so you can replay every decision. Marco runs the kickoff, walkthrough, and close calls himself: Sundays and Mondays, plus Tuesdays to Saturdays after 8:00 PM ET, by appointment. Async messages get a reply within 1 business day, Tuesdays to Saturdays.",
+    keywords: ["who runs", "calls", "kickoff", "walkthrough", "close call", "meet", "talk to marco", "recorded", "recording"],
+    facets: ["availability"],
+    href: "https://calendly.com/mhmjay15/30min",
+    hrefLabel: "Book a 30-min call",
   },
   {
     id: "offer-founding",
@@ -215,6 +256,7 @@ const batteryCorpus = [
   {
     id: "work-overview",
     topic: "work",
+    standalone: true,
     title: "Selected projects",
     text: "Selected work, in order: Virtual Office, Concept Demos: Built Before the Pitch (7 Orlando-area businesses, concept demos, not clients), RealCost, digital marketing coursework (labeled coursework), Demo Drive Hub, Locked-In, Easy Mode (live neighborhood rewards concept, sample data), and The Shape of AI Anxiety. Gon (this portfolio) sits in the archive.",
     keywords: ["projects", "portfolio", "work", "built", "shipped", "case study", "case studies"],
@@ -243,8 +285,9 @@ const batteryCorpus = [
   {
     id: "personal-pets",
     topic: "pets",
+    standalone: true,
     title: "Marco's pets",
-    text: "Marco has three pets at home in Lee Vista, Orlando: Penny the dog, plus Pixel and Spock the cats.",
+    text: "Penny the dog, plus Pixel and Spock the cats. That is Marco's three-pet crew at home in Lee Vista, Orlando.",
     keywords: ["pet", "pets", "penny", "pixel", "spock", "dog", "cats"],
     facets: ["pets"],
   },
@@ -551,10 +594,14 @@ test("typed audit regressions: who is Marco, girlfriend, show work, nonsense fal
 
 test("ContactForm enforces maxLength, 16px inputs, no field helper text, Purpose kept, AA errors", () => {
   const form = readFileSync(join(root, "components/ContactForm.tsx"), "utf8");
+  const chat = readFileSync(join(root, "components/Chat.tsx"), "utf8");
   const css = readFileSync(join(root, "app/globals.css"), "utf8");
   assert.match(form, /name="name"[\s\S]*?maxLength=\{80\}/);
   assert.match(form, /name="email"[\s\S]*?maxLength=\{254\}/);
+  assert.match(form, /name="timeline"[\s\S]*?maxLength=\{80\}/);
+  assert.match(form, /name="link"[\s\S]*?maxLength=\{254\}/);
   assert.match(form, /name="message"[\s\S]*?maxLength=\{500\}/);
+  assert.match(chat, /id="composer"[\s\S]*?maxLength=\{500\}/);
   assert.ok(!form.includes("lime-field-hint"), "helper text under Link field must be removed");
   assert.match(form, /Purpose: your brief goes straight to Marco so he can reply about your project\. Prefer email\?/);
   assert.match(form, /role="alert" className="lime-field-error"/);
@@ -564,4 +611,103 @@ test("ContactForm enforces maxLength, 16px inputs, no field helper text, Purpose
   const errRule = css.match(/\.lime-field-error\s*\{[^}]*\}/)?.[0] ?? "";
   assert.match(errRule, /font-size:\s*14px/);
   assert.match(errRule, /color:\s*#b42318/);
+});
+
+test("Gon re-audit fixes: pets > scheduling, business vs pricing distinct, work listed once, concise v5.4 pricing", () => {
+  // 1. Pets questions answer FIRST with Penny, Pixel, Spock and zero Calendly/scheduling dump.
+  for (const q of [
+    "What are his pets called?",
+    "What do you call his pets?",
+    "Does he have a dog or cats?",
+    "Tell me about Marco's pets",
+  ]) {
+    const ans = composeGonAnswer(q, batteryCorpus);
+    const firstBubble = ans.messages.find((m) => m.kind === "text")?.text ?? "";
+    const allTxt = fullText(ans);
+    assert.match(firstBubble, /^Penny/i, `pets answer for "${q}" should start with Penny: ${firstBubble}`);
+    assert.match(firstBubble, /Pixel/);
+    assert.match(firstBubble, /Spock/);
+    assert.doesNotMatch(allTxt, /calendly|Sundays and Mondays|8:00 PM|kickoff|walkthrough/i, `scheduling leaked into "${q}": ${allTxt}`);
+    assert.ok(
+      !ans.messages.some((m) => m.kind === "link" && /calendly/i.test(m.href)),
+      `Calendly link must not appear on pets answer for "${q}"`,
+    );
+  }
+
+  // 2. Business/Serrano Signal answer is concise (~80-130 words), no full price dump, points to Promise/pricing.
+  for (const q of [
+    "What would Serrano Signal do for my Orlando business?",
+    "What is Serrano Signal?",
+    "How can you help my small business?",
+  ]) {
+    const ans = composeGonAnswer(q, batteryCorpus);
+    const allTxt = fullText(ans);
+    const words = allTxt.split(/\s+/).filter(Boolean).length;
+    assert.ok(words <= 135, `business answer for "${q}" too long (${words} words): ${allTxt}`);
+    assert.match(allTxt, /Serrano Signal/i);
+    assert.match(allTxt, /Discovery/i);
+    const hasAllPrices = /\$600/.test(allTxt) && /\$1,500/.test(allTxt) && /\$900/.test(allTxt);
+    assert.equal(hasAllPrices, false, `business answer for "${q}" must not dump full price list: ${allTxt}`);
+    assert.ok(
+      ans.choices.some((c) => c.next === "services"),
+      `business answer for "${q}" should point to pricing choice`,
+    );
+    assert.ok(
+      ans.messages.some((m) => m.kind === "link" && m.href === "/promise/"),
+      `business answer for "${q}" should link to /promise/`,
+    );
+  }
+
+  // 3. Pricing answer has exact v5.4 figures in structured low-medium paragraphs, not a ~300-word wall.
+  const pricing = composeGonAnswer("How much does it cost?", batteryCorpus);
+  const pricingBubbles = pricing.messages.filter((m) => m.kind === "text").map((m) => m.text);
+  const pricingText = pricingBubbles.join(" ");
+  const pricingWords = pricingText.split(/\s+/).filter(Boolean).length;
+  assert.ok(pricingBubbles.length >= 3 && pricingBubbles.length <= 5, `expected 3-5 structured bubbles, got ${pricingBubbles.length}`);
+  assert.ok(pricingWords <= 185, `pricing answer should not be a ~300-word wall, got ${pricingWords} words`);
+  for (const figure of [
+    "$400",
+    "$600",
+    "first 3",
+    "$1,500",
+    "$900",
+    "$400 upgrade credit toward Design only if booked within 30 days after Discovery",
+    "$99/month",
+    "$0",
+    "50%",
+  ]) {
+    assert.ok(pricingText.includes(figure), `pricing answer missing v5.4 term: ${figure}`);
+  }
+
+  // 4. Work/projects answer lists every project name from content/projects.ts ONCE only.
+  const work = composeGonAnswer("show me his work", batteryCorpus);
+  const workTxt = fullText(work);
+  for (const name of [
+    "Virtual Office",
+    "Concept Demos: Built Before the Pitch",
+    "RealCost",
+    "digital marketing coursework",
+    "Demo Drive Hub",
+    "Locked-In",
+    "Easy Mode",
+    "The Shape of AI Anxiety",
+  ]) {
+    const count = workTxt.split(name).length - 1;
+    assert.equal(count, 1, `expected "${name}" once in work answer, got ${count}: ${workTxt}`);
+  }
+
+  // 5. Real corpus skips duplicate conversation nodes for work/services/personal.
+  const corpusSrc = readFileSync(join(root, "lib/gonCorpus.ts"), "utf8");
+  assert.match(corpusSrc, /META_NODE_IDS = new Set\(\[[^\]]*"work"[^\]]*"services"[^\]]*"personal"/);
+});
+
+test("UI re-audit fixes: single stage Start a brief, chat SW resize clearance, desktop consent placement", () => {
+  const desktop = readFileSync(join(root, "components/DesktopExperience.tsx"), "utf8");
+  const startBriefCount = (desktop.match(/>[\s\n]*Start a brief[\s\n]*</g) ?? []).length;
+  assert.equal(startBriefCount, 1, `DesktopExperience stage must render only one "Start a brief" CTA, found ${startBriefCount}`);
+
+  const css = readFileSync(join(root, "app/globals.css"), "utf8");
+  assert.match(css, /\.is-chat-window \.desk-resize-sw,\s*\.is-chat-window \.desk-resize-se\s*\{[^}]*width:\s*10px;[^}]*height:\s*10px;/);
+  assert.match(css, /\.is-chat-window \.composer-bar\s*\{[^}]*z-index:\s*7;/);
+  assert.match(css, /@media \(min-width: 1260px\)\s*\{\s*\.consent-banner\s*\{\s*bottom:\s*calc\(12px \+ env\(safe-area-inset-bottom\)\);/);
 });

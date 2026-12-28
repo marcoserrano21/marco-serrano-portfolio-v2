@@ -139,20 +139,19 @@ export const conversation: Record<NodeId, ConversationNode> = {
   services: {
     id: "services",
     messages: [
-      { kind: "text", text: "Fair question. Here is the honest version, numbers in the open, no quote games." },
-      { kind: "text", text: offer.oneLiner },
       { kind: "text", text: `${pricingLine} Discovery is the recommended starting point.` },
-      { kind: "text", text: sprintInclusionsLine },
+      {
+        kind: "text",
+        text: "Discovery covers an audit of one flow, a marketing check, a clickable preview of the key fix, and a fix plan. Design covers wireframes, a clickable prototype, and build-ready specs. Launch covers production build, QA, client-owned hosting, domain connection, and source handoff.",
+      },
       {
         kind: "text",
         text: `${offer.terms.paymentSummary} ${offer.terms.summary}`,
       },
-      { kind: "text", text: `${processLine} ${offer.terms.handoffLabel} ${offer.terms.carePlanLabel}` },
       {
         kind: "text",
-        text: "Digital marketing is built into the measurement: GA4 and Mixpanel analytics, A/B testing, local SEO, and campaigns, from Marco's B.S. Digital Marketing coursework (expected 2027), labeled academic practice rather than client results.",
+        text: "After launch: optional Care Plan is $99/month via Stripe Subscription (cancel with 7 days notice), or self-manage for $0 with full ownership. Marco runs the calls himself.",
       },
-      { kind: "text", text: offer.availability.summary },
       { kind: "link", label: "Book a 30-min call", href: offer.calendlyUrl },
     ],
     choices: [

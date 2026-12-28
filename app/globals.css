@@ -1721,6 +1721,22 @@ html[data-palette="bone"] .status-dot {
 .desk-resize-sw { bottom: 0; left: 0; width: 16px; height: 16px; cursor: nesw-resize; }
 .desk-resize-se { bottom: 0; right: 0; width: 16px; height: 16px; cursor: nwse-resize; }
 
+/* Keep bottom resize corners outside the desktop Ask Gon composer box (12px dock margin)
+   and raise the composer above resize handles over its own bounds so corner clicks focus. */
+.is-chat-window .desk-resize-sw,
+.is-chat-window .desk-resize-se {
+  width: 10px;
+  height: 10px;
+}
+.is-chat-window .desk-resize-s {
+  left: 10px;
+  right: 10px;
+}
+.is-chat-window .desk-resize-w,
+.is-chat-window .desk-resize-e {
+  bottom: 10px;
+}
+
 .desk-window-titlebar {
   display: grid;
   grid-template-columns: 1fr auto 1fr;
@@ -1983,6 +1999,10 @@ html[data-palette="bone"] .status-dot {
 
 .composer-bar:focus-within {
   outline: none;
+}
+
+.is-chat-window .composer-bar {
+  z-index: 7;
 }
 
 .composer-bar button {
@@ -3405,6 +3425,13 @@ html[data-palette="bone"] .lime-field [aria-invalid="true"] {
 .consent-banner-accept:focus-visible {
   outline: 2px solid var(--accent-ink);
   outline-offset: -3px;
+}
+/* On wide desktop, sit beside the centered dock below the bento stage so
+   Tile 4's "See a sample teardown" link stays uncovered and clickable. */
+@media (min-width: 1260px) {
+  .consent-banner {
+    bottom: calc(12px + env(safe-area-inset-bottom));
+  }
 }
 @media (max-width: 767px) {
   .consent-banner {

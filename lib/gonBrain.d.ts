@@ -8,6 +8,7 @@ export type GonChunk = {
   slug?: string;
   href?: string;
   hrefLabel?: string;
+  standalone?: boolean;
 };
 
 export type GonBrainContext = {

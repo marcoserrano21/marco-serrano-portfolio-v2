@@ -776,6 +776,7 @@ export function Chat({
             <input
               ref={composerInputRef}
               id="composer"
+              maxLength={500}
               value={text}
               onFocus={() => void loadGonMatcher()}
               onChange={(e) => setText(e.target.value)}

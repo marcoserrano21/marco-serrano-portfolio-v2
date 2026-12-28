@@ -315,6 +315,7 @@ export function ContactForm({ onSuccess }: { onSuccess?: () => void }) {
           id={fieldId("timeline")}
           required
           name="timeline"
+          maxLength={80}
           placeholder="When?"
           value={fields.timeline}
           onChange={(event) => update("timeline", event.target.value)}
@@ -331,6 +332,7 @@ export function ContactForm({ onSuccess }: { onSuccess?: () => void }) {
           type="url"
           name="link"
           inputMode="url"
+          maxLength={254}
           placeholder="Your site"
           value={fields.link}
           onChange={(event) => update("link", event.target.value)}

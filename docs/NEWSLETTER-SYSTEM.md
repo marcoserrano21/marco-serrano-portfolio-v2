@@ -13,11 +13,37 @@ Marco approves, nothing publishes or sends without Marco.
 - Tue: Building in public (weekend build recap)
 - Thu: Design lesson or Marketing note (alternate weeks)
 - Sat: Life and interests or journey update
-Marco approved Tue/Thu/Sat Dec 28, 2026; it fits Tesla Tue-Sat and school.
+Marco approved Tue/Thu/Sat Dec 28, 2026; it fits his work schedule and school.
 Holiday and holiday-eve dates shift to the next cadence day (first run skips
 Dec 31, 2026 New Year's Eve: Dec 29, Jan 2, Jan 5).
 Quality gate beats cadence: a weak draft slips a day, never ships thin.
 No holiday/holiday-eve sends. One idea per note, 300-600 words.
+
+## Legal-risk scrub (Marco, Dec 28, 2026)
+No specific company or business names in the newsletter. Generalized only:
+"the day job", "a major EV company", "a local salon". Nothing that could hurt
+an employer, a prospect, or Marco, and nothing with lawsuit risk: no employer
+naming ever, no internal details, no client/prospect names without written
+permission, no unverified claims about any business. Lane 6 legal-risk check
+before every release; when in doubt, generalize or cut.
+
+## Recurring segments (Marco, Dec 28, 2026)
+Rotate weekly, keep inventing new ones so it never saturates:
+- The Leak: one money leak spotted in the wild, generalized, fix explained.
+- Whiteboard: the original problem-solving story format, watch the annoyance,
+  build the simpler version.
+- One Thing I Stole: one idea borrowed from design/marketing/anime/games,
+  credited, remixed into Marco's work.
+- New segment slots rotate in weekly (Marco + Iggy co-create names); retire
+  any segment that stops pulling read_more_clicks and replies.
+
+## Opener and personal line (Marco, Dec 28, 2026)
+Opener is "Yo, welcome in." or "Hey, how's it going." Welcome first, always.
+Anime, games, food, and pets (Penny, Pixel, Spock) are in. Too much is
+Filipino talk and cringe-talk: keep identity natural and occasional, never a
+bit, never forced. Creative direction approved; every tactic still needs
+research-backed evidence tied to success metrics before adoption, no vibes-only
+growth hacks.
 
 ## Co-create with Marco first (Marco, Dec 28, 2026)
 Before any note is released, Iggy asks Marco questions, ideas, and concepts

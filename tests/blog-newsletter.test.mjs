@@ -48,3 +48,11 @@ test("co-creation and storytelling gates baked in", () => {
   assert.match(docs, /Fireship/);
   assert.match(posts, /Co-creation gate/);
 });
+
+test("legal scrub, segments, opener locked", () => {
+  assert.doesNotMatch(posts + docs, /Tesla/);
+  assert.match(docs, /The Leak/);
+  assert.match(docs, /One Thing I Stole/);
+  assert.match(posts, /Yo, welcome in/);
+  assert.equal((posts.match(/segment: "/g) || []).length, 3);
+});

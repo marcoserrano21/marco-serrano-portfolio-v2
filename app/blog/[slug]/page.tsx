@@ -47,6 +47,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
       <article className="blog-inner blog-article">
         <p><Link className="blog-back" href="/blog/">Signal Notes</Link></p>
         <p className="blog-meta">
+          <span>{post.segment}</span>
           <span>{post.pillar}</span>
           <span>{post.readMinutes} min read</span>
           {post.status === "draft" ? <span className="blog-draft">Draft preview, not published</span> : null}

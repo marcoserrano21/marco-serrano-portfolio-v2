@@ -6,6 +6,11 @@
 // questions/ideas/concepts and they generate the note together; his answers
 // are source material. Storytelling: Kurzgesagt in-a-nutshell clarity +
 // Fireship cadence, always Marco's voice/tone. No release without both.
+// Legal scrub (Marco Dec 28, 2026): no specific company/business names,
+// generalized only, nothing hurting employers or risking a lawsuit.
+// Segments rotate: The Leak, Whiteboard, One Thing I Stole, plus new
+// recurring segments weekly. Opener: "Yo, welcome in." Anime/games/food/
+// pets yes; too much Filipino talk or cringe-talk no.
 
 export type Pillar =
   | "Building in public"
@@ -25,6 +30,7 @@ export type Post = {
   title: string;
   dek: string;
   hook: string;
+  segment: string;
   pillar: Pillar;
   status: "draft" | "approved" | "published";
   plannedDate: string;
@@ -37,6 +43,7 @@ export const posts: Post[] = [
     slug: "whiteboard-that-started-it",
     title: "The whiteboard that started it",
     dek: "A dry-erase board, double-booked demo drives, and the first tool I built because the problem would not leave me alone.",
+    segment: "Whiteboard",
     hook: "147 demo drives. Zero double-bookings. One whiteboard started it.",
     pillar: "Building in public",
     status: "draft",
@@ -55,6 +62,7 @@ export const posts: Post[] = [
     slug: "build-the-fix-first",
     title: "Build the fix first, pitch second",
     dek: "Seven concept demos, zero clients claimed. Why showing the work beats describing it, and what honesty costs and buys.",
+    segment: "The Leak",
     hook: "Seven demos built. Zero clients claimed. Revenue still zero.",
     pillar: "Marketing notes",
     status: "draft",
@@ -72,6 +80,7 @@ export const posts: Post[] = [
     slug: "gon-learned-manners",
     title: "Gon learned some manners",
     dek: "A friend told me my portfolio sounded like a sales pitch on the phone. They were right. Here is what changed.",
+    segment: "One Thing I Stole",
     hook: "My portfolio sounded like a sales pitch. Gon changed.",
     pillar: "Design lessons",
     status: "draft",

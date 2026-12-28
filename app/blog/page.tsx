@@ -60,6 +60,7 @@ export default function BlogPage() {
               <span className="blog-num">{String(index + 1).padStart(2, "0")}</span>
               <span>
                 <span className="blog-meta">
+                  <span>{post.segment}</span>
                   <span>{post.pillar}</span>
                   <span>{post.readMinutes} min read</span>
                   {post.status === "draft" ? <span className="blog-draft">Draft preview</span> : null}

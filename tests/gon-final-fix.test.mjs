@@ -28,7 +28,7 @@ const corpus = [
     title: "Who is Marco Serrano",
     text: [
       "Marco Serrano is the designer and digital marketer behind Serrano Signal in Orlando. Born in the Philippines, with family in California, he moved from California to Florida in 2021 to reset and focus on building simpler tools.",
-      "He lives in Lee Vista, Orlando with his girlfriend, his dog Penny, and two cats, Pixel and Spock. His favorite food is any Filipino food, and his favorite place is home, plus seriously Hawai'i because he felt like he belonged there.",
+      "He lives in Orlando, Florida with his girlfriend, his dog Penny, and two cats, Pixel and Spock. His favorite food is any Filipino food, and his favorite place is home, plus seriously Hawai'i because he felt like he belonged there.",
       "By day he works as a customer experience advisor at a major EV company in Orlando. Off the clock: favorite anime is Hunter x Hunter (yes, that is why I am Gon), alongside Jujutsu Kaisen, One Punch Man, and Code Geass. He roots for the LA Lakers, 49ers, and Paper Rex, and plays Valorant, Marvel Rivals, and CS:GO.",
       "Design taste is minimalist, music spans across decades, and his work through Serrano Signal focuses on turning clunky flows into calm ones. Curious about any part of that, or want to see what he has built?",
     ].join("\n\n"),
@@ -65,7 +65,7 @@ test("Gon 'best work' asks route to shipped work/projects, not personal or fallb
     const text = textOf(answer);
     assert.match(text, /Virtual Office/, `"${q}" must list shipped work`);
     assert.match(text, /Demo Drive Hub/, `"${q}" must list shipped work`);
-    assert.doesNotMatch(text, /Lee Vista|Penny|Pixel|Spock/, `"${q}" must not answer with personal facts`);
+    assert.doesNotMatch(text, /Penny|Pixel|Spock/, `"${q}" must not answer with personal facts`);
     assert.doesNotMatch(text, /do not have|outside what I know|Blank on/i, `"${q}" must not fall back`);
     // Full project directory, same targets on mobile and desktop.
     assert.deepEqual(answer.choices.map((c) => c.next), PROJECT_NEXTS, `"${q}" choices must be the project directory`);
@@ -117,7 +117,7 @@ test("repeat 'Who is Marco?' varies paragraph order, never verbatim", () => {
   // Same facts, different sequence: first bubble changes, facts all remain.
   const firstBubble = (a) => a.messages.find((m) => m.kind === "text")?.text ?? "";
   assert.notEqual(firstBubble(repeat1), firstBubble(first));
-  for (const fact of ["Lee Vista", "girlfriend", "Penny", "Pixel", "Spock", "Hunter x Hunter", "Philippines", "Serrano Signal"]) {
+  for (const fact of ["Orlando, Florida", "girlfriend", "Penny", "Pixel", "Spock", "Hunter x Hunter", "Philippines", "Serrano Signal"]) {
     assert.ok(textOf(repeat1).includes(fact), `repeat missing fact ${fact}`);
   }
   // Chip path shares the counter and rotates instead of replaying the node.

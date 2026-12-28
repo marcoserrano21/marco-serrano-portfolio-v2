@@ -262,7 +262,7 @@ export function petsAnswer(): GonAnswer {
     topic: "pets",
     messages: [
       text(
-        "Penny the dog, plus Pixel and Spock the cats. That is Marco's three-pet crew at home in Lee Vista, Orlando.",
+        "Penny the dog, plus Pixel and Spock the cats. That is Marco's three-pet crew at home in Orlando, Florida.",
       ),
       text(
         "Two cat supervisors and one dog QA tester. Honestly a stronger review panel than most slide decks.",
@@ -344,7 +344,7 @@ export function birthplaceAnswer(): GonAnswer {
         "Marco was born in the Philippines. He is Filipino, has family in California, and moved from California to Florida in 2021.",
       ),
       text(
-        "Today he lives in Lee Vista, Orlando with his girlfriend, dog Penny, and cats Pixel and Spock.",
+        "Today he lives in Orlando, Florida with his girlfriend, dog Penny, and cats Pixel and Spock.",
       ),
     ],
     choices: mixedChoices,
@@ -368,7 +368,7 @@ export function girlfriendHomeAnswer(): GonAnswer {
     topic: "home",
     messages: [
       text(
-        "Marco lives in Lee Vista, Orlando with his girlfriend and their three-pet household: Penny the dog, and Pixel and Spock the cats.",
+        "Marco lives in Orlando, Florida with his girlfriend and their three-pet household: Penny the dog, and Pixel and Spock the cats.",
       ),
       text(
         "Good work gets built a lot faster when life outside the screen is steady.",

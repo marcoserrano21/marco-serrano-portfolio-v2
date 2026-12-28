@@ -91,7 +91,7 @@ export const conversation: Record<NodeId, ConversationNode> = {
     messages: [
       {
         kind: "text",
-        text: "Marco Serrano is based in Lee Vista, Orlando with his girlfriend, his dog Penny, and two cats, Pixel and Spock. Born in the Philippines, family in California, he moved from California to Florida in 2021.",
+        text: "Marco Serrano is based in Orlando, Florida with his girlfriend, his dog Penny, and two cats, Pixel and Spock. Born in the Philippines, family in California, he moved from California to Florida in 2021.",
       },
       {
         kind: "text",
@@ -482,7 +482,7 @@ export const desktopNotes: DesktopNote[] = [
       },
       {
         kind: "paragraph",
-        text: "Off the clock, I live in Lee Vista, Orlando with my girlfriend, dog Penny, and cats Pixel and Spock. I watch the LA Lakers, 49ers, and Paper Rex, play Valorant, Marvel Rivals, and CS:GO, listen to music across decades, and rotate through Jujutsu Kaisen, Hunter x Hunter, One Punch Man, and Code Geass. Good systems work better when the person building them is not burned out.",
+        text: "Off the clock, I live in Orlando, Florida with my girlfriend, dog Penny, and cats Pixel and Spock. I watch the LA Lakers, 49ers, and Paper Rex, play Valorant, Marvel Rivals, and CS:GO, listen to music across decades, and rotate through Jujutsu Kaisen, Hunter x Hunter, One Punch Man, and Code Geass. Good systems work better when the person building them is not burned out.",
       },
     ],
   },

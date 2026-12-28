@@ -18,7 +18,7 @@ test("mobile Gon opener hook stays short while personal, about, and services sho
   assert.ok(!/\bservices:\s*\{/.test(block), "services must not be shadowed in mobileShort");
 
   // Full personal detail exists in conversation.ts and is not truncated on mobile.
-  for (const fact of ["Lee Vista", "girlfriend", "Penny", "Pixel", "Spock", "Hunter x Hunter", "yes, that is why I am Gon", "Filipino food", "Hawai'i", "Philippines", "California", "2021", "Serrano Signal"]) {
+  for (const fact of ["Orlando, Florida", "girlfriend", "Penny", "Pixel", "Spock", "Hunter x Hunter", "yes, that is why I am Gon", "Filipino food", "Hawai'i", "Philippines", "California", "2021", "Serrano Signal"]) {
     assert.ok(conv.includes(fact), `personal conversation missing ${fact}`);
   }
   assert.ok(!chat.includes("words.length > 42"), "typed mobile answers must not be truncated behind More");

@@ -1,7 +1,7 @@
 // Orlando wedge (/orlando/) and written-promise (/promise/) gates.
 // Plain node:test plus fs reads, no extra dependencies.
 import assert from "node:assert/strict";
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import test from "node:test";
 
@@ -293,4 +293,36 @@ test("independent audit fixes: headlines, reply window, caption dedupe, column w
   assert.match(bannerCss, /\.consent-banner-accept,\s*\.consent-banner-decline\s*\{[^}]*min-height:\s*48px;[^}]*border-radius:\s*4px;/);
   assert.match(bannerCss, /\.consent-banner-privacy\s*\{[^}]*min-height:\s*44px;/);
   assert.match(bannerCss, /outline-offset:\s*-3px;/);
+});
+
+test("public copy names Orlando, Florida only, never the neighborhood", () => {
+  const banned = new RegExp(["lee", "vista"].join("\\s+"), "i");
+  const walk = (dir) =>
+    readdirSync(join(root, dir), { withFileTypes: true }).flatMap((entry) =>
+      entry.isDirectory()
+        ? walk(join(dir, entry.name))
+        : /\.(tsx?|mjs|css|md)$/.test(entry.name)
+          ? [join(dir, entry.name)]
+          : [],
+    );
+  for (const dir of ["app", "components", "content", "lib"]) {
+    for (const rel of walk(dir)) {
+      assert.ok(!banned.test(read(rel)), `${rel} must not name the neighborhood`);
+    }
+  }
+});
+
+test("orlando and promise primary CTAs go to /apply, Calendly secondary stays", () => {
+  const offer = read("content/offer.ts");
+  assert.ok(offer.includes('applyHref: "/apply/"'), "offer must define applyHref");
+  for (const rel of ["app/orlando/page.tsx", "app/promise/page.tsx"]) {
+    const page = read(rel);
+    assert.ok(
+      page.includes('primaryLabel="Start with a few questions"'),
+      `${rel} primary CTA label`,
+    );
+    assert.ok(page.includes("primaryHref={offer.applyHref}"), `${rel} primary CTA href`);
+    assert.ok(!page.includes("primaryHref={offer.emailHref}"), `${rel} primary must not mailto`);
+    assert.ok(page.includes("secondaryHref={offer.calendlyUrl}"), `${rel} Calendly stays`);
+  }
 });

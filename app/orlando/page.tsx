@@ -75,7 +75,7 @@ const orlandoFaqs: ReadonlyArray<OfferFaqItem> = [
   {
     question: "Where are you?",
     answer:
-      "Orlando, Lee Vista side. Remote works too. Calls Sundays and Mondays, plus Tuesday to Saturday after 8 PM ET, by appointment. Marco replies within one business day, Tuesday to Saturday.",
+      "Orlando, Florida. Remote works too. Calls Sundays and Mondays, plus Tuesday to Saturday after 8 PM ET, by appointment. Marco replies within one business day, Tuesday to Saturday.",
   },
 ];
 
@@ -167,12 +167,12 @@ export default function OrlandoPage() {
           anything bigger.
         </p>
         <OfferCtaPair
-          primaryLabel="Send a brief"
-          primaryHref={offer.emailHref}
+          primaryLabel="Start with a few questions"
+          primaryHref={offer.applyHref}
           secondaryLabel="See how Discovery works"
           secondaryHref="#how-discovery-works"
           secondaryExternal={false}
-          purposeLine="Send a short note about where customers get stuck. Marco replies within one business day, Tuesday to Saturday."
+          purposeLine="A few questions about where customers get stuck, no pitch deck. Marco replies within one business day, Tuesday to Saturday."
         />
 
         {heroDemo ? (
@@ -287,12 +287,12 @@ export default function OrlandoPage() {
       <section className="op-section op-close" style={{ "--op-step": 6 } as CSSProperties}>
         <h2 className="op-h2">Tell me where customers hesitate.</h2>
         <OfferCtaPair
-          primaryLabel="Send a brief"
-          primaryHref={offer.emailHref}
+          primaryLabel="Start with a few questions"
+          primaryHref={offer.applyHref}
           secondaryLabel="Book a 30-minute call"
           secondaryHref={offer.calendlyUrl}
           secondaryExternal={true}
-          purposeLine={`Email goes straight to Marco at ${offer.email}. Replies within one business day, Tuesday to Saturday.`}
+          purposeLine={`Prefer email? ${offer.email} goes straight to Marco. Replies within one business day, Tuesday to Saturday.`}
         />
       </section>
     </OfferPageShell>

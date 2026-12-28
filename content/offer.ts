@@ -27,6 +27,7 @@ export const offer = {
   locationLabel: "Orlando + remote",
   email: "hello@serranosignal.com",
   emailHref: "mailto:hello@serranosignal.com",
+  applyHref: "/apply/",
   calendlyLabel: "calendly.com/mhmjay15/30min",
   calendlyUrl: "https://calendly.com/mhmjay15/30min",
   oneLiner:

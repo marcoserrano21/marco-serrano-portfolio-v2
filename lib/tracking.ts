@@ -108,10 +108,15 @@ export function privacyBlocked(): boolean {
   return navigator.doNotTrack === "1" || Boolean(navigator.globalPrivacyControl);
 }
 
-function safeProps(props?: Record<string, string>): Record<string, string> | undefined {
+function safeProps(props?: Record<string, string | number>): Record<string, string | number> | undefined {
   if (!props) return undefined;
-  const clean: Record<string, string> = {};
+  const clean: Record<string, string | number> = {};
   for (const [key, value] of Object.entries(props)) {
+    if (typeof value === "number") {
+      if (!Number.isFinite(value)) continue;
+      clean[key] = value;
+      continue;
+    }
     if (typeof value !== "string") continue;
     if (value.includes("@") || value.length > 80) continue;
     clean[key] = value;
@@ -119,7 +124,7 @@ function safeProps(props?: Record<string, string>): Record<string, string> | und
   return Object.keys(clean).length ? clean : undefined;
 }
 
-export function track(event: string, props?: Record<string, string>) {
+export function track(event: string, props?: Record<string, string | number>) {
   // No consent, no event. Dropped outright, never queued for later.
   if (typeof window === "undefined" || !hasAnalyticsConsent()) return;
   if (!SAFE_EVENT.test(event)) return;

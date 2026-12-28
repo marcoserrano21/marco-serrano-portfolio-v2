@@ -22,3 +22,7 @@ logs/
 # beside it.
 /.plugins/
 /.opencode-skills/
+
+# Apply binaries decoded from .b64 at build
+public/apply/coffee-croissant.webp
+public/apply/fonts/*.woff2

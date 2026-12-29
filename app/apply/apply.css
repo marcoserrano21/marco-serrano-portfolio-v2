@@ -1562,3 +1562,12 @@ html[data-theme="dark"]:has(.apply-shell) body {
   scroll-margin-top: 24px;
   scroll-margin-bottom: 120px;
 }
+
+/* Button border stability (Marco Dec 29): reserved border, inset focus, zero shift. */
+.apply-btn,.apply-start-btn,.apply-choice,.apply-check-row,.apply-text-btn{
+  border:1px solid transparent;box-sizing:border-box;outline:none;
+}
+.apply-btn:focus-visible,.apply-start-btn:focus-visible,.apply-text-btn:focus-visible,
+.apply-choice:has(input:focus-visible),.apply-check-row:has(input:focus-visible){
+  outline:none;box-shadow:inset 0 0 0 2px currentColor;
+}

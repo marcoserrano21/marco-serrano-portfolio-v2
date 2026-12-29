@@ -165,8 +165,8 @@ test("Gon answers digital marketing from coursework facts", () => {
 test("OG image is the batch 4 PNG at /og.png", () => {
   assert.ok(read("lib/site.ts").includes('url: "/og.png"'));
   assert.ok(
-    (existsSync(join(root, "public/og.png")) || existsSync(join(root, "public/og.png.b64"))),
-    "OG PNG source is missing. Expected public/og.png or public/og.png.b64 decoded before build.",
+    (existsSync(join(root, "public/og.png")) || existsSync(join(root, "assets-src/og.png.b64"))),
+    "OG PNG source is missing. Expected public/og.png or assets-src/og.png.b64 decoded before build.",
   );
 });
 

@@ -1,32 +1,29 @@
-import { readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { dirname, join, relative } from "node:path";
+import { fileURLToPath } from "node:url";
 // Binary images are stored as base64 text so they can travel through
-// text-only tooling: public/og.png and the case-study visuals in
-// public/work/*.webp. Decode them before build in CI and Netlify.
-const b64 = readFileSync(new URL("../public/og.png.b64", import.meta.url), "utf8");
-writeFileSync(new URL("../public/og.png", import.meta.url), Buffer.from(b64, "base64"));
-console.log("public/og.png decoded");
+// text-only tooling. Sources live in assets-src/ (never deployed);
+// decode them into public/ before build in CI and Netlify. Keeping
+// the .b64 sources out of public/ stops Next from copying 1.86 MB of
+// base64 text into the deployed output next to the decoded images.
+const root = fileURLToPath(new URL("..", import.meta.url));
+const srcDir = join(root, "assets-src");
 
-const workDir = new URL("../public/work/", import.meta.url);
-for (const name of readdirSync(workDir)) {
-  if (!name.endsWith(".webp.b64")) continue;
-  const encoded = readFileSync(new URL(name, workDir), "utf8");
-  writeFileSync(new URL(name.slice(0, -".b64".length), workDir), Buffer.from(encoded, "base64"));
-  console.log(`public/work/${name.slice(0, -".b64".length)} decoded`);
+function* walk(dir) {
+  for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    const path = join(dir, entry.name);
+    if (entry.isDirectory()) yield* walk(path);
+    else if (entry.name.endsWith(".b64")) yield path;
+  }
 }
 
-// Brand icons travel the same way: lime M mark PNGs and favicon.ico.
-const publicDir = new URL("../public/", import.meta.url);
-for (const name of readdirSync(publicDir)) {
-  if (!name.endsWith(".png.b64") && !name.endsWith(".ico.b64")) continue;
-  if (name === "og.png.b64") continue;
-  const encoded = readFileSync(new URL(name, publicDir), "utf8");
-  writeFileSync(new URL(name.slice(0, -".b64".length), publicDir), Buffer.from(encoded, "base64"));
-  console.log(`public/${name.slice(0, -".b64".length)} decoded`);
+let count = 0;
+for (const source of walk(srcDir)) {
+  const rel = relative(srcDir, source).slice(0, -".b64".length);
+  const dest = join(root, "public", rel);
+  mkdirSync(dirname(dest), { recursive: true });
+  writeFileSync(dest, Buffer.from(readFileSync(source, "utf8"), "base64"));
+  console.log(`public/${rel} decoded`);
+  count += 1;
 }
-
-// Apply flow binaries (coffee photo + Satoshi) travel as .b64 too.
-for (const rel of ["public/apply/coffee-croissant.webp", "public/apply/fonts/satoshi-400.woff2", "public/apply/fonts/satoshi-500.woff2", "public/apply/fonts/satoshi-700.woff2", "public/apply/fonts/satoshi-900.woff2"]) {
-  const encoded = readFileSync(new URL(`../${rel}.b64`, import.meta.url), "utf8");
-  writeFileSync(new URL(`../${rel}`, import.meta.url), Buffer.from(encoded, "base64"));
-  console.log(`${rel} decoded`);
-}
+console.log(`${count} assets decoded from assets-src/`);

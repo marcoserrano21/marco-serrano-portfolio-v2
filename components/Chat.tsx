@@ -67,17 +67,15 @@ const storageKey = "marco-portfolio-v1";
 const mobileShort: Record<string, { messages: Message[]; choices?: Choice[] }> = {
   start: {
     messages: [
-      { kind: "text", text: "Yo, welcome in. I am Gon." },
-      { kind: "text", text: "Quick one: when did a website last make booking easy?" },
+      { kind: "text", text: "Yo, I'm Gon." },
+      { kind: "text", text: "I help you get to know Marco and what he's building. Pick one." },
     ],
     choices: [
-      { label: "Whiteboard story", next: "demo-drive-hub" },
-      { label: "Show the work", next: "work" },
       { label: "Who is Marco?", next: "personal" },
-      { label: "Work with Marco", href: "/apply/" },
+      { label: "What has Marco built?", next: "work" },
+      { label: "How can Serrano Signal help my business?", next: "services" },
     ],
   },
-  work: { messages: [{ kind: "text", text: "Eight projects. Which problem looks familiar?" }] },
   contact: { messages: [{ kind: "text", text: "Tell Marco what is stuck, in your own words." }] },
   resume: { messages: [{ kind: "text", text: "The official version, below." }] },
   returning: { messages: [{ kind: "text", text: "Yo, welcome back. Where were we?" }] },
@@ -111,6 +109,8 @@ function mobileTurn(turn: TranscriptTurn): TranscriptTurn {
     return {
       ...turn,
       messages: [...short.messages, ...extra],
+      choices: short.choices ?? turn.choices,
+      followUps: short.choices ? undefined : turn.followUps,
       mobileMore: undefined,
     };
   }
@@ -212,7 +212,7 @@ function reducer(state: State, action: Action): State {
               nodeId: action.answer.nodeId,
               topic: action.answer.topic,
               choiceSetKey: picked.setKey,
-              messages: action.answer.messages,
+              messages: picked.reset && picked.resetLine ? [...action.answer.messages, { kind: "text" as const, text: picked.resetLine }] : action.answer.messages,
               choices: picked.choices,
               followUps: picked.followUps,
               showResume: action.answer.showResume,
@@ -238,6 +238,7 @@ function reducer(state: State, action: Action): State {
     });
     nextTurn = {
       ...action.turn,
+      messages: picked.reset && picked.resetLine ? [...action.turn.messages, { kind: "text" as const, text: picked.resetLine }] : action.turn.messages,
       choiceSetKey: picked.setKey,
       choices: picked.choices,
       followUps: picked.followUps,

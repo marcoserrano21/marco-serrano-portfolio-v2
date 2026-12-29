@@ -49,20 +49,14 @@ export const conversation: Record<NodeId, ConversationNode> = {
     messages: [
       {
         kind: "text",
-        text: "Yo, welcome in. I am Gon. Quick question before anything else: when was the last time a website actually made booking easy for you?",
-      },
-      {
-        kind: "text",
-        text: "Yeah, that pause is the whole job. Marco is the human behind Serrano Signal in Orlando. He watches where people get stuck, then builds the simpler version. My favorite proof started as a dry-erase whiteboard. Want that story, or should we look at what he has shipped?",
+        text: "Yo, I'm Gon. I help you get to know Marco and what he's building. Pick one.",
       },
     ],
     choices: [
-      { label: "Tell me the whiteboard story", next: "demo-drive-hub" },
-      { label: "Show me the work", next: "work" },
       { label: "Who is Marco?", next: "personal" },
-      { label: "Work with Marco", href: "/apply/" },
+      { label: "What has Marco built?", next: "work" },
+      { label: "How can Serrano Signal help my business?", next: "services" },
     ],
-    followUps: [{ label: "Okay, what does it cost?", next: "services" }],
   },
   about: {
     id: "about",
@@ -108,31 +102,28 @@ export const conversation: Record<NodeId, ConversationNode> = {
       },
     ],
     choices: [
-      { label: "Tell me the whiteboard story", next: "demo-drive-hub" },
-      { label: "See concept demos", next: "spec-demos" },
-      { label: "Show me the work", next: "work" },
+      { label: "Work with Marco", href: "/apply/" },
+      { label: "What has Marco built?", next: "work" },
+      { label: "What is Serrano Signal?", next: "services" },
     ],
-    followUps: [{ label: "Marco's resume", next: "resume" }],
   },
   work: {
     id: "work",
     messages: [
       {
         kind: "text",
-        text: "Here is the fun part. Every project started with somebody getting stuck, from a whiteboard nobody trusted to a wage nobody should have to share. Concept demos are concepts, not clients, and coursework is labeled plainly, and Easy Mode (killed concept, kept as portfolio proof only) is not a live product. Which problem looks familiar?",
+        text: "Start with the whiteboard. Demo Drive Hub replaced a dry-erase board nobody trusted with one shared booking app. Drives actually averaged 57 minutes, not the assumed 30, and booking dropped from 3 to 5 minutes to 30 to 60 seconds.",
+      },
+      {
+        kind: "text",
+        text: "147 drives in about 6 weeks, 15 advisors, zero reported double-bookings, piloted at one Orlando location and presented to two more. Virtual Office, Concept Demos (concepts, not clients), RealCost, and Digital Marketing Coursework (coursework labeled) sit alongside it. Easy Mode (killed concept, kept as portfolio proof only) is not a live product. Real numbers, nothing inflated.",
       },
     ],
     choices: [
-      { label: "Virtual Office", next: "virtual-office" },
-      { label: "Concept demos (7 local businesses)", next: "spec-demos" },
-      { label: "RealCost", next: "realcost" },
-      { label: "Digital marketing coursework", next: "coursework" },
-      { label: "Demo Drive Hub", next: "demo-drive-hub" },
-      { label: "Locked-In", next: "locked-in" },
-      { label: "Easy Mode (killed concept)", next: "easy-mode" },
-      { label: "The Shape of AI Anxiety", next: "the-shape-of-ai-anxiety" },
+      { label: "Show me the case study", href: "/case-study/demo-drive-hub/" },
+      { label: "What else is on the proof page?", href: "/proof/" },
+      { label: "Who is Marco?", next: "personal" },
     ],
-    followUps: [{ label: "Gon, this portfolio (archive)", next: "gon" }],
   },
   services: {
     id: "services",
@@ -161,9 +152,9 @@ export const conversation: Record<NodeId, ConversationNode> = {
       { kind: "link", label: "Book a 30-min call", href: offer.calendlyUrl },
     ],
     choices: [
-      { label: "Work with Marco", href: "/apply/" },
-      { label: "Send a brief", next: "contact" },
-      { label: "Show me the work first", next: "work" },
+      { label: "Start a brief", href: "/apply/" },
+      { label: "Orlando businesses", href: "/orlando/" },
+      { label: "What is the written promise?", href: "/promise/" },
     ],
   },
   "demo-drive-hub": projectNode(
@@ -263,11 +254,10 @@ export const conversation: Record<NodeId, ConversationNode> = {
       },
     ],
     choices: [
-      { label: "Show me the work", next: "work" },
-      { label: "Tell me the whiteboard story", next: "demo-drive-hub" },
       { label: "Who is Marco?", next: "personal" },
+      { label: "What has Marco built?", next: "work" },
+      { label: "How can Serrano Signal help my business?", next: "services" },
     ],
-    followUps: [{ label: "Okay, what does it cost?", next: "services" }],
   },
   fallback: {
     id: "fallback",
@@ -278,11 +268,10 @@ export const conversation: Record<NodeId, ConversationNode> = {
       },
     ],
     choices: [
-      { label: "Show me the work", next: "work" },
       { label: "Who is Marco?", next: "personal" },
-      { label: "Concept demos", next: "spec-demos" },
+      { label: "What has Marco built?", next: "work" },
+      { label: "How can Serrano Signal help my business?", next: "services" },
     ],
-    followUps: [{ label: "Okay, what does it cost?", next: "services" }],
   },
 };
 

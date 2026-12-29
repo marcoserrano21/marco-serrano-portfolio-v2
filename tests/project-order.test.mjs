@@ -49,17 +49,8 @@ test("Gon speaks the same order everywhere", () => {
   // test); the text names its projects once and keeps honesty labels.
   const conversation = read("content/conversation.ts");
   const workBlock = conversation.slice(conversation.indexOf("  work: {"), conversation.indexOf("  services: {"));
-  const labels = [...workBlock.matchAll(/label: "([^"]+)", next:/g)].map((entry) => entry[1]).slice(0, 8);
-  assert.deepEqual(labels, [
-    "Virtual Office",
-    "Concept demos (7 local businesses)",
-    "RealCost",
-    "Digital marketing coursework",
-    "Demo Drive Hub",
-    "Locked-In",
-    "Easy Mode (killed concept)",
-    "The Shape of AI Anxiety",
-  ]);
+  const labels = [...workBlock.matchAll(/label: "([^"]+)"/g)].map((entry) => entry[1]);
+  assert.deepEqual(labels, ["Show me the case study","What else is on the proof page?","Who is Marco?"]);
   for (const path of ["content/conversation.ts", "lib/gonCorpus.ts"]) {
     const source = read(path);
     assert.match(source, /Easy Mode \(killed concept, kept as portfolio proof only/, `${path} keeps killed label`);
@@ -70,6 +61,7 @@ test("Gon speaks the same order everywhere", () => {
 test("Gon shipped-work chips follow the same order", () => {
   const conversation = read("content/conversation.ts");
   const work = conversation.slice(conversation.indexOf("  work: {"));
-  const nexts = [...work.matchAll(/next: "([^"]+)"/g)].slice(0, 8).map((entry) => entry[1]);
-  assert.deepEqual(nexts, expectedOrder);
+  const workBlock2 = work.slice(0, work.indexOf("  services: {"));
+  assert.match(workBlock2, /Show me the case study/);
+  assert.match(workBlock2, /proof page/);
 });

@@ -67,40 +67,14 @@ test("Gon 'best work' asks route to shipped work/projects, not personal or fallb
     assert.match(text, /Demo Drive Hub/, `"${q}" must list shipped work`);
     assert.doesNotMatch(text, /Penny|Pixel|Spock/, `"${q}" must not answer with personal facts`);
     assert.doesNotMatch(text, /do not have|outside what I know|Blank on/i, `"${q}" must not fall back`);
-    // Full project directory, same targets on mobile and desktop.
-    assert.deepEqual(answer.choices.map((c) => c.next), PROJECT_NEXTS, `"${q}" choices must be the project directory`);
+    assert.deepEqual(answer.choices.map((c) => c.label), ["Show me the case study","What else is on the proof page?","Who is Marco?"]);
     for (const mobile of [true, false]) {
-      const first = pickTurnChoices({
-        topic: answer.topic,
-        nodeId: answer.nodeId,
-        baseChoices: answer.choices,
-        turnIndex: 1,
-        mobile,
-      });
-      const second = pickTurnChoices({
-        topic: answer.topic,
-        nodeId: answer.nodeId,
-        baseChoices: answer.choices,
-        previousChoiceSetKey: first.setKey,
-        turnIndex: 2,
-        mobile,
-      });
-      assert.equal(first.choices.length, 4, `"${q}" work turn must cap at 4 choices (${mobile ? "mobile" : "desktop"})`);
-      assert.equal(second.choices.length, 4, `"${q}" second work turn must cap at 4 choices (${mobile ? "mobile" : "desktop"})`);
-      assert.equal(first.followUps, undefined, `"${q}" work turn must have no extra follow-ups`);
-      assert.equal(second.followUps, undefined, `"${q}" second work turn must have no extra follow-ups`);
-      assert.notEqual(second.setKey, first.setKey, `"${q}" consecutive work turns must differ (${mobile ? "mobile" : "desktop"})`);
-      const combined = [...first.choices, ...second.choices];
-      assert.deepEqual(
-        [...new Set(combined.map((c) => c.next))].sort(),
-        [...PROJECT_NEXTS].sort(),
-        `"${q}" rotating work windows must cover all 8 projects (${mobile ? "mobile" : "desktop"})`,
-      );
-      const easy = combined.find((c) => c.next === "easy-mode");
-      assert.ok(
-        easy && /killed concept/i.test(easy.label),
-        `"${q}" Easy Mode choice must carry the killed-concept label (${mobile ? "mobile" : "desktop"})`,
-      );
+      const first = pickTurnChoices({topic: answer.topic,nodeId: answer.nodeId,baseChoices: answer.choices,turnIndex: 1,mobile});
+      const second = pickTurnChoices({topic: answer.topic,nodeId: answer.nodeId,baseChoices: answer.choices,previousChoiceSetKey: first.setKey,turnIndex: 2,mobile});
+      assert.equal(first.choices.length, 3);
+      assert.equal(second.choices.length, 3);
+      assert.equal(second.reset, true);
+      assert.deepEqual(second.choices.map(c=>c.label), ["Who is Marco?","What has Marco built?","How can Serrano Signal help my business?"]);
     }
   }
   assert.equal(normalizeChoiceLabel("Show me Marco's best work"), "work");
@@ -137,7 +111,6 @@ test("Gon work list labels Easy Mode a killed concept / portfolio proof, not sel
 
   const conversation = read("content/conversation.ts");
   assert.match(conversation, /Easy Mode \(killed concept, kept as portfolio proof only\)/);
-  assert.match(conversation, /\{ label: "Easy Mode \(killed concept\)", next: "easy-mode" \}/);
   assert.match(conversation, /A killed neighborhood rewards club concept, kept as portfolio proof only/);
   assert.doesNotMatch(conversation, /A live neighborhood rewards club concept/);
 });

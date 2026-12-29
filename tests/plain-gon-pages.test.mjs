@@ -60,7 +60,12 @@ test("every Gon node: max 3 bubbles, 55 words, hook <= 12, others <= 22, sentenc
     }
     for (const bubble of bubbles) {
       for (const sentence of bubble.split(/(?<=[.!?])\s+/)) {
-        assert.ok(words(sentence) <= 18, `${id}: sentence over 18 words: ${sentence}`);
+        // Marco-approved hybrid intro sentence (Dec 29, 2026) is exact copy;
+        // it is the only sentence allowed past 18 words.
+        const approvedIntro =
+          sentence ===
+          "I design websites, marketing, and AI tools for makers, freelancers, and small shops ready to grow and look legit online.";
+        assert.ok(approvedIntro || words(sentence) <= 18, `${id}: sentence over 18 words: ${sentence}`);
       }
     }
     const labels = segment.includes("choices: startChoices")

@@ -8,12 +8,14 @@ import test from "node:test";
 
 const root = new URL("..", import.meta.url).pathname;
 const read = (rel) => readFileSync(join(root, rel), "utf8");
+const INTRO = "Yo, I'm Marco, Filipino kid in Orlando. I design websites, marketing, and AI tools for makers, freelancers, and small shops ready to grow and look legit online. Penny supervises.";
+const BIO_SHORT = "Yo, I'm Marco. Websites, marketing + AI tools for people ready to grow.";
 
 test("approved services wording and six doors live in offer source", () => {
   const offer = read("content/offer.ts");
   assert.match(
     offer,
-    /Design, marketing \+ AI tools for businesses ready to grow\. For freelancers, makers, small shops and brands, startups, and creators\. Marco builds websites people actually finish using\. Pick the door you need\. Start small, see a working preview, then decide\./,
+    /Yo, I'm Marco, Filipino kid in Orlando\. I design websites, marketing, and AI tools for makers, freelancers, and small shops ready to grow and look legit online\. Penny supervises\. Also startups, creators, brands, and orgs\. Marco builds websites people actually finish using\. Pick the door you need\. Start small, see a working preview, then decide\./,
   );
   for (const door of [
     "Website build or redesign",
@@ -25,7 +27,8 @@ test("approved services wording and six doors live in offer source", () => {
   ]) {
     assert.ok(offer.includes(door), `missing door: ${door}`);
   }
-  assert.match(offer, /bio: "Design, marketing \+ AI tools for businesses ready to grow"/);
+  assert.ok(offer.includes(`intro: "${INTRO}"`));
+  assert.ok(offer.includes(`bio: "${BIO_SHORT}"`));
   assert.match(offer, /freelancers, makers, small shops and brands, startups, and creators/);
   assert.doesNotMatch(offer, /turn lookers into bookings|local service businesses that take bookings/);
 });
@@ -48,7 +51,8 @@ test("Gon and pages carry doors, no booking funnel identity", () => {
   assert.match(sources.orlando, /serviceDoors\.map/);
   assert.match(sources.promise, /serviceDoors\.map/);
   assert.match(sources.scorecard, /servicesWording/);
-  assert.match(sources.apply, /Design, marketing \+ AI tools for businesses ready to grow/);
+  assert.ok(sources.apply.includes(BIO_SHORT));
+  assert.ok(sources.gon.includes("Penny supervises."));
   assert.match(sources.gon, /Booking is one example path\. Not the whole job, never a promise\./);
 });
 

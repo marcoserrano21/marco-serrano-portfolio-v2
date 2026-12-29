@@ -138,9 +138,9 @@ export const conversation: Record<NodeId, ConversationNode> = {
   services: {
     id: "services",
     messages: [
-      text("Marco builds websites people actually finish using."),
-      text("Design, marketing + AI tools for businesses ready to grow."),
-      text("Freelancers, makers, small shops, startups, creators. Pick your door."),
+      text("Yo, I'm Marco, Filipino kid in Orlando."),
+      text("I design websites, marketing, and AI tools for makers, freelancers, and small shops ready to grow and look legit online."),
+      text("Penny supervises."),
     ],
     choices: [
       { label: "Websites", next: "websites" },
@@ -501,7 +501,7 @@ export const desktopCopy = {
   openLive: "Open live project",
   hero: {
     eyebrow: `${offer.brand} · ${offer.locationLabel}`,
-    subline: `${offer.bio}. For ${offer.audience}.`,
+    subline: offer.intro,
     offerLine: `Founding Client Discovery: ${founding.priceLabel} (regular ${founding.regularPriceLabel}, first ${founding.spots} clients, ${founding.timelineLabel}).`,
     primaryCta: "Send a brief",
     secondaryCta: "See pricing and process",

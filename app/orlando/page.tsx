@@ -169,8 +169,7 @@ export default function OrlandoPage() {
           </span>
         </h1>
         <p className="op-subhead">
-          Design, marketing + AI tools for businesses ready to grow. Discovery, first {founding.spots} clients:{" "}
-          {founding.priceLabel}, {founding.timelineLabel}.
+          Yo, I'm Marco. Websites, marketing + AI tools for people ready to grow. Discovery {founding.priceLabel}, first {founding.spots} clients.
         </p>
         <OfferCtaPair
           primaryLabel="Start with a few questions"

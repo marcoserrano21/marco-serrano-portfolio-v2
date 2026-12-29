@@ -115,7 +115,7 @@ test("scorecard numbers are dated, exact, and zero clients is plain", () => {
 test("proof crosses categories, concept labeled, demos from content", () => {
   const page = read("app/proof/page.tsx");
   assert.match(page, /getProject\("spec-demos"\)/);
-  assert.match(page, /Design, marketing \+ AI tools for businesses ready to grow\. Discovery:/);
+  assert.match(page, /Yo, I'm Marco\. Websites, marketing \+ AI tools for people ready to grow\. Discovery /);
   assert.match(page, /founding\.priceLabel/);
   assert.match(page, /Concept/);
   assert.match(page, /not clients/);
@@ -138,7 +138,8 @@ test("public copy names Orlando, Florida only, never the neighborhood", () => {
 test("Gon help answer stays short; detail lives behind cost, proof, and promise", () => {
   const conversation = read("content/conversation.ts");
   const services = conversation.slice(conversation.indexOf("  services: {"), conversation.indexOf('  "get-first": {'));
-  assert.match(services, /Marco builds websites people actually finish using/);
+  assert.match(services, /Yo, I'm Marco, Filipino kid in Orlando\./);
+  assert.match(services, /Penny supervises\./);
   assert.match(services, /Websites/);
   assert.match(services, /Marketing/);
   assert.match(services, /Analytics and numbers/);

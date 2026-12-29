@@ -65,7 +65,7 @@ const batteryCorpus = [
     standalone: true,
     title: "Serrano Signal",
     text: [
-      "Design, marketing + AI tools for businesses ready to grow.",
+      "Yo, I'm Marco, Filipino kid in Orlando. I design websites, marketing, and AI tools for makers, freelancers, and small shops ready to grow and look legit online. Penny supervises.",
       "For freelancers, makers, small shops and brands, startups, and creators. Pick the door you need.",
       `Discovery is ${foundingPrice} for the first 3 clients, then ${discoveryPrice}. No ranking or booking promises.`,
     ].join("\n\n"),
@@ -79,7 +79,7 @@ const batteryCorpus = [
     topic: "business",
     standalone: true,
     title: "Who Serrano Signal is for",
-    text: "Design, marketing + AI tools for businesses ready to grow. Marco helps freelancers, makers, small shops and brands, startups, and creators. Based in Orlando, Florida, working remote. Marco runs the calls himself.",
+    text: "Yo, I'm Marco, Filipino kid in Orlando. I design websites, marketing, and AI tools for makers, freelancers, and small shops ready to grow and look legit online. Penny supervises. Marco also helps freelancers, makers, small shops and brands, startups, and creators. Based in Orlando, Florida, working remote. Marco runs the calls himself.",
     keywords: ["who for", "startups", "creators", "small business", "hire", "services"],
     facets: [],
     href: "/promise/",

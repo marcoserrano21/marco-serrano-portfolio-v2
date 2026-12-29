@@ -95,8 +95,7 @@ export default function ProofPage() {
           </span>
         </h1>
         <p className="op-subhead">
-          Design, marketing + AI tools for businesses ready to grow. Discovery:{" "}
-          {founding.priceLabel}, first {founding.spots} clients, {founding.timelineLabel}.
+          Yo, I'm Marco. Websites, marketing + AI tools for people ready to grow. Discovery {founding.priceLabel}, first {founding.spots} clients.
         </p>
       </header>
 

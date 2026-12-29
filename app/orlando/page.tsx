@@ -305,9 +305,7 @@ export default function OrlandoPage() {
           Discovery fee credits toward Design if you book it within 30 days. Full terms are on the
           promise page.
         </p>
-        <p className="op-prose">
-          After Launch, {offer.terms.careEngineLabel} {offer.terms.carePlanLabel}
-        </p>
+        <p className="op-prose">{offer.terms.carePlanLabel}</p>
         <p className="op-prose">{offer.terms.textBackAddonLabel}</p>
         <p className="op-inline-link-row">
           <Link href="/promise/" className="op-text-link">

@@ -15,7 +15,7 @@ test("approved services wording and six doors live in offer source", () => {
   const offer = read("content/offer.ts");
   assert.match(
     offer,
-    /Yo, I'm Marco, Filipino kid in Orlando\. I design websites, marketing, and AI tools for makers, freelancers, and small shops ready to grow and look legit online\. Penny supervises\. Also startups, creators, brands, and orgs\. Marco builds websites people actually finish using\. Pick the door you need\. Start small, see a working preview, then decide\./,
+    /Yo, I'm Marco, Filipino kid in Orlando\. I design websites, marketing, and AI tools for makers, freelancers, and small shops ready to grow and look legit online\. Penny supervises\. Also startups, creators, brands, and orgs\. Pick the door you need\. Start small, see a working preview, then decide\./,
   );
   for (const door of [
     "Website build or redesign",

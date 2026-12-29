@@ -94,23 +94,26 @@ test("P2 personalization: non-PII only, allowlists, declined consent never persi
   assert.deepEqual(nextVisitorState(next, { lastTopic: "cost" }), next);
 });
 
-test("P2 Gon returning greeting: third person, short, no pricing, relevant choices", () => {
+test("Gon returning greeting: pre-P2 welcome-back wording, no last-time recap (Marco Dec 29)", () => {
   assert.equal(returningGreeting(null), null);
   assert.equal(returningGreeting({ v: 1, visited: false }), null);
+  const expected = {
+    messages: ["Yo, welcome back.", "Marco builds websites, marketing, and AI tools for people ready to grow. Pick one."],
+    choices: [
+      { label: "Who is Marco?", next: "personal" },
+      { label: "What has Marco built?", next: "work" },
+      { label: "How can Marco help my business?", next: "services" },
+    ],
+  };
   for (const door of SERVICE_DOORS) {
-    const greeting = returningGreeting({ v: 1, visited: true, serviceDoor: door, lastTopic: door });
-    assert.ok(greeting.messages.length <= 3);
-    const words = greeting.messages.join(" ").split(/\s+/).length;
-    assert.ok(words <= 55, `${door} greeting ${words} words`);
-    assert.ok(!/\$|price|cost/i.test(greeting.messages.join(" ")), "no pricing in greeting");
-    assert.ok(!/I am Marco|I'm Marco/.test(greeting.messages.join(" ")), "Gon is not Marco");
-    assert.equal(greeting.choices.length, 3);
-    assert.equal(greeting.choices[0].next, door);
-    assert.equal(greeting.choices[2].href, "/apply/");
+    assert.deepEqual(
+      returningGreeting({ v: 1, visited: true, serviceDoor: door, lastTopic: door }),
+      expected,
+    );
   }
-  const generic = returningGreeting({ v: 1, visited: true });
-  assert.match(generic.messages[0], /welcome back/);
-  assert.equal(generic.choices.length, 3);
+  assert.deepEqual(returningGreeting({ v: 1, visited: true }), expected);
+  const personalization = read("lib/personalization.mjs");
+  assert.doesNotMatch(personalization, /Last time you looked at|kept the door open/);
 });
 
 test("P2 Apply prefill: door maps inside Q9 options, clearable, consent gated", () => {

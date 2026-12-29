@@ -31,7 +31,7 @@ const heroCaption = heroDemo
   : "";
 
 const title = "Websites, Marketing & Numbers for Orlando Businesses | Marco Serrano";
-const description = `Websites people finish using, plus marketing, numbers, and customer experience in Orlando, Florida. Discovery shows a clickable fix in ${discovery.timelineLabel}. Founding ${founding.priceLabel} for the first ${founding.spots} clients.`;
+const description = `Websites, marketing, and AI tools for people ready to grow in Orlando, Florida. Discovery shows a clickable fix in ${discovery.timelineLabel}. Founding ${founding.priceLabel} for the first ${founding.spots} clients.`;
 const url = `${siteUrl}/orlando/`;
 
 const pageOg = ogImageFor("orlando", "Serrano Signal in Orlando, Florida: websites, marketing, and numbers");
@@ -164,10 +164,10 @@ export default function OrlandoPage() {
         <p className="op-eyebrow">Serrano Signal · Orlando</p>
         <h1 className="op-h1">
           <span className="op-reveal-line" style={{ "--op-delay": "0ms" } as CSSProperties}>
-            Websites people
+            Websites, marketing,
           </span>{" "}
           <span className="op-reveal-line" style={{ "--op-delay": "90ms" } as CSSProperties}>
-            actually finish using.
+            and AI tools.
           </span>
         </h1>
         <p className="op-subhead">

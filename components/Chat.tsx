@@ -108,7 +108,7 @@ const mobileShort: Record<string, { messages: Message[]; choices?: Choice[] }> =
   start: {
     messages: [
       { kind: "text", text: "Yo, I'm Gon." },
-      { kind: "text", text: "Marco builds websites people finish using. Pick one." },
+      { kind: "text", text: "Marco builds websites, marketing, and AI tools for people ready to grow. Pick one." },
     ],
     choices: [
       { label: "Who is Marco?", next: "personal" },
@@ -118,7 +118,7 @@ const mobileShort: Record<string, { messages: Message[]; choices?: Choice[] }> =
   },
   contact: { messages: [{ kind: "text", text: "Tell Marco what is stuck, in your own words." }] },
   resume: { messages: [{ kind: "text", text: "The official version, below." }] },
-  returning: { messages: [{ kind: "text", text: "Yo, welcome back." }, { kind: "text", text: "Marco builds websites people finish using. Pick one." }] },
+  returning: { messages: [{ kind: "text", text: "Yo, welcome back." }, { kind: "text", text: "Marco builds websites, marketing, and AI tools for people ready to grow. Pick one." }] },
   fallback: { messages: [{ kind: "text", text: "I do not know that one. No guessing." }, { kind: "text", text: "Ask me about Marco, his work, or help for your business." }] },
   thanks: { messages: [{ kind: "text", text: "Got it. That went straight to Marco." }] },
 };

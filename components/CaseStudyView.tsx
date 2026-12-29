@@ -171,9 +171,19 @@ export function CaseStudyView({
         <p>{story.friction}</p>
       </section>
 
-      <section>
+      <section className={story.shippedPoints ? "case-wide" : undefined}>
         <Subheading>What shipped</Subheading>
         <p>{story.shipped}</p>
+        {story.shippedPoints ? (
+          <div className="case-decisions">
+            {story.shippedPoints.map((item) => (
+              <div key={item.title} className="case-decision">
+                <strong>{item.title}</strong>
+                <p>{item.body}</p>
+              </div>
+            ))}
+          </div>
+        ) : null}
       </section>
 
       <section className="case-wide">

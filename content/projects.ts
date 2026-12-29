@@ -46,6 +46,7 @@ export type Project = {
     metrics?: { value: string; label: string }[];
     friction: string;
     shipped: string;
+    shippedPoints?: { title: string; body: string }[];
     decisions: { title: string; body: string }[];
     changed: string;
     next: string;
@@ -187,7 +188,7 @@ export const projects: Project[] = [
     title: "RealCost",
     summary:
       "Turns any price into hours of your life, then lets you challenge someone else with the same price without ever sharing your wage. A social experiment, not a finance app.",
-    metric: "Live app · exact wage on device · share loop not yet measured",
+    metric: "Live app · exact wage on device · no account needed",
     tags: ["Product", "Privacy", "Personal finance", "Live app"],
     status: "Live app",
     href: "https://realcost-xi.vercel.app/",
@@ -213,15 +214,20 @@ export const projects: Project[] = [
     story: {
       lede: "Prices hide their real cost. $80 feels abstract until it becomes 4 hours of work.",
       metrics: [
-        { value: "4 / 4 / 2", label: "Simulated 10-user audit: yes / maybe / no, labeled simulated, not real users" },
-        { value: "90/90", label: "Tests passing after the Dec 27, 2026 device and accessibility pass" },
-        { value: "~7,500", label: "Lines removed across three deletion batches, including lockfile" },
-        { value: "Unmeasured", label: "Real traffic and share-loop conversion, not yet measured, no user metrics claimed" },
+        { value: "On device", label: "Your exact wage stays on your phone, never in share links" },
+        { value: "Price + band", label: "Shared links carry the price and an hours range only" },
+        { value: "44px / AA", label: "Tap targets and contrast checked at phone and desktop sizes" },
+        { value: "Live", label: "Try it now, no account needed: realcost-xi.vercel.app" },
       ],
       friction:
         "Existing budgeting tools demand accounts and bank links before delivering one insight. People already text product links to friends to gut-check a purchase, with no easy way to compare effort without sharing what they make.",
-      shipped:
-        "Rebuilt Dec 27, 2026 from a simulated 10-user audit (4 yes, 4 maybe, 2 no, labeled simulated). Week 1 Share Trust Pass (PR #16): guaranteed share and challenge confirmation stating price plus hours band plus never your wage, pending challenge in Shared, recipient hero-size hours, per-card notes, explained disabled states, viewport-capped overlays, price persistence, 80/80 tests. Week 2 (PR #17): recipient branding, Result to Decision to Share ordering, estimate-my-rate helper, desktop rail and frame, glass nav with sliding spring capsule. Then three deletion batches (PRs #18 to #20) removed dead code and 7 dependencies, streak, heat map, install prompt, tones, categories, and odometer, while legacy stored data stays readable. A device and accessibility pass (PR #21) closed it, landing on RealCost main 6448417: zero sub-44px targets from 320 to 1440px measured headless, 16px inputs, AA contrast, dialog focus traps, radiogroup arrows, skip link, 90/90 tests, live at realcost-xi.vercel.app.",
+      shipped: "Rebuilt around one flow: result, decision, share.",
+      shippedPoints: [
+        { title: "Share you can trust", body: "Before you send, it says exactly what the link carries. Never your wage." },
+        { title: "Recipient-first", body: "They see the hours big, enter their own rate, compare privately." },
+        { title: "Cut to the decision", body: "Streaks, heat maps, and clutter deleted. One number, one call." },
+        { title: "Accessible by default", body: "44px targets, readable contrast, keyboard and focus handled." },
+      ],
       decisions: [
         {
           title: "One input, one decision",
@@ -237,7 +243,7 @@ export const projects: Project[] = [
         },
       ],
       changed:
-        "Production verified live on desktop after every merge, PRs 16 through 21. Honest limits: real iOS device, screen reader, console readout, and recording are still unverified, and share-loop conversion is unmeasured until real traffic arrives. No user metrics are claimed.",
+        "Live in production. The share loop still needs real traffic before any results can be claimed, so none are.",
       next: "Get real traffic, measure whether recipients finish the challenge and share back, then decide on monetization from evidence instead of hope.",
     },
   },

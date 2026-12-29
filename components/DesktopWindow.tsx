@@ -25,7 +25,7 @@ type Props = {
   children: ReactNode;
 };
 
-const MENU = 48;
+const MENU = 56;
 const DOCK = 104;
 const MIN_W = 360;
 const MIN_H = 300;

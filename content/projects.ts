@@ -38,6 +38,8 @@ export type Project = {
   artifacts?: string[];
   href?: string;
   hrefLabel?: string;
+  readMoreHref?: string;
+  readMoreLabel?: string;
   visual?: string;
   visuals?: ProjectVisual[];
   demos?: ProjectDemo[];
@@ -80,6 +82,8 @@ export const projects: Project[] = [
     tags: ["Product", "Operations", "Booking", "Live app"],
     status: "Piloted at 1 Orlando location, presented to 2 more",
     href: "https://demo-tracker-studio.vercel.app/",
+    readMoreHref: "https://crimson-surgeon-4c9.notion.site/The-Demo-Drive-Hub-28dc2787689780abbd0dda2d88ff91c4",
+    readMoreLabel: "Read more",
     visual: "/work/demo-drive-hub.svg",
     visuals: [
       {
@@ -108,9 +112,9 @@ export const projects: Project[] = [
         { value: "57 min", label: "Actual average drive, vs the assumed 30" },
       ],
       friction:
-        "Every demo booking took 3 to 5 minutes of updating markers and chasing down keys. The floor did not need a huge app, just one live schedule everyone could trust.",
+        "In automotive retail operations, every demo booking took 3 to 5 minutes of updating markers on a dry-erase floor whiteboard and chasing down keys. The floor did not need a huge app, just one live schedule everyone could trust.",
       shipped:
-        "I designed a fast shared booking app with one flow, live vehicle availability, and a handoff log that works on a tablet. It piloted at one Orlando location, onboarded 15 advisors in 2 weeks, and was presented to two more locations.",
+        "I designed a fast shared booking and vehicle checkout app with one flow, live vehicle availability, and a handoff log that works on a tablet. It piloted at one Orlando location, onboarded 15 advisors in 2 weeks, and was presented to two more locations.",
       decisions: [
         {
           title: "One job per screen",

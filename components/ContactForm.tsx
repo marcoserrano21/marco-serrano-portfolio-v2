@@ -82,6 +82,8 @@ type Fields = {
   problem: string;
 };
 
+type ErrorKey = keyof Fields | "consent";
+
 const emptyFields: Fields = {
   name: "",
   email: "",
@@ -101,13 +103,20 @@ const startingPointLabels: Record<string, string> = {
 export function ContactForm({ onSuccess }: { onSuccess?: () => void }) {
   const [status, setStatus] = useState<"idle" | "sending" | "error" | "success">("idle");
   const [fields, setFields] = useState<Fields>(emptyFields);
-  const [errors, setErrors] = useState<Partial<Record<keyof Fields, string>>>({});
+  const [consent, setConsent] = useState(false);
+  const [botField, setBotField] = useState("");
+  const [errors, setErrors] = useState<Partial<Record<ErrorKey, string>>>({});
   const startedRef = useRef(false);
+  const mountedAtRef = useRef(0);
   const statusRef = useRef<HTMLParagraphElement>(null);
   const endpoint = process.env.NEXT_PUBLIC_FORMSPREE_ID;
   const uid = useId().replace(/[^a-zA-Z0-9]/g, "");
-  const fieldId = (name: keyof Fields) => `brief-${uid}-${name}`;
-  const errorId = (name: keyof Fields) => `brief-${uid}-${name}-error`;
+  const fieldId = (name: ErrorKey) => `brief-${uid}-${name}`;
+  const errorId = (name: ErrorKey) => `brief-${uid}-${name}-error`;
+
+  useEffect(() => {
+    mountedAtRef.current = Date.now();
+  }, []);
 
   useEffect(() => {
     if (status === "error") statusRef.current?.focus({ preventScroll: false });
@@ -125,8 +134,14 @@ export function ContactForm({ onSuccess }: { onSuccess?: () => void }) {
     if (status === "error") setStatus("idle");
   }
 
-  function validate(): Partial<Record<keyof Fields, string>> {
-    const next: Partial<Record<keyof Fields, string>> = {};
+  function updateConsent(checked: boolean) {
+    setConsent(checked);
+    setErrors((prev) => (prev.consent ? { ...prev, consent: undefined } : prev));
+    if (status === "error") setStatus("idle");
+  }
+
+  function validate(): Partial<Record<ErrorKey, string>> {
+    const next: Partial<Record<ErrorKey, string>> = {};
     if (!fields.name.trim()) next.name = "Add your name so Marco knows who to reply to.";
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(fields.email.trim()))
       next.email = "Add a valid email. The reply goes there first.";
@@ -136,6 +151,7 @@ export function ContactForm({ onSuccess }: { onSuccess?: () => void }) {
       next.link = "That link looks incomplete. Check it or leave the field empty.";
     if (fields.problem.trim().length < 10)
       next.problem = "Name the problem in a sentence or two. Specific briefs get faster answers.";
+    if (!consent) next.consent = "Please agree so Marco can reply to this brief by email.";
     return next;
   }
 
@@ -159,7 +175,7 @@ export function ContactForm({ onSuccess }: { onSuccess?: () => void }) {
     event.preventDefault();
     const nextErrors = validate();
     setErrors(nextErrors);
-    const firstInvalid = (Object.keys(nextErrors) as (keyof Fields)[])[0];
+    const firstInvalid = (Object.keys(nextErrors) as ErrorKey[])[0];
     if (firstInvalid) {
       document.getElementById(fieldId(firstInvalid))?.focus();
       return;
@@ -185,27 +201,49 @@ export function ContactForm({ onSuccess }: { onSuccess?: () => void }) {
         });
         if (!response.ok) throw new Error();
       } else {
-        // Netlify Forms capture. The hidden static form in app/layout.tsx
-        // registers "serrano-brief" at deploy time; this posts the same
-        // fields urlencoded to the site root, per Netlify's AJAX pattern.
-        const body = new URLSearchParams();
-        body.set("form-name", "serrano-brief");
-        body.set("name", fields.name.trim());
-        body.set("email", fields.email.trim());
-        body.set("starting_point", startingPointLabels[fields.startingPoint] ?? fields.startingPoint);
-        body.set("timeline", fields.timeline.trim());
-        if (fields.link.trim()) body.set("link", fields.link.trim());
-        body.set("message", fields.problem.trim());
-        body.set("bot-field", "");
-        const response = await fetch("/", {
+        // Primary Cloudflare Pages Function endpoint.
+        let response = await fetch("/api/brief", {
           method: "POST",
-          body: body.toString(),
-          headers: { "Content-Type": "application/x-www-form-urlencoded" },
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json",
+          },
+          body: JSON.stringify({
+            name: fields.name.trim(),
+            email: fields.email.trim(),
+            startingPoint: fields.startingPoint,
+            timeline: fields.timeline.trim(),
+            link: fields.link.trim(),
+            problem: fields.problem.trim(),
+            botField,
+            startedAt: mountedAtRef.current || Date.now(),
+            consent,
+          }),
         });
+        if (response.status === 404 || response.status === 405 || response.status === 501) {
+          // Netlify Forms fallback when /api/brief is absent on fallback hosting.
+          const body = new URLSearchParams();
+          body.set("form-name", "serrano-brief");
+          body.set("name", fields.name.trim());
+          body.set("email", fields.email.trim());
+          body.set("starting_point", startingPointLabels[fields.startingPoint] ?? fields.startingPoint);
+          body.set("timeline", fields.timeline.trim());
+          if (fields.link.trim()) body.set("link", fields.link.trim());
+          body.set("message", fields.problem.trim());
+          body.set("bot-field", botField);
+          response = await fetch("/", {
+            method: "POST",
+            body: body.toString(),
+            headers: { "Content-Type": "application/x-www-form-urlencoded" },
+          });
+        }
         if (!response.ok) throw new Error();
       }
       setFields(emptyFields);
+      setConsent(false);
+      setBotField("");
       setErrors({});
+      mountedAtRef.current = Date.now();
       setStatus("success");
       // brief_submit means a brief actually landed, so it fires only
       // after the server accepted the submission, never on attempt.
@@ -219,9 +257,9 @@ export function ContactForm({ onSuccess }: { onSuccess?: () => void }) {
     }
   }
 
-  const describedBy = (name: keyof Fields) => (errors[name] ? errorId(name) : undefined);
+  const describedBy = (name: ErrorKey) => (errors[name] ? errorId(name) : undefined);
 
-  const fieldError = (name: keyof Fields) =>
+  const fieldError = (name: ErrorKey) =>
     errors[name] ? (
       <span id={errorId(name)} role="alert" className="lime-field-error">
         {errors[name]}
@@ -361,16 +399,41 @@ export function ContactForm({ onSuccess }: { onSuccess?: () => void }) {
 
       <label className="hidden" aria-hidden="true">
         Do not fill this out if you are human
-        <input name="bot-field" tabIndex={-1} autoComplete="off" />
+        <input
+          name="bot-field"
+          tabIndex={-1}
+          autoComplete="off"
+          value={botField}
+          onChange={(event) => setBotField(event.target.value)}
+        />
       </label>
 
-      <p className="lime-form-hint">
-        Purpose: your brief goes straight to Marco so he can reply about your project. Prefer email?{" "}
-        <a className="underline" href={`mailto:${contactEmail}`}>
-          {contactEmail}
-        </a>
-
-      </p>
+      <div className="grid gap-2">
+        <label
+          htmlFor={fieldId("consent")}
+          className="flex min-h-[44px] cursor-pointer items-center gap-2.5 text-[13px] font-semibold"
+        >
+          <input
+            id={fieldId("consent")}
+            type="checkbox"
+            name="consent"
+            required
+            checked={consent}
+            onChange={(event) => updateConsent(event.target.checked)}
+            aria-invalid={errors.consent ? true : undefined}
+            aria-describedby={describedBy("consent")}
+            className="h-4 w-4 shrink-0 cursor-pointer accent-[var(--accent-bg)]"
+          />
+          <span>I agree Marco can reply to this brief by email.</span>
+        </label>
+        {fieldError("consent")}
+        <p className="lime-form-hint">
+          Purpose: your brief goes straight to Marco so he can reply about your project. Prefer email?{" "}
+          <a className="underline" href={`mailto:${contactEmail}`}>
+            {contactEmail}
+          </a>
+        </p>
+      </div>
 
       {status === "error" && (
         <p ref={statusRef} tabIndex={-1} role="alert" className="lime-form-status">

@@ -1,0 +1,22 @@
+name = "marco-serrano"
+pages_build_output_dir = "out"
+compatibility_date = "2026-12-28"
+
+# Non-secret public/server config for Cloudflare Pages Functions.
+# Secrets must be set in the Cloudflare Pages dashboard only (never commit):
+#   RESEND_API_KEY
+#   VO_APPLICATIONS_TOKEN
+# Optional recipient overrides can also be set in the dashboard:
+#   APPLY_TO_EMAIL (defaults to hello@serranosignal.com)
+#   BRIEF_TO_EMAIL (defaults to hello@serranosignal.com)
+[vars]
+APPLY_FROM_EMAIL = "apply@marco-serrano.com"
+VO_APPLICATIONS_URL = "https://serranosignal.com/api/applications/intake"
+NODE_VERSION = "22"
+SKIP_DEPENDENCY_INSTALL = "true"
+
+[env.preview.vars]
+APPLY_FROM_EMAIL = "apply@marco-serrano.com"
+VO_APPLICATIONS_URL = "https://serranosignal.com/api/applications/intake"
+NODE_VERSION = "22"
+SKIP_DEPENDENCY_INSTALL = "true"

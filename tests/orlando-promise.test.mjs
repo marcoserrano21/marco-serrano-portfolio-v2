@@ -290,7 +290,7 @@ test("independent audit fixes: headlines, reply window, caption dedupe, column w
   assert.ok(bannerStart >= 0 && bannerEnd > bannerStart, "missing consent banner CSS block");
   const bannerCss = css.slice(bannerStart, bannerEnd);
   assert.ok(!bannerCss.includes("999px"), "consent banner must not use pill radius");
-  assert.match(bannerCss, /\.consent-banner-accept,\s*\.consent-banner-decline\s*\{[^}]*min-height:\s*48px;[^}]*border-radius:\s*4px;/);
+  assert.match(bannerCss, /\.consent-banner-accept,\s*\.consent-banner-decline\s*\{[^}]*min-height:\s*48px;[^}]*border-radius:\s*10px;/);
   assert.match(bannerCss, /\.consent-banner-privacy\s*\{[^}]*min-height:\s*44px;/);
   assert.match(bannerCss, /outline-offset:\s*-3px;/);
 });

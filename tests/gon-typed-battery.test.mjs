@@ -714,5 +714,5 @@ test("UI re-audit fixes: single stage Start a brief, chat SW resize clearance, d
   assert.match(css, /\.desk-resize-se\s*\{[^}]*bottom:\s*-30px;[^}]*right:\s*-30px;[^}]*width:\s*44px;[^}]*height:\s*44px;/);
   assert.match(css, /\.is-chat-window \.composer-dock\s*\{[^}]*padding:\s*12px 14px max\(14px, env\(safe-area-inset-bottom\)\);/);
   assert.match(css, /\.is-chat-window \.composer-bar\s*\{[^}]*z-index:\s*7;/);
-  assert.match(css, /@media \(min-width: 1260px\)\s*\{\s*\.consent-banner\s*\{\s*bottom:\s*calc\(12px \+ env\(safe-area-inset-bottom\)\);/);
+  assert.match(css, /@media \(max-width: 1259px\)\s*\{\s*html:has\(\.dock\) \.consent-banner\s*\{\s*bottom:\s*calc\(98px \+ env\(safe-area-inset-bottom\)\);/);
 });

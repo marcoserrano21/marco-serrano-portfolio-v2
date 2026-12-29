@@ -5186,3 +5186,13 @@ html:has(.blog-shell) .consent-banner-decline {
   .consent-banner-actions { gap: 6px; }
 }
 }
+
+/* Discoverability: quiet tertiary links, one dominant primary per view. */
+.discover-links { display:flex; flex-wrap:wrap; align-items:center; gap:4px 20px; }
+.discover-links a { display:inline-flex; min-height:44px; align-items:center; padding:0 4px; color:var(--desk-muted); font-size:13px; font-weight:600; text-decoration:underline; text-underline-offset:4px; text-decoration-color:color-mix(in srgb, currentColor 35%, transparent); transition:color .15s ease; }
+.discover-links a:hover, .discover-links a:focus-visible { color:var(--accent-text); }
+.discover-links-card { margin-top:8px; }
+.contact-apply-line { margin-top:12px; font-size:14px; }
+.contact-apply-line a { display:inline-flex; min-height:44px; align-items:center; padding:0 4px; font-weight:700; text-decoration:underline; text-underline-offset:4px; }
+.bento-hero-actions a.bento-primary-btn { text-decoration:none; }
+.bento-hero-footer .discover-links { flex-basis:100%; order:3; margin-top:2px; }

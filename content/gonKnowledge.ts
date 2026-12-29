@@ -17,6 +17,7 @@ export type GonAnswer = {
 };
 
 const briefChoices: Choice[] = [
+  { label: "Work with Marco", href: "/apply/" },
   { label: "Send a brief", next: "contact" },
   { label: "See shipped work", next: "work" },
 ];
@@ -44,9 +45,11 @@ export function servicesAnswer(): GonAnswer {
         "Every project starts with a short Discovery sprint (audit of one flow, marketing check, and a clickable working preview of the key fix) before anyone builds the wrong thing. Marco runs the calls himself, and you own your hosting, domain, and source files.",
       ),
       { kind: "link", label: "See pricing & written promise", href: "/promise/" },
+      { kind: "link", label: "Orlando businesses", href: "/orlando/" },
     ],
     choices: [
       { label: "Okay, what does it cost?", next: "services" },
+      { label: "Work with Marco", href: "/apply/" },
       { label: "Send a brief", next: "contact" },
       { label: "See shipped work", next: "work" },
     ],
@@ -67,6 +70,8 @@ export function pricingAnswer(): GonAnswer {
       text(
         "After launch: optional Care Plan is $99/month via Stripe Subscription (cancel with 7 days notice), or self-manage for $0 with full ownership.",
       ),
+      { kind: "link", label: "See pricing & written promise", href: "/promise/" },
+      { kind: "link", label: "Orlando businesses", href: "/orlando/" },
     ],
     choices: briefChoices,
   };

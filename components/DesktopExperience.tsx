@@ -323,6 +323,9 @@ function ContactApp() {
           <p>Direct line</p>
           <h2>{desktopCopy.contactTitle}</h2>
           <p className="contact-intro-copy">{desktopCopy.contactIntro}</p>
+          <p className="contact-apply-line">
+            Starting a project? <a href="/apply/">Apply instead</a>
+          </p>
         </div>
         <ContactForm />
       </div>
@@ -737,6 +740,27 @@ export function DesktopExperience() {
         run: () => openContact(),
       },
       {
+        id: "page-apply",
+        group: "Notes & Apps",
+        label: "Work with Marco",
+        hint: "Discovery application",
+        run: () => { window.location.href = "/apply/"; },
+      },
+      {
+        id: "page-orlando",
+        group: "Notes & Apps",
+        label: "Orlando businesses",
+        hint: "Local offer page",
+        run: () => { window.location.href = "/orlando/"; },
+      },
+      {
+        id: "page-promise",
+        group: "Notes & Apps",
+        label: "Written promise",
+        hint: "Pricing and terms in writing",
+        run: () => { window.location.href = "/promise/"; },
+      },
+      {
         id: "app-pricing",
         group: "Notes & Apps",
         label: "Serrano Signal pricing",
@@ -902,13 +926,17 @@ export function DesktopExperience() {
             </div>
             <div className="bento-hero-footer">
               <div className="bento-hero-actions">
-                <button type="button" className="bento-primary-btn" onClick={openContact}>
+                <a className="bento-primary-btn" href="/apply/" onClick={() => track("start_brief_click")}>
                   Start a brief
-                </button>
+                </a>
                 <button type="button" className="bento-secondary-btn" onClick={() => openNote("about")}>
                   Read my story
                 </button>
               </div>
+              <nav className="discover-links" aria-label="Work with Marco">
+                <a href="/orlando/">Orlando businesses</a>
+                <a href="/promise/">Written promise</a>
+              </nav>
               <nav className="bento-socials" aria-label="Social links">
                 {socialLinks.map((link) => (
                   <a
@@ -1045,9 +1073,12 @@ export function DesktopExperience() {
                 See how it works
               </button>
             </div>
-            <p className="bento-offer-sample">
-              <a href="/teardown/">See a sample teardown →</a>
-            </p>
+            <nav className="discover-links discover-links-card" aria-label="Serrano Signal pages">
+              <a href="/apply/">Apply</a>
+              <a href="/orlando/">Orlando businesses</a>
+              <a href="/promise/">Written promise</a>
+              <a href="/teardown/">Sample teardown</a>
+            </nav>
           </aside>
         </div>
       </section>

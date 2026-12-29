@@ -22,7 +22,7 @@ export type Message =
   | { kind: "form" }
   | { kind: "link"; label: string; href: string };
 
-export type Choice = { label: string; next: NodeId; event?: string };
+export type Choice = { label: string; next?: NodeId; href?: string; event?: string };
 export type ConversationNode = {
   id: NodeId;
   messages: Message[];
@@ -60,6 +60,7 @@ export const conversation: Record<NodeId, ConversationNode> = {
       { label: "Tell me the whiteboard story", next: "demo-drive-hub" },
       { label: "Show me the work", next: "work" },
       { label: "Who is Marco?", next: "personal" },
+      { label: "Work with Marco", href: "/apply/" },
     ],
     followUps: [{ label: "Okay, what does it cost?", next: "services" }],
   },
@@ -149,9 +150,12 @@ export const conversation: Record<NodeId, ConversationNode> = {
         kind: "text",
         text: "After launch: optional Care Plan is $99/month via Stripe Subscription (cancel with 7 days notice), or self-manage for $0 with full ownership. Marco runs the calls himself.",
       },
+      { kind: "link", label: "See pricing & written promise", href: "/promise/" },
+      { kind: "link", label: "Orlando businesses", href: "/orlando/" },
       { kind: "link", label: "Book a 30-min call", href: offer.calendlyUrl },
     ],
     choices: [
+      { label: "Work with Marco", href: "/apply/" },
       { label: "Send a brief", next: "contact" },
       { label: "Show me the work first", next: "work" },
     ],
@@ -217,6 +221,7 @@ export const conversation: Record<NodeId, ConversationNode> = {
   contact: {
     id: "contact",
     messages: [
+      { kind: "link", label: "Starting a project? Apply instead", href: "/apply/" },
       {
         kind: "text",
         text: `Tell Marco what is stuck. Your timeline, a link if you have one, and the problem in your own words. Not sure where it fits? Say that, it is a fine starting point. This goes straight to Marco at ${offer.email}, not to me. ${offer.availability.asyncLabel}.`,
@@ -432,7 +437,7 @@ export const desktopNotes: DesktopNote[] = [
       },
       {
         kind: "paragraph",
-        text: "Send a brief from Message with your starting point, timeline, a link if you have one, and the problem. Specific briefs get faster answers.",
+        text: "Starting a project? Use the application at /apply/ on this site. Message is for general questions. Specific briefs get faster answers.",
       },
     ],
   },

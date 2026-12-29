@@ -29,6 +29,9 @@ export function OfferPageShell({ active, smallPrint, children }: OfferPageShellP
             >
               Orlando
             </Link>
+            <Link href="/apply/" className="op-nav-link">
+              Apply
+            </Link>
             <Link
               href="/promise/"
               className="op-nav-link"
@@ -48,6 +51,7 @@ export function OfferPageShell({ active, smallPrint, children }: OfferPageShellP
         <p className="op-small-print">{smallPrint}</p>
         <nav className="op-footer-links" aria-label="Footer">
           <Link href="/">Portfolio</Link>
+          <Link href="/apply/">Apply</Link>
           <Link href={active === "orlando" ? "/promise/" : "/orlando/"}>
             {active === "orlando" ? "Written promise" : "Orlando"}
           </Link>

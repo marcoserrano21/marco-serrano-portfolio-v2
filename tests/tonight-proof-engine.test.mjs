@@ -146,3 +146,59 @@ test("Gon pricing answers carry guarantee, care engine, text-back, scorecard poi
     assert.match(text, /\/scorecard\//, `${rel} scorecard pointer`);
   }
 });
+
+test("audit fix round: exact categories, non-salon first, repetition caps, one Apply path", () => {
+  const orlando = read("app/orlando/page.tsx");
+  const promise = read("app/promise/page.tsx");
+  const proof = read("app/proof/page.tsx");
+  const scorecardPage = read("app/scorecard/page.tsx");
+  const shell = read("components/OfferPageShell.tsx");
+
+  // Category line matches the actual seven demos; no Pilates demo exists.
+  assert.ok(!/pilates/i.test(orlando), "orlando must not claim a Pilates demo");
+  assert.match(
+    orlando,
+    /one mobile detailing business, two house-cleaning companies, one Brazilian Jiu-Jitsu\s+academy, and three salons/,
+  );
+
+  // Non-salon demos lead on proof and orlando (hero is the detailing demo).
+  for (const [rel, text] of [["orlando", orlando], ["proof", proof]]) {
+    assert.match(text, /categoryRank/, `${rel} orders demos non-salon first`);
+    const detailing = text.indexOf("detailing");
+    assert.ok(detailing !== -1, `${rel} names detailing`);
+  }
+  assert.match(proof, /mobile detailing, house cleaning, Brazilian Jiu-Jitsu, and salons/);
+
+  // Leak quotes are framed as findings, not template bugs.
+  assert.match(proof, /What we found on their site: \{demo\.friction\}/);
+  assert.match(proof, /quoted from what we found on their\s+site/);
+
+  // Three-doors intros do not repeat the door labels verbatim.
+  for (const [rel, text] of [["orlando", orlando], ["promise", promise]]) {
+    assert.ok(!text.includes("leakSnapshotLabel"), `${rel} intro repeats leak snapshot copy`);
+    assert.ok(!text.includes("previewPlusPlanLabel"), `${rel} intro repeats preview-plus-plan copy`);
+  }
+  const doors = offer.slice(offer.indexOf("export const threeDoors"), offer.indexOf("export const scorecard"));
+  assert.ok(!/guarantee|text-back/i.test(doors), "door bodies carry no guarantee or text-back repeat");
+
+  // Guarantee max two mentions per page, text-back max one (Launch/add-on spot).
+  for (const [rel, text] of [
+    ["orlando", orlando],
+    ["promise", promise],
+    ["proof", proof],
+    ["scorecard", scorecardPage],
+  ]) {
+    assert.ok((text.match(/guarantee/gi) ?? []).length <= 2, `${rel} guarantee mentions over cap`);
+    assert.ok((text.match(/text-?back/gi) ?? []).length <= 1, `${rel} text-back mentions over cap`);
+  }
+  assert.match(promise, /Missed-call text-back setup is a Launch add-on/);
+  assert.match(orlando, /textBackAddonLabel/);
+
+  // One proof link in the orlando concept section; shell has no Apply link
+  // competing with the hero or bottom primary CTA.
+  assert.equal((orlando.match(/href="\/proof\/"/g) ?? []).length, 1);
+  assert.ok(!orlando.includes("/work/spec-demos/"), "overlapping proof link removed");
+  assert.ok(!shell.includes('href="/apply/"'), "shell nav/footer carry no Apply duplicate");
+  assert.match(shell, /href="\/proof\/"/);
+  assert.match(shell, /href="\/scorecard\/"/);
+});

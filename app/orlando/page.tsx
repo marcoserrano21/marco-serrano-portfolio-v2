@@ -15,7 +15,13 @@ const discovery = getSprint("discovery");
 const design = getSprint("design");
 const launch = getSprint("launch");
 const specDemosProject = getProject("spec-demos");
-const conceptDemos = specDemosProject?.demos ?? [];
+// Non-salon demos first (detailing, cleaning, martial arts, then salons) so
+// the generalist proof leads and the hero image is a detailing concept.
+const categoryRank = (area: string) =>
+  /detailing/i.test(area) ? 0 : /cleaning/i.test(area) ? 1 : /jiu-jitsu/i.test(area) ? 2 : 3;
+const conceptDemos = [...(specDemosProject?.demos ?? [])].sort(
+  (a, b) => categoryRank(a.area) - categoryRank(b.area),
+);
 const heroDemo = conceptDemos[0];
 const heroCaption = heroDemo
   ? `Concept demo: ${heroDemo.visual.caption.replace(
@@ -230,8 +236,8 @@ export default function OrlandoPage() {
       <section className="op-section" style={{ "--op-step": 3 } as CSSProperties}>
         <h2 className="op-h2">Three ways in, kept separate</h2>
         <p className="op-prose">
-          Free previews and paid work are different things here, on purpose. {offer.terms.leakSnapshotLabel}{" "}
-          {offer.terms.previewPlusPlanLabel}
+          Free previews and paid work are different things here, on purpose. Each door below
+          starts and stops on its own terms, so a free look never quietly becomes a bill.
         </p>
         <ol className="op-step-list">
           {threeDoors.map((door, index) => (
@@ -251,15 +257,11 @@ export default function OrlandoPage() {
         <h2 className="op-h2">See the kind of thing I mean</h2>
         <p className="op-prose">
           Concept demos, labeled concept, built before the pitch for Orlando-area businesses:
-          salons, detailing, Pilates, martial arts, cleaning. Each one shows a booking flow rebuilt
+          one mobile detailing business, two house-cleaning companies, one Brazilian Jiu-Jitsu
+          academy, and three salons. Each one shows a booking flow rebuilt
           around real services. No client results are claimed here. These are proof of how I work,
           not proof of what happened for a client, because founding clients are exactly who I am
           looking for right now.
-        </p>
-        <p className="op-inline-link-row">
-          <Link href="/work/spec-demos/" className="op-text-link">
-            Read the full concept demos breakdown
-          </Link>
         </p>
         <p className="op-inline-link-row">
           <Link href="/proof/" className="op-text-link">

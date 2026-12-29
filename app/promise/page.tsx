@@ -101,7 +101,7 @@ const priceRows = [
 ];
 
 const promises = [
-  "Delivery guarantee: your Discovery preview in 7 days or the second half is waived. Discovery is a preview-plus-plan, and that timing promise is the guarantee.",
+  "Delivery guarantee: your Discovery preview in 7 days or the second half is waived. Discovery is a preview-plus-plan, and that timing promise covers delivery only.",
   "A clickable working preview in Discovery, not a slide deck about one.",
   "Dates confirmed in writing after kickoff. If something slips, you hear it from me before the deadline, not after.",
   "One consolidated revision round per sprint, and 14-day bug-fix support on delivered work.",
@@ -111,8 +111,8 @@ const promises = [
 ];
 
 const nonPromises = [
-  "No rankings, traffic, bookings, or revenue numbers. Anyone guaranteeing those before seeing your business is guessing with your money.",
-  "No money-back guarantee, and no outcome is guaranteed either. The one guarantee is delivery timing on the Discovery preview. The rest of the risk control is the structure: small fixed start, half on delivery, preview before the bigger commitment, credit toward Design.",
+  "No rankings, traffic, bookings, or revenue numbers. Anyone promising those before seeing your business is guessing with your money.",
+  "No money-back guarantee, and no outcome is promised either. The delivery-timing promise on the Discovery preview is the only one of its kind. The rest of the risk control is the structure: small fixed start, half on delivery, preview before the bigger commitment, credit toward Design.",
   "Ecommerce, member accounts, custom booking engines, custom backends, and complex migrations are quoted separately, never quietly stuffed into Launch.",
 ];
 
@@ -169,9 +169,9 @@ export default function PromisePage() {
       <section className="op-section" style={{ "--op-step": 2 } as CSSProperties}>
         <h2 className="op-h2">Three ways in, kept separate</h2>
         <p className="op-prose">
-          {offer.terms.leakSnapshotLabel} {offer.terms.previewPlusPlanLabel} There is no
-          separate monthly product to buy before Launch: the Care Plan starts only after a site
-          is live.
+          These are separate commitments with separate prices, not a bundle you slide into.
+          There is no separate monthly product to buy before Launch: the Care Plan starts only
+          after a site is live.
         </p>
         <ol className="op-step-list">
           {threeDoors.map((door, index) => (
@@ -184,7 +184,6 @@ export default function PromisePage() {
             </li>
           ))}
         </ol>
-        <p className="op-prose">{offer.terms.textBackAddonLabel}</p>
         <p className="op-inline-link-row">
           <a href="/scorecard/" className="op-text-link">
             See the honest scorecard

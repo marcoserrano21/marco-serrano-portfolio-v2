@@ -156,12 +156,12 @@ export const threeDoors = [
   {
     name: "Discovery preview-plus-plan",
     priceLabel: founding.label,
-    body: "The paid starting point: an audit of one flow, a marketing check, a clickable preview of the key fix, and a prioritized fix plan. Delivery guarantee: your Discovery preview in 7 days or the second half is waived.",
+    body: "The paid starting point: an audit of one flow, a marketing check, a clickable preview of the key fix, and a prioritized fix plan.",
   },
   {
     name: "Design, then Launch",
     priceLabel: `Design ${getSprint("design").priceLabel} · Launch ${getSprint("launch").priceLabel}`,
-    body: "Only if the preview earns it. Launch can add missed-call text-back setup, quoted in Discovery and set up on tools you own. After Launch, the optional Care Plan keeps the monthly engine running, or you self-manage.",
+    body: "Only if the preview earns it. After Launch, the optional Care Plan keeps the monthly engine running, or you self-manage.",
   },
 ] as const;
 

@@ -6,14 +6,18 @@ import { offer } from "@/content/offer";
 import { getProject } from "@/content/projects";
 import { ogImage, siteName, siteUrl, studioName } from "@/lib/site";
 
-const conceptDemos = getProject("spec-demos")?.demos ?? [];
-const categories = [...new Set(conceptDemos.map((demo) => demo.area.split("·")[1]?.trim()))]
-  .filter(Boolean)
-  .join(", ");
+// Non-salon demos first (detailing, cleaning, martial arts, then salons):
+// generalist proof leads, salons do not carry the page.
+const categoryRank = (area: string) =>
+  /detailing/i.test(area) ? 0 : /cleaning/i.test(area) ? 1 : /jiu-jitsu/i.test(area) ? 2 : 3;
+const conceptDemos = [...(getProject("spec-demos")?.demos ?? [])].sort(
+  (a, b) => categoryRank(a.area) - categoryRank(b.area),
+);
+const categories = "mobile detailing, house cleaning, Brazilian Jiu-Jitsu, and salons";
 
 const title = "Concept Proof Across Categories | Serrano Signal, Orlando";
 const description =
-  "Seven concept demos for local service businesses, labeled concept: salon and spa, house cleaning, mobile detailing, and Brazilian Jiu-Jitsu. Generalist proof of how Serrano Signal rebuilds booking flows, with no client results claimed.";
+  "Seven concept demos for local service businesses, labeled concept: mobile detailing, house cleaning, Brazilian Jiu-Jitsu, and salons. Generalist proof of how Serrano Signal rebuilds booking flows, with no client results claimed.";
 const url = `${siteUrl}/proof/`;
 
 export const metadata: Metadata = {
@@ -103,8 +107,9 @@ export default function ProofPage() {
         <h2 className="op-h2">Concept demos, labeled concept</h2>
         <p className="op-prose">
           Each demo was built before the pitch, around the business and its real services where
-          they were published. Open one and try to book. That thirty-second test is the whole
-          argument.
+          they were published. The leak under each name is quoted from what we found on their
+          site, placeholder text and all. Open one and try to book. That thirty-second test is
+          the whole argument.
         </p>
         <ul className="op-demo-list">
           {conceptDemos.map((demo) => (
@@ -112,8 +117,10 @@ export default function ProofPage() {
               <div className="op-demo-meta">
                 <span className="op-demo-name">{demo.name}</span>
                 <span className="op-demo-area">{demo.area}</span>
-                <span className="op-demo-area">{demo.friction}</span>
-                <span className="op-demo-area">{demo.fix}</span>
+                <span className="op-demo-area">
+                  What we found on their site: {demo.friction}
+                </span>
+                <span className="op-demo-area">Concept fix: {demo.fix}</span>
               </div>
               <div className="op-demo-actions">
                 <span className="op-demo-label">Concept</span>

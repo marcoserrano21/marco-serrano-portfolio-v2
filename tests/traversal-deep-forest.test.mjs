@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import test from "node:test";
-import { extractQuerySignals } from "../lib/gonCompose.mjs";
+import { composeGonAnswer, detectExistingToolIntent, extractQuerySignals } from "../lib/gonCompose.mjs";
 
 const root = new URL("..", import.meta.url).pathname;
 const read = (rel) => readFileSync(join(root, rel), "utf8");
@@ -20,8 +20,48 @@ test("typed Gon intents route to relevant chunks (traversal Dec 29)", () => {
     assert.ok(extractQuerySignals(q).boostIds.includes(id), `${q} -> ${id}`);
   }
   const corpus = read("lib/gonCorpus.ts");
-  assert.match(corpus, /Keep Fresha if it works/);
+  assert.match(corpus, /Keep your current setup if it works/);
+  assert.doesNotMatch(corpus, /Keep Fresha/);
   assert.match(corpus, /href: "\/apply\/"/);
+});
+
+test("Gon answers any existing tool wording, known or unknown (Marco Dec 29)", () => {
+  const cases = [
+    ["I already use Fresha for booking, can you help?", "Fresha", "booking"],
+    ["We use Square for appointments", "Square", "booking"],
+    ["Our bookings are on Booksy", "Booksy", "booking"],
+    ["Do you work with Vagaro?", "Vagaro", "booking"],
+    ["Classes run on Momence", "Momence", "booking"],
+    ["I use Calendly already", "Calendly", "booking"],
+    ["We sell on Shopify, can Marco help?", "Shopify", "commerce"],
+    ["My site is on Wix", "Wix", "website"],
+    ["Payments through Clover", "Clover", "commerce"],
+    ["We use BlorpBook for booking", "BlorpBook", "booking"],
+    ["we use booklytic for appointments", "booklytic", "booking"],
+    ["Punchpass handles our classes", "Punchpass", "booking"],
+    ["Should I switch from GlossGenius?", "GlossGenius", "booking"],
+    ["Do you integrate with Zapier?", "Zapier", "general"],
+    ["Etsy is what we use to sell", "Etsy", "commerce"],
+    ["We already have a booking system", null, "booking"],
+    ["We already have a website, why Marco?", null, "website"],
+  ];
+  for (const [q, tool, domain] of cases) {
+    const intent = detectExistingToolIntent(q);
+    assert.ok(intent, q);
+    assert.equal(intent.tool, tool, q);
+    assert.equal(intent.domain, domain, q);
+    const answer = composeGonAnswer(q, []);
+    const text = answer.messages.filter((m) => m.kind === "text").map((m) => m.text).join(" ");
+    assert.match(text, new RegExp(`Keep ${tool ?? "your current setup"}`), q);
+    if (tool !== "Fresha") assert.doesNotMatch(text, /Fresha/, q);
+    assert.ok(answer.messages.length <= 3, q);
+    assert.deepEqual(answer.choices.map((c) => c.label),
+      ["What do I get first?", "What does it cost?", "Show me proof"], q);
+  }
+  // Not the visitor's tool: no false hijack.
+  assert.equal(detectExistingToolIntent("What tools does Marco use?"), null);
+  assert.equal(detectExistingToolIntent("Who is Marco?"), null);
+  assert.equal(detectExistingToolIntent("How much does Discovery cost?"), null);
 });
 
 test("Deep Forest is default palette, 60/30/10 tokens present", () => {

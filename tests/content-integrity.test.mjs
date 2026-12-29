@@ -188,7 +188,9 @@ test("trailingSlash is on and CSP allows music hosts", () => {
 test("package manifest is renamed, motion-free, and pinned to Node 22", () => {
   const pkg = JSON.parse(read("package.json"));
   assert.equal(pkg.name, "marco-serrano-portfolio");
-  assert.equal(pkg.packageManager, "npm@10.9.2");
+  // Cloudflare Pages builder rejects the packageManager field; removed
+  // on the migration branch (29faa3a), Node pin lives in engines/wrangler.
+  assert.equal(pkg.packageManager, undefined);
   assert.match(pkg.engines.node, />=22/);
   assert.ok(!("motion" in (pkg.dependencies ?? {})), "motion dependency must stay removed");
   for (const script of ["typecheck", "lint", "test", "build"]) {

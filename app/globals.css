@@ -343,14 +343,15 @@ html[data-palette="bone"] .status-dot {
   display: inline-flex;
   min-height: 44px;
   align-items: center;
-  gap: 6px;
-  padding: 0 12px;
+  gap: 8px;
+  padding: 0 16px;
   border: 1px solid var(--desk-edge);
-  border-radius: 7px;
+  border-radius: 999px;
   color: var(--desk-muted);
   background: var(--desk-ctrl-bg);
   font-size: 11px;
   font-weight: 500;
+  white-space: nowrap;
   transition: background 0.15s ease, color 0.15s ease;
 }
 
@@ -417,7 +418,7 @@ html[data-palette="bone"] .status-dot {
 .stage-toggle-wrap {
   position: absolute;
   z-index: 30;
-  top: 56px;
+  top: 64px;
   left: 50%;
   transform: translateX(-50%);
 }
@@ -471,7 +472,7 @@ html[data-palette="bone"] .status-dot {
 .studio-wall {
   position: absolute;
   z-index: 2;
-  inset: 116px 24px 104px 24px;
+  inset: 120px 24px 104px 24px;
   display: grid;
   place-items: safe center;
   overflow-y: auto;
@@ -731,6 +732,39 @@ html[data-palette="bone"] .status-dot {
 .bento-proof-stats span {
   font-size: 11px;
   color: var(--desk-muted);
+}
+
+.bento-proof-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.bento-proof-actions .bento-card-link {
+  flex: 1 1 160px;
+}
+
+.bento-proof-readmore {
+  display: inline-flex;
+  flex: none;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  padding: 0 16px;
+  border: 1px solid var(--desk-edge);
+  border-radius: 11px;
+  background: var(--desk-ctrl-bg);
+  color: var(--desk-text);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background 0.15s ease;
+}
+
+.bento-proof-readmore:hover,
+.bento-proof-readmore:focus-visible {
+  background: var(--desk-ctrl-hover);
 }
 
 .bento-card-link {
@@ -1085,10 +1119,11 @@ html[data-palette="bone"] .status-dot {
   z-index: 60;
   inset: 0 0 auto;
   display: flex;
-  height: 48px;
+  height: 56px;
   align-items: center;
   justify-content: space-between;
-  padding: 0 16px;
+  gap: 16px;
+  padding: 0 20px;
   color: var(--desk-text);
   background: var(--desk-surface);
   border-bottom: 1px solid var(--desk-edge);
@@ -1136,14 +1171,15 @@ html[data-palette="bone"] .status-dot {
   display: inline-flex;
   min-height: 44px;
   align-items: center;
-  gap: 6px;
-  padding: 0 12px;
+  gap: 8px;
+  padding: 0 16px;
   border: 1px solid var(--desk-edge);
   border-radius: 999px;
   color: var(--desk-text);
   background: var(--desk-ctrl-bg);
   font-size: 11px;
   font-weight: 600;
+  white-space: nowrap;
   transition: background 0.16s ease;
 }
 
@@ -1163,17 +1199,18 @@ html[data-palette="bone"] .status-dot {
 .menu-right {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
 }
 
 .menu-home-btn {
   display: inline-flex;
   min-height: 44px;
   align-items: center;
-  gap: 8px;
-  padding-inline: 8px;
+  gap: 10px;
+  padding-inline: 16px;
   border-radius: 10px;
   color: var(--desk-text);
+  white-space: nowrap;
 }
 
 /* Menu-Bar Now Playing Pill + Borderless On Rotation Popover */
@@ -1205,7 +1242,7 @@ html[data-palette="bone"] .status-dot {
   min-height: 44px;
   align-items: center;
   justify-content: center;
-  padding: 0 10px;
+  padding: 0 16px;
   border-radius: 999px;
   color: var(--desk-text);
   background: transparent;
@@ -1233,8 +1270,8 @@ html[data-palette="bone"] .status-dot {
   min-width: 74px;
   align-items: center;
   justify-content: space-between;
-  gap: 6px;
-  padding: 0 10px;
+  gap: 8px;
+  padding: 0 16px;
   border-radius: 999px;
   color: var(--desk-text);
   font-size: 11px;
@@ -1262,7 +1299,7 @@ html[data-palette="bone"] .status-dot {
 
 .menubar-music-popover {
   position: absolute;
-  top: 50px;
+  top: 58px;
   right: 0;
   z-index: 90;
   width: 276px;
@@ -1890,16 +1927,43 @@ html[data-palette="bone"] .status-dot {
 }
 
 .gon-header {
+  gap: 12px;
   background: var(--app-panel);
   border-color: var(--app-border);
-  padding-top: max(0.5rem, env(safe-area-inset-top));
-  padding-bottom: 0.5rem;
+  padding-top: max(12px, env(safe-area-inset-top));
+  padding-bottom: 12px;
+  padding-inline: 16px;
+}
+
+.gon-header-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.gon-header-title {
+  min-width: 0;
+}
+
+.gon-header-sub {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.gon-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: none;
 }
 
 .gon-avatar {
   display: grid;
   width: 34px;
   height: 34px;
+  flex: none;
   place-items: center;
   border-radius: 999px;
   color: var(--accent-ink);
@@ -1914,16 +1978,20 @@ html[data-palette="bone"] .status-dot {
   justify-content: center;
   min-height: 44px;
   min-width: 44px;
-  padding: 0 12px;
+  padding: 0 16px;
   border: 1px solid var(--app-border);
   border-radius: 999px;
   color: var(--app-text);
   background: var(--app-panel-2);
   font-size: 12px;
   font-weight: 600;
+  white-space: nowrap;
 }
 
 .lime-chip-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   min-height: 44px;
   padding: 0 16px;
   border-radius: 999px;
@@ -1931,6 +1999,7 @@ html[data-palette="bone"] .status-dot {
   background: var(--accent-bg);
   font-size: 13px;
   font-weight: 700;
+  white-space: nowrap;
   transition: transform 0.14s ease, filter 0.14s ease;
 }
 
@@ -2603,6 +2672,13 @@ html[data-palette="bone"] .status-dot {
   justify-content: flex-start;
   gap: 12px 16px;
   margin-top: 8px;
+}
+
+.case-header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
 }
 
 .case-tags {
@@ -3290,6 +3366,7 @@ html[data-palette="bone"] .lime-field [aria-invalid="true"] {
   .glass,
   .dock,
   .mac-menu,
+  .message-nudge,
   .desktop-socials,
   .music-player,
   .desk-window,
@@ -3323,6 +3400,7 @@ html[data-palette="bone"] .lime-field [aria-invalid="true"] {
   }
   .print-hide,
   .mac-menu,
+  .message-nudge,
   .dock,
   .desktop-rail,
   .desk-window-titlebar,
@@ -3776,13 +3854,21 @@ html[data-palette="bone"] .lime-field [aria-invalid="true"] {
     overflow: hidden;
   }
 }
+@media (max-width: 480px) {
+  .gon-header-sub {
+    display: none;
+  }
+}
 @media (max-width: 380px) {
   .gon-header {
-    padding-inline: 12px;
-    gap: 8px;
+    padding-inline: 16px;
+    gap: 12px;
   }
-  .gon-header > div {
-    gap: 8px;
+  .gon-header-brand {
+    gap: 10px;
+  }
+  .gon-header-actions {
+    gap: 12px;
   }
   .gon-avatar {
     width: 36px;
@@ -3795,11 +3881,11 @@ html[data-palette="bone"] .lime-field [aria-invalid="true"] {
   .gon-ghost-btn {
     min-height: 44px;
     min-width: 52px;
-    padding-inline: 10px;
+    padding-inline: 16px;
   }
   .gon-header .lime-chip-btn {
     min-height: 44px;
-    padding-inline: 12px;
+    padding-inline: 16px;
   }
 }
 
@@ -4642,8 +4728,8 @@ a.min-h-11 {
    ========================================================================== */
 @media (min-width: 768px) and (max-width: 1024px) {
   .mac-menu {
-    padding: 0 12px;
-    gap: 8px;
+    padding: 0 16px;
+    gap: 12px;
   }
 
   .menu-sep,
@@ -4653,26 +4739,30 @@ a.min-h-11 {
 
   .menu-left,
   .menu-right {
-    gap: 8px;
+    gap: 12px;
   }
 
   .menu-home-btn {
-    padding-inline: 6px;
+    padding-inline: 16px;
     white-space: nowrap;
   }
 
-  .menubar-music,
+  .menubar-music {
+    min-width: 0;
+    flex-shrink: 1;
+  }
+
   .menubar-music-pill {
     min-width: 0;
   }
 
   .menubar-music-title {
-    max-width: 76px;
+    max-width: 60px;
   }
 
   .menu-cmd-btn,
   .menu-status-btn {
-    padding: 0 10px;
+    padding: 0 16px;
     white-space: nowrap;
   }
 
@@ -4682,7 +4772,7 @@ a.min-h-11 {
   }
 
   .studio-wall {
-    inset: 116px 16px 104px 16px;
+    inset: 120px 16px 104px 16px;
     place-items: safe center;
     padding-bottom: 120px;
   }
@@ -4695,7 +4785,7 @@ a.min-h-11 {
   .desk-window.is-maximized {
     left: 12px !important;
     right: 12px !important;
-    top: 60px !important;
+    top: 64px !important;
     bottom: 104px !important;
     width: auto !important;
     height: auto !important;
@@ -4736,6 +4826,10 @@ a.min-h-11 {
 /* Compact stage on short desktop/tablet viewports (e.g. 1440x900) so bottom
    tiles keep breathing space above the dock without shrinking any tap target. */
 @media (min-width: 768px) and (max-height: 940px) {
+  .stage-toggle-wrap {
+    top: 60px;
+  }
+
   .studio-wall {
     top: 108px;
   }
@@ -4778,11 +4872,15 @@ a.min-h-11 {
    keeping every tap target >= 44px and every adjacent-control gap >= 8px. */
 @media (min-width: 1025px) and (max-height: 780px) {
   .stage-toggle-wrap {
-    top: 52px;
+    top: 60px;
   }
 
   .studio-wall {
-    inset: 100px 24px 84px 24px;
+    inset: 108px 24px 84px 24px;
+  }
+
+  .message-nudge {
+    bottom: calc(88px + env(safe-area-inset-bottom));
   }
 
   .bento-stage {
@@ -4831,6 +4929,7 @@ a.min-h-11 {
   .bento-primary-btn,
   .bento-secondary-btn,
   .bento-card-link,
+  .bento-proof-readmore,
   .studio-note-next,
   .bento-offer-cta {
     min-height: 44px;
@@ -4963,4 +5062,104 @@ html:has(.apply-shell) .consent-banner-accept {
 }
 html:has(.apply-shell) .consent-banner-decline {
   background: transparent; color: inherit; border: 1px solid rgba(128,128,128,.45); border-radius: 14px;
+}
+
+/* Engagement-gated dismissible Message nudge (desktop only, bottom-right above dock) */
+.message-nudge {
+  position: fixed;
+  z-index: 80;
+  right: 20px;
+  bottom: calc(104px + env(safe-area-inset-bottom));
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: min(300px, calc(100vw - 32px));
+  padding: 8px 8px 8px 14px;
+  border: 1px solid var(--desk-edge);
+  border-radius: 16px;
+  background: var(--glass-fill-strong);
+  color: var(--desk-text);
+  box-shadow: var(--glass-shadow);
+  backdrop-filter: blur(22px) saturate(160%);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  animation: message-nudge-in 0.2s ease-out both;
+}
+
+.message-nudge-action {
+  display: grid;
+  gap: 2px;
+  min-height: 44px;
+  align-content: center;
+  padding: 6px 10px;
+  border-radius: 10px;
+  text-align: left;
+  color: var(--desk-text);
+  transition: background 0.14s ease;
+}
+
+.message-nudge-action:hover,
+.message-nudge-action:focus-visible {
+  background: var(--desk-ctrl-hover);
+}
+
+.message-nudge-title {
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--desk-text);
+}
+
+.message-nudge-sub {
+  font-size: 11.5px;
+  line-height: 1.3;
+  color: var(--desk-muted);
+}
+
+.message-nudge-close {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  flex: none;
+  place-items: center;
+  border-radius: 999px;
+  color: var(--desk-muted);
+  background: var(--desk-ctrl-bg);
+  font-size: 18px;
+  line-height: 1;
+  transition: background 0.14s ease, color 0.14s ease;
+}
+
+.message-nudge-close:hover,
+.message-nudge-close:focus-visible {
+  background: var(--desk-ctrl-hover);
+  color: var(--desk-text);
+}
+
+@keyframes message-nudge-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .message-nudge {
+    animation: none;
+    transition: none;
+  }
+  .message-nudge * {
+    transition: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .message-nudge {
+    display: none;
+  }
 }

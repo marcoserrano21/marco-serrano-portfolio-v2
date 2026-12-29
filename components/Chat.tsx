@@ -544,12 +544,12 @@ export function Chat({
 
   return (
     <div className={`gon-chat relative flex h-full min-h-0 flex-col overflow-hidden ${desktopFrame ? "" : "mesh"}`}>
-      <header className="gon-header flex min-h-14 shrink-0 items-center justify-between border-b px-4">
-        <div className="flex items-center gap-3">
+      <header className="gon-header flex shrink-0 items-center justify-between border-b">
+        <div className="gon-header-brand">
           <span className="gon-avatar" aria-hidden="true">
             G
           </span>
-          <div>
+          <div className="gon-header-title">
             {desktopFrame ? (
               <strong className="block text-sm font-semibold leading-tight">Gon</strong>
             ) : (
@@ -560,7 +560,7 @@ export function Chat({
             </span>
           </div>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="gon-header-actions">
           {!desktopFrame && (
             <button
               type="button"

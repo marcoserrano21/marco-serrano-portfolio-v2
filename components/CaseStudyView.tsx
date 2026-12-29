@@ -60,10 +60,25 @@ export function CaseStudyView({
               <span key={tag}>{tag}</span>
             ))}
           </div>
-          {project.href ? (
-            <a className="case-live-btn" href={project.href} target="_blank" rel="noopener noreferrer" aria-label={`${project.hrefLabel ?? "View live project"}: ${project.title}`}>
-              {project.hrefLabel ?? "View live project"} ↗
-            </a>
+          {project.href || project.readMoreHref ? (
+            <div className="case-header-actions">
+              {project.href ? (
+                <a className="case-live-btn" href={project.href} target="_blank" rel="noopener noreferrer" aria-label={`${project.hrefLabel ?? "View live project"}: ${project.title}`}>
+                  {project.hrefLabel ?? "View live project"} ↗
+                </a>
+              ) : null}
+              {project.readMoreHref ? (
+                <a
+                  className="case-secondary-btn"
+                  href={project.readMoreHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${project.readMoreLabel ?? "Read more"}: ${project.title} (Notion)`}
+                >
+                  {project.readMoreLabel ?? "Read more"} ↗
+                </a>
+              ) : null}
+            </div>
           ) : null}
         </div>
       </header>

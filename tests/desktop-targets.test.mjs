@@ -34,9 +34,9 @@ function mediaBlock(source, query) {
   assert.fail(`unclosed media block: ${query}`);
 }
 
-test("menu bar and DesktopWindow MENU constant are 48px with >= 44px targets", () => {
-  assert.match(rule(css, ".mac-menu"), /height:\s*48px;/);
-  assert.match(win, /const MENU = 48;/);
+test("menu bar and DesktopWindow MENU constant are 56px with >= 44px targets", () => {
+  assert.match(rule(css, ".mac-menu"), /height:\s*56px;/);
+  assert.match(win, /const MENU = 56;/);
 
   for (const sel of [".menu-home-btn", ".menu-cmd-btn", ".menu-status-btn", ".menubar-music-trigger"]) {
     assert.match(rule(css, sel), /min-height:\s*44px;/, `${sel} must be >= 44px tall`);
@@ -52,14 +52,14 @@ test("menu bar and DesktopWindow MENU constant are 48px with >= 44px targets", (
   assert.match(pill, /gap:\s*8px;/);
 
   assert.match(rule(css, ".menubar-music-placeholder"), /height:\s*44px;/);
-  assert.match(rule(css, ".menubar-music-popover"), /top:\s*50px;/);
+  assert.match(rule(css, ".menubar-music-popover"), /top:\s*58px;/);
 });
 
 test("stage toggle, studio wall, and bento controls stay >= 44px even at receded scale", () => {
-  assert.match(rule(css, ".stage-toggle-wrap"), /top:\s*56px;/);
+  assert.match(rule(css, ".stage-toggle-wrap"), /top:\s*64px;/);
   assert.match(rule(css, ".stage-toggle-btn"), /min-height:\s*44px;/);
   assert.match(rule(css, ".stage-toggle-btn.is-stage-hidden"), /min-height:\s*48px;/);
-  assert.match(rule(css, ".studio-wall"), /inset:\s*116px 24px 104px 24px;/);
+  assert.match(rule(css, ".studio-wall"), /inset:\s*120px 24px 104px 24px;/);
 
   for (const sel of [".bento-primary-btn", ".bento-secondary-btn", ".bento-card-link", ".studio-note-next"]) {
     assert.match(rule(css, sel), /min-height:\s*48px;/, `${sel} must be >= 48px tall`);
@@ -139,7 +139,7 @@ test("tablet 768-1024 uses deliberate OS sheets and clears dock and consent bann
   const sheet = tablet.match(/\.desk-window,\s*\.desk-window\.is-maximized\s*\{([^}]*)\}/)?.[1] ?? "";
   assert.match(sheet, /left:\s*12px\s*!important;/);
   assert.match(sheet, /right:\s*12px\s*!important;/);
-  assert.match(sheet, /top:\s*60px\s*!important;/);
+  assert.match(sheet, /top:\s*64px\s*!important;/);
   assert.match(sheet, /bottom:\s*104px\s*!important;/);
   assert.match(sheet, /width:\s*auto\s*!important;/);
   assert.match(sheet, /height:\s*auto\s*!important;/);
@@ -149,7 +149,7 @@ test("tablet 768-1024 uses deliberate OS sheets and clears dock and consent bann
   assert.match(tablet, /\.desk-resize\s*\{\s*display:\s*none;\s*\}/);
   assert.match(tablet, /cursor:\s*default;/);
   assert.match(tablet, /\.dock-slot\s*\{\s*min-width:\s*60px;\s*\}/);
-  assert.match(tablet, /\.studio-wall\s*\{[^}]*inset:\s*116px 16px 104px 16px;/);
+  assert.match(tablet, /\.studio-wall\s*\{[^}]*inset:\s*120px 16px 104px 16px;/);
   assert.match(tablet, /\.consent-banner\s*\{[^}]*bottom:\s*calc\(108px \+ env\(safe-area-inset-bottom\)\);/);
   assert.match(win, /matchMedia\("\(min-width: 768px\) and \(max-width: 1024px\)"\)\.matches/);
 });

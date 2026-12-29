@@ -52,6 +52,7 @@ type WinState = {
 };
 
 const STORAGE_KEY = "marco-portfolio-v2";
+const NUDGE_DISMISS_KEY = "marco-message-nudge-dismissed";
 
 const windowSizes: Record<WindowApp, { w: number; h: number }> = {
   chat: { w: 660, h: 560 },
@@ -149,14 +150,14 @@ const offerCopy = {
 function centeredRect(id: WindowApp, cascade = 0): WindowRect {
   const { w, h } = windowSizes[id];
   if (typeof window === "undefined") {
-    return { x: 180 + cascade * 18, y: 64 + cascade * 14, w, h };
+    return { x: 180 + cascade * 18, y: 72 + cascade * 14, w, h };
   }
   const vw = window.innerWidth;
   const vh = window.innerHeight;
   const cw = Math.min(w, vw - 40);
-  const ch = Math.min(h, vh - 168);
+  const ch = Math.min(h, vh - 176);
   const x = Math.max(20, Math.round((vw - cw) / 2) + cascade * 18);
-  const y = Math.max(56, Math.round((vh - ch - 76) / 2) + cascade * 14);
+  const y = Math.max(64, Math.round((vh - ch - 76) / 2) + cascade * 14);
   return { x, y, w: cw, h: ch };
 }
 
@@ -477,12 +478,34 @@ export function DesktopExperience() {
   const [stageHidden, setStageHidden] = useState(false);
   const [cmdOpen, setCmdOpen] = useState(false);
   const [time, setTime] = useState("");
+  const [nudgeMinElapsed, setNudgeMinElapsed] = useState(false);
+  const [nudgeEngaged, setNudgeEngaged] = useState(false);
+  const [nudgeDismissed, setNudgeDismissed] = useState(false);
+  const [consentVisible, setConsentVisible] = useState(false);
+
+  function dismissNudge() {
+    setNudgeDismissed(true);
+    try {
+      sessionStorage.setItem(NUDGE_DISMISS_KEY, "1");
+    } catch {}
+  }
+
+  function markEngaged() {
+    setNudgeEngaged(true);
+  }
 
   useEffect(() => {
     const updateTime = () =>
       setTime(new Intl.DateTimeFormat(undefined, { hour: "numeric", minute: "2-digit" }).format(new Date()));
     updateTime();
     const clock = window.setInterval(updateTime, 30000);
+    try {
+      if (sessionStorage.getItem(NUDGE_DISMISS_KEY) === "1") {
+        setNudgeDismissed(true);
+      }
+    } catch {}
+    const minTimer = window.setTimeout(() => setNudgeMinElapsed(true), 20_000);
+    const engageTimer = window.setTimeout(() => setNudgeEngaged(true), 45_000);
     try {
       const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
       if (saved.windows) {
@@ -491,11 +514,12 @@ export function DesktopExperience() {
           (Object.keys(windowSizes) as WindowApp[]).forEach((id) => {
             const w = saved.windows[id];
             if (!w) return;
+            const forceClosed = id === "contact";
             next[id] = {
               ...prev[id],
-              open: !!w.open,
-              minimized: !!w.minimized,
-              maximized: !!w.maximized,
+              open: forceClosed ? false : !!w.open,
+              minimized: forceClosed ? false : !!w.minimized,
+              maximized: forceClosed ? false : !!w.maximized,
               rect: w.rect ? { ...centeredRect(id, 0), ...w.rect } : centeredRect(id, 0),
               z: typeof w.z === "number" ? w.z : prev[id].z,
             };
@@ -510,7 +534,27 @@ export function DesktopExperience() {
       }
     } catch {}
     setHydrated(true);
-    return () => clearInterval(clock);
+    return () => {
+      clearInterval(clock);
+      clearTimeout(minTimer);
+      clearTimeout(engageTimer);
+    };
+  }, []);
+
+  useEffect(() => {
+    const syncConsent = () => {
+      setConsentVisible(
+        document.documentElement.dataset.consentBanner === "visible" ||
+          Boolean(document.querySelector(".consent-banner")),
+      );
+    };
+    syncConsent();
+    const observer = new MutationObserver(syncConsent);
+    observer.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["data-consent-banner"],
+    });
+    return () => observer.disconnect();
   }, []);
 
   useEffect(() => {
@@ -526,9 +570,9 @@ export function DesktopExperience() {
             (Object.keys(wins) as WindowApp[]).map((id) => [
               id,
               {
-                open: wins[id].open,
-                minimized: wins[id].minimized,
-                maximized: wins[id].maximized,
+                open: id === "contact" ? false : wins[id].open,
+                minimized: id === "contact" ? false : wins[id].minimized,
+                maximized: id === "contact" ? false : wins[id].maximized,
                 z: wins[id].z,
                 rect: wins[id].rect,
               },
@@ -570,6 +614,11 @@ export function DesktopExperience() {
   }, [cmdOpen, focused]);
 
   function bumpZ(id: WindowApp) {
+    if (id === "contact") {
+      dismissNudge();
+    } else {
+      markEngaged();
+    }
     setWins((prev) => {
       const nextZ = Math.max(zTop, ...Object.values(prev).map((w) => w.z)) + 1;
       setZTop(nextZ);
@@ -645,6 +694,7 @@ export function DesktopExperience() {
   }
 
   function openContact() {
+    dismissNudge();
     track("start_brief_click");
     bumpZ("contact");
   }
@@ -734,11 +784,13 @@ export function DesktopExperience() {
     .filter((project): project is Project => Boolean(project));
   const activeTitle = focused ? desktopCopy.apps[focused] : null;
   const stageInert = Boolean(focused) || stageHidden;
+  const showMessageNudge =
+    hydrated && nudgeMinElapsed && nudgeEngaged && !nudgeDismissed && !consentVisible && !wins.contact.open;
 
   function onDesktopClick(event: ReactMouseEvent) {
     if (!focused) return;
     const target = event.target as HTMLElement;
-    if (target.closest(".desk-window, .dock, .mac-menu, .cmd-backdrop, .stage-toggle-wrap")) return;
+    if (target.closest(".desk-window, .dock, .mac-menu, .cmd-backdrop, .stage-toggle-wrap, .message-nudge")) return;
     returnToStage();
   }
 
@@ -908,14 +960,27 @@ export function DesktopExperience() {
                 <span>Clashes</span>
               </div>
             </div>
-            <button
-              type="button"
-              className="bento-card-link"
-              onClick={() => openWork("demo-drive-hub")}
-            >
-              <span>Read case study</span>
-              <span aria-hidden="true">→</span>
-            </button>
+            <div className="bento-proof-actions">
+              <button
+                type="button"
+                className="bento-card-link"
+                onClick={() => openWork("demo-drive-hub")}
+              >
+                <span>Read case study</span>
+                <span aria-hidden="true">→</span>
+              </button>
+              {flagshipProject.readMoreHref ? (
+                <a
+                  href={flagshipProject.readMoreHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="bento-proof-readmore"
+                  aria-label={`${flagshipProject.readMoreLabel ?? "Read more"}: ${flagshipProject.title} (Notion)`}
+                >
+                  {flagshipProject.readMoreLabel ?? "Read more"} ↗
+                </a>
+              ) : null}
+            </div>
           </article>
 
           {/* Tile 3 (7 col): Remaining 3 Shipped Live Products */}
@@ -1025,7 +1090,12 @@ export function DesktopExperience() {
         {selectedProject ? (
           <CaseStudyApp slug={selectedProject} onBack={() => setSelectedProject(null)} onContact={openContact} />
         ) : (
-          <ProjectsApp onOpen={(slug) => setSelectedProject(slug)} />
+          <ProjectsApp
+            onOpen={(slug) => {
+              markEngaged();
+              setSelectedProject(slug);
+            }}
+          />
         )}
       </DesktopWindow>
 
@@ -1115,6 +1185,30 @@ export function DesktopExperience() {
           );
         })}
       </nav>
+
+      {showMessageNudge ? (
+        <aside className="message-nudge" aria-label="Message Marco">
+          <button
+            type="button"
+            className="message-nudge-action"
+            onClick={() => {
+              dismissNudge();
+              openContact();
+            }}
+          >
+            <span className="message-nudge-title">Message Marco</span>
+            <span className="message-nudge-sub">Send a brief or ask directly</span>
+          </button>
+          <button
+            type="button"
+            className="message-nudge-close"
+            onClick={dismissNudge}
+            aria-label="Dismiss message prompt"
+          >
+            <span aria-hidden="true">×</span>
+          </button>
+        </aside>
+      ) : null}
 
       <CommandPalette open={cmdOpen} onClose={() => setCmdOpen(false)} entries={commandEntries} />
     </main>

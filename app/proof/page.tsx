@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import type { CSSProperties } from "react";
-import { OfferCtaPair, OfferPageShell } from "@/components/OfferPageShell";
+import { FoundingRiskReversal, OfferCtaPair, OfferPageShell } from "@/components/OfferPageShell";
 import { founding, offer } from "@/content/offer";
 import { getProject } from "@/content/projects";
 import { ogImage, siteName, siteUrl, studioName } from "@/lib/site";
@@ -173,6 +173,7 @@ export default function ProofPage() {
           {founding.regularPriceLabel}, in {founding.timelineLabel}. You see a clickable fix
           built around your real services.
         </p>
+        <FoundingRiskReversal heading="Small start, in writing." />
         <OfferCtaPair
           primaryLabel="Start with a few questions"
           primaryHref={offer.applyHref}

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import type { CSSProperties } from "react";
-import { OfferCtaPair, OfferPageShell } from "@/components/OfferPageShell";
+import { FoundingRiskReversal, OfferCtaPair, OfferPageShell } from "@/components/OfferPageShell";
 import { founding, offer, scorecard, servicesWording } from "@/content/offer";
 import { ogImage, siteName, siteUrl, studioName } from "@/lib/site";
 
@@ -109,6 +109,7 @@ export default function ScorecardPage() {
           {scorecard.updatedLabel}. A founding spot leaves this page only on signed agreement or
           first payment, never on a maybe.
         </p>
+        <FoundingRiskReversal heading="Zero clients is the risk. Here is how it stays small." />
       </section>
 
       <section className="op-section" style={{ "--op-step": 2 } as CSSProperties}>

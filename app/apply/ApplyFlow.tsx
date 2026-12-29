@@ -20,7 +20,7 @@ import {
   RHYTHMS,
   WHO_OPTIONS,
 } from "@/lib/applicationSchema.mjs";
-import { track } from "@/lib/tracking";
+import { track, trackApplyComplete, trackApplyStart, trackApplyStep } from "@/lib/tracking";
 
 interface ApplicationContact {
   name: string;
@@ -610,7 +610,7 @@ export function ApplyFlow() {
       const stepNum = index + 1;
       if (lastStepTrackedRef.current !== stepNum) {
         lastStepTrackedRef.current = stepNum;
-        track("apply_step", { step: stepNum });
+        trackApplyStep(stepNum);
       }
     }
   }, [screen, index]);
@@ -713,6 +713,7 @@ export function ApplyFlow() {
   }, [screen, handleNext]);
 
   function startFlow() {
+    trackApplyStart();
     startedAtRef.current = Date.now();
     lastStepTrackedRef.current = 0;
     setIndex(0);
@@ -831,6 +832,7 @@ export function ApplyFlow() {
       setSubmitState("success");
       setSubmitStatus("Application received.");
       track("apply_submit");
+      trackApplyComplete();
 
       window.setTimeout(() => {
         setSubmitState("idle");

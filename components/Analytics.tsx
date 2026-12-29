@@ -2,7 +2,13 @@
 
 import { Suspense, useEffect } from "react";
 import { usePathname, useSearchParams } from "next/navigation";
-import { privacyBlocked, track, trackPageView } from "@/lib/tracking";
+import {
+  privacyBlocked,
+  track,
+  trackCalendlyClick,
+  trackCtaClick,
+  trackPageView,
+} from "@/lib/tracking";
 
 const SOCIAL_HOSTS: Record<string, string> = {
   "linkedin.com": "linkedin",
@@ -43,7 +49,15 @@ function ClickTracking() {
       const href = el instanceof HTMLAnchorElement ? el.href : "";
       const label = (el.textContent ?? "").trim().replace(/\s+/g, " ").slice(0, 60);
 
-      if (href.includes("calendly.com")) return track("calendly_click");
+      const page = window.location.pathname;
+      if (href.includes("calendly.com")) return trackCalendlyClick(label, page);
+      // Primary conversion CTAs: offer-page fat pills, any /apply/ link,
+      // or an explicit data-cta marker. Label + page path only, no PII.
+      const isCta =
+        el.hasAttribute("data-cta") ||
+        el.classList.contains("op-btn") ||
+        (href !== "" && new URL(href, window.location.origin).pathname === "/apply/");
+      if (isCta) trackCtaClick(label, page);
       if (href.startsWith("mailto:")) return track("email_click");
       if (href) {
         try {

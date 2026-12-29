@@ -123,6 +123,7 @@ test("custom events wired", () => {
     "email_click", "project_click", "case_study_view", "gon_question",
     "gon_chip_click", "founding_offer_click", "resume_view", "social_click",
     "theme_toggle", "music_play", "music_pause", "music_track",
+    "apply_start", "apply_step", "apply_complete", "generate_lead", "cta_click",
   ]) {
     assert.ok(allSource.includes(`"${event}"`), `missing event ${event}`);
   }
@@ -130,7 +131,9 @@ test("custom events wired", () => {
 
 test("no raw Gon question text in analytics calls", () => {
   assert.ok(!/track\("gon_question"[^)]*trimmed/.test(allSource));
-  assert.match(read("components/Chat.tsx"), /track\("gon_question", \{ topic:/);
+  assert.ok(!/trackGonQuestion\([^)]*trimmed/.test(allSource));
+  assert.match(read("lib/tracking.ts"), /track\("gon_question", \{ topic:/);
+  assert.match(read("components/Chat.tsx"), /trackGonQuestion\(answer\.topic/);
 });
 
 test("CSP allows GA hosts and keeps music hosts", () => {

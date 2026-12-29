@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import type { CSSProperties } from "react";
-import { OfferCtaPair, OfferPageShell } from "@/components/OfferPageShell";
+import { FoundingRiskReversal, OfferCtaPair, OfferPageShell } from "@/components/OfferPageShell";
 import { founding, getSprint, offer, serviceDoors, servicesWording, threeDoors } from "@/content/offer";
 import { ogImage, siteName, siteUrl, studioName } from "@/lib/site";
 
@@ -245,6 +245,7 @@ export default function PromisePage() {
         <h2 className="op-h2">
           Start with Discovery: {founding.priceLabel}, first {founding.spots} clients.
         </h2>
+        <FoundingRiskReversal heading="Small start, in writing." />
         <OfferCtaPair
           primaryLabel="Start with a few questions"
           primaryHref={offer.applyHref}

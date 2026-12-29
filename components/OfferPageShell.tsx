@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { founding } from "@/content/offer";
 
 type ActiveOfferRoute = "orlando" | "promise" | "scorecard" | "proof";
 
@@ -97,7 +98,7 @@ export function OfferCtaPair({
   return (
     <div className="op-cta-group">
       <div className="op-cta-row">
-        <a className="op-btn op-btn-primary" href={primaryHref}>
+        <a className="op-btn op-btn-primary" data-cta="primary" href={primaryHref}>
           {primaryLabel}
         </a>
         {isInternalPath ? (
@@ -120,6 +121,27 @@ export function OfferCtaPair({
         )}
       </div>
       <p className="op-purpose">{purposeLine}</p>
+    </div>
+  );
+}
+
+// Fear reducer (Marco Dec 29, 2026): sits beside the zero-clients honesty
+// so the risk reversal answers the fear in the same breath. Plain, short,
+// sourced from content/offer.ts so prices cannot drift. No bookings or
+// rankings promise, ever: timing and the fixed price are the promise.
+export function FoundingRiskReversal({ heading }: { heading: string }) {
+  const half = `$${(founding.price / 2).toLocaleString("en-US")}`;
+  return (
+    <div className="op-risk">
+      <h3 className="op-risk-heading">{heading}</h3>
+      <ul className="op-risk-list">
+        <li>
+          Founding Client Discovery is {founding.priceLabel} for the first {founding.spots} clients,
+          then {founding.regularPriceLabel}. Half now ({half}), half on delivery ({half}).
+        </li>
+        <li>Your clickable preview lands within 7 days after we start, or the second half is waived.</li>
+        <li>You see the fix before any bigger step. No bookings or rankings promised.</li>
+      </ul>
     </div>
   );
 }

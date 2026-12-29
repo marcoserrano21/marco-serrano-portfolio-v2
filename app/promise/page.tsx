@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import type { CSSProperties } from "react";
 import { FoundingRiskReversal, OfferCtaPair, OfferPageShell } from "@/components/OfferPageShell";
-import { founding, getSprint, offer, serviceDoors, servicesWording, threeDoors } from "@/content/offer";
-import { ogImage, siteName, siteUrl, studioName } from "@/lib/site";
+import Link from "next/link";
+import { founding, getSprint, offer, partnerDoor, serviceDoors, servicesWording, threeDoors } from "@/content/offer";
+import { ogImageFor, siteName, siteUrl, studioName } from "@/lib/site";
 
 const discovery = getSprint("discovery");
 const design = getSprint("design");
@@ -17,6 +18,8 @@ const title = "Pricing & Written Promise | Serrano Signal, Orlando";
 const description = `Fixed prices, written terms. Discovery ${founding.priceLabel} for the first ${founding.spots} clients, then ${discovery.priceLabel}. Design ${design.priceLabel}. Launch ${launch.priceLabel}. You own your site and domain.`;
 const url = `${siteUrl}/promise/`;
 
+const pageOg = ogImageFor("promise", "Serrano Signal pricing and written promise");
+
 export const metadata: Metadata = {
   title: { absolute: title },
   description,
@@ -30,11 +33,11 @@ export const metadata: Metadata = {
     locale: "en_US",
     images: [
       {
-        url: ogImage.url,
-        width: ogImage.width,
-        height: ogImage.height,
-        type: ogImage.type,
-        alt: ogImage.alt,
+        url: pageOg.url,
+        width: pageOg.width,
+        height: pageOg.height,
+        type: pageOg.type,
+        alt: pageOg.alt,
       },
     ],
   },
@@ -42,7 +45,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title,
     description,
-    images: [{ url: ogImage.url, alt: ogImage.alt }],
+    images: [{ url: pageOg.url, alt: pageOg.alt }],
   },
 };
 
@@ -238,6 +241,21 @@ export default function PromisePage() {
         <p className="op-prose">
           Need ads managed, daily posting, or cold calls? I am not that, and I will say so fast.
           Discovery is for owners who want one clear fix, shown working, before bigger spend.
+        </p>
+      </section>
+
+      <section id="partner" className="op-section" style={{ "--op-step": 5 } as CSSProperties}>
+        <h2 className="op-h2">{partnerDoor.name}</h2>
+        <p className="op-prose">{partnerDoor.body}</p>
+        <p className="op-prose">
+          Good fit: a demo your client can click, one stuck path rebuilt, or a Discovery-style
+          check under your name. Not a fit: daily posting, ads management, or cold calls.
+        </p>
+        <p className="op-inline-link-row">
+          <Link href="/apply/" className="op-text-link">Start a partner brief</Link>
+        </p>
+        <p className="op-inline-link-row">
+          <Link href="/proof/" className="op-text-link">See the proof page first</Link>
         </p>
       </section>
 

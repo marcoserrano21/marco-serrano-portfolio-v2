@@ -68,6 +68,7 @@ export function OfferPageShell({ active, smallPrint, children }: OfferPageShellP
           </Link>
           {active !== "proof" ? <Link href="/proof/">Proof</Link> : null}
           {active !== "scorecard" ? <Link href="/scorecard/">Scorecard</Link> : null}
+          <Link href="/resume/">Resume</Link>
           <Link href="/privacy/">Privacy</Link>
         </nav>
       </footer>

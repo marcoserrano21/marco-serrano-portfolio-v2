@@ -23,6 +23,14 @@ export const ogImage = {
   alt: "Marco Serrano, UI/UX designer and digital marketing strategist in Orlando, founder of Serrano Signal",
 } as const;
 
+// Per-page share cards (P1): Deep Forest PNGs, 1200x630, stored as
+// public/og-<page>.png.b64 and decoded before build like og.png.
+export type OgPage = "home" | "orlando" | "proof" | "promise" | "scorecard" | "resume" | "apply";
+
+export function ogImageFor(page: OgPage, alt: string) {
+  return { url: `/og-${page}.png`, width: 1200, height: 630, type: "image/png", alt } as const;
+}
+
 export const contactEmail = "hello@serranosignal.com";
 
 export const calendlyUrl = "https://calendly.com/mhmjay15/30min";

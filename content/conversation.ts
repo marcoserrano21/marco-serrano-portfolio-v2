@@ -165,7 +165,7 @@ export const conversation: Record<NodeId, ConversationNode> = {
     id: "marketing",
     messages: [
       text("Marketing people can actually check."),
-      text("Google listing, reviews, search, and social. Same facts everywhere, in plain words."),
+      text("Google listing, reviews, search, social, and what AI answers say. Same facts everywhere, 3 fixes in order."),
       text("No ranking or booking promises. Just fixes you can see working."),
     ],
     choices: [
@@ -370,7 +370,7 @@ export const conversation: Record<NodeId, ConversationNode> = {
     id: "resume",
     messages: [
       text("The official version is below."),
-      text("Serrano Signal, product tools, operations, and data work."),
+      text("Target roles: UI/UX, product, and digital marketing strategist. Serrano Signal is his studio."),
       text("B.S. Digital Marketing expected 2027. Business Certificate, May 2025."),
     ],
     choices: [

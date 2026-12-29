@@ -177,11 +177,19 @@ export const servicesWording =
 export const serviceDoors = [
   { name: "Website build or redesign", body: "A site people can read, trust, and finish using on a phone." },
   { name: "UI/UX and product", body: "Screens and steps that match how people already think." },
-  { name: "Digital marketing", body: "Google listing, reviews, search, and social, checked in plain words." },
+  { name: "Digital marketing", body: "Google listing, reviews, search, social, and what AI answers say about you. Same facts everywhere, 3 fixes in order, numbers checked after. No ranking promises." },
   { name: "Analytics and numbers", body: "What people actually do, counted clean, no guessing." },
   { name: "Customer experience", body: "Where people hesitate, give up, or call instead. Fixed first." },
   { name: "AI-assisted workflows", body: "AI tools that save time, set up on accounts you own." },
 ] as const;
+
+// Partner / overflow door (P1, Dec 29, 2026). White-label help for
+// agencies and designers. No price promised on the site: scope, price,
+// and dates are quoted and agreed in writing before work starts.
+export const partnerDoor = {
+  name: "Overflow help for agencies and designers",
+  body: "White-label help when your plate is full: a clickable demo or one stuck path, under your name if we agree that first. Your client stays your client. No poaching, in writing. Scope, price, and dates agreed in writing before work starts, quoted per job.",
+} as const;
 
 // Honest scorecard, dated. Update weekly; never round up, never invent.
 export const scorecard = {

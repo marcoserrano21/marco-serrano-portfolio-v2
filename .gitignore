@@ -26,3 +26,7 @@ logs/
 # Apply binaries decoded from .b64 at build
 public/apply/coffee-croissant.webp
 public/apply/fonts/*.woff2
+
+# P1 binaries decoded from .b64 at build
+public/og-*.png
+public/marco-serrano-resume.pdf

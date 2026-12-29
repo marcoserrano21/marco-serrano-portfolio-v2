@@ -3001,11 +3001,27 @@ html[data-palette="mono"] .status-dot {
   min-height: 48px;
   padding: 0 16px;
   border: 1px solid var(--app-border);
-  border-radius: 10px;
+  border-radius: 999px;
   color: var(--app-text);
   background: var(--app-panel);
   font-size: 13px;
   font-weight: 600;
+}
+.resume-header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+.resume-download-btn {
+  min-height: 48px;
+  padding-inline: 20px;
+  text-decoration: none;
+}
+.resume-target {
+  font-weight: 700;
+  color: var(--app-text);
+  margin-bottom: 8px;
 }
 
 .resume-summary {
@@ -5391,3 +5407,8 @@ html[data-consent-banner="visible"] .chat-scroll{padding-bottom:calc(var(--conse
 .op-risk-list li{color:var(--text);line-height:1.55;text-wrap:pretty}
 @media (prefers-reduced-motion:reduce){.op-risk{animation:none}}
 .op-h2 + .op-risk{margin-top:0}
+
+/* Anchored offer sections clear the sticky header (P1 partner door). */
+.op-section[id] {
+  scroll-margin-top: 96px;
+}

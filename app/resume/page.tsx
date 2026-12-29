@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ResumeView } from "@/components/ResumeView";
-import { ogImage, siteName, siteUrl, studioName } from "@/lib/site";
+import { ogImageFor, siteName, siteUrl, studioName } from "@/lib/site";
 
 const shortTitle = "Resume";
 const title = `${shortTitle} | Marco Serrano`;
 const description =
-  "Resume of Marco Serrano, UI/UX designer and digital marketing strategist in Orlando, founder of Serrano Signal. B.S. Digital Marketing, expected 2027.";
+  "Resume of Marco Serrano in Orlando, Florida. Target roles: UI/UX, product, and digital marketing strategist. Founder of Serrano Signal. B.S. Digital Marketing expected 2027.";
 const url = `${siteUrl}/resume/`;
+
+const pageOg = ogImageFor("resume", "Resume of Marco Serrano, UI/UX, product, and digital marketing strategist");
 
 export const metadata: Metadata = {
   title: shortTitle,
@@ -22,11 +24,11 @@ export const metadata: Metadata = {
     locale: "en_US",
     images: [
       {
-        url: ogImage.url,
-        width: ogImage.width,
-        height: ogImage.height,
-        type: ogImage.type,
-        alt: ogImage.alt,
+        url: pageOg.url,
+        width: pageOg.width,
+        height: pageOg.height,
+        type: pageOg.type,
+        alt: pageOg.alt,
       },
     ],
   },
@@ -34,7 +36,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title,
     description,
-    images: [{ url: ogImage.url, alt: ogImage.alt }],
+    images: [{ url: pageOg.url, alt: pageOg.alt }],
   },
 };
 

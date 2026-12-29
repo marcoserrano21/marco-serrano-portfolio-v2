@@ -4,7 +4,7 @@ import type { CSSProperties } from "react";
 import { FoundingRiskReversal, OfferCtaPair, OfferPageShell } from "@/components/OfferPageShell";
 import { founding, offer } from "@/content/offer";
 import { getProject } from "@/content/projects";
-import { ogImage, siteName, siteUrl, studioName } from "@/lib/site";
+import { ogImageFor, siteName, siteUrl, studioName } from "@/lib/site";
 
 // Non-salon demos first (detailing, cleaning, martial arts, then salons)
 // so varied proof leads, salons do not carry the page.
@@ -19,6 +19,8 @@ const description =
   "Seven concept demos, labeled concept: detailing, house cleaning, Brazilian Jiu-Jitsu, and salons. Websites, marketing, and numbers, with no client results claimed.";
 const url = `${siteUrl}/proof/`;
 
+const pageOg = ogImageFor("proof", "Serrano Signal proof: seven concept demos, labeled concept");
+
 export const metadata: Metadata = {
   title: { absolute: title },
   description,
@@ -32,11 +34,11 @@ export const metadata: Metadata = {
     locale: "en_US",
     images: [
       {
-        url: ogImage.url,
-        width: ogImage.width,
-        height: ogImage.height,
-        type: ogImage.type,
-        alt: ogImage.alt,
+        url: pageOg.url,
+        width: pageOg.width,
+        height: pageOg.height,
+        type: pageOg.type,
+        alt: pageOg.alt,
       },
     ],
   },
@@ -44,7 +46,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title,
     description,
-    images: [{ url: ogImage.url, alt: ogImage.alt }],
+    images: [{ url: pageOg.url, alt: pageOg.alt }],
   },
 };
 
@@ -139,6 +141,17 @@ export default function ProofPage() {
       <section className="op-section" style={{ "--op-step": 2 } as CSSProperties}>
         <h2 className="op-h2">For makers and creators</h2>
         <p className="op-prose">
+          Shipped, not concepts: RealCost turns a price into hours of your life, exact wage
+          stays on your device. Locked-In is an offline daily focus app. Both live, no account
+          needed. That is the bar for maker and creator work: one clear page, finished in taps.
+        </p>
+        <p className="op-inline-link-row">
+          <Link href="/work/realcost/" className="op-text-link">See RealCost</Link>
+        </p>
+        <p className="op-inline-link-row">
+          <Link href="/work/locked-in/" className="op-text-link">See Locked-In</Link>
+        </p>
+        <p className="op-prose">
           Concept example, sample only, not a client: a handmade shop where prices, shipping,
           and custom orders hide in DMs. Concept fix: one clear product page, price and shipping
           up front, custom order in two taps. Same Discovery, built around your real products.
@@ -162,6 +175,11 @@ export default function ProofPage() {
         <p className="op-inline-link-row">
           <Link href="/orlando/" className="op-text-link">
             See how Discovery works for Orlando businesses
+          </Link>
+        </p>
+        <p className="op-inline-link-row">
+          <Link href="/promise/#partner" className="op-text-link">
+            Agency or designer? See overflow help
           </Link>
         </p>
       </section>

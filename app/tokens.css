@@ -1,0 +1,379 @@
+/* Design tokens (P2 bounded split, Dec 29 2026).
+   Extracted verbatim from the top of app/globals.css: theme, palette,
+   and wave color tokens only. Imported first from globals.css, after
+   Tailwind, in the same cascade position they held before the split,
+   so this file changes no rendered color, spacing, or layout.
+   Structural tokens at the end are additive names for values already
+   in use (fat-pill radius, 48px target, inset focus ring). */
+
+:root,
+html[data-theme="ios"] {
+  color-scheme: light;
+  --lime: #c8f531;
+  --lime-ink: #09090b;
+  --accent-bg: #c8f531;
+  --accent-ink: #09090b;
+  --accent-text: #365300;
+  --bg: #f2f2ee;
+  --desktop-bg: #f2f2ee;
+  --desktop-dot: rgba(9, 9, 11, 0.065);
+  --aura-cyan: rgba(0, 184, 217, 0.085);
+  --aura-violet: rgba(124, 58, 237, 0.065);
+  --text: #09090b;
+  --muted: #52525b;
+  --incoming: #ffffff;
+  --outgoing: #c8f531;
+  --outgoing-ink: #09090b;
+  --surface: rgba(255, 255, 255, 0.88);
+  --line: rgba(9, 9, 11, 0.09);
+  --app-bg: #f8f8f5;
+  --app-panel: #ffffff;
+  --app-panel-2: #eeeee8;
+  --app-text: #09090b;
+  --app-muted: #52525b;
+  --app-border: rgba(9, 9, 11, 0.1);
+  --field-bg: #ffffff;
+  --glass-fill: rgba(255, 255, 255, 0.82);
+  --glass-fill-strong: rgba(255, 255, 255, 0.94);
+  --glass-edge: rgba(9, 9, 11, 0.1);
+  --glass-highlight: rgba(255, 255, 255, 0.72);
+  --glass-shadow: 0 20px 48px rgba(9, 9, 11, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  --desk-surface: rgba(255, 255, 255, 0.84);
+  --desk-surface-hover: rgba(255, 255, 255, 0.98);
+  --desk-edge: rgba(9, 9, 11, 0.1);
+  --desk-text: #09090b;
+  --desk-muted: #52525b;
+  --desk-ctrl-bg: rgba(9, 9, 11, 0.055);
+  --desk-ctrl-hover: rgba(9, 9, 11, 0.1);
+  --player-shadow: 0 16px 38px rgba(9, 9, 11, 0.08);
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --lime: #c8f531;
+  --lime-ink: #09090b;
+  --accent-bg: #c8f531;
+  --accent-ink: #09090b;
+  --accent-text: #c8f531;
+  --bg: #09090b;
+  --desktop-bg: #09090b;
+  --desktop-dot: rgba(255, 255, 255, 0.055);
+  --aura-cyan: rgba(0, 229, 255, 0.08);
+  --aura-violet: rgba(139, 92, 246, 0.075);
+  --text: #fafafa;
+  --muted: #a1a1aa;
+  --incoming: #18181b;
+  --outgoing: #c8f531;
+  --outgoing-ink: #09090b;
+  --surface: rgba(24, 24, 27, 0.88);
+  --line: rgba(255, 255, 255, 0.1);
+  --app-bg: #0f1012;
+  --app-panel: #17171b;
+  --app-panel-2: #212126;
+  --app-text: #fafafa;
+  --app-muted: #a1a1aa;
+  --app-border: rgba(255, 255, 255, 0.11);
+  --field-bg: #141417;
+  --glass-fill: rgba(20, 20, 24, 0.82);
+  --glass-fill-strong: rgba(15, 16, 19, 0.94);
+  --glass-edge: rgba(255, 255, 255, 0.12);
+  --glass-highlight: rgba(255, 255, 255, 0.05);
+  --glass-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  --desk-surface: rgba(22, 22, 27, 0.82);
+  --desk-surface-hover: rgba(34, 34, 41, 0.94);
+  --desk-edge: rgba(255, 255, 255, 0.11);
+  --desk-text: #fafafa;
+  --desk-muted: #a1a1aa;
+  --desk-ctrl-bg: rgba(255, 255, 255, 0.07);
+  --desk-ctrl-hover: rgba(255, 255, 255, 0.13);
+  --player-shadow: 0 20px 44px rgba(0, 0, 0, 0.42);
+}
+
+/* Token-only palettes (?theme=porcelain|midnight|bone, see lib/theme.ts).
+   Each block overrides existing color variables only: 60% background,
+   30% surface, 10% accent, with the signal color kept to whispers
+   (ambient aura and the status dot). Zero layout or type change, and the
+   default lime light/dark themes above are untouched. */
+html[data-palette="porcelain"] {
+  color-scheme: light;
+  --lime: #002FA7;
+  --lime-ink: #FFFFFF;
+  --accent-bg: #002FA7;
+  --accent-ink: #FFFFFF;
+  --accent-text: #002FA7;
+  --bg: #F7F3EC;
+  --desktop-bg: #F7F3EC;
+  --desktop-dot: rgba(20, 22, 26, 0.065);
+  --aura-cyan: rgba(0, 47, 167, 0.07);
+  --aura-violet: rgba(194, 46, 18, 0.055);
+  --text: #14161A;
+  --muted: #47505C;
+  --incoming: #FFFFFF;
+  --outgoing: #002FA7;
+  --outgoing-ink: #FFFFFF;
+  --surface: color-mix(in srgb, #FFFFFF 88%, transparent);
+  --line: rgba(20, 22, 26, 0.09);
+  --app-bg: #F7F3EC;
+  --app-panel: #FFFFFF;
+  --app-panel-2: color-mix(in srgb, #FFFFFF 58%, #F7F3EC);
+  --app-text: #14161A;
+  --app-muted: #47505C;
+  --app-border: rgba(20, 22, 26, 0.1);
+  --field-bg: #FFFFFF;
+  --glass-fill: color-mix(in srgb, #FFFFFF 82%, transparent);
+  --glass-fill-strong: color-mix(in srgb, #FFFFFF 94%, transparent);
+  --glass-edge: rgba(20, 22, 26, 0.1);
+  --glass-highlight: rgba(255, 255, 255, 0.72);
+  --glass-shadow: 0 20px 48px rgba(20, 22, 26, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  --desk-surface: color-mix(in srgb, #FFFFFF 84%, transparent);
+  --desk-surface-hover: color-mix(in srgb, #FFFFFF 98%, transparent);
+  --desk-edge: rgba(20, 22, 26, 0.1);
+  --desk-text: #14161A;
+  --desk-muted: #47505C;
+  --desk-ctrl-bg: rgba(20, 22, 26, 0.055);
+  --desk-ctrl-hover: rgba(20, 22, 26, 0.1);
+  --player-shadow: 0 16px 38px rgba(20, 22, 26, 0.08);
+}
+html[data-palette="midnight"] {
+  color-scheme: dark;
+  --lime: #9D8FFF;
+  --lime-ink: #0B0E1A;
+  --accent-bg: #9D8FFF;
+  --accent-ink: #0B0E1A;
+  --accent-text: #9D8FFF;
+  --bg: #0B0E1A;
+  --desktop-bg: #0B0E1A;
+  --desktop-dot: rgba(238, 241, 255, 0.055);
+  --aura-cyan: rgba(157, 143, 255, 0.08);
+  --aura-violet: rgba(62, 214, 165, 0.06);
+  --text: #EEF1FF;
+  --muted: #AEB8D8;
+  --incoming: #151B30;
+  --outgoing: #9D8FFF;
+  --outgoing-ink: #0B0E1A;
+  --surface: color-mix(in srgb, #151B30 88%, transparent);
+  --line: rgba(238, 241, 255, 0.1);
+  --app-bg: #0B0E1A;
+  --app-panel: #151B30;
+  --app-panel-2: color-mix(in srgb, #151B30 58%, #0B0E1A);
+  --app-text: #EEF1FF;
+  --app-muted: #AEB8D8;
+  --app-border: rgba(238, 241, 255, 0.11);
+  --field-bg: #151B30;
+  --glass-fill: color-mix(in srgb, #151B30 82%, transparent);
+  --glass-fill-strong: color-mix(in srgb, #151B30 94%, transparent);
+  --glass-edge: rgba(238, 241, 255, 0.11);
+  --glass-highlight: rgba(238, 241, 255, 0.05);
+  --glass-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(238, 241, 255, 0.08);
+  --desk-surface: color-mix(in srgb, #151B30 84%, transparent);
+  --desk-surface-hover: color-mix(in srgb, #151B30 98%, transparent);
+  --desk-edge: rgba(238, 241, 255, 0.11);
+  --desk-text: #EEF1FF;
+  --desk-muted: #AEB8D8;
+  --desk-ctrl-bg: rgba(238, 241, 255, 0.07);
+  --desk-ctrl-hover: rgba(238, 241, 255, 0.13);
+  --player-shadow: 0 20px 44px rgba(0, 0, 0, 0.42);
+}
+html[data-palette="bone"] {
+  color-scheme: light;
+  --lime: #14532D;
+  --lime-ink: #FFFFFF;
+  --accent-bg: #14532D;
+  --accent-ink: #FFFFFF;
+  --accent-text: #14532D;
+  --bg: #F3EDE2;
+  --desktop-bg: #F3EDE2;
+  --desktop-dot: rgba(28, 36, 28, 0.065);
+  --aura-cyan: rgba(20, 83, 45, 0.07);
+  --aura-violet: rgba(154, 74, 8, 0.055);
+  --text: #1C241C;
+  --muted: #47543F;
+  --incoming: #FFFBF2;
+  --outgoing: #14532D;
+  --outgoing-ink: #FFFFFF;
+  --surface: color-mix(in srgb, #FFFBF2 88%, transparent);
+  --line: rgba(28, 36, 28, 0.09);
+  --app-bg: #F3EDE2;
+  --app-panel: #FFFBF2;
+  --app-panel-2: color-mix(in srgb, #FFFBF2 58%, #F3EDE2);
+  --app-text: #1C241C;
+  --app-muted: #47543F;
+  --app-border: rgba(28, 36, 28, 0.1);
+  --field-bg: #FFFBF2;
+  --glass-fill: color-mix(in srgb, #FFFBF2 82%, transparent);
+  --glass-fill-strong: color-mix(in srgb, #FFFBF2 94%, transparent);
+  --glass-edge: rgba(28, 36, 28, 0.1);
+  --glass-highlight: rgba(255, 255, 255, 0.72);
+  --glass-shadow: 0 20px 48px rgba(28, 36, 28, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  --desk-surface: color-mix(in srgb, #FFFBF2 84%, transparent);
+  --desk-surface-hover: color-mix(in srgb, #FFFBF2 98%, transparent);
+  --desk-edge: rgba(28, 36, 28, 0.1);
+  --desk-text: #1C241C;
+  --desk-muted: #47543F;
+  --desk-ctrl-bg: rgba(28, 36, 28, 0.055);
+  --desk-ctrl-hover: rgba(28, 36, 28, 0.1);
+  --player-shadow: 0 16px 38px rgba(28, 36, 28, 0.08);
+}
+
+/* Deep Forest preview (?theme=deep-forest): 60 cream #F7F6F3 ground,
+   30 forest #10231B structure/text/dark cards, 10 sprout #D8F3A5 accent
+   fills only (never small text on cream: fails AA). Tints are mixes of
+   the three. Preview only, default lime themes untouched. */
+html[data-palette="deep-forest"] {
+  color-scheme: light;
+  --lime: #D8F3A5;
+  --lime-ink: #10231B;
+  --accent-bg: #D8F3A5;
+  --accent-ink: #10231B;
+  --accent-text: #10231B;
+  --bg: #F7F6F3;
+  --desktop-bg: #F7F6F3;
+  --desktop-dot: rgba(16, 35, 27, 0.07);
+  --aura-cyan: rgba(216, 243, 165, 0.35);
+  --aura-violet: rgba(16, 35, 27, 0.06);
+  --text: #10231B;
+  --muted: #3E5548;
+  --incoming: #FFFFFF;
+  --outgoing: #D8F3A5;
+  --outgoing-ink: #10231B;
+  --surface: color-mix(in srgb, #FFFFFF 88%, transparent);
+  --line: rgba(16, 35, 27, 0.12);
+  --app-bg: #F7F6F3;
+  --app-panel: #FFFFFF;
+  --app-panel-2: color-mix(in srgb, #D8F3A5 38%, #F7F6F3);
+  --app-text: #10231B;
+  --app-muted: #3E5548;
+  --app-border: rgba(16, 35, 27, 0.12);
+  --field-bg: #FFFFFF;
+  --glass-fill: color-mix(in srgb, #F7F6F3 86%, transparent);
+  --glass-fill-strong: color-mix(in srgb, #F7F6F3 96%, transparent);
+  --glass-edge: rgba(16, 35, 27, 0.12);
+  --glass-highlight: rgba(255, 255, 255, 0.72);
+  --glass-shadow: 0 20px 48px rgba(16, 35, 27, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  --desk-surface: #10231B;
+  --desk-surface-hover: #183528;
+  --desk-edge: rgba(16, 35, 27, 0.2);
+  --desk-text: #F7F6F3;
+  --desk-muted: #C4D4C8;
+  --desk-ctrl-bg: rgba(247, 246, 243, 0.12);
+  --desk-ctrl-hover: rgba(247, 246, 243, 0.2);
+  --player-shadow: 0 16px 38px rgba(16, 35, 27, 0.16);
+}
+/* Mono preview (?theme=mono): 60 cream #F7F6F3 ground, 30 ink #141416
+   structure/text/dark cards, 10 ink accent fills with cream ink.
+   No hue anywhere; hierarchy is weight and inversion only. */
+html[data-palette="mono"] {
+  color-scheme: light;
+  --lime: #141416;
+  --lime-ink: #F7F6F3;
+  --accent-bg: #141416;
+  --accent-ink: #F7F6F3;
+  --accent-text: #141416;
+  --bg: #F7F6F3;
+  --desktop-bg: #F7F6F3;
+  --desktop-dot: rgba(20, 20, 22, 0.07);
+  --aura-cyan: rgba(20, 20, 22, 0.05);
+  --aura-violet: rgba(20, 20, 22, 0.04);
+  --text: #141416;
+  --muted: #49494E;
+  --incoming: #FFFFFF;
+  --outgoing: #141416;
+  --outgoing-ink: #F7F6F3;
+  --surface: color-mix(in srgb, #FFFFFF 88%, transparent);
+  --line: rgba(20, 20, 22, 0.12);
+  --app-bg: #F7F6F3;
+  --app-panel: #FFFFFF;
+  --app-panel-2: #EAE8E2;
+  --app-text: #141416;
+  --app-muted: #49494E;
+  --app-border: rgba(20, 20, 22, 0.12);
+  --field-bg: #FFFFFF;
+  --glass-fill: color-mix(in srgb, #F7F6F3 86%, transparent);
+  --glass-fill-strong: color-mix(in srgb, #F7F6F3 96%, transparent);
+  --glass-edge: rgba(20, 20, 22, 0.12);
+  --glass-highlight: rgba(255, 255, 255, 0.72);
+  --glass-shadow: 0 20px 48px rgba(20, 20, 22, 0.13), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  --desk-surface: #141416;
+  --desk-surface-hover: #222226;
+  --desk-edge: rgba(20, 20, 22, 0.2);
+  --desk-text: #F7F6F3;
+  --desk-muted: #C9C9C4;
+  --desk-ctrl-bg: rgba(247, 246, 243, 0.12);
+  --desk-ctrl-hover: rgba(247, 246, 243, 0.2);
+  --player-shadow: 0 16px 38px rgba(20, 20, 22, 0.15);
+}
+
+/* Hide-stage wave tokens: one set per theme mode so the particle wave
+   renders theme-appropriately in light, dark, and every palette.
+   Canvas reads these via getComputedStyle (components/ParticleWave.tsx). */
+:root,
+html[data-theme="ios"] {
+  --wave-bg: #edf2ef;
+  --wave-particle: 0 116 144;
+  --wave-crest: 2 132 199;
+  --wave-glow: rgba(0, 184, 217, 0.18);
+  --wave-alpha: 1.15;
+}
+html[data-theme="dark"] {
+  --wave-bg: #010409;
+  --wave-particle: 34 197 235;
+  --wave-crest: 125 249 255;
+  --wave-glow: rgba(14, 116, 144, 0.35);
+  --wave-alpha: 1;
+}
+html[data-palette="porcelain"] {
+  --wave-bg: #f7f3ec;
+  --wave-particle: 0 47 167;
+  --wave-crest: 37 99 235;
+  --wave-glow: rgba(0, 47, 167, 0.16);
+  --wave-alpha: 1.1;
+}
+html[data-palette="midnight"] {
+  --wave-bg: #0b0e1a;
+  --wave-particle: 124 108 255;
+  --wave-crest: 62 214 165;
+  --wave-glow: rgba(124, 108, 255, 0.28);
+  --wave-alpha: 1;
+}
+html[data-palette="bone"] {
+  --wave-bg: #f3ede2;
+  --wave-particle: 20 83 45;
+  --wave-crest: 47 125 79;
+  --wave-glow: rgba(20, 83, 45, 0.16);
+  --wave-alpha: 1.1;
+}
+
+html[data-palette="deep-forest"] {
+  --wave-bg: #f7f6f3;
+  --wave-particle: 16 35 27;
+  --wave-crest: 74 128 84;
+  --wave-glow: rgba(216, 243, 165, 0.45);
+  --wave-alpha: 1.1;
+}
+html[data-palette="mono"] {
+  --wave-bg: #f7f6f3;
+  --wave-particle: 20 20 22;
+  --wave-crest: 90 90 96;
+  --wave-glow: rgba(20, 20, 22, 0.14);
+  --wave-alpha: 1.1;
+}
+
+/* Structural tokens (additive, P2): names for existing values only.
+   Deep Forest brand: forest #10231B, sprout #D8F3A5 (fills only, never
+   small text on cream), cream #F7F6F3. 60 cream, 30 forest, 10 sprout. */
+:root {
+  --brand-forest: #10231B;
+  --brand-sprout: #D8F3A5;
+  --brand-cream: #F7F6F3;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --radius-card: 20px;
+  --radius-pill: 999px;
+  --target-min: 48px;
+  --shadow-card: 0 20px 48px rgba(16, 35, 27, 0.14);
+  --focus-ring: inset 0 0 0 2px currentColor;
+}

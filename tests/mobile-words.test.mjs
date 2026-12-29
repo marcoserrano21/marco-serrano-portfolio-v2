@@ -98,5 +98,5 @@ test("consent banner stays compact on mobile while clearing composer, AI chip, a
   assert.match(mobileBannerRule, /bottom:\s*calc\(12px \+ env\(safe-area-inset-bottom\)\)/);
   assert.match(mobileBannerRule, /padding:\s*12px 14px/);
   assert.match(mobileBannerRule, /gap:\s*8px/);
-  assert.match(mobileBlock, /html\[data-gon-ai-chip="1"\]:has\(\.composer-dock\) \.consent-banner\s*\{[^}]*bottom:\s*calc\(142px \+ env\(safe-area-inset-bottom\)\)/);
+  assert.match(mobileBlock, /html\[data-gon-ai-chip="1"\]:has\(\.composer-dock\) \.consent-banner\s*\{[^}]*bottom:\s*calc\(186px \+ env\(safe-area-inset-bottom\)\)/);
 });

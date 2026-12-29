@@ -65,7 +65,7 @@ test("Gon answers any existing tool wording, known or unknown (Marco Dec 29)", (
 });
 
 test("Deep Forest is default palette, 60/30/10 tokens present", () => {
-  const css = read("app/globals.css");
+  const css = read("app/tokens.css") + read("app/globals.css");
   assert.match(css, /html\[data-palette="deep-forest"\]/);
   for (const hex of ["#F7F6F3", "#10231B", "#D8F3A5"]) assert.ok(css.includes(hex), hex);
   assert.match(read("app/layout.tsx"), /"deep-forest"/);

@@ -107,6 +107,8 @@ export function ContactForm({ onSuccess }: { onSuccess?: () => void }) {
   const [botField, setBotField] = useState("");
   const [errors, setErrors] = useState<Partial<Record<ErrorKey, string>>>({});
   const startedRef = useRef(false);
+  const sendingRef = useRef(false);
+  const [cooldown, setCooldown] = useState(false);
   const mountedAtRef = useRef(0);
   const statusRef = useRef<HTMLParagraphElement>(null);
   const endpoint = process.env.NEXT_PUBLIC_FORMSPREE_ID;
@@ -173,6 +175,10 @@ export function ContactForm({ onSuccess }: { onSuccess?: () => void }) {
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    // Client cooldown (P2): one in-flight submit, then 30s after a
+    // success, matching the server per-IP cooldown. Server rules in
+    // lib/briefHandler.mjs stay the authority.
+    if (sendingRef.current || cooldown) return;
     const nextErrors = validate();
     setErrors(nextErrors);
     const firstInvalid = (Object.keys(nextErrors) as ErrorKey[])[0];
@@ -181,6 +187,7 @@ export function ContactForm({ onSuccess }: { onSuccess?: () => void }) {
       return;
     }
     track("form_submit");
+    sendingRef.current = true;
     setStatus("sending");
     try {
       if (endpoint) {
@@ -245,6 +252,8 @@ export function ContactForm({ onSuccess }: { onSuccess?: () => void }) {
       setErrors({});
       mountedAtRef.current = Date.now();
       setStatus("success");
+      setCooldown(true);
+      window.setTimeout(() => setCooldown(false), 30_000);
       // brief_submit means a brief actually landed, so it fires only
       // after the server accepted the submission, never on attempt.
       track("brief_submit");
@@ -254,6 +263,8 @@ export function ContactForm({ onSuccess }: { onSuccess?: () => void }) {
       // Fields stay exactly as typed so nothing has to be rewritten, and
       // the error state offers a prefilled email with the same text.
       setStatus("error");
+    } finally {
+      sendingRef.current = false;
     }
   }
 
@@ -458,7 +469,7 @@ export function ContactForm({ onSuccess }: { onSuccess?: () => void }) {
         </p>
       )}
 
-      <button type="submit" disabled={status === "sending"} className="lime-btn lime-btn-primary lime-form-submit">
+      <button type="submit" disabled={status === "sending" || cooldown} className="lime-btn lime-btn-primary lime-form-submit">
         {status === "sending" ? uiCopy.form.sending : uiCopy.form.send}
       </button>
     </form>

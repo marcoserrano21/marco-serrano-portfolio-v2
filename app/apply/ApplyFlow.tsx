@@ -20,7 +20,22 @@ import {
   RHYTHMS,
   WHO_OPTIONS,
 } from "@/lib/applicationSchema.mjs";
-import { track, trackApplyComplete, trackApplyStart, trackApplyStep } from "@/lib/tracking";
+import {
+  applyPrefillForDoor,
+  canPersistVisitor,
+  parseVisitorState,
+  SERVICE_DOOR_LABELS,
+  VISITOR_STORAGE_KEY,
+} from "@/lib/personalization.mjs";
+import type { ServiceDoor, VisitorState } from "@/lib/personalization";
+import {
+  privacyBlocked,
+  readAnalyticsConsent,
+  track,
+  trackApplyComplete,
+  trackApplyStart,
+  trackApplyStep,
+} from "@/lib/tracking";
 
 interface ApplicationContact {
   name: string;
@@ -581,11 +596,54 @@ export function ApplyFlow() {
   const [submitStatus, setSubmitStatus] = useState("");
   const [submitErrorCode, setSubmitErrorCode] = useState("");
   const [applicationId, setApplicationId] = useState("");
+  const [prefillDoor, setPrefillDoor] = useState<ServiceDoor | null>(null);
 
   const startedAtRef = useRef<number>(Date.now());
+  const submitGuardRef = useRef(false);
+  const [submitCooldown, setSubmitCooldown] = useState(false);
   const lastStepTrackedRef = useRef<number>(0);
   const headingRef = useRef<HTMLHeadingElement | null>(null);
   const answerAreaRef = useRef<HTMLDivElement | null>(null);
+
+  // Apply prefill (P2): a service door picked with Gon prefills one
+  // Q9 answer. Non-PII only, clearable below, and never read when
+  // consent is declined or DNT/GPC is on.
+  useEffect(() => {
+    try {
+      if (!canPersistVisitor(readAnalyticsConsent(), privacyBlocked())) {
+        window.localStorage.removeItem(VISITOR_STORAGE_KEY);
+        return;
+      }
+      const visitor = parseVisitorState(
+        window.localStorage.getItem(VISITOR_STORAGE_KEY),
+      ) as VisitorState | null;
+      const prefill = visitor?.serviceDoor ? applyPrefillForDoor(visitor.serviceDoor) : null;
+      if (visitor?.serviceDoor && prefill) {
+        setPrefillDoor(visitor.serviceDoor);
+        setAnswers((prev) =>
+          prev.q9.picked.length ? prev : { ...prev, q9: { ...prev.q9, picked: [prefill] } },
+        );
+      }
+    } catch {
+      /* storage unavailable: no prefill, form works as before */
+    }
+  }, []);
+
+  function clearSavedChoice() {
+    try {
+      window.localStorage.removeItem(VISITOR_STORAGE_KEY);
+    } catch {
+      /* storage unavailable: nothing stored to clear */
+    }
+    const prefill = prefillDoor ? applyPrefillForDoor(prefillDoor) : null;
+    if (prefill) {
+      setAnswers((prev) => ({
+        ...prev,
+        q9: { ...prev.q9, picked: prev.q9.picked.filter((item) => item !== prefill) },
+      }));
+    }
+    setPrefillDoor(null);
+  }
 
   useEffect(() => {
     setSkeletonDone(true);
@@ -763,6 +821,9 @@ export function ApplyFlow() {
   }
 
   async function handleSubmitApplication() {
+    // Client cooldown (P2): one in-flight submit, 5s pause after a
+    // failed attempt. Server per-IP 30s cooldown stays the authority.
+    if (submitGuardRef.current || submitCooldown) return;
     if (submitState === "loading" || submitState === "success") return;
 
     // Validate all 12 steps before sending; invalid NEVER triggers success morph.
@@ -789,6 +850,7 @@ export function ApplyFlow() {
     setSubmitErrorCode("");
     setSubmitStatus("Sending application...");
     setSubmitState("loading");
+    submitGuardRef.current = true;
 
     try {
       const res = await fetch("/api/applications", {
@@ -812,6 +874,8 @@ export function ApplyFlow() {
       if (!res.ok || json.ok !== true) {
         const code = json.error || `http_${res.status}`;
         setSubmitState("error");
+        setSubmitCooldown(true);
+        window.setTimeout(() => setSubmitCooldown(false), 5_000);
         setSubmitErrorCode(code);
         track("apply_error", { code });
         if (code === "delivery_not_configured") {
@@ -841,9 +905,13 @@ export function ApplyFlow() {
       }, 950);
     } catch {
       setSubmitState("error");
+      setSubmitCooldown(true);
+      window.setTimeout(() => setSubmitCooldown(false), 5_000);
       setSubmitErrorCode("network_error");
       track("apply_error", { code: "network_error" });
       setSubmitStatus("Connection problem while sending. Your answers are preserved below.");
+    } finally {
+      submitGuardRef.current = false;
     }
   }
 
@@ -977,6 +1045,17 @@ export function ApplyFlow() {
             <p className="apply-promise">
               Tell Marco where customers stall, and what better would look like.
             </p>
+            {prefillDoor ? (
+              <div className="apply-prefill-note">
+                <p>
+                  Saved choice: {SERVICE_DOOR_LABELS[prefillDoor]}. One answer is prefilled for
+                  you. Change it anytime.
+                </p>
+                <button type="button" className="apply-prefill-clear" onClick={clearSavedChoice}>
+                  Clear saved choice
+                </button>
+              </div>
+            ) : null}
             <div className="apply-start-actions">
               <button type="button" className="apply-btn primary apply-start-btn" onClick={startFlow}>
                 Start
@@ -2052,7 +2131,7 @@ export function ApplyFlow() {
                 className={`apply-btn primary success-btn${
                   submitState === "loading" ? " is-loading" : submitState === "success" ? " is-success" : ""
                 }`}
-                disabled={submitState === "loading" || submitState === "success"}
+                disabled={submitState === "loading" || submitState === "success" || submitCooldown}
                 aria-busy={submitState === "loading"}
                 aria-describedby="submitStatus"
                 onClick={handleSubmitApplication}

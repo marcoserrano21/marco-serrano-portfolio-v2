@@ -222,17 +222,19 @@ test("exact home title, Marco Serrano siteName, and unified lime M brand mark", 
   assert.match(read("app/page.tsx"), /openGraph:\s*\{[\s\S]*?siteName,/);
 
   const favicon = read("public/favicon.svg");
-  assert.match(favicon, /<rect[^>]*fill="#c8f531"/);
-  assert.match(favicon, /<path[^>]*d="M6 25V7h4\.6L16 15\.8 21\.4 7H26v18h-4\.4V14\.4l-4\.1 6\.8h-3l-4\.1-6\.8V25H6Z"[^>]*fill="#0a0a0a"/);
+  assert.match(favicon, /<rect[^>]*fill="#10231B"/);
+  assert.match(favicon, /<path[^>]*d="M6 25V7h4\.6L16 15\.8 21\.4 7H26v18h-4\.4V14\.4l-4\.1 6\.8h-3l-4\.1-6\.8V25H6Z"[^>]*fill="#D8F3A5"/);
 
   const brandMark = read("components/BrandMark.tsx");
-  assert.match(brandMark, /fill="#c8f531"/);
+  assert.match(brandMark, /fill="#10231B"/);
+  assert.match(brandMark, /fill="#D8F3A5"/);
   assert.match(brandMark, /M6 25V7h4\.6L16 15\.8 21\.4 7H26v18h-4\.4V14\.4l-4\.1 6\.8h-3l-4\.1-6\.8V25H6Z/);
   assert.match(read("components/DesktopExperience.tsx"), /<BrandMark\b/);
 
   const ogSvg = read("public/og.svg");
   assert.ok(!ogSvg.includes(">G<"), "public/og.svg must use M mark, not G");
-  assert.match(ogSvg, /fill="#c8f531"/);
+  assert.match(ogSvg, /fill="#10231B"/);
+  assert.match(ogSvg, /fill="#D8F3A5"/);
   assert.match(ogSvg, /UI\/UX \| Product Design \| Digital Marketing/);
 });
 

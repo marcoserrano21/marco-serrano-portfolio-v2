@@ -82,8 +82,8 @@ export const projects: Project[] = [
     tags: ["Product", "Operations", "Booking", "Live app"],
     status: "Piloted at 1 Orlando location, presented to 2 more",
     href: "https://demo-tracker-studio.vercel.app/",
-    readMoreHref: "https://crimson-surgeon-4c9.notion.site/The-Demo-Drive-Hub-28dc2787689780abbd0dda2d88ff91c4",
-    readMoreLabel: "Read more",
+    readMoreHref: "/case-study/demo-drive-hub/",
+    readMoreLabel: "Read the case study",
     visual: "/work/demo-drive-hub.svg",
     visuals: [
       {

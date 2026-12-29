@@ -980,6 +980,7 @@ export function ApplyFlow() {
                 Start
               </button>
               <p className="apply-quiet">12 questions, about 4 minutes.</p>
+              <p className="apply-quiet">Prefer a call? <a href="https://calendly.com/mhmjay15/30min" target="_blank" rel="noopener noreferrer">Book 30 minutes with Marco</a> instead.</p>
             </div>
             <p className="apply-price-line">
               Founding Client Discovery $400 / standard Discovery $600. Nothing charged before written confirmation.
@@ -1692,13 +1693,10 @@ export function ApplyFlow() {
                 ) : null}
               </div>
 
-              {questionError ? (
-                <p className="apply-error-msg" role="alert">
-                  {questionError}
-                </p>
-              ) : null}
-
               <div className="apply-nav-row">
+                {questionError ? (
+                  <p className="apply-nav-error" role="alert">{questionError}</p>
+                ) : null}
                 <button type="button" className="apply-btn" onClick={handleBackFromQuestion}>
                   <span className="apply-back-arrow" aria-hidden="true">
                     &larr;

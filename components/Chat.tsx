@@ -710,18 +710,19 @@ export function Chat({
       <footer className="composer-dock safe-bottom shrink-0 border-t px-3 py-3">
         <div className="chat-column mx-auto">
           {aiStatus === "downloadable" || aiStatus === "downloading" ? (
-            <div className="flex pb-2">
+            <div className="flex flex-col items-start gap-1 pb-2">
               <button
                 type="button"
                 disabled={aiStatus === "downloading"}
                 onClick={enableAi}
                 className="suggest-chip"
-                aria-label="Enable on-device AI answers. Downloads a small model to your device, runs locally, costs nothing."
+                aria-label="Optional smarter answers on this device. Downloads once, stays on your device, free. Gon works fine without it."
               >
                 {aiStatus === "downloading"
-                  ? `Enabling on-device AI${aiProgress !== null ? ` ${aiProgress}%` : "..."}`
-                  : "Enable on-device AI (local, free)"}
+                  ? `Turning on smarter answers${aiProgress !== null ? ` ${aiProgress}%` : "..."}`
+                  : "Smarter answers on this device (optional)"}
               </button>
+              <p className="px-1 text-[11px] text-[var(--app-muted)]">Optional. Downloads once, stays on your device, free. Gon works fine without it.</p>
             </div>
           ) : null}
           <form

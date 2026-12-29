@@ -129,7 +129,7 @@ test("on-device LLM: Prompt API only, no download without tap, no window.ai", ()
   assert.match(onDevice, /availability\(\)/);
   assert.ok(!onDevice.includes("window.ai"), "deprecated window.ai must not be used");
   const chat = read("components/Chat.tsx");
-  assert.match(chat, /Enable on-device AI/);
+  assert.match(chat, /Smarter answers on this device \(optional\)/);
   assert.match(chat, /checkOnDevice\(\)/);
 });
 

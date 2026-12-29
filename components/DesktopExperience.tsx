@@ -933,6 +933,10 @@ export function DesktopExperience() {
                   Read my story
                 </button>
               </div>
+              <div className="owner-door">
+                <a href="/orlando/">Business owner? Start here</a>
+                <button type="button" onClick={() => openApp("chat")}>Ask Gon</button>
+              </div>
               <nav className="bento-socials" aria-label="Social links">
                 {socialLinks.map((link) => (
                   <a
@@ -993,17 +997,6 @@ export function DesktopExperience() {
                 <span>Read case study</span>
                 <span aria-hidden="true">→</span>
               </button>
-              {flagshipProject.readMoreHref ? (
-                <a
-                  href={flagshipProject.readMoreHref}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="bento-proof-readmore"
-                  aria-label={`${flagshipProject.readMoreLabel ?? "Read more"}: ${flagshipProject.title} (Notion)`}
-                >
-                  {flagshipProject.readMoreLabel ?? "Read more"} ↗
-                </a>
-              ) : null}
             </div>
           </article>
 

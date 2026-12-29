@@ -3,15 +3,15 @@
 import { useEffect, useState } from "react";
 
 export type Theme = "ios" | "dark";
-export type Palette = "porcelain" | "midnight" | "bone";
+export type Palette = "porcelain" | "midnight" | "bone" | "deep-forest" | "mono";
 
-export const PALETTES: Palette[] = ["porcelain", "midnight", "bone"];
+export const PALETTES: Palette[] = ["porcelain", "midnight", "bone", "deep-forest", "mono"];
 
 const STORAGE_KEY = "marco-portfolio-v1";
 const THEME_EVENT = "marco-theme-change";
 
 function isPalette(value: unknown): value is Palette {
-  return value === "porcelain" || value === "midnight" || value === "bone";
+  return value === "porcelain" || value === "midnight" || value === "bone" || value === "deep-forest" || value === "mono";
 }
 
 function readSaved(): Record<string, unknown> {
@@ -65,11 +65,12 @@ export function readStoredPalette(): Palette | null {
   const current = document.documentElement.dataset.palette;
   if (isPalette(current)) return current;
   const saved = readSaved();
-  return isPalette(saved.palette) ? saved.palette : null;
+  if (isPalette(saved.palette)) return saved.palette;
+  return saved.palette === null ? null : "deep-forest";
 }
 
 /**
- * Resolve the palette on load. ?theme=porcelain|midnight|bone wins and is
+ * Resolve the palette on load. ?theme=porcelain|midnight|bone|deep-forest|mono wins and is
  * persisted; ?theme=light|dark|ios|lime|default clears any palette (and
  * light/dark also set the base theme). With no query param, the persisted
  * palette is restored. Returns the active palette, if any.
@@ -97,12 +98,13 @@ export function initPalette(): Palette | null {
   }
   const stored = readStoredPalette();
   if (stored) document.documentElement.dataset.palette = stored;
+  else delete document.documentElement.dataset.palette;
   return stored;
 }
 
 export function toggleTheme(): Theme {
   const next: Theme = readStoredTheme() === "dark" ? "ios" : "dark";
-  // Toggling light/dark is an explicit return to the default lime themes.
+  // Toggling light/dark is an explicit return to the lime themes.
   applyPalette(null);
   applyTheme(next);
   return next;

@@ -32,15 +32,15 @@
   --apply-bg: #f7f6f3;
   --apply-surface: #ffffff;
   --apply-surface2: #efede8;
-  --apply-ink: #141416;
-  --apply-muted: #55534e;
-  --apply-signal: #c2492b;
-  --apply-signal-hover: #a93e23;
-  --apply-accent: #d85a38;
+  --apply-ink: #10231b;
+  --apply-muted: #3e5548;
+  --apply-signal: #10231b;
+  --apply-signal-hover: #183528;
+  --apply-accent: #10231b;
   --apply-signal-ink: #ffffff;
   --apply-line: #e2ded4;
   --apply-line-strong: #8f8a7d;
-  --apply-selected: #f5d2c2;
+  --apply-selected: #d8f3a5;
   --apply-good: #146c43;
   --apply-good-ink: #ffffff;
   --apply-error: #8a2a1a;
@@ -64,18 +64,18 @@
 @media (prefers-color-scheme: dark) {
   html:not([data-theme="ios"]) .apply-shell {
     color-scheme: dark;
-    --apply-bg: #141416;
+    --apply-bg: #10231b;
     --apply-surface: #1e1e21;
     --apply-surface2: #28282c;
     --apply-ink: #f7f6f3;
     --apply-muted: #c7c3b8;
-    --apply-signal: #e87a5c;
-    --apply-signal-hover: #f08d6f;
-    --apply-accent: #d85a38;
+    --apply-signal: #d8f3a5;
+    --apply-signal-hover: #e6f8c2;
+    --apply-accent: #10231b;
     --apply-signal-ink: #141416;
     --apply-line: #333338;
     --apply-line-strong: #7d7a70;
-    --apply-selected: #5a3320;
+    --apply-selected: #244636;
     --apply-good: #7fd6a8;
     --apply-good-ink: #10231a;
     --apply-error: #ffb4a2;
@@ -86,18 +86,18 @@
 
 html[data-theme="dark"] .apply-shell {
   color-scheme: dark;
-  --apply-bg: #141416;
+  --apply-bg: #10231b;
   --apply-surface: #1e1e21;
   --apply-surface2: #28282c;
   --apply-ink: #f7f6f3;
   --apply-muted: #c7c3b8;
-  --apply-signal: #e87a5c;
-  --apply-signal-hover: #f08d6f;
-  --apply-accent: #d85a38;
+  --apply-signal: #d8f3a5;
+  --apply-signal-hover: #e6f8c2;
+  --apply-accent: #10231b;
   --apply-signal-ink: #141416;
   --apply-line: #333338;
   --apply-line-strong: #7d7a70;
-  --apply-selected: #5a3320;
+  --apply-selected: #244636;
   --apply-good: #7fd6a8;
   --apply-good-ink: #10231a;
   --apply-error: #ffb4a2;
@@ -1571,3 +1571,8 @@ html[data-theme="dark"]:has(.apply-shell) body {
 .apply-choice:has(input:focus-visible),.apply-check-row:has(input:focus-visible){
   outline:none;box-shadow:inset 0 0 0 2px currentColor;
 }
+
+/* Traversal Dec 29: validation visible inside sticky nav, never silent. */
+.apply-nav-row{flex-wrap:wrap}
+.apply-nav-error{flex:1 1 100%;margin:0;color:var(--apply-error);font-weight:700}
+.apply-quiet a{text-decoration:underline;text-underline-offset:3px;font-weight:650}

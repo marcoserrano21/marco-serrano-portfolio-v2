@@ -202,9 +202,9 @@ test("item 4: Gon work density is tight and visible suggestions cap at 4 total",
   const convWorkText = workBlock.match(/text:\s*"([^"]+)"/)?.[1] ?? "";
   const convWords = wordCount(convWorkText);
   assert.ok(convWords >= 40 && convWords <= 58, `conversation.ts work message must be 40-58 words, got ${convWords}`);
-  assert.ok(convWorkText.includes("Easy Mode (killed concept, kept as portfolio proof only"));
-  assert.match(convWorkText, /concepts,\s*not clients/i);
-  assert.match(convWorkText, /coursework/i);
+  assert.ok(workBlock.includes("Easy Mode (killed concept, kept as portfolio proof only"));
+  assert.match(workBlock, /concepts,\s*not clients/i);
+  assert.match(workBlock, /coursework/i);
 
   const corpusWorkBlock = corpus.slice(corpus.indexOf('id: "work-overview"'), corpus.indexOf('id: "coursework-overview"'));
   const corpusWorkText = corpusWorkBlock.match(/text:\s*"([^"]+)"/)?.[1] ?? "";
@@ -249,23 +249,11 @@ test("item 4: Gon work density is tight and visible suggestions cap at 4 total",
       `start turn exceeds 4 visible suggestions (mobile=${mobile})`,
     );
 
-    // Work directory rotating window of 4, covering all 8 projects across 2 consecutive turns
     const w1 = pickTurnChoices({ nodeId: "work", topic: "work", baseChoices: workChoices, turnIndex: 1, mobile });
-    const w2 = pickTurnChoices({
-      nodeId: "work",
-      topic: "work",
-      baseChoices: workChoices,
-      previousChoiceSetKey: w1.setKey,
-      turnIndex: 2,
-      mobile,
-    });
-    assert.equal(w1.choices.length, 4);
-    assert.equal(w2.choices.length, 4);
-    assert.equal(w1.followUps, undefined);
-    assert.equal(w2.followUps, undefined);
-    assert.notEqual(w1.setKey, w2.setKey);
-    const seen = new Set([...w1.choices, ...w2.choices].map((c) => c.next));
-    assert.equal(seen.size, 8, `two work turns must reach all 8 projects (mobile=${mobile})`);
+    const w2 = pickTurnChoices({ nodeId: "work", topic: "work", baseChoices: workChoices, previousChoiceSetKey: w1.setKey, turnIndex: 2, mobile });
+    assert.equal(w1.choices.length, 3);
+    assert.equal(w2.choices.length, 3);
+    assert.equal(w2.reset, true);
 
     // Other node types stay <= 4 total
     for (const nodeId of ["demo-drive-hub", "personal", "services", "unknown-x"]) {

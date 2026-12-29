@@ -224,7 +224,7 @@ export function greetingAnswer(): GonAnswer {
         "Yo, welcome in. Glad you stopped by. I am Gon, Marco's guide around here, and I stick to real facts from this site. Zero fluff.",
       ),
       text(
-        "Quick one: when was the last time a website actually made booking easy for you? While you think, want the whiteboard story, the shipped work, or Marco himself?",
+        "Yo, I'm Gon. I help you get to know Marco and what he's building. Pick one.",
       ),
     ],
     choices: [

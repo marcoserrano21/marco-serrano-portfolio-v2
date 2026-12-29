@@ -57,7 +57,17 @@ test("spec-demos project exists with 7 live concept demos, screenshots, and hone
     "/work/spec-demo-leal-marston.webp",
   ]) {
     assert.ok(block.includes(src), `spec-demos missing screenshot path ${src}`);
-    assert.ok(existsSync(join(root, "public", src)), `screenshot file missing on disk: ${src}`);
+    // Binaries travel as .b64 text (see scripts/decode-og.mjs), so a
+    // fresh checkout has the .b64 until the decode step runs at build.
+    const file = join(root, "public", src);
+    const stored = existsSync(file) ? file : `${file}.b64`;
+    assert.ok(existsSync(stored), `screenshot file missing on disk: ${src}`);
+    const bytes = stored.endsWith(".b64")
+      ? Buffer.from(readFileSync(stored, "utf8"), "base64")
+      : readFileSync(stored);
+    assert.ok(bytes.length > 1000, `screenshot suspiciously small: ${src}`);
+    assert.equal(bytes.toString("ascii", 0, 4), "RIFF", `screenshot is not WebP: ${src}`);
+    assert.equal(bytes.toString("ascii", 8, 12), "WEBP", `screenshot is not WebP: ${src}`);
   }
   assert.match(block, /width:\s*1200,\s*\n\s*height:\s*844/);
   assert.match(block, /Not clients, no endorsement, no results claimed/i);

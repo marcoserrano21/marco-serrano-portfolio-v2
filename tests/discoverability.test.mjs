@@ -5,8 +5,11 @@ const read = (p) => readFileSync(new URL(`../${p}`, import.meta.url), "utf8");
 test("apply/orlando/promise are discoverable", () => {
   const desk = read("components/DesktopExperience.tsx");
   assert.match(desk, /className="bento-primary-btn" href="\/apply\/"/);
-  assert.match(desk, /href="\/orlando\/">Orlando businesses/);
-  assert.match(desk, /href="\/promise\/">Written promise/);
+  // Orlando/Promise live once on the Serrano Signal card, not duplicated under hero actions.
+  assert.equal(desk.match(/href="\/orlando\/">Orlando businesses/g)?.length, 1);
+  assert.equal(desk.match(/href="\/promise\/">Written promise/g)?.length, 1);
+  assert.doesNotMatch(desk, /aria-label="Work with Marco"/);
+  assert.match(desk, /discover-links-card" aria-label="Serrano Signal pages"/);
   assert.match(desk, /Starting a project\? <a href="\/apply\/">Apply instead/);
   const cs = read("components/CaseStudyView.tsx");
   assert.match(cs, /href="\/apply\/">\s*Start a brief/);

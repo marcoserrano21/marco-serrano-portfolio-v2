@@ -9,7 +9,7 @@ import type { GonAnswer } from "@/lib/gonMatcher";
 import type { OnDeviceStatus } from "@/lib/gonOnDevice";
 import { pickTurnChoices } from "@/lib/gonSuggestions.mjs";
 import { useTheme } from "@/lib/theme";
-import { track } from "@/lib/tracking";
+import { track, trackGonQuestion } from "@/lib/tracking";
 import { SocialIcon } from "./Icons";
 
 // Brief form and resume load when a visitor actually reaches them.
@@ -476,7 +476,8 @@ export function Chat({
     });
     if (answer.topic) lastTopic.current = answer.topic;
     pushAnswer(trimmed, answer, 680);
-    track("gon_question", { topic: answer.topic ?? answer.nodeId ?? "custom_query" });
+    // Topic only, never the typed question text.
+    trackGonQuestion(answer.topic ?? answer.nodeId ?? "custom_query");
     // Progressive enhancement: if the on-device model is already here
     // (or Marco's visitor enabled it), rephrase grounded in the same
     // facts. Any failure leaves the retrieval answer untouched.

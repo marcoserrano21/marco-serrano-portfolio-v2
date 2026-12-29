@@ -158,6 +158,62 @@ export function trackPageView(path: string) {
   }
 }
 
+// P0 key-event funnel (Dec 29, 2026). Every helper rides track(), so the
+// consent gate above applies unchanged: no consent / DNT / GPC = dropped,
+// never queued. No PII ever: step numbers, button labels, page paths, and
+// Gon topics only. Never names, emails, answers, or typed question text.
+// GA4 admin step (cannot be done from code): see docs/GA4-KEY-EVENTS.md.
+export const KEY_EVENTS = ["generate_lead", "apply_complete", "calendly_click"] as const;
+export const FUNNEL_EVENTS = [
+  "apply_start",
+  "apply_step",
+  "apply_complete",
+  "generate_lead",
+  "calendly_click",
+  "cta_click",
+  "gon_question",
+] as const;
+
+function safeLabel(label: string): string {
+  const clean = label.trim().replace(/\s+/g, " ").slice(0, 60);
+  // A label containing an email-like string is not a button label; drop it.
+  return clean.includes("@") ? "cta" : clean || "cta";
+}
+
+function safePage(page: string): string {
+  // Path only: query strings can carry typed text or tokens.
+  const path = page.split(/[?#]/)[0];
+  return path.startsWith("/") ? path.slice(0, 80) : "/";
+}
+
+export function trackApplyStart() {
+  track("apply_start");
+}
+
+export function trackApplyStep(step: number) {
+  if (!Number.isInteger(step) || step < 1) return;
+  track("apply_step", { step });
+}
+
+// Fires once, only after the server accepts the application. generate_lead
+// is GA4's recommended lead event; apply_complete is the readable twin.
+export function trackApplyComplete() {
+  track("apply_complete");
+  track("generate_lead");
+}
+
+export function trackCalendlyClick(label: string, page: string) {
+  track("calendly_click", { label: safeLabel(label), page: safePage(page) });
+}
+
+export function trackCtaClick(label: string, page: string) {
+  track("cta_click", { label: safeLabel(label), page: safePage(page) });
+}
+
+export function trackGonQuestion(topic: string) {
+  track("gon_question", { topic: safeLabel(topic) });
+}
+
 declare global {
   interface Navigator {
     globalPrivacyControl?: boolean;

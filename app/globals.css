@@ -5380,3 +5380,14 @@ html[data-consent-banner="visible"] .chat-scroll{padding-bottom:calc(var(--conse
 .owner-door a{background:var(--accent-bg);color:var(--accent-ink)}
 .owner-door button{background:transparent;color:inherit;border-color:currentColor;cursor:pointer}
 .owner-door a:focus-visible,.owner-door button:focus-visible{outline:none;box-shadow:inset 0 0 0 2px currentColor}
+
+/* P0 fear reducer (Dec 29): quiet Deep Forest panel beside the honesty.
+   Uniform hairline only, no highlighted/accent border, breathing space
+   before the fat-pill CTAs below it. */
+.op-risk{background:var(--app-panel);border:1px solid var(--line);border-radius:20px;padding:clamp(20px,3.5vw,28px);max-width:68ch;margin-top:28px}
+.op-close .op-risk{margin-top:28px;margin-bottom:28px}
+.op-risk-heading{font-size:1.0625rem;font-weight:650;line-height:1.3;margin:0 0 12px;color:var(--text);text-wrap:balance}
+.op-risk-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.op-risk-list li{color:var(--text);line-height:1.55;text-wrap:pretty}
+@media (prefers-reduced-motion:reduce){.op-risk{animation:none}}
+.op-h2 + .op-risk{margin-top:0}

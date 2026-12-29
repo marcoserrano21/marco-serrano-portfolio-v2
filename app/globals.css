@@ -2086,13 +2086,15 @@ html[data-palette="bone"] .status-dot {
   gap: 8px;
   padding: 8px;
   max-width: 100%;
-  background: var(--app-panel);
-  border-color: var(--app-border);
+  background: transparent;
+  border-color: transparent;
 }
 
 .choice-row {
   border: 1px solid var(--app-border);
-  border-radius: 12px;
+  border-radius: 999px;
+  min-height: 48px;
+  padding: 12px 20px;
   color: var(--app-text);
   white-space: normal;
   overflow-wrap: anywhere;
@@ -3154,11 +3156,11 @@ html[data-palette="bone"] .status-dot {
 
 .lime-btn {
   display: inline-flex;
-  min-height: 44px;
+  min-height: 48px;
   align-items: center;
   justify-content: center;
-  padding: 0 16px;
-  border-radius: 10px;
+  padding: 0 24px;
+  border-radius: 999px;
   font-size: 13px;
   font-weight: 700;
 }
@@ -4079,9 +4081,9 @@ html[data-palette="bone"] .lime-field [aria-invalid="true"] {
 }
 
 .op-btn {
-  border-radius: 4px;
+  border-radius: 999px;
   min-height: 48px;
-  padding: 0 22px;
+  padding: 0 24px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -5202,5 +5204,5 @@ html:has(.blog-shell) .consent-banner-decline {
   .chat-scroll::-webkit-scrollbar { display: none; width: 0; height: 0; }
 }
 .choice-sheet { grid-template-columns: 1fr; }
-.choice-row { min-height: 44px; width: 100%; }
+.choice-row { min-height: 48px; width: 100%; }
 .choice-row:focus-visible { outline: 2px solid var(--app-text); outline-offset: -2px; }

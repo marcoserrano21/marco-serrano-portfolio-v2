@@ -31,7 +31,7 @@ test("no reset after 2 steps: choices follow the last answer at any depth", () =
 });
 test("mobile no scrollbars, stacked 44px choices, Ask Gon whole box", () => {
   assert.match(css, /\.chat-scroll::-webkit-scrollbar \{ display: none/);
-  assert.match(css, /\.choice-row \{ min-height: 44px; width: 100%; \}/);
+  assert.match(css, /\.choice-row \{ min-height: 48px; width: 100%; \}/);
   assert.match(chat, /onPointerDown=\{focusComposerFromBox\}/);
   assert.match(chat, /"Ask Gon"/);
 });

@@ -672,7 +672,7 @@ export function Chat({
               ) : null}
               {turn.showResume && !onOpenResume ? <ResumeView /> : null}
               {isLatest && !turn.typing && turn.choices.length > 0 ? (
-                <div className="choice-sheet mt-2 overflow-hidden rounded-[18px] border">
+                <div className="choice-sheet mt-2">
                   {turn.choices.map((choice) =>
                     choice.href ? (
                       <a key={choice.label} href={choice.href} className="choice-row flex min-h-12 w-full items-center justify-between gap-3 px-4 py-2.5 text-left text-sm font-medium">

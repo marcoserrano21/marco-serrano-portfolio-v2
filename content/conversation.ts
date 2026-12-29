@@ -86,9 +86,9 @@ export const conversation: Record<NodeId, ConversationNode> = {
   personal: {
     id: "personal",
     messages: [
-      text("Marco builds websites people actually finish using."),
-      text("He lives in Orlando, Florida with his girlfriend, Penny the dog, and cats Pixel and Spock."),
-      text("Born in the Philippines. Family in California. Moved here in 2021."),
+      text("Marco is a Filipino kid in Orlando, Florida."),
+      text("He lives with his girlfriend, Penny the dog, and cats Pixel and Spock."),
+      text("Born in the Philippines. Family in California. Moved here in 2021. Penny supervises."),
     ],
     choices: [
       { label: "Tell me more about Marco", next: "marco-more" },
@@ -138,9 +138,9 @@ export const conversation: Record<NodeId, ConversationNode> = {
   services: {
     id: "services",
     messages: [
-      text("Yo, I'm Marco, Filipino kid in Orlando."),
-      text("I design websites, marketing, and AI tools for makers, freelancers, and small shops ready to grow and look legit online."),
-      text("Penny supervises."),
+      text("Marco helps you look legit online."),
+      text("Websites, marketing, numbers, customer experience, AI tools. Pick the door you need."),
+      text("Start small. See a working preview, then decide."),
     ],
     choices: [
       { label: "Websites", next: "websites" },

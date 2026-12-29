@@ -65,8 +65,8 @@ const batteryCorpus = [
     standalone: true,
     title: "Serrano Signal",
     text: [
-      "Yo, I'm Marco, Filipino kid in Orlando. I design websites, marketing, and AI tools for makers, freelancers, and small shops ready to grow and look legit online. Penny supervises.",
-      "For freelancers, makers, small shops and brands, startups, and creators. Pick the door you need.",
+      "Marco helps you look legit online.",
+      "Websites, marketing, numbers, customer experience, AI tools. For makers, freelancers, small shops, startups, and creators. Pick the door you need.",
       `Discovery is ${foundingPrice} for the first 3 clients, then ${discoveryPrice}. No ranking or booking promises.`,
     ].join("\n\n"),
     keywords: ["serrano signal", "business", "orlando business", "small business", "services", "freelance", "studio", "offer", "website", "redesign", "hire", "what do you do", "help my business"],
@@ -79,7 +79,7 @@ const batteryCorpus = [
     topic: "business",
     standalone: true,
     title: "Who Serrano Signal is for",
-    text: "Yo, I'm Marco, Filipino kid in Orlando. I design websites, marketing, and AI tools for makers, freelancers, and small shops ready to grow and look legit online. Penny supervises. Marco also helps freelancers, makers, small shops and brands, startups, and creators. Based in Orlando, Florida, working remote. Marco runs the calls himself.",
+    text: "Marco helps freelancers, makers, small shops and brands, startups, and creators. Based in Orlando, Florida, working remote across the United States. Marco runs the calls himself.",
     keywords: ["who for", "startups", "creators", "small business", "hire", "services"],
     facets: [],
     href: "/promise/",
@@ -650,7 +650,7 @@ test("Gon re-audit fixes: pets > scheduling, business vs pricing distinct, work 
     const allTxt = fullText(ans);
     const words = allTxt.split(/\s+/).filter(Boolean).length;
     assert.ok(words <= 55, `business answer for "${q}" too long (${words} words): ${allTxt}`);
-    assert.match(allTxt, /ready to grow|freelancers, makers/i);
+    assert.match(allTxt, /look legit online|makers, freelancers/i);
     const hasAllPrices = /\$600/.test(allTxt) && /\$1,500/.test(allTxt) && /\$900/.test(allTxt);
     assert.equal(hasAllPrices, false, `business answer for "${q}" must not dump full price list: ${allTxt}`);
     assert.deepEqual(

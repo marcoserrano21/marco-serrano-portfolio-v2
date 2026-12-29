@@ -265,7 +265,7 @@ function offerChunks(): GonChunk[] {
       topic: "business",
       standalone: true,
       title: "Who Serrano Signal is for",
-      text: "Yo, I'm Marco, Filipino kid in Orlando. I design websites, marketing, and AI tools for makers, freelancers, and small shops ready to grow and look legit online. Penny supervises. Marco also helps freelancers, makers, small shops and brands, startups, and creators. Based in Orlando, Florida, working remote. Marco runs the calls himself.",
+      text: "Marco helps freelancers, makers, small shops and brands, startups, and creators. Based in Orlando, Florida, working remote across the United States. Marco runs the calls himself.",
       keywords: ["who for", "freelancers", "makers", "small shops", "startups", "creators", "hire", "services"],
       facets: [],
       href: "/promise/",
@@ -295,8 +295,8 @@ function offerChunks(): GonChunk[] {
       standalone: true,
       title: "Serrano Signal",
       text: [
-        "Yo, I'm Marco, Filipino kid in Orlando. I design websites, marketing, and AI tools for makers, freelancers, and small shops ready to grow and look legit online. Penny supervises.",
-        "For freelancers, makers, small shops and brands, startups, and creators. Pick the door you need.",
+        "Marco helps you look legit online.",
+        "Websites, marketing, numbers, customer experience, AI tools. For makers, freelancers, small shops, startups, and creators. Pick the door you need.",
         "Start small, see a working preview, then decide. No booking, revenue, or ranking promises.",
       ].join("\n\n"),
       keywords: ["serrano signal", "business", "orlando business", "small business", "services", "freelance", "studio", "offer", "website", "redesign", "hire", "what do you do", "help my business"],
@@ -514,7 +514,7 @@ function personalChunks(): GonChunk[] {
       standalone: true,
       title: "Who is Marco Serrano",
       text: [
-        "Marco runs Serrano Signal in Orlando, Florida.",
+        "Marco is a Filipino kid in Orlando, Florida. He runs Serrano Signal.",
         "He lives with his girlfriend, Penny the dog, and cats Pixel and Spock.",
         "Born in the Philippines, family in California, moved in 2021. Filipino food, Hawai'i, Hunter x Hunter, hence Gon.",
       ].join("\n\n"),

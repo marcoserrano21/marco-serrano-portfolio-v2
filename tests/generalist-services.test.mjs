@@ -52,7 +52,8 @@ test("Gon and pages carry doors, no booking funnel identity", () => {
   assert.match(sources.promise, /serviceDoors\.map/);
   assert.match(sources.scorecard, /servicesWording/);
   assert.ok(sources.apply.includes(BIO_SHORT));
-  assert.ok(sources.gon.includes("Penny supervises."));
+  assert.ok(sources.gon.includes("Marco is a Filipino kid in Orlando, Florida."));
+  assert.ok(!sources.gon.includes("Yo, I'm Marco"), "Gon never speaks as Marco");
   assert.match(sources.gon, /Booking is one example path\. Not the whole job, never a promise\./);
 });
 
@@ -68,5 +69,19 @@ test("offer facts unchanged: prices, care plan, guarantee scope", () => {
     "No reselling. No AI receptionist.",
   ]) {
     assert.ok(offer.includes(fact), `missing fact: ${fact}`);
+  }
+});
+
+test("buttons match main stage fat pill geometry, not boxes", () => {
+  const css = read("app/globals.css");
+  const apply = read("app/apply/apply.css");
+  for (const cls of [".op-btn", ".lime-btn", ".choice-row"]) {
+    const block = css.slice(css.indexOf(cls + " {"), css.indexOf("}", css.indexOf(cls + " {")));
+    assert.match(block, /border-radius: 999px/, cls);
+    assert.match(block, /min-height: 48px/, cls);
+  }
+  for (const cls of [".apply-btn", ".apply-choice"]) {
+    const block = apply.slice(apply.indexOf(cls + " {"), apply.indexOf("}", apply.indexOf(cls + " {")));
+    assert.match(block, /border-radius: 999px/, cls);
   }
 });

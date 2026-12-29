@@ -138,8 +138,12 @@ test("public copy names Orlando, Florida only, never the neighborhood", () => {
 test("Gon help answer stays short; detail lives behind cost, proof, and promise", () => {
   const conversation = read("content/conversation.ts");
   const services = conversation.slice(conversation.indexOf("  services: {"), conversation.indexOf('  "get-first": {'));
-  assert.match(services, /Yo, I'm Marco, Filipino kid in Orlando\./);
-  assert.match(services, /Penny supervises\./);
+  // Gon talks about Marco, never as Marco; personal facts stay in Who is Marco.
+  assert.match(services, /Marco helps you look legit online\./);
+  assert.doesNotMatch(services, /I'm Marco|Filipino|Penny supervises/);
+  const personal = conversation.slice(conversation.indexOf("  personal: {"), conversation.indexOf('  "marco-more": {'));
+  assert.match(personal, /Marco is a Filipino kid in Orlando, Florida\./);
+  assert.match(personal, /Penny supervises\./);
   assert.match(services, /Websites/);
   assert.match(services, /Marketing/);
   assert.match(services, /Analytics and numbers/);

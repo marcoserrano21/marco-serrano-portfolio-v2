@@ -82,12 +82,12 @@ test("pricing imports from content/offer.ts with no drifted hardcoded prices", (
   assert.equal((orlando.match(/\$75/g) ?? []).length, 0, "$75 stays off orlando page");
 });
 
-test("orlando links /work/spec-demos/ and renders all 7 labeled concept demos from content/projects.ts", () => {
+test("orlando links /proof/ and renders all 7 labeled concept demos from content/projects.ts", () => {
   const orlando = read("app/orlando/page.tsx");
   const projects = read("content/projects.ts");
 
   assert.match(orlando, /getProject\("spec-demos"\)/);
-  assert.match(orlando, /href="\/work\/spec-demos\/"/);
+  assert.match(orlando, /href="\/proof\/"/);
   assert.match(orlando, /target="_blank"/);
   assert.match(orlando, /rel="noopener noreferrer"/);
   assert.match(orlando, /Concept demo:/);
@@ -125,7 +125,7 @@ test("honesty, no-form, no-rating, and no-em-dash guardrails hold", () => {
   }
   assert.match(orlando, /Do you promise more bookings\?/);
   assert.match(orlando, /No\. Nobody honest can\./);
-  assert.match(promise, /No money-back guarantee\./);
+  assert.match(promise, /No money-back guarantee,/);
 });
 
 test("JSON-LD has BreadcrumbList and WebPage on both pages, FAQPage matching visible FAQ on orlando", () => {
@@ -214,7 +214,7 @@ test("QA fix round: no header Send a brief, promise hero has no CTA pair, no act
   assert.ok(afterLaunchDesc.length > 0, "missing After launch description");
   assert.ok(!afterLaunchDesc.includes("${selfManagePrice}"), "After launch description must not repeat $0");
   assert.ok(!afterLaunchDesc.includes("${carePlanPrice}"), "After launch description must not repeat $99/month");
-  assert.match(afterLaunchDesc, /cancels with 7 days notice/i);
+  assert.match(afterLaunchDesc, /carePlanLabel/);
   assert.match(afterLaunchDesc, /\$\{smallChangeRate\}/);
 
   // Concept demo link text and accessible label on orlando page.

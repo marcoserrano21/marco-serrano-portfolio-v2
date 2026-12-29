@@ -7,7 +7,7 @@ import {
   OfferPageShell,
   type OfferFaqItem,
 } from "@/components/OfferPageShell";
-import { founding, getSprint, offer } from "@/content/offer";
+import { founding, getSprint, offer, threeDoors } from "@/content/offer";
 import { getProject } from "@/content/projects";
 import { ogImage, siteName, siteUrl, studioName } from "@/lib/site";
 
@@ -15,7 +15,13 @@ const discovery = getSprint("discovery");
 const design = getSprint("design");
 const launch = getSprint("launch");
 const specDemosProject = getProject("spec-demos");
-const conceptDemos = specDemosProject?.demos ?? [];
+// Non-salon demos first (detailing, cleaning, martial arts, then salons) so
+// the generalist proof leads and the hero image is a detailing concept.
+const categoryRank = (area: string) =>
+  /detailing/i.test(area) ? 0 : /cleaning/i.test(area) ? 1 : /jiu-jitsu/i.test(area) ? 2 : 3;
+const conceptDemos = [...(specDemosProject?.demos ?? [])].sort(
+  (a, b) => categoryRank(a.area) - categoryRank(b.area),
+);
 const heroDemo = conceptDemos[0];
 const heroCaption = heroDemo
   ? `Concept demo: ${heroDemo.visual.caption.replace(
@@ -65,7 +71,8 @@ const orlandoFaqs: ReadonlyArray<OfferFaqItem> = [
   },
   {
     question: "What if I just want the audit?",
-    answer: "That is Discovery. Preview and plan included, no obligation after.",
+    answer:
+      "That is Discovery, a preview-plus-plan: clickable preview and prioritized plan included, no obligation after. The clickable preview is delivered within 7 days of kickoff or the second half of the Discovery fee is waived; the full sprint runs 7 to 10 days.",
   },
   {
     question: "Do you promise more bookings?",
@@ -202,7 +209,9 @@ export default function OrlandoPage() {
         </ul>
         <p className="op-prose">
           If one of those sounds like your week, that is the leak. Discovery finds it, proves it,
-          and shows the fix working.
+          and shows the fix working. Serrano Signal is a generalist studio for local service
+          businesses with booking friction, based in Orlando, Florida, and working remote across
+          the United States. No single trade, no template with your logo swapped in.
         </p>
       </section>
 
@@ -225,17 +234,43 @@ export default function OrlandoPage() {
       </section>
 
       <section className="op-section" style={{ "--op-step": 3 } as CSSProperties}>
+        <h2 className="op-h2">Three ways in, kept separate</h2>
+        <p className="op-prose">
+          Free previews and paid work are different things here, on purpose. Each door below
+          starts and stops on its own terms, so a free look never quietly becomes a bill.
+        </p>
+        <ol className="op-step-list">
+          {threeDoors.map((door, index) => (
+            <li key={door.name} className="op-step-row">
+              <span className="op-step-num">{String(index + 1).padStart(2, "0")}</span>
+              <p className="op-prose">
+                <strong className="op-step-lead">{door.name}.</strong> {door.priceLabel}.{" "}
+                {door.body}
+              </p>
+            </li>
+          ))}
+        </ol>
+        <p className="op-prose">{offer.terms.deliveryGuaranteeLabel}</p>
+      </section>
+
+      <section className="op-section" style={{ "--op-step": 3 } as CSSProperties}>
         <h2 className="op-h2">See the kind of thing I mean</h2>
         <p className="op-prose">
           Concept demos, labeled concept, built before the pitch for Orlando-area businesses:
-          salons, detailing, Pilates, martial arts, cleaning. Each one shows a booking flow rebuilt
+          one mobile detailing business, two house-cleaning companies, one Brazilian Jiu-Jitsu
+          academy, and three salons. Each one shows a booking flow rebuilt
           around real services. No client results are claimed here. These are proof of how I work,
           not proof of what happened for a client, because founding clients are exactly who I am
           looking for right now.
         </p>
         <p className="op-inline-link-row">
-          <Link href="/work/spec-demos/" className="op-text-link">
-            Read the full concept demos breakdown
+          <Link href="/proof/" className="op-text-link">
+            See the generalist proof page
+          </Link>
+        </p>
+        <p className="op-inline-link-row">
+          <Link href="/scorecard/" className="op-text-link">
+            See the honest scorecard, zero clients and all
           </Link>
         </p>
         <ul className="op-demo-list">
@@ -272,6 +307,8 @@ export default function OrlandoPage() {
           Discovery fee credits toward Design if you book it within 30 days. Full terms are on the
           promise page.
         </p>
+        <p className="op-prose">{offer.terms.carePlanLabel}</p>
+        <p className="op-prose">{offer.terms.textBackAddonLabel}</p>
         <p className="op-inline-link-row">
           <Link href="/promise/" className="op-text-link">
             Read the written promise

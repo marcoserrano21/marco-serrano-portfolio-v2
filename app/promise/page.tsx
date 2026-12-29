@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import type { CSSProperties } from "react";
 import { OfferCtaPair, OfferPageShell } from "@/components/OfferPageShell";
-import { founding, getSprint, offer } from "@/content/offer";
+import { founding, getSprint, offer, threeDoors } from "@/content/offer";
 import { ogImage, siteName, siteUrl, studioName } from "@/lib/site";
 
 const discovery = getSprint("discovery");
@@ -90,17 +90,18 @@ const priceRows = [
     price: launch.priceLabel,
     note: launch.timelineLabel,
     description:
-      "Production build and deployment to hosting you own, domain connected, QA, source handoff. One landing page up to 8 sections, or an agreed small marketing site.",
+      "Production build and deployment to hosting you own, domain connected, QA, source handoff. One landing page up to 8 sections, or an agreed small marketing site. Missed-call text-back setup is a Launch add-on, quoted in Discovery, on tools you own.",
   },
   {
     name: "After launch",
     price: `${selfManagePrice} / ${carePlanPrice}`,
     note: "Optional",
-    description: `Care Plan cancels with 7 days notice. Small changes outside a plan are ${smallChangeRate} each.`,
+    description: `${offer.terms.carePlanLabel} Small changes outside a plan are ${smallChangeRate} each.`,
   },
 ];
 
 const promises = [
+  offer.terms.deliveryGuaranteeLabel,
   "A clickable working preview in Discovery, not a slide deck about one.",
   "Dates confirmed in writing after kickoff. If something slips, you hear it from me before the deadline, not after.",
   "One consolidated revision round per sprint, and 14-day bug-fix support on delivered work.",
@@ -110,8 +111,8 @@ const promises = [
 ];
 
 const nonPromises = [
-  "No rankings, traffic, bookings, or revenue numbers. Anyone guaranteeing those before seeing your business is guessing with your money.",
-  "No money-back guarantee. The risk control is the structure: small fixed start, half on delivery, preview before the bigger commitment, credit toward Design.",
+  "No rankings, traffic, bookings, or revenue numbers. Anyone promising those before seeing your business is guessing with your money.",
+  "No money-back guarantee, and no outcome is promised either. The delivery-timing promise on the Discovery preview is the only one of its kind. The rest of the risk control is the structure: small fixed start, half on delivery, preview before the bigger commitment, credit toward Design.",
   "Ecommerce, member accounts, custom booking engines, custom backends, and complex migrations are quoted separately, never quietly stuffed into Launch.",
 ];
 
@@ -162,6 +163,36 @@ export default function PromisePage() {
           Payment: {offer.terms.paymentLabel}, Stripe Invoicing. Founding Client Discovery is{" "}
           {foundingHalf} and {foundingHalf}. A founding spot is claimed on signed agreement or
           first payment, first-come, confirmed in writing before you pay.
+        </p>
+      </section>
+
+      <section className="op-section" style={{ "--op-step": 2 } as CSSProperties}>
+        <h2 className="op-h2">Three ways in, kept separate</h2>
+        <p className="op-prose">
+          These are separate commitments with separate prices, not a bundle you slide into.
+          There is no separate monthly product to buy before Launch: the Care Plan starts only
+          after a site is live.
+        </p>
+        <ol className="op-step-list">
+          {threeDoors.map((door, index) => (
+            <li key={door.name} className="op-step-row">
+              <span className="op-step-num">{String(index + 1).padStart(2, "0")}</span>
+              <p className="op-prose">
+                <strong className="op-step-lead">{door.name}.</strong> {door.priceLabel}.{" "}
+                {door.body}
+              </p>
+            </li>
+          ))}
+        </ol>
+        <p className="op-inline-link-row">
+          <a href="/scorecard/" className="op-text-link">
+            See the honest scorecard
+          </a>
+        </p>
+        <p className="op-inline-link-row">
+          <a href="/proof/" className="op-text-link">
+            See the concept proof across categories
+          </a>
         </p>
       </section>
 

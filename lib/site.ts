@@ -28,7 +28,7 @@ export const contactEmail = "hello@serranosignal.com";
 export const calendlyUrl = "https://calendly.com/mhmjay15/30min";
 
 // Update when indexable content changes. Used as sitemap lastModified.
-export const siteLastModified = "2026-12-23";
+export const siteLastModified = "2026-12-28";
 
 export type Offer = {
   id: string;
@@ -53,7 +53,7 @@ export const offers: Offer[] = [
     foundingNote: "Founding Client Discovery: $400 (regular $600, first 3 clients).",
     timeline: "7 to 10 calendar days",
     description:
-      "A focused audit of one workflow, booking flow, signup, checkout, or landing page, plus a marketing audit (local SEO check, funnel leak map, data snapshot where visible, 3 ranked growth moves), a clickable working preview of the key fix, and a prioritized fix plan. No rankings or traffic promised. Founding Client Discovery: $400 (regular $600, first 3 clients).",
+      "A focused audit of one workflow, booking flow, signup, checkout, or landing page, plus a marketing audit (local SEO check, funnel leak map, data snapshot where visible, 3 ranked growth moves), a clickable working preview of the key fix, and a prioritized fix plan: a preview-plus-plan, not a report alone. Delivery guarantee: the clickable preview is delivered within 7 days of kickoff or the second half of the Discovery fee is waived; the full Discovery sprint runs 7 to 10 days. No rankings or traffic promised. Founding Client Discovery: $400 (regular $600, first 3 clients).",
   },
   {
     id: "design",
@@ -71,7 +71,7 @@ export const offers: Offer[] = [
     priceLabel: "$900",
     timeline: "14 calendar days",
     description:
-      "Production build and deployment to client-owned hosting, domain connection, QA, and source handoff for one landing page (up to 8 sections) or an agreed small marketing site. Ecommerce, member areas, custom booking, backend work, and complex migrations quoted separately. Optional Care Plan $99/month via Stripe Subscription, cancel with 7 days notice, or self-manage for $0. Price $900.",
+      "Production build and deployment to client-owned hosting, domain connection, QA, and source handoff for one landing page (up to 8 sections) or an agreed small marketing site. Ecommerce, member areas, custom booking, backend work, and complex migrations quoted separately. Optional Care Plan $99/month via Stripe Subscription: a monthly Google Business Profile post, review replies drafted for your approval, one small fix a month, a monthly numbers snapshot, plus hosting oversight, SSL and uptime checks, and bug fixes. Cancel with 7 days notice, or self-manage for $0. Missed-call text-back setup is a Launch add-on quoted in Discovery, using tools you own. Price $900.",
   },
 ];
 

@@ -67,11 +67,14 @@ export function pricingAnswer(): GonAnswer {
       text(
         `Terms: ${offer.terms.paymentSummary} ${offer.terms.summary}`,
       ),
+      text(`${offer.terms.carePlanLabel} ${offer.terms.textBackAddonLabel}`),
       text(
-        "After launch: optional Care Plan is $99/month via Stripe Subscription (cancel with 7 days notice), or self-manage for $0 with full ownership.",
+        `${offer.terms.previewPlusPlanLabel} ${offer.terms.deliveryGuaranteeLabel} ${offer.terms.leakSnapshotLabel} The current numbers, zero clients included, are on the scorecard, updated weekly.`,
       ),
       { kind: "link", label: "See pricing & written promise", href: "/promise/" },
       { kind: "link", label: "Orlando businesses", href: "/orlando/" },
+      { kind: "link", label: "Honest scorecard", href: "/scorecard/" },
+      { kind: "link", label: "Concept proof", href: "/proof/" },
     ],
     choices: briefChoices,
   };

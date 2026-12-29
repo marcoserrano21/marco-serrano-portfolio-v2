@@ -383,7 +383,6 @@ export function Chat({
   // including choice sheet and follow-ups, sits fully above the composer after
   // append, typing resolution, and on-device AI updates.
   useEffect(() => {
-    if (state.turns.length <= 1) return;
     const container = scrollRef.current;
     if (!container) return;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -392,7 +391,7 @@ export function Chat({
       raf2 = requestAnimationFrame(() => {
         container.scrollTo({
           top: container.scrollHeight,
-          behavior: reduced ? "auto" : "smooth",
+          behavior: reduced || state.turns.length <= 1 ? "auto" : "smooth",
         });
       });
     });

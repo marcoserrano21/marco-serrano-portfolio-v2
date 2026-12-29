@@ -5220,5 +5220,5 @@ html:has(.blog-shell) .consent-banner-decline {
   outline:none;box-shadow:inset 0 0 0 2px currentColor;
 }
 .op-btn[aria-pressed="true"],.choice-row[aria-pressed="true"],.suggest-chip[aria-pressed="true"]{
-  font-weight:inherit;box-shadow:inset 0 0 0 1px currentColor;
+  box-shadow:inset 0 0 0 1px currentColor;
 }

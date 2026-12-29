@@ -11,6 +11,11 @@ export type NodeId =
   | "studying"
   | "work"
   | "services"
+  | "websites"
+  | "marketing"
+  | "analytics"
+  | "discovery"
+  | "guarantee"
   | "get-first"
   | "cost"
   | "proof"
@@ -61,7 +66,7 @@ export const conversation: Record<NodeId, ConversationNode> = {
     id: "start",
     messages: [
       text("Yo, I'm Gon."),
-      text("Marco helps Orlando shops turn lookers into bookings. Pick one."),
+      text("Marco builds websites people finish using. Pick one."),
     ],
     choices: startChoices,
   },
@@ -69,7 +74,7 @@ export const conversation: Record<NodeId, ConversationNode> = {
     id: "about",
     messages: [
       text("Marco spots where customers quietly give up."),
-      text("He watches real people book, call, and tap. Then he fixes that step first."),
+      text("Websites, marketing, numbers, customer experience. He fixes the stuck step first."),
       text("Client work runs through Serrano Signal, his Orlando studio. Want proof or prices?"),
     ],
     choices: [
@@ -81,7 +86,7 @@ export const conversation: Record<NodeId, ConversationNode> = {
   personal: {
     id: "personal",
     messages: [
-      text("Marco builds calmer booking pages for Orlando shops."),
+      text("Marco builds websites people actually finish using."),
       text("He lives in Orlando, Florida with his girlfriend, Penny the dog, and cats Pixel and Spock."),
       text("Born in the Philippines. Family in California. Moved here in 2021."),
     ],
@@ -133,9 +138,22 @@ export const conversation: Record<NodeId, ConversationNode> = {
   services: {
     id: "services",
     messages: [
-      text("Marco finds where your site loses calls and bookings."),
-      text("He checks phone booking, prices, reviews, and your Google listing. You get a clickable fix and plan in order."),
-      text("Discovery is $400 for the first 3 clients, then $600. No ranking or booking promises."),
+      text("Marco builds websites people actually finish using."),
+      text("Design, marketing, numbers, customer experience, AI tools that save time."),
+      text("Pick the door you need. Start small, see a working preview, then decide."),
+    ],
+    choices: [
+      { label: "Websites", next: "websites" },
+      { label: "Marketing", next: "marketing" },
+      { label: "Analytics and numbers", next: "analytics" },
+    ],
+  },
+  websites: {
+    id: "websites",
+    messages: [
+      text("A site people finish using. That is the bar."),
+      text("New build or redesign. Clear prices, easy contact, works on phones first."),
+      text("Booking is one example path. Not the whole job, never a promise."),
     ],
     choices: [
       { label: "What do I get first?", next: "get-first" },
@@ -143,11 +161,63 @@ export const conversation: Record<NodeId, ConversationNode> = {
       { label: "Show me proof", next: "proof" },
     ],
   },
+  marketing: {
+    id: "marketing",
+    messages: [
+      text("Marketing people can actually check."),
+      text("Google listing, reviews, search, and social. Same facts everywhere, in plain words."),
+      text("No ranking or booking promises. Just fixes you can see working."),
+    ],
+    choices: [
+      { label: "What do I get first?", next: "get-first" },
+      { label: "What does it cost?", next: "cost" },
+      { label: "Show me proof", next: "proof" },
+    ],
+  },
+  analytics: {
+    id: "analytics",
+    messages: [
+      text("Numbers first. Opinions second."),
+      text("Marco counts what people actually do. Where they stop, tap, or leave."),
+      text("Then one fix at a time, checked against the starting number."),
+    ],
+    choices: [
+      { label: "What do I get first?", next: "get-first" },
+      { label: "What does it cost?", next: "cost" },
+      { label: "Show me proof", next: "proof" },
+    ],
+  },
+  discovery: {
+    id: "discovery",
+    messages: [
+      text("Discovery shows the fix. Not just a report."),
+      text("One main step checked, marketing checked, clickable preview, plan in order."),
+      text("$400 for the first 3 clients, then $600. Seven to ten days."),
+    ],
+    choices: [
+      { label: "How does the guarantee work?", next: "guarantee" },
+      { label: "See full prices", href: "/promise/" },
+      { label: "Start a brief", href: "/apply/" },
+    ],
+  },
+  guarantee: {
+    id: "guarantee",
+    messages: [
+      text("Timing promise only. Said plainly."),
+      text("Clickable preview within 7 days after we start, or second half waived."),
+      text("Never bookings, revenue, rankings, or AI placement. Anyone promising those is guessing."),
+    ],
+    choices: [
+      { label: "What is Discovery?", next: "discovery" },
+      { label: "See full prices", href: "/promise/" },
+      { label: "Start a brief", href: "/apply/" },
+    ],
+  },
   "get-first": {
     id: "get-first",
     messages: [
       text("First, you see the fix. Not just a report."),
-      text("Marco checks one booking path, prices, reviews, and your Google listing."),
+      text("Marco checks one main path, prices, reviews, and your Google listing."),
       text("In 7 to 10 days, you get a clickable preview and a fix plan in order."),
     ],
     choices: [
@@ -164,8 +234,8 @@ export const conversation: Record<NodeId, ConversationNode> = {
       text("Design is $1,500. Launch is $900. Care after launch is optional."),
     ],
     choices: [
-      { label: "What do I get first?", next: "get-first" },
-      { label: "See full prices", href: "/promise/" },
+      { label: "What is Discovery?", next: "discovery" },
+      { label: "How does the guarantee work?", next: "guarantee" },
       { label: "Start a brief", href: "/apply/" },
     ],
   },
@@ -340,7 +410,7 @@ export const conversation: Record<NodeId, ConversationNode> = {
     id: "returning",
     messages: [
       text("Yo, welcome back."),
-      text("Marco helps Orlando shops turn lookers into bookings. Pick one."),
+      text("Marco builds websites people finish using. Pick one."),
     ],
     choices: startChoices,
   },

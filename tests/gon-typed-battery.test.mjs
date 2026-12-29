@@ -65,8 +65,8 @@ const batteryCorpus = [
     standalone: true,
     title: "Serrano Signal",
     text: [
-      "Marco, through Serrano Signal, finds where your site loses bookings.",
-      "He checks phone booking, prices, reviews, and your Google listing. You get a clickable fix and plan in order.",
+      "Marco builds websites people actually finish using.",
+      "Design, marketing, numbers, customer experience, AI tools that save time. Pick the door you need.",
       `Discovery is ${foundingPrice} for the first 3 clients, then ${discoveryPrice}. No ranking or booking promises.`,
     ].join("\n\n"),
     keywords: ["serrano signal", "business", "orlando business", "small business", "services", "freelance", "studio", "offer", "website", "redesign", "hire", "what do you do", "help my business"],
@@ -79,7 +79,7 @@ const batteryCorpus = [
     topic: "business",
     standalone: true,
     title: "Who Serrano Signal is for",
-    text: "Marco helps local service businesses that take bookings, plus startups and creators. Based in Orlando, Florida, working remote. Start with Discovery. Marco runs the calls himself.",
+    text: "Marco helps startups, creators, freelancers, and small businesses. Websites, design, marketing, numbers, customer experience, AI tools. Based in Orlando, Florida, working remote. Marco runs the calls himself.",
     keywords: ["who for", "startups", "creators", "small business", "hire", "services"],
     facets: [],
     href: "/promise/",
@@ -443,7 +443,7 @@ const cases = [
     check: (a, t) =>
       assert.match(t, /\$400/) &&
       assert.match(t, /half/i) &&
-      assert.ok(a.choices.some((c) => /What do I get first/.test(c.label))),
+      assert.ok(a.choices.some((c) => /What is Discovery/.test(c.label))),
   },
   {
     q: "What do I get in Discovery, Design, and Launch?",
@@ -650,13 +650,13 @@ test("Gon re-audit fixes: pets > scheduling, business vs pricing distinct, work 
     const allTxt = fullText(ans);
     const words = allTxt.split(/\s+/).filter(Boolean).length;
     assert.ok(words <= 55, `business answer for "${q}" too long (${words} words): ${allTxt}`);
-    assert.match(allTxt, /Serrano Signal/i);
-    assert.match(allTxt, /Discovery/i);
+    assert.match(allTxt, /finish using|startups, creators/i);
     const hasAllPrices = /\$600/.test(allTxt) && /\$1,500/.test(allTxt) && /\$900/.test(allTxt);
     assert.equal(hasAllPrices, false, `business answer for "${q}" must not dump full price list: ${allTxt}`);
-    assert.ok(
-      ans.choices.some((c) => c.next === "cost"),
-      `business answer for "${q}" should point to cost choice`,
+    assert.deepEqual(
+      ans.choices.map((c) => c.next),
+      ["websites", "marketing", "analytics"],
+      `business answer for "${q}" should offer the three doors`,
     );
     assert.ok(
       ans.messages.some((m) => m.kind === "link" && m.href === "/promise/"),

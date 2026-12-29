@@ -261,11 +261,11 @@ test("second-pass polish: resume dates deduped, non-sticky submit, project thumb
 
 test("Discovery scope includes marketing check and clickable preview, price unchanged", () => {
   const offer = read("content/offer.ts");
-  assert.match(offer, /marketing check \(Google listing, reviews, where customers drop off, and 3 fixes in order\)/);
+  assert.match(offer, /marketing check \(Google listing, reviews, what AI answers say about you, and 3 fixes in order\)/);
   assert.match(offer, /clickable preview of the main fix/);
-  assert.match(offer, /No rankings or traffic promised/);
+  assert.match(offer, /No rankings, traffic, bookings, or AI placement promised/);
   assert.match(read("app/teardown/page.tsx"), /3 fixes in the order I would do them/);
-  assert.match(read("components/CaseStudyView.tsx"), /checks one booking step/);
+  assert.match(read("components/CaseStudyView.tsx"), /checks one main path/);
   assert.match(read("lib/site.ts"), /3 fixes in order/);
   assert.ok(!allSource.includes("Marketing Strategy"), "unconfirmed add-on stays off site");
   assert.ok(!allSource.includes("$2,000"), "unconfirmed add-on price stays off site");

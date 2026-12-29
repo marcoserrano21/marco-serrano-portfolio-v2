@@ -8,7 +8,7 @@ const url = `${siteUrl}/apply/`;
 export const metadata: Metadata = {
   title: { absolute: "Apply to work with Serrano Signal" },
   description:
-    "Tell Marco Serrano where customers hesitate and what better would look like. 12 questions, about 4 minutes.",
+    "Websites, marketing, numbers, or customer experience. Tell Marco what is stuck. 12 questions, about 4 minutes.",
   alternates: { canonical: url },
   icons: {
     icon: [{ url: "/apply/favicon.svg", type: "image/svg+xml" }],

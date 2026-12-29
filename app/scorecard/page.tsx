@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import { OfferCtaPair, OfferPageShell } from "@/components/OfferPageShell";
-import { founding, offer, scorecard } from "@/content/offer";
+import { founding, offer, scorecard, servicesWording } from "@/content/offer";
 import { ogImage, siteName, siteUrl, studioName } from "@/lib/site";
 
 const title = "Honest Scorecard: Zero Clients, In Writing | Serrano Signal";
@@ -115,7 +115,8 @@ export default function ScorecardPage() {
         <h2 className="op-h2">What exists instead of client results</h2>
         <p className="op-prose">
           Seven concept demos, built before the pitch, labeled concept. Sample prices where real
-          ones were not approved. They show how the work gets done, not client results.
+          ones were not approved. They show how the work gets done, not client results.{" "}
+          {servicesWording}
         </p>
         <p className="op-inline-link-row">
           <Link href="/proof/" className="op-text-link">

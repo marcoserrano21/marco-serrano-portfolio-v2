@@ -958,7 +958,7 @@ export function ApplyFlow() {
                 <p className="apply-brand-name">
                   Serrano <span>Signal</span>
                 </p>
-                <p className="apply-brand-sub">Design + marketing for businesses that want more customers.</p>
+                <p className="apply-brand-sub">Websites, marketing, numbers, customer experience.</p>
               </div>
             </header>
             <figure className="apply-photo">
@@ -1918,7 +1918,7 @@ export function ApplyFlow() {
                   <p className="apply-brand-name">
                     Serrano <span>Signal</span>
                   </p>
-                  <p className="apply-brand-sub">Design + marketing</p>
+                  <p className="apply-brand-sub">Websites, marketing, numbers, customer experience</p>
                 </div>
               </div>
               <h3 id="apply-summary-h" style={{ marginTop: 20 }}>

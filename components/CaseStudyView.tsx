@@ -229,7 +229,7 @@ export function CaseStudyView({
           <Subheading>Want one built for your business? Start with Founding Client Discovery, $400.</Subheading>
           <p>Founding Client Discovery: $400 (regular $600, first 3 clients), 7 to 10 days.</p>
           <p>
-            Marco checks one booking step, plus your marketing, then shows a clickable fix and a
+            Marco checks one main path, plus your marketing, then shows a clickable fix and a
             plan in order, with a recorded walkthrough. Marco runs the calls himself. No rankings
             or traffic promised.
           </p>

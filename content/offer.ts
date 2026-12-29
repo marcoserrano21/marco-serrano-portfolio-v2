@@ -23,7 +23,7 @@ export const offer = {
   brand: "Serrano Signal",
   owner: "Marco Serrano",
   disciplines: "UI/UX, product, and digital marketing",
-  audience: "local service businesses that take bookings, plus startups and creators",
+  audience: "startups, creators, freelancers, and small businesses",
   locationLabel: "Orlando + remote",
   email: "hello@serranosignal.com",
   emailHref: "mailto:hello@serranosignal.com",
@@ -31,7 +31,7 @@ export const offer = {
   calendlyLabel: "calendly.com/mhmjay15/30min",
   calendlyUrl: "https://calendly.com/mhmjay15/30min",
   oneLiner:
-    "Marco Serrano runs Serrano Signal, a UI/UX, product, and digital marketing studio for local service businesses in Orlando, Florida, and remote across the United States.",
+    "Marco Serrano runs Serrano Signal, a UI/UX, product, and digital marketing studio for startups, creators, freelancers, and small businesses in Orlando, Florida, and remote across the United States.",
   availability: {
     callsLabel: "Marco runs the calls: Sundays and Mondays, plus Tuesdays to Saturdays after 8:00 PM ET, by appointment",
     asyncLabel: "Messages Tuesday to Saturday, reply within 1 business day",
@@ -75,9 +75,9 @@ export const sprints: Sprint[] = [
     foundingPriceLabel: money(400),
     timelineLabel: "7 to 10 days",
     includes:
-      "a check of one booking path, a marketing check (Google listing, reviews, where customers drop off, and 3 fixes in order), a clickable preview of the main fix, and a fix plan in order",
+      "a check of one main path (website, marketing, numbers, or customer experience), a marketing check (Google listing, reviews, what AI answers say about you, and 3 fixes in order), a clickable preview of the main fix, and a fix plan in order",
     summary:
-      "Marco checks one booking step, plus your marketing: Google listing, reviews, where customers drop off, and 3 fixes in order. You get a clickable preview and a fix plan, not just a report. Preview within 7 days after we start or the second half is waived. Full Discovery takes 7 to 10 days. No rankings or traffic promised. Start here before a bigger step.",
+      "Marco checks one main path, plus your marketing: Google listing, reviews, where customers drop off, what AI answers say about you, and 3 fixes in order. You get a clickable preview and a fix plan, not just a report. Preview within 7 days after we start or the second half is waived. Full Discovery takes 7 to 10 days. No rankings, traffic, bookings, or AI placement promised. Start here before a bigger step.",
     recommended: true,
   },
   {
@@ -124,7 +124,7 @@ export const foundingOffer = {
   id: "founding-offer",
   kicker: "Serrano Signal · Founding Client Discovery",
   title: "Founding Client Discovery: $400 (regular $600, first 3 clients)",
-  body: "Marco helps local service businesses turn lookers into bookings. Start with Discovery, in Orlando, Florida, or remote across the United States.",
+  body: "Marco builds websites people actually finish using. Design, marketing, numbers, customer experience, AI tools that save time. Start with Discovery, in Orlando, Florida, or remote across the United States.",
   ctaLine: "Want one built for your business? Start with Founding Client Discovery, $400.",
   priceLabel: founding.priceLabel,
   regularPriceLabel: founding.regularPriceLabel,
@@ -156,13 +156,29 @@ export const threeDoors = [
   {
     name: "Discovery: see the fix first",
     priceLabel: founding.label,
-    body: "Marco checks one booking step, plus your marketing. You get a clickable fix and a plan in order.",
+    body: "Marco checks one main path, plus your marketing. You get a clickable fix and a plan in order.",
   },
   {
     name: "Design, then Launch",
     priceLabel: `Design ${getSprint("design").priceLabel} · Launch ${getSprint("launch").priceLabel}`,
     body: "Only if the preview earns it. After Launch, add the Care Plan or run it yourself.",
   },
+] as const;
+
+
+// Service doors, Marco approved Dec 29, 2026. Booking is one
+// example path, never the identity. No bookings, revenue, or ranking
+// promises on any door.
+export const servicesWording =
+  "Marco builds websites people actually finish using. Design, marketing, numbers, customer experience, AI tools that save time. Pick the door you need. Start small, see a working preview, then decide.";
+
+export const serviceDoors = [
+  { name: "Website build or redesign", body: "A site people can read, trust, and finish using on a phone." },
+  { name: "UI/UX and product", body: "Screens and steps that match how people already think." },
+  { name: "Digital marketing", body: "Google listing, reviews, search, and social, checked in plain words." },
+  { name: "Analytics and numbers", body: "What people actually do, counted clean, no guessing." },
+  { name: "Customer experience", body: "Where people hesitate, give up, or call instead. Fixed first." },
+  { name: "AI-assisted workflows", body: "AI tools that save time, set up on accounts you own." },
 ] as const;
 
 // Honest scorecard, dated. Update weekly; never round up, never invent.

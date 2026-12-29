@@ -16,7 +16,7 @@ const conceptDemos = [...(getProject("spec-demos")?.demos ?? [])].sort(
 
 const title = "Concept Proof Across Categories | Serrano Signal, Orlando";
 const description =
-  "Seven concept demos, labeled concept: detailing, house cleaning, Brazilian Jiu-Jitsu, and salons. See how Serrano Signal rebuilds booking, with no client results claimed.";
+  "Seven concept demos, labeled concept: detailing, house cleaning, Brazilian Jiu-Jitsu, and salons. Websites, marketing, and numbers, with no client results claimed.";
 const url = `${siteUrl}/proof/`;
 
 export const metadata: Metadata = {
@@ -88,14 +88,14 @@ export default function ProofPage() {
         <p className="op-eyebrow">Serrano Signal · Proof · December 28, 2026</p>
         <h1 className="op-h1">
           <span className="op-reveal-line" style={{ "--op-delay": "0ms" } as CSSProperties}>
-            One booking problem,
+            Seven businesses.
           </span>{" "}
           <span className="op-reveal-line" style={{ "--op-delay": "90ms" } as CSSProperties}>
-            seven different businesses.
+            Same stuck step.
           </span>
         </h1>
         <p className="op-subhead">
-          Seven labeled concept demos. Different trades, same booking problem. Discovery:{" "}
+          Seven labeled concept demos. Websites, marketing, numbers. Discovery:{" "}
           {founding.priceLabel}, first {founding.spots} clients, {founding.timelineLabel}.
         </p>
       </header>
@@ -104,7 +104,7 @@ export default function ProofPage() {
         <h2 className="op-h2">Concept demos, labeled concept</h2>
         <p className="op-prose">
           Built before the pitch, around real published services. Under each name: what we found,
-          then the concept fix. Open one and try to book.
+          then the concept fix. Open one and try it yourself.
         </p>
         <ul className="op-demo-list">
           {conceptDemos.map((demo) => (
@@ -156,7 +156,7 @@ export default function ProofPage() {
       </section>
 
       <section className="op-section op-close" style={{ "--op-step": 3 } as CSSProperties}>
-        <h2 className="op-h2">Your booking page could be next.</h2>
+        <h2 className="op-h2">Your business could be next.</h2>
         <p className="op-prose">
           Discovery is {founding.priceLabel} for the first {founding.spots} clients, then{" "}
           {founding.regularPriceLabel}, in {founding.timelineLabel}. You see a clickable fix

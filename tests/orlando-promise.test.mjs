@@ -27,13 +27,13 @@ test("metadata titles and descriptions match the approved draft without duplicat
   const orlando = read("app/orlando/page.tsx");
   assert.ok(
     orlando.includes(
-      'const title = "Web Design & Booking Fixes for Orlando Small Businesses | Marco Serrano";',
+      'const title = "Websites, Marketing & Numbers for Orlando Businesses | Marco Serrano";',
     ),
   );
   assert.match(orlando, /title:\s*\{\s*absolute:\s*title\s*\}/);
   assert.match(
     orlando,
-    /Orlando booking fixes for small businesses\. Discovery shows a clickable fix in \$\{discovery\.timelineLabel\}\. Founding \$\{founding\.priceLabel\} for the first \$\{founding\.spots\} clients\. You own your site and domain\./,
+    /Websites people finish using, plus marketing, numbers, and customer experience in Orlando, Florida\. Discovery shows a clickable fix in \$\{discovery\.timelineLabel\}\. Founding \$\{founding\.priceLabel\} for the first \$\{founding\.spots\} clients\./,
   );
   assert.match(orlando, /alternates:\s*\{\s*canonical:\s*url\s*\}/);
 
@@ -206,7 +206,7 @@ test("QA fix round: no header Send a brief, promise hero has no CTA pair, no act
   // Price-row repetition trims on promise page.
   assert.match(
     promise,
-    /description:\s*\n?\s*"Marco checks one booking step, plus your marketing\. You get a clickable fix and a plan in order\."/,
+    /description:\s*\n?\s*"Marco checks one main path, plus your marketing\. You get a clickable fix and a plan in order\."/,
   );
   const afterLaunchBlock = promise.match(/name:\s*"After launch",[\s\S]*?\n  \},/)?.[0] ?? "";
   assert.ok(afterLaunchBlock.length > 0, "missing After launch price row");
@@ -232,8 +232,8 @@ test("independent audit fixes: headlines, reply window, caption dedupe, column w
   const css = read("app/globals.css");
 
   // Exact hero headlines and removal of old ones.
-  assert.ok(orlando.includes("Orlando is trying"));
-  assert.ok(orlando.includes("to book you."));
+  assert.ok(orlando.includes("Websites people"));
+  assert.ok(orlando.includes("actually finish using."));
   assert.ok(!orlando.includes("Your customers are trying to book."));
   assert.ok(!orlando.includes("Something is getting in the way."));
 

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import type { CSSProperties } from "react";
 import { OfferCtaPair, OfferPageShell } from "@/components/OfferPageShell";
-import { founding, getSprint, offer, threeDoors } from "@/content/offer";
+import { founding, getSprint, offer, serviceDoors, servicesWording, threeDoors } from "@/content/offer";
 import { ogImage, siteName, siteUrl, studioName } from "@/lib/site";
 
 const discovery = getSprint("discovery");
@@ -77,7 +77,7 @@ const priceRows = [
     price: founding.priceLabel,
     note: `First ${founding.spots} clients · then ${discovery.priceLabel} · ${discovery.timelineLabel}`,
     description:
-      "Marco checks one booking step, plus your marketing. You get a clickable fix and a plan in order.",
+      "Marco checks one main path, plus your marketing. You get a clickable fix and a plan in order.",
   },
   {
     name: design.name,
@@ -142,6 +142,18 @@ export default function PromisePage() {
           {founding.spots} clients, then {discovery.priceLabel}.
         </p>
       </header>
+
+      <section className="op-section" style={{ "--op-step": 1 } as CSSProperties}>
+        <h2 className="op-h2">Pick the door you need</h2>
+        <p className="op-prose">{servicesWording}</p>
+        <ul className="op-plain-list">
+          {serviceDoors.map((door) => (
+            <li key={door.name}>
+              <strong>{door.name}.</strong> {door.body}
+            </li>
+          ))}
+        </ul>
+      </section>
 
       <section className="op-section" style={{ "--op-step": 1 } as CSSProperties}>
         <h2 className="op-h2">The prices</h2>
@@ -225,7 +237,7 @@ export default function PromisePage() {
         <h2 className="op-h2">Who this is not for</h2>
         <p className="op-prose">
           Need ads managed, daily posting, or cold calls? I am not that, and I will say so fast.
-          Discovery is for owners who think their site is costing them customers.
+          Discovery is for owners who want one clear fix, shown working, before bigger spend.
         </p>
       </section>
 

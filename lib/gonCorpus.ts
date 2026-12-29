@@ -1,5 +1,5 @@
 import { conversation, desktopNotes } from "@/content/conversation";
-import { founding, offer, offerTermsLine, pricingLine, processLine, sprintInclusionsLine, sprints } from "@/content/offer";
+import { founding, getSprint, offer, sprints } from "@/content/offer";
 import { projects } from "@/content/projects";
 import { certifications, COURSEWORK_DRIVE_URL, resume, skillGroups } from "@/content/resume";
 import type { GonChunk } from "./gonBrain";
@@ -11,7 +11,7 @@ import type { GonChunk } from "./gonBrain";
 
 const brief = { href: offer.emailHref, hrefLabel: "Email Marco" };
 const book = { href: offer.calendlyUrl, hrefLabel: "Book a 30-min call" };
-const META_NODE_IDS = new Set(["start", "fallback", "returning", "thanks", "work", "services", "personal"]);
+const META_NODE_IDS = new Set(["start", "fallback", "returning", "thanks", "work", "services", "personal", "marco-more", "studying", "get-first", "cost", "proof", "about"]);
 
 // Keep Gon speaking about Marco in one warm, consistent third-person voice
 // even when deriving corpus chunks from Marco's first-person notes/resume.
@@ -80,31 +80,75 @@ function offerChunks(): GonChunk[] {
       standalone: true,
       title: "Serrano Signal pricing",
       text: [
-        `${pricingLine} Discovery is the recommended starting point.`,
-        "Discovery covers an audit of one flow, a marketing check, a clickable preview of the key fix, and a fix plan. Design covers wireframes, a clickable prototype, and build-ready specs. Launch covers production build, QA, client-owned hosting, domain connection, and source handoff.",
-        `${offer.terms.paymentSummary} ${offer.terms.summary}`,
-        `${offer.terms.carePlanLabel} ${offer.terms.textBackAddonLabel}`,
-        `${offer.terms.previewPlusPlanLabel} ${offer.terms.deliveryGuaranteeLabel} ${offer.terms.leakSnapshotLabel}`,
+        `Discovery: ${founding.priceLabel} for the first ${founding.spots} clients.`,
+        `Then ${founding.regularPriceLabel}, in ${founding.timelineLabel}. Half to start, half on delivery.`,
+        `Design ${getSprint("design").priceLabel}. Launch ${getSprint("launch").priceLabel}. Optional care $99/month, or run it yourself for $0.`,
       ].join("\n\n"),
-      keywords: ["price", "pricing", "cost", "rate", "budget", "quote", "how much", "sprints", "charge", "included", "inclusions", "what do i get", "guarantee", "care plan", "text-back", "text back", "missed call", "leak snapshot", "preview-plus-plan"],
+      keywords: ["price", "pricing", "cost", "rate", "budget", "quote", "how much", "charge", "guarantee", "care plan", "text-back", "text back", "missed call"],
       facets: ["price", "payment", "revisions"],
-      ...brief,
+      href: "/promise/",
+      hrefLabel: "See full prices",
     },
     {
       id: "offer-scorecard",
       topic: "services",
       title: "Honest scorecard",
-      text: "Serrano Signal publishes its numbers at /scorecard/, dated and updated weekly. As of December 28, 2026: 7 businesses contacted, 1 reply, 0 calls booked, 0 clients, $0 collected, 3 founding spots open, and 7 concept demos built, labeled concept. Zero clients is stated plainly, not hidden. Concept proof across categories lives at /proof/.",
+      text: "Real numbers, updated weekly. As of December 28, 2026: 7 contacted, 1 reply, 0 calls, 0 clients, $0 collected. Three founding spots open. Seven concept demos, labeled concept.",
       keywords: ["scorecard", "clients", "how many clients", "results", "proof", "track record", "revenue", "zero clients", "founding spots"],
       facets: ["price"],
       href: "/scorecard/",
       hrefLabel: "See the honest scorecard",
     },
     {
+      id: "offer-proof",
+      topic: "services",
+      standalone: true,
+      title: "Proof",
+      text: [
+        "Real numbers first. Concepts labeled clearly.",
+        "Demo Drive Hub: 147 drives, 15 advisors, zero reported double-bookings.",
+        "Seven concept demos show the work. They are not clients or results.",
+      ].join("\n\n"),
+      keywords: ["proof", "examples", "concept demos", "results", "track record"],
+      facets: ["metrics"],
+      href: "/proof/",
+      hrefLabel: "See proof page",
+    },
+    {
+      id: "offer-promise",
+      topic: "services",
+      standalone: true,
+      title: "Written promise",
+      text: [
+        "Every price in writing, before you pay.",
+        "Discovery is $400 for the first 3 clients, then $600. Half to start, half on delivery.",
+        "Preview in 7 days or the second half is waived. No ranking or booking promises.",
+      ].join("\n\n"),
+      keywords: ["promise", "written terms", "guarantee", "refund", "money back", "terms"],
+      facets: ["price", "payment"],
+      href: "/promise/",
+      hrefLabel: "See full prices",
+    },
+    {
+      id: "offer-orlando",
+      topic: "business",
+      standalone: true,
+      title: "Orlando businesses",
+      text: [
+        "Orlando is trying to book you.",
+        "Marco finds where customers give up, then shows a clickable fix.",
+        "Discovery is $400 for the first 3 clients, in 7 to 10 days.",
+      ].join("\n\n"),
+      keywords: ["orlando", "orlando business", "local business", "shop", "salon", "cleaning", "detailing"],
+      facets: ["price"],
+      href: "/orlando/",
+      hrefLabel: "Orlando businesses",
+    },
+    {
       id: "offer-inclusions",
       topic: "services",
       title: "Sprint deliverables and inclusions",
-      text: `${sprintInclusionsLine} ${offer.terms.revisionLabel}, plus ${offer.terms.bugFixLabel.toLowerCase()}.`,
+      text: "Discovery: a clickable fix and plan in order. Design: page sketches and a clickable preview. Launch: your live site in accounts you own. One round of changes and 14-day bug fixes included.",
       keywords: ["deliverables", "inclusions", "scope", "included"],
       facets: ["revisions"],
       ...brief,
@@ -113,7 +157,7 @@ function offerChunks(): GonChunk[] {
       id: "offer-founding",
       topic: "services",
       title: "Founding Client Discovery",
-      text: `${founding.summary} Includes ${sprints[0].includes}. Terms: ${offer.terms.paymentLabel}, ${offer.terms.revisionLabel.toLowerCase()}, and ${offer.terms.bugFixLabel.toLowerCase()}. Want one built for your business? Start with Founding Client Discovery, ${founding.priceLabel}.`,
+      text: "Founding Client Discovery is $400 for the first 3 clients, then $600. Same work, 7 to 10 days. Half to start, half on delivery. A spot is claimed on signed agreement or first payment.",
       keywords: ["founding", "first 3", "three", "offer", "discount", "discovery", "founding client discovery", "spots"],
       facets: ["price"],
       ...brief,
@@ -122,7 +166,7 @@ function offerChunks(): GonChunk[] {
       id: "offer-process",
       topic: "services",
       title: "How Marco works (Discovery process)",
-      text: `Discovery starts by watching where your flow wastes time or loses people, before anyone builds the wrong thing. It runs ${founding.timelineLabel} and gives you a clear fix list, a clickable working preview, and ${offer.terms.walkthroughLabel}. ${processLine} If you want to keep going, Design and Launch are priced up front with no mystery quotes.`,
+      text: "First, Marco checks where customers give up. In 7 to 10 days you get a clickable fix, a plan in order, and a recorded walkthrough. Marco runs the calls himself.",
       keywords: ["process", "approach", "how do you work", "how does it work", "steps", "get started", "start a project", "bottleneck"],
       facets: ["timeline"],
       ...brief,
@@ -131,7 +175,7 @@ function offerChunks(): GonChunk[] {
       id: "offer-teardown",
       topic: "services",
       title: "Sample Discovery teardown",
-      text: `A sample Discovery teardown for a fictional home-cleaning business lives at /teardown/ on this site, labeled as a sample the whole way through. It shows the bottleneck, the marketing audit, the clickable working preview, ${offer.terms.walkthroughLabel}, and what to measure, with no invented client results and no rankings or traffic promised. Discovery is ${founding.regularPriceLabel}, or ${founding.priceLabel} for the first ${founding.spots} clients, over ${founding.timelineLabel}.`,
+      text: "A sample teardown for a fictional cleaning business lives at /teardown/, labeled sample throughout. No invented results. Discovery is $400 for the first 3 clients, then $600, in 7 to 10 days.",
       keywords: ["teardown", "sample", "example", "audit", "deliverable", "discovery", "fictional"],
       facets: ["price"],
       href: "/teardown/",
@@ -141,7 +185,7 @@ function offerChunks(): GonChunk[] {
       id: "offer-timeline",
       topic: "services",
       title: "Sprint timelines",
-      text: `Discovery runs ${sprints[0].timelineLabel}. Design runs ${sprints[1].timelineLabel}. Launch runs ${sprints[2].timelineLabel}. Exact dates are confirmed after kickoff.`,
+      text: "Discovery takes 7 to 10 days. Design takes 14 to 21 days. Launch takes 14 days. Exact dates are set after we start.",
       keywords: ["timeline", "how long", "turnaround", "duration", "when", "weeks", "days", "fast"],
       facets: ["timeline"],
       ...brief,
@@ -150,7 +194,7 @@ function offerChunks(): GonChunk[] {
       id: "offer-payment",
       topic: "services",
       title: "Payment terms",
-      text: `${offer.terms.paymentSummary} Discovery also carries the ${offer.terms.upgradeCreditLabel}.`,
+      text: "Half to start, half on delivery, through Stripe Invoicing. Founding Client Discovery is $200 and $200. Discovery also gives a $400 credit toward Design only if booked within 30 days.",
       keywords: ["pay", "payment", "upfront", "invoice", "deposit", "stripe", "credit", "50/50", "upgrade"],
       facets: ["payment"],
       ...brief,
@@ -159,7 +203,7 @@ function offerChunks(): GonChunk[] {
       id: "offer-revisions",
       topic: "services",
       title: "Revisions and support",
-      text: `Every sprint includes ${offer.terms.revisionLabel.toLowerCase()} and ${offer.terms.bugFixLabel.toLowerCase()}. One consolidated round keeps feedback in one place instead of scattered across threads.`,
+      text: "Each step includes one round of changes and 14-day bug-fix support. Send changes in one list, so nothing gets lost.",
       keywords: ["revisions", "revision", "changes", "bug fix", "support", "warranty", "fixes"],
       facets: ["revisions"],
       ...brief,
@@ -180,14 +224,15 @@ function offerChunks(): GonChunk[] {
       text: `Email Marco at ${offer.email}, or book 30 minutes at ${offer.calendlyLabel}. ${offer.availability.asyncLabel}.`,
       keywords: ["contact", "email", "brief", "message", "reach", "book", "calendly", "call", "talk"],
       facets: ["contact"],
-      ...book,
+      href: `mailto:${offer.email}`,
+      hrefLabel: "Email Marco",
     },
     {
       id: "offer-audience",
       topic: "business",
       standalone: true,
       title: "Who Serrano Signal is for",
-      text: `Serrano Signal is built for ${offer.audience}. ${offer.disciplines}, from Orlando and remote. Discovery is the recommended starting point, and Marco runs the client calls himself.`,
+      text: "Marco helps local service businesses that take bookings, plus startups and creators. Based in Orlando, Florida, working remote. Start with Discovery. Marco runs the calls himself.",
       keywords: ["who for", "startups", "creators", "small business", "hire", "services"],
       facets: [],
       href: "/promise/",
@@ -197,7 +242,7 @@ function offerChunks(): GonChunk[] {
       id: "offer-handoff-care",
       topic: "services",
       title: "Launch handoff and Care Plan",
-      text: `${offer.terms.handoffLabel} ${offer.terms.carePlanLabel}`,
+      text: "Your site and domain stay yours, in accounts you own. After launch, optional Care Plan is $99/month, cancel with 7 days notice. Or run it yourself for $0.",
       keywords: ["handoff", "own", "ownership", "domain", "hosting", "source", "files", "care plan", "maintenance", "monthly", "subscription", "cancel", "self-manage", "after launch", "support plan"],
       facets: ["payment"],
       ...brief,
@@ -206,7 +251,7 @@ function offerChunks(): GonChunk[] {
       id: "offer-calls",
       topic: "services",
       title: "Who runs the calls",
-      text: `${processLine} ${offer.availability.summary}`,
+      text: "Marco runs the calls himself: Sundays and Mondays, plus Tuesdays to Saturdays after 8:00 PM ET. Messages get a reply within 1 business day, Tuesday to Saturday.",
       keywords: ["who runs", "calls", "kickoff", "walkthrough", "close call", "meet", "talk to marco", "recorded", "recording"],
       facets: ["availability"],
       ...book,
@@ -217,30 +262,31 @@ function offerChunks(): GonChunk[] {
       standalone: true,
       title: "Serrano Signal",
       text: [
-        `Serrano Signal is ${offer.owner}'s UI/UX, product, and digital marketing studio for ${offer.audience} in Orlando and remote. The focus is simple: spot where customers hesitate or drop off in a real booking or site flow, then build the smaller, clearer fix.`,
-        "Every project starts with a short Discovery sprint (audit of one flow, marketing check, and a clickable working preview of the key fix) before anyone builds the wrong thing. Marco runs the calls himself, and you own your hosting, domain, and source files. Want the exact prices and written terms, or a sample teardown?",
+        "Marco, through Serrano Signal, finds where your site loses bookings.",
+        "He checks phone booking, prices, reviews, and your Google listing. You get a clickable fix and plan in order.",
+        "Discovery is $400 for the first 3 clients, then $600. No ranking or booking promises.",
       ].join("\n\n"),
-      keywords: ["serrano signal", "business", "orlando business", "small business", "services", "freelance", "studio", "offer", "website", "redesign", "mvp", "hire", "what do you do"],
+      keywords: ["serrano signal", "business", "orlando business", "small business", "services", "freelance", "studio", "offer", "website", "redesign", "hire", "what do you do", "help my business"],
       facets: [],
       href: "/promise/",
-      hrefLabel: "See pricing & written promise",
+      hrefLabel: "See full prices",
     },
   ];
+  const stepText: Record<string, string> = {
+    discovery:
+      "Discovery is $400 for the first 3 clients, then $600, in 7 to 10 days. You get a clickable fix and a plan in order. Preview in 7 days or the second half is waived.",
+    design:
+      "Design is $1,500 in 14 to 21 days. Page sketches, a clickable preview, and clear build notes. Discovery gives a $400 credit toward Design only if booked within 30 days.",
+    launch:
+      "Launch is $900 in 14 days. Your live site in accounts you own, domain connected, files handed over. Checked on phones and computers before it goes live.",
+  };
   for (const sprint of sprints) {
     chunks.push({
       id: `sprint-${sprint.id}`,
       topic: `sprint-${sprint.id}`,
-      title: `${sprint.name} sprint`,
-      text:
-        `${sprint.name} is ${sprint.priceLabel} over ${sprint.timelineLabel}. ${sprint.summary}` +
-        (sprint.id === "discovery"
-          ? ` Founding Client Discovery: ${founding.priceLabel} (regular ${founding.regularPriceLabel}, first ${founding.spots} clients).`
-          : "") +
-        (sprint.id === "design"
-          ? ` Discovery carries the ${offer.terms.upgradeCreditLabel}.`
-          : "") +
-        ` Terms: ${offer.terms.paymentLabel}, ${offer.terms.revisionLabel.toLowerCase()}, and ${offer.terms.bugFixLabel.toLowerCase()}.`,
-      keywords: [sprint.name, "sprint", "price", "timeline", sprint.id],
+      title: sprint.name,
+      text: stepText[sprint.id],
+      keywords: [sprint.name, "price", "timeline", sprint.id],
       facets: ["price", "timeline"],
       ...brief,
     });
@@ -255,7 +301,7 @@ function projectChunks(): GonChunk[] {
       topic: "work",
       standalone: true,
       title: "Shipped work and projects",
-      text: "Start with Demo Drive Hub, the whiteboard fix people adopted. Virtual Office, RealCost, and Locked-In are shipped tools too. Concept Demos are concepts, not clients; coursework is labeled coursework; Easy Mode (killed concept, kept as portfolio proof only, sample data, not a live or selected product). Which one sounds like your problem?",
+      text: "Start with Demo Drive Hub, the whiteboard fix. Virtual Office, RealCost, and Locked-In are shipped tools. Concept demos are concepts, not clients. Coursework is labeled coursework. Easy Mode is a killed concept, portfolio proof only, sample data, not live. Which one sounds like your problem?",
       keywords: ["projects", "portfolio", "work", "best work", "best projects", "shipped work", "built", "shipped", "case study", "case studies"],
       facets: ["metrics"],
     },
@@ -263,7 +309,7 @@ function projectChunks(): GonChunk[] {
       id: "coursework-overview",
       topic: "coursework",
       title: "Digital marketing coursework",
-      text: "Marco is a growth-minded digital marketer earning a B.S. in Digital Marketing, expected 2027, after a Business Certificate in May 2025. Coursework includes GA4 and Mixpanel analytics with KPI and SMART goals, A/B testing in Python and SQL, local SEO citations strategy, campaign development, social media strategy, an affiliate marketing business plan, and a psychological audit of five AI SaaS landing pages. Academic work, not client results.",
+      text: "Marco studies marketing, not just design. B.S. Digital Marketing, expected 2027. Business Certificate earned May 2025. His classwork covers ads, search, social, and website numbers. Labeled coursework, not client results.",
       keywords: ["coursework", "digital marketing", "ga4", "mixpanel", "analytics", "seo", "ab", "degree", "school", "academic", "affiliate", "personas"],
       facets: ["metrics"],
       slug: "coursework",
@@ -435,18 +481,17 @@ function personalChunks(): GonChunk[] {
       standalone: true,
       title: "Who is Marco Serrano",
       text: [
-        "Marco Serrano is the designer and digital marketer behind Serrano Signal in Orlando. Born in the Philippines, with family in California, he moved from California to Florida in 2021 to reset and focus on building simpler tools.",
-        "He lives in Orlando, Florida with his girlfriend, his dog Penny, and two cats, Pixel and Spock. His favorite food is any Filipino food, and his favorite place is home, plus seriously Hawai'i because he felt like he belonged there.",
-        "By day he works as a customer experience advisor at a major EV company in Orlando. Off the clock: favorite anime is Hunter x Hunter (yes, that is why I am Gon), alongside Jujutsu Kaisen, One Punch Man, and Code Geass. He roots for the LA Lakers, 49ers, and Paper Rex, and plays Valorant, Marvel Rivals, and CS:GO.",
-        "Design taste is minimalist, music spans across decades, and his work through Serrano Signal focuses on turning clunky flows into calm ones. Curious about any part of that, or want to see what he has built?",
+        "Marco runs Serrano Signal in Orlando, Florida.",
+        "He lives with his girlfriend, Penny the dog, and cats Pixel and Spock.",
+        "Born in the Philippines, family in California, moved in 2021. Filipino food, Hawai'i, Hunter x Hunter, hence Gon.",
       ].join("\n\n"),
-      keywords: ["who is marco", "about marco", "marco serrano", "who is he", "bio", "introduce", "personal"],
+      keywords: ["who is marco", "about marco", "marco serrano", "who is he", "bio", "introduce", "personal", "tell me more about marco"],
     },
     {
       id: "personal-girlfriend",
       topic: "girlfriend",
       title: "Marco's girlfriend and home life",
-      text: "Marco lives in Orlando, Florida with his girlfriend, dog Penny, and cats Pixel and Spock. I keep her privacy respected and skip inventing details I do not have, so what I can share is the home life around them: home is his favorite place, Filipino food is always on the table, and music across decades runs in the background.",
+      text: "Marco lives in Orlando, Florida with his girlfriend, Penny the dog, and cats Pixel and Spock. Home is his favorite place. Filipino food is always on the table.",
       keywords: ["girlfriend", "partner", "dating", "relationship", "live with", "home life"],
       facets: ["home"],
     },
@@ -479,7 +524,7 @@ function personalChunks(): GonChunk[] {
       id: "location-remote",
       topic: "home",
       title: "Where Marco lives and works",
-      text: "Marco lives in Orlando, Florida with his girlfriend, dog Penny, and cats Pixel and Spock. Serrano Signal works in Orlando and remote, so local clients can meet when it helps and everyone else works async. He moved from California to Florida in 2021.",
+      text: "Marco lives in Orlando, Florida with his girlfriend, Penny, Pixel, and Spock. He works in Orlando and remote. He moved from California to Florida in 2021.",
       keywords: ["orlando", "florida", "remote", "girlfriend", "partner", "home", "lives", "based", "california", "2021"],
       facets: ["home"],
     },
@@ -535,7 +580,7 @@ function personalChunks(): GonChunk[] {
       id: "personal-dayjob",
       topic: "day-job",
       title: "Marco's day job",
-      text: "By day, Marco works as a customer experience advisor at a major EV company in Orlando. Seeing real customers hesitate and move through live booking flows every shift is basically everyday UX research. Outside shifts he runs Serrano Signal.",
+      text: "By day, Marco is a customer experience advisor at a major EV company in Orlando. He sees real customers hesitate every shift. Outside work, he runs Serrano Signal.",
       keywords: ["tesla", "advisor", "day job", "full time", "work"],
       facets: ["hobbies"],
     },
@@ -543,7 +588,7 @@ function personalChunks(): GonChunk[] {
       id: "personal-music",
       topic: "music",
       title: "Marco's music playlist",
-      text: "Marco listens to music across decades. There is a five-track rotation in the top bar: The Marías, Malcolm Todd and Omar Apollo, A$AP Rocky, keshi, and Travis Scott. Open the track title up top to listen while you browse.",
+      text: "Music across decades, five-track rotation up top: The Marías, Malcolm Todd, Omar Apollo, A$AP Rocky, keshi, and Travis Scott.",
       keywords: ["music", "playlist", "spotify", "song", "songs", "tracks", "marias", "keshi", "across decades"],
       facets: ["hobbies"],
     },
@@ -551,7 +596,7 @@ function personalChunks(): GonChunk[] {
       id: "personal-taste",
       topic: "hobbies",
       title: "Marco's design taste and hobbies",
-      text: "Marco prefers minimalist design and listens to music across decades. Outside work he hangs out with Penny, Pixel, and Spock, watches the LA Lakers, 49ers, and Paper Rex, plays Valorant, Marvel Rivals, and CS:GO, and watches anime.",
+      text: "Marco likes minimalist design and music across decades. Off the clock: Penny, Pixel, Spock, Lakers, 49ers, Paper Rex, Valorant, and anime.",
       keywords: ["minimalist", "design taste", "aesthetic", "hobbies", "free time", "fun"],
       facets: ["hobbies"],
     },
@@ -567,7 +612,7 @@ function personalChunks(): GonChunk[] {
       id: "personal-who-is-gon",
       topic: "greeting",
       title: "Who is Gon",
-      text: "I am Gon, named after Marco's favorite anime, Hunter x Hunter. Think front desk, but honest. I only answer from facts on this portfolio, demos stay labeled as concepts, and I skip guessing when something is not here.",
+      text: "I am Gon, named for Hunter x Hunter, Marco's favorite anime. I answer from site facts only. Concepts stay labeled. No guessing.",
       keywords: ["who are you", "what are you", "about gon", "are you ai", "are you a bot", "named gon"],
       facets: ["smalltalk"],
     },
@@ -575,7 +620,7 @@ function personalChunks(): GonChunk[] {
       id: "personal-greeting",
       topic: "greeting",
       title: "Hello from Gon",
-      text: "Yo, welcome in. I am Gon, Marco's guide around here. Want the whiteboard story, the work he has shipped, or Marco himself? Pets, anime, teams, games, all fair game.",
+      text: "Yo, I'm Gon. Marco helps Orlando shops turn lookers into bookings. Pick one.",
       keywords: ["hello", "hey", "hi", "how are you", "yo", "morning", "evening"],
       facets: ["smalltalk"],
     },

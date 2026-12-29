@@ -37,26 +37,26 @@ test("v5.4 private studio domain never public (hello@ inbox excepted)", () => {
 
 test("v5.4 no operator named client-facing; Marco runs the calls", () => {
   assert.ok(!/\bIggy\b/.test(allSource), "operator must not be named in site copy");
-  assert.match(allSource, /Marco runs the kickoff, walkthrough, and close calls himself/);
-  assert.match(allSource, /recorded screen walkthrough/);
+  assert.match(allSource, /Marco runs the first call, walkthrough, and closing call himself/);
+  assert.match(allSource, /recorded walkthrough you can replay/);
 });
 
 test("v5.4 Launch scope guardrail and client-owned handoff", () => {
   for (const phrase of [
-    "client-owned hosting",
-    "domain connection",
-    "source handoff",
+    "accounts you own",
+    "domain connected",
+    "files handed over",
     "one landing page (up to 8 sections) or an agreed small marketing site",
-    "ecommerce, member areas, custom booking, backend work, and complex migrations are quoted separately",
+    "Online stores, member areas, custom booking, behind-the-scenes systems, and complex moves are priced separately",
   ]) {
     assert.ok(allSource.toLowerCase().includes(phrase.toLowerCase()), `missing: ${phrase}`);
   }
 });
 
 test("v5.4 Care Plan terms exact", () => {
-  assert.match(allSource, /Care Plan is \$99\/month via Stripe Subscription/);
-  assert.match(allSource, /cancel with 7 days notice/);
-  assert.match(allSource, /self-manage for \$0/);
+  assert.match(allSource, /Care Plan is \$99\/month through Stripe/);
+  assert.match(allSource, /Cancel with 7 days notice/);
+  assert.match(allSource, /run it yourself for \$0/);
 });
 
 test("v5.4 prices unchanged", () => {

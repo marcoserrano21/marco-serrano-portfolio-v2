@@ -1,4 +1,4 @@
-import { founding, foundingOffer, getSprint, offer, pricingLine, processLine, sprintInclusionsLine } from "./offer";
+import { founding, foundingOffer, getSprint, offer, pricingLine, processLine } from "./offer";
 import type { Project } from "./projects";
 
 export { foundingOffer };
@@ -7,8 +7,13 @@ export type NodeId =
   | "start"
   | "about"
   | "personal"
+  | "marco-more"
+  | "studying"
   | "work"
   | "services"
+  | "get-first"
+  | "cost"
+  | "proof"
   | Project["slug"]
   | "resume"
   | "contact"
@@ -30,265 +35,339 @@ export type ConversationNode = {
   followUps?: Choice[];
 };
 
-const projectNode = (id: Project["slug"], title: string, blurb: string): ConversationNode => ({
+// Plain Gon rules: max 3 text bubbles, 55 words total, hook bubble
+// 12 words or less, other bubbles 22 words or less, exactly 3 choices
+// that follow from the last answer. No reset back to the start mid-chain.
+const text = (value: string): Message => ({ kind: "text", text: value });
+
+const projectNode = (
+  id: Project["slug"],
+  bubbles: string[],
+  choices: Choice[],
+): ConversationNode => ({
   id,
-  messages: [
-    { kind: "text", text: `Okay, this one. ${title}.` },
-    { kind: "text", text: blurb },
-    { kind: "card", slug: id },
-  ],
-  choices: [
-    { label: "Show me another one", next: "work" },
-    { label: "I have a problem like this", next: "contact" },
-  ],
+  messages: [...bubbles.map(text), { kind: "card", slug: id }],
+  choices,
 });
+
+const startChoices: Choice[] = [
+  { label: "Who is Marco?", next: "personal" },
+  { label: "What has Marco built?", next: "work" },
+  { label: "How can Marco help my business?", next: "services" },
+];
 
 export const conversation: Record<NodeId, ConversationNode> = {
   start: {
     id: "start",
     messages: [
-      {
-        kind: "text",
-        text: "Yo, I'm Gon. I help you get to know Marco and what he's building. Pick one.",
-      },
+      text("Yo, I'm Gon."),
+      text("Marco helps Orlando shops turn lookers into bookings. Pick one."),
     ],
-    choices: [
-      { label: "Who is Marco?", next: "personal" },
-      { label: "What has Marco built?", next: "work" },
-      { label: "How can Serrano Signal help my business?", next: "services" },
-    ],
+    choices: startChoices,
   },
   about: {
     id: "about",
     messages: [
-      {
-        kind: "text",
-        text: "Marco Serrano, Orlando based, B.S. in Digital Marketing expected 2027. The short version: he notices the step everyone quietly hates, then asks why it exists at all.",
-      },
-      {
-        kind: "text",
-        text: "Most projects start the same way: watching real people get stuck, work around clunky screens, or repeat the same manual step five times a shift. Once you see the real snag, the tool usually gets smaller, not bigger.",
-      },
-      {
-        kind: "text",
-        text: "Client work runs through Serrano Signal, his studio for UI/UX, product, and digital marketing. But honestly, the work explains him better than I can. Want to see it?",
-      },
+      text("Marco spots where customers quietly give up."),
+      text("He watches real people book, call, and tap. Then he fixes that step first."),
+      text("Client work runs through Serrano Signal, his Orlando studio. Want proof or prices?"),
     ],
     choices: [
-      { label: "Show me the work", next: "work" },
-      { label: "Tell me the whiteboard story", next: "demo-drive-hub" },
-      { label: "More personal context", next: "personal" },
+      { label: "Tell me more about Marco", next: "marco-more" },
+      { label: "What has Marco built?", next: "work" },
+      { label: "How can Marco help my business?", next: "services" },
     ],
-    followUps: [{ label: "Okay, what does it cost?", next: "services" }],
   },
   personal: {
     id: "personal",
     messages: [
-      {
-        kind: "text",
-        text: "Marco Serrano is based in Orlando, Florida with his girlfriend, his dog Penny, and two cats, Pixel and Spock. Born in the Philippines, family in California, he moved from California to Florida in 2021.",
-      },
-      {
-        kind: "text",
-        text: "Favorite food: any Filipino food. Favorite place: home, and seriously Hawai'i because he felt like he belonged there. Music spans across decades and his design taste stays minimalist.",
-      },
-      {
-        kind: "text",
-        text: "Off the clock: favorite anime is Hunter x Hunter (yes, that is why I am Gon), plus Jujutsu Kaisen, One Punch Man, and Code Geass. Teams: LA Lakers, 49ers, and Paper Rex. Games: Valorant, Marvel Rivals, and CS:GO.",
-      },
-      {
-        kind: "text",
-        text: "By day he is a customer experience advisor at a major EV company in Orlando. His work through Serrano Signal turns clunky flows into calmer tools. Curious about any part of that, or want to see what he has built?",
-      },
+      text("Marco builds calmer booking pages for Orlando shops."),
+      text("He lives in Orlando, Florida with his girlfriend, Penny the dog, and cats Pixel and Spock."),
+      text("Born in the Philippines. Family in California. Moved here in 2021."),
     ],
     choices: [
-      { label: "Work with Marco", href: "/apply/" },
+      { label: "Tell me more about Marco", next: "marco-more" },
+      { label: "What is Marco studying?", next: "studying" },
       { label: "What has Marco built?", next: "work" },
-      { label: "What is Serrano Signal?", next: "services" },
+    ],
+  },
+  "marco-more": {
+    id: "marco-more",
+    messages: [
+      text("Off the clock, Marco keeps it simple."),
+      text("Filipino food, home, and Hawai'i are his favorites. Hunter x Hunter is why I am Gon."),
+      text("He also likes Lakers, 49ers, Paper Rex, Valorant, and minimalist design."),
+    ],
+    choices: [
+      { label: "What is Marco studying?", next: "studying" },
+      { label: "Show me his projects", next: "work" },
+      { label: "How can Marco help my business?", next: "services" },
+    ],
+  },
+  studying: {
+    id: "studying",
+    messages: [
+      text("Marco studies marketing, not just design."),
+      text("B.S. Digital Marketing, expected 2027. Business Certificate earned May 2025."),
+      text("His classwork is labeled coursework. It is not client work or client results."),
+    ],
+    choices: [
+      { label: "Show me his projects", next: "work" },
+      { label: "See his coursework", next: "coursework" },
+      { label: "How can Marco help my business?", next: "services" },
     ],
   },
   work: {
     id: "work",
     messages: [
-      {
-        kind: "text",
-        text: "Start with the whiteboard. Demo Drive Hub replaced a dry-erase board nobody trusted with one shared booking app. Drives actually averaged 57 minutes, not the assumed 30, and booking dropped from 3 to 5 minutes to 30 to 60 seconds.",
-      },
-      {
-        kind: "text",
-        text: "147 drives in about 6 weeks, 15 advisors, zero reported double-bookings, piloted at one Orlando location and presented to two more. Virtual Office, Concept Demos (concepts, not clients), RealCost, and Digital Marketing Coursework (coursework labeled) sit alongside it. Easy Mode (killed concept, kept as portfolio proof only) is not a live product. Real numbers, nothing inflated.",
-      },
+      text("Start with the whiteboard story."),
+      text("Demo Drive Hub cut booking from 3 to 5 minutes to 30 to 60 seconds."),
+      text("147 drives, 15 advisors, zero reported double-bookings. Concept demos are labeled concepts, not clients."),
     ],
     choices: [
-      { label: "Show me the case study", href: "/case-study/demo-drive-hub/" },
-      { label: "What else is on the proof page?", href: "/proof/" },
-      { label: "Who is Marco?", next: "personal" },
+      { label: "Demo Drive Hub story", next: "demo-drive-hub" },
+      { label: "Concept demos (labeled)", next: "spec-demos" },
+      { label: "How can Marco help my business?", next: "services" },
     ],
   },
   services: {
     id: "services",
     messages: [
-      { kind: "text", text: `${pricingLine} Discovery is the recommended starting point.` },
-      {
-        kind: "text",
-        text: "Discovery covers an audit of one flow, a marketing check, a clickable preview of the key fix, and a fix plan. Design covers wireframes, a clickable prototype, and build-ready specs. Launch covers production build, QA, client-owned hosting, domain connection, and source handoff.",
-      },
-      {
-        kind: "text",
-        text: `${offer.terms.paymentSummary} ${offer.terms.summary}`,
-      },
-      {
-        kind: "text",
-        text: `${offer.terms.carePlanLabel} ${offer.terms.textBackAddonLabel}`,
-      },
-      {
-        kind: "text",
-        text: `${offer.terms.previewPlusPlanLabel} ${offer.terms.deliveryGuaranteeLabel} ${offer.terms.leakSnapshotLabel} The current numbers, zero clients included, are on the scorecard at /scorecard/, updated weekly.`,
-      },
-      { kind: "link", label: "See pricing & written promise", href: "/promise/" },
-      { kind: "link", label: "Orlando businesses", href: "/orlando/" },
-      { kind: "link", label: "Honest scorecard", href: "/scorecard/" },
-      { kind: "link", label: "Concept proof", href: "/proof/" },
-      { kind: "link", label: "Book a 30-min call", href: offer.calendlyUrl },
+      text("Marco finds where your site loses calls and bookings."),
+      text("He checks phone booking, prices, reviews, and your Google listing. You get a clickable fix and plan in order."),
+      text("Discovery is $400 for the first 3 clients, then $600. No ranking or booking promises."),
     ],
     choices: [
+      { label: "What do I get first?", next: "get-first" },
+      { label: "What does it cost?", next: "cost" },
+      { label: "Show me proof", next: "proof" },
+    ],
+  },
+  "get-first": {
+    id: "get-first",
+    messages: [
+      text("First, you see the fix. Not just a report."),
+      text("Marco checks one booking path, prices, reviews, and your Google listing."),
+      text("In 7 to 10 days, you get a clickable preview and a fix plan in order."),
+    ],
+    choices: [
+      { label: "What does it cost?", next: "cost" },
+      { label: "Show me proof", next: "proof" },
       { label: "Start a brief", href: "/apply/" },
-      { label: "Orlando businesses", href: "/orlando/" },
-      { label: "What is the written promise?", href: "/promise/" },
+    ],
+  },
+  cost: {
+    id: "cost",
+    messages: [
+      text("Discovery starts at $400 for three clients."),
+      text("Then it is $600. Half to start, half when Marco delivers."),
+      text("Design is $1,500. Launch is $900. Care after launch is optional."),
+    ],
+    choices: [
+      { label: "What do I get first?", next: "get-first" },
+      { label: "See full prices", href: "/promise/" },
+      { label: "Start a brief", href: "/apply/" },
+    ],
+  },
+  proof: {
+    id: "proof",
+    messages: [
+      text("Real numbers first. Concepts labeled clearly."),
+      text("Demo Drive Hub: 147 drives, 15 advisors, zero reported double-bookings."),
+      text("Seven concept demos show the work. They are not clients or results."),
+    ],
+    choices: [
+      { label: "Demo Drive Hub story", next: "demo-drive-hub" },
+      { label: "Concept demos (labeled)", next: "spec-demos" },
+      { label: "See proof page", href: "/proof/" },
     ],
   },
   "demo-drive-hub": projectNode(
     "demo-drive-hub",
-    "Demo Drive Hub",
-    "A shared vehicle booking app that replaced a dry-erase whiteboard, piloted at one Orlando location and presented to two more. Booking dropped from 3 to 5 minutes to 30 to 60 seconds: 147 drives in about 6 weeks, 15 advisors, zero reported double-bookings.",
+    [
+      "The whiteboard nobody trusted got replaced.",
+      "One shared booking app. Booking fell from 3 to 5 minutes to 30 to 60 seconds.",
+      "147 drives in about 6 weeks. 15 advisors. Zero reported double-bookings.",
+    ],
+    [
+      { label: "Concept demos (labeled)", next: "spec-demos" },
+      { label: "How can Marco help my business?", next: "services" },
+      { label: "See proof page", href: "/proof/" },
+    ],
   ),
   "virtual-office": projectNode(
     "virtual-office",
-    "Virtual Office",
-    "The private Serrano Signal operations dashboard for clients, projects, and daily work. The public demo runs on sample data and the code is public on GitHub.",
+    [
+      "Marco runs his studio from this dashboard.",
+      "Clients, projects, and daily work in one private place.",
+      "The public demo uses sample data. Code is public on GitHub.",
+    ],
+    [
+      { label: "Show me another project", next: "work" },
+      { label: "How can Marco help my business?", next: "services" },
+      { label: "What does it cost?", next: "cost" },
+    ],
   ),
   realcost: projectNode(
     "realcost",
-    "RealCost",
-    "Turns any price into hours of your life, then lets you challenge someone else without sharing your wage. Rebuilt Dec 2026 from a simulated 10-user audit, labeled simulated. Share links carry price plus an hours band only. Real traffic and share-loop conversion are not yet measured.",
+    [
+      "What does that price cost in hours?",
+      "RealCost turns prices into work hours. Your wage stays on your device.",
+      "Rebuilt after a simulated 10-person audit, labeled simulated. Real traffic is not measured yet.",
+    ],
+    [
+      { label: "Show me another project", next: "work" },
+      { label: "How can Marco help my business?", next: "services" },
+      { label: "What does it cost?", next: "cost" },
+    ],
   ),
   "locked-in": projectNode(
     "locked-in",
-    "Locked-In",
-    "An offline daily focus app with three views: Today, Proof, and Profile. Built for finishing a block, not sorting a list.",
+    [
+      "Finish one focus block. That is it.",
+      "Three views: Today, Proof, and Profile. Works offline.",
+    ],
+    [
+      { label: "Show me another project", next: "work" },
+      { label: "How can Marco help my business?", next: "services" },
+      { label: "What does it cost?", next: "cost" },
+    ],
   ),
   "easy-mode": projectNode(
     "easy-mode",
-    "Easy Mode",
-    "A killed neighborhood rewards club concept, kept as portfolio proof only: customers earn shared points for off-peak visits, preorders, and direct pickup, verified by sample QR codes, and local businesses pay $0 until extra sales or savings are verified. Customer and business views share one state. All sample data, no clients or revenue claimed, and not a live or selected product.",
+    [
+      "Killed concept. Kept as portfolio proof only.",
+      "Local rewards for quiet-hour visits and direct pickup. All sample data.",
+      "Not a live product. No clients or revenue claimed.",
+    ],
+    [
+      { label: "Show me his projects", next: "work" },
+      { label: "Concept demos (labeled)", next: "spec-demos" },
+      { label: "How can Marco help my business?", next: "services" },
+    ],
   ),
   "spec-demos": projectNode(
     "spec-demos",
-    "Concept Demos: Built Before the Pitch",
-    "Seven real Orlando-area businesses researched from public websites (verified Dec 17 to 23, 2026), seven working concept demos built speculatively before any pitch: UB Hair Salon & Spa, Maid To Clean Orlando, Lam's Mobile Detailing, AD Cleaning Orlando, Trio Salon and Boutique, FRBJJ Lake Nona, and Leal Marston Salon. Simulated booking flows with sample data labeled. Not clients, no endorsement, no results claimed.",
+    [
+      "Seven concept demos. Built before any pitch.",
+      "Real Orlando-area businesses, researched from public sites. Sample booking, labeled sample.",
+      "Not clients. No endorsement. No results claimed.",
+    ],
+    [
+      { label: "See proof page", href: "/proof/" },
+      { label: "What does it cost?", next: "cost" },
+      { label: "Start a brief", href: "/apply/" },
+    ],
   ),
   "the-shape-of-ai-anxiety": projectNode(
     "the-shape-of-ai-anxiety",
-    "The Shape of AI Anxiety",
-    "An interactive essay examining deepfakes, language models, and synthetic media. Focused on what breaks when visual proof stops being reliable.",
+    [
+      "What breaks when video stops proving truth?",
+      "An interactive essay on deepfakes and synthetic media.",
+    ],
+    [
+      { label: "Show me another project", next: "work" },
+      { label: "Tell me more about Marco", next: "marco-more" },
+      { label: "How can Marco help my business?", next: "services" },
+    ],
   ),
   coursework: projectNode(
     "coursework",
-    "Digital Marketing Coursework",
-    "Digital marketing coursework: GA4 and Mixpanel analytics with KPI and SMART goals, A/B testing in Python and SQL, local SEO citations, campaign development, social media strategy, an affiliate marketing business plan, and a psychological audit of five AI SaaS landing pages, in a shared folder. Academic work, not client results.",
+    [
+      "Classwork, labeled clearly. Not client results.",
+      "Marco studies ads, search, social, and website numbers. B.S. expected 2027.",
+    ],
+    [
+      { label: "Show me his projects", next: "work" },
+      { label: "What is Marco studying?", next: "studying" },
+      { label: "How can Marco help my business?", next: "services" },
+    ],
   ),
   gon: projectNode(
     "gon",
-    "Gon (this portfolio)",
-    "A desktop-style portfolio with movable windows, a centered stage, and answers that stay inside the facts on this site. Archive piece.",
+    [
+      "That is me. This whole portfolio.",
+      "Movable windows, a stage, and answers from site facts only.",
+      "Archive piece, not a client product.",
+    ],
+    [
+      { label: "Who is Marco?", next: "personal" },
+      { label: "What has Marco built?", next: "work" },
+      { label: "How can Marco help my business?", next: "services" },
+    ],
   ),
   resume: {
     id: "resume",
     messages: [
-      {
-        kind: "text",
-        text: "The official version. Serrano Signal, product tooling, operations, data analysis, CS50P and Google Cybersecurity, and a B.S. in Digital Marketing (expected 2027) plus a Business Certificate (May 2025). Print / Save PDF at the top if you want a clean copy.",
-      },
+      text("The official version is below."),
+      text("Serrano Signal, product tools, operations, and data work."),
+      text("B.S. Digital Marketing expected 2027. Business Certificate, May 2025."),
     ],
     choices: [
-      { label: "Show me the work", next: "work" },
-      { label: "Who is Marco?", next: "personal" },
+      { label: "What has Marco built?", next: "work" },
+      { label: "Tell me more about Marco", next: "marco-more" },
+      { label: "How can Marco help my business?", next: "services" },
     ],
   },
   contact: {
     id: "contact",
     messages: [
-      { kind: "link", label: "Starting a project? Apply instead", href: "/apply/" },
-      {
-        kind: "text",
-        text: `Tell Marco what is stuck. Your timeline, a link if you have one, and the problem in your own words. Not sure where it fits? Say that, it is a fine starting point. This goes straight to Marco at ${offer.email}, not to me. ${offer.availability.asyncLabel}.`,
-      },
+      text("Tell Marco what is stuck."),
+      text("Your timeline, a link if you have one, and the problem in your words."),
+      text("This goes straight to Marco, not me. He replies within one business day."),
       { kind: "form" },
     ],
     choices: [
-      { label: "Wait, what does it cost?", next: "services" },
-      { label: "Back to projects", next: "work" },
+      { label: "What does it cost?", next: "cost" },
+      { label: "Show me proof", next: "proof" },
+      { label: "Book a 30-min call", href: offer.calendlyUrl },
     ],
   },
   thanks: {
     id: "thanks",
     messages: [
-      {
-        kind: "text",
-        text: "Got it, that went straight to Marco. He replies by email first. If talking live is easier, grab 30 minutes on Calendly.",
-      },
-      {
-        kind: "link",
-        label: "Book a 30-min call",
-        href: offer.calendlyUrl,
-      },
+      text("Got it. That went straight to Marco."),
+      text("He replies by email first. Want to talk sooner?"),
+      { kind: "link", label: "Book a 30-min call", href: offer.calendlyUrl },
     ],
-    choices: [{ label: "Back to projects", next: "work" }],
+    choices: [
+      { label: "What has Marco built?", next: "work" },
+      { label: "Show me proof", next: "proof" },
+      { label: "See full prices", href: "/promise/" },
+    ],
   },
   returning: {
     id: "returning",
     messages: [
-      {
-        kind: "text",
-        text: "Yo, welcome back. Good to see you again. Want the whiteboard story, the work, or Marco himself?",
-      },
+      text("Yo, welcome back."),
+      text("Marco helps Orlando shops turn lookers into bookings. Pick one."),
     ],
-    choices: [
-      { label: "Who is Marco?", next: "personal" },
-      { label: "What has Marco built?", next: "work" },
-      { label: "How can Serrano Signal help my business?", next: "services" },
-    ],
+    choices: startChoices,
   },
   fallback: {
     id: "fallback",
     messages: [
-      {
-        kind: "text",
-        text: "That one is outside what I actually know, and I would rather say so than guess. Try me on the work, the whiteboard story, or Marco himself. Pets, anime, teams, games, all fair game.",
-      },
+      text("I do not know that one. No guessing."),
+      text("Ask me about Marco, his work, or help for your business."),
     ],
-    choices: [
-      { label: "Who is Marco?", next: "personal" },
-      { label: "What has Marco built?", next: "work" },
-      { label: "How can Serrano Signal help my business?", next: "services" },
-    ],
+    choices: startChoices,
   },
 };
 
 export const composerSuggestions: { label: string; next: NodeId }[] = [
-  { label: "Whiteboard story", next: "demo-drive-hub" },
-  { label: "Shipped work", next: "work" },
   { label: "Who is Marco?", next: "personal" },
-  { label: "Concept demos", next: "spec-demos" },
-  { label: "Resume", next: "resume" },
-  { label: "What does it cost?", next: "services" },
+  { label: "What has Marco built?", next: "work" },
+  { label: "How can Marco help my business?", next: "services" },
+  { label: "What does it cost?", next: "cost" },
+  { label: "Show me proof", next: "proof" },
+  { label: "Concept demos (labeled)", next: "spec-demos" },
 ];
 
 export const uiCopy = {
   everything: "Everything",
   menuTitle: "Everything",
   close: "Close",
-  composerPlaceholder: "Ask Gon anything. The work, Marco, the whiteboard story...",
+  composerPlaceholder: "Ask Gon. Marco, his work, or your business...",
   send: "Send",
   privacy:
     "This site uses Google Analytics 4 to count page views and actions like pricing views and brief submissions, only after you accept analytics. No personal information is sent in analytics events, nothing is sold, and declining, Do Not Track, or Global Privacy Control means analytics never loads.",
@@ -309,7 +388,7 @@ export const uiCopy = {
     namePlaceholder: "Your name",
     emailPlaceholder: "you@example.com",
     messagePlaceholder:
-      "Starting point (Discovery, Design, Launch, or not sure), your timeline, a link if you have one, and the problem you want fixed",
+      "Where customers get stuck, your timeline, and a link if you have one",
     send: "Send message",
     sending: "Sending...",
     error: "That did not go through. Use the direct email link below instead.",
@@ -345,7 +424,7 @@ export const desktopCopy = {
   projectsTitle: "Projects",
   projectsIntro: "Real bottlenecks, simpler tools, and live links. Open whichever problem looks familiar.",
   contactTitle: "Message me",
-  contactIntro: `Tell me what is slowing things down, roughly when you want it fixed, and a link if you have one. Not sure which sprint fits? Pick "Not sure" and we will sort it out together. This goes straight to Marco at ${offer.email}, not Gon.`,
+  contactIntro: `Tell me what is slowing things down, roughly when you want it fixed, and a link if you have one. Not sure which step fits? Pick "Not sure" and we will sort it out together. This goes straight to Marco at ${offer.email}, not Gon.`,
   backToProjects: "Back to projects",
   caseStudy: "Case study",
   discussCta: "Discuss a similar problem",
@@ -399,12 +478,12 @@ export const desktopNotes: DesktopNote[] = [
       { kind: "heading", text: `Founding Client Discovery: ${founding.priceLabel} (regular ${founding.regularPriceLabel}, first ${founding.spots} clients)` },
       {
         kind: "paragraph",
-        text: `Same sprint, same ${founding.timelineLabel} timeline. What you get: ${getSprint("discovery").includes}, plus ${offer.terms.walkthroughLabel}. Discovery also carries the ${offer.terms.upgradeCreditLabel}.`,
+        text: `Same work, same ${founding.timelineLabel}. What you get: ${getSprint("discovery").includes}, plus ${offer.terms.walkthroughLabel}. Discovery also gives the ${offer.terms.upgradeCreditLabel}.`,
       },
       { kind: "heading", text: `Design: ${getSprint("design").priceLabel} (${getSprint("design").timelineLabel})` },
       {
         kind: "paragraph",
-        text: "Wireframes through a clickable prototype and build-ready specs for one core flow, priced and timed up front so you can plan around it instead of waiting on a quote.",
+        text: "Page sketches, a clickable preview, and clear build notes for one main path. Price and timing are set up front, so no waiting on a quote.",
       },
       { kind: "heading", text: `Launch: ${getSprint("launch").priceLabel} (${getSprint("launch").timelineLabel})` },
       {
@@ -414,12 +493,12 @@ export const desktopNotes: DesktopNote[] = [
       { kind: "heading", text: "Digital marketing, measured" },
       {
         kind: "paragraph",
-        text: "Marco is a growth-minded digital marketer as well as a product designer: GA4 and Mixpanel analytics with KPI and SMART goals, A/B testing in Python and SQL, local SEO and citations, campaign planning, and social media strategy. That training is coursework and academic practice, labeled as such, and it shapes how every sprint is measured: record the starting number first, ship the fix, then check what moved. No invented client marketing results.",
+        text: "Marco studies marketing and design together: website numbers, search, ads, and social. That training is coursework, labeled as such. It shapes the work: note the starting number, ship the fix, then check what moved. No invented client results.",
       },
       { kind: "heading", text: "Terms, in the open" },
       {
         kind: "paragraph",
-        text: `${offer.terms.paymentSummary} ${offer.terms.summary} ${offer.terms.handoffLabel} ${offer.terms.carePlanLabel} ${processLine} Exact dates are confirmed after kickoff.`,
+        text: `${offer.terms.paymentSummary} ${offer.terms.summary} ${offer.terms.handoffLabel} ${offer.terms.carePlanLabel} ${processLine} Exact dates are confirmed after we start.`,
       },
       { kind: "heading", text: "Availability" },
       {
@@ -478,7 +557,7 @@ export const desktopNotes: DesktopNote[] = [
       { kind: "heading", text: "What comes next" },
       {
         kind: "paragraph",
-        text: `Client work now runs through Serrano Signal: Discovery, Design, and Launch sprints with prices in the open. Founding Client Discovery: ${founding.priceLabel} (regular ${founding.regularPriceLabel}, first ${founding.spots} clients). By 2031 I want to lead a product team that turns messy information into simple tools. Until then I keep shipping the smaller fix.`,
+        text: `Client work now runs through Serrano Signal: Discovery, Design, and Launch, with prices in the open. Founding Client Discovery: ${founding.priceLabel} (regular ${founding.regularPriceLabel}, first ${founding.spots} clients). By 2031 I want to lead a product team that turns messy information into simple tools. Until then I keep shipping the smaller fix.`,
       },
       {
         kind: "paragraph",
@@ -518,7 +597,7 @@ export const desktopNotes: DesktopNote[] = [
         kind: "paragraph",
         text: "Most teams overcomplicate software early because adding features feels safer than making a clear choice. Here is how I approach builds.",
       },
-      { kind: "heading", text: "Sprints with terms in the open" },
+      { kind: "heading", text: "Prices and terms in the open" },
       {
         kind: "paragraph",
         text: `${pricingLine} ${offer.terms.paymentSummary} ${offer.terms.summary}`,
@@ -535,7 +614,7 @@ export const desktopNotes: DesktopNote[] = [
       { kind: "heading", text: "Design is how a product thinks" },
       {
         kind: "paragraph",
-        text: "A clean visual layer cannot save a confusing flow. Think of a Valorant comp with five duelists and no smokes: flashy on paper, messy the second the round starts. Simple usually scales better than clever.",
+        text: "A clean visual layer cannot save a confusing booking path. Think of a Valorant comp with five duelists and no smokes: flashy on paper, messy the second the round starts. Simple usually scales better than clever.",
       },
       { kind: "heading", text: "Privacy and accessibility belong in v1" },
       {

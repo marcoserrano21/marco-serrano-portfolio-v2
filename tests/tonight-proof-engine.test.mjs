@@ -1,8 +1,8 @@
-// Tonight proof engine gates (Marco, Dec 28, 2026): three doors kept
-// separate, preview-plus-plan Discovery with a delivery-only guarantee,
-// $99 Care Plan as a monthly engine after Launch (no $99 product before
-// it), missed-call text-back quoted in Discovery, honest dated scorecard,
-// generalist proof across categories, Orlando, Florida only.
+// Tonight proof engine gates (Marco, Dec 28, 2026, plain words Dec 29):
+// three doors kept separate, see-the-fix-first Discovery with a
+// timing-only promise, $99 Care Plan after Launch (no $99 product
+// before it), missed-call text-back priced in Discovery, honest dated
+// scorecard, proof across categories, Orlando, Florida only.
 import assert from "node:assert/strict";
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
@@ -41,19 +41,17 @@ test("scorecard and proof routes, loadings, and sitemap entries exist", () => {
 });
 
 test("delivery guarantee is preview in 7 days or second half waived, never revenue", () => {
-  assert.match(offer, /preview is delivered within 7 days of kickoff or the second half/);
+  assert.match(offer, /clickable Discovery preview arrives within 7 days after we start, or you do not pay the second half/);
+  // Guarantee lives once on Orlando and Promise, and in typed Gon
+  // promise answers. Proof and Scorecard close on price instead.
   for (const rel of [
     "app/orlando/page.tsx",
     "app/promise/page.tsx",
-    "app/scorecard/page.tsx",
-    "app/proof/page.tsx",
-    "content/conversation.ts",
-    "content/gonKnowledge.ts",
     "lib/gonCorpus.ts",
   ]) {
     const text = read(rel);
     assert.ok(
-      /deliveryGuaranteeLabel|preview is delivered within 7 days of kickoff or the second half|Discovery preview in 7 days or the second half is waived/.test(text),
+      /deliveryGuaranteeLabel|preview arrives within 7 days after we start|Preview in 7 days or the second half is waived|clickable fix/.test(text),
       `${rel} must carry the delivery guarantee`,
     );
     assert.ok(
@@ -63,33 +61,33 @@ test("delivery guarantee is preview in 7 days or second half waived, never reven
   }
 });
 
-test("three doors: free snapshot outreach-only, preview-plus-plan, no $99 product", () => {
-  assert.match(offer, /free 48-hour leak snapshot is outreach-only/i);
-  assert.match(offer, /one screenshot and one named leak/);
-  assert.match(offer, /not a full build and not something you can order/);
-  assert.match(offer, /preview-plus-plan/);
+test("three doors: free snapshot outreach-only, see the fix first, no $99 product", () => {
+  assert.match(offer, /free 48-hour snapshot is outreach-only/i);
+  assert.match(offer, /one screenshot and one problem named/);
+  assert.match(offer, /Not a full build, and not something you can order/);
+  assert.match(offer, /Discovery: see the fix first/);
   assert.match(offer, /export const threeDoors/);
-  assert.match(read("app/promise/page.tsx"), /no\s+separate monthly product/i);
+  assert.match(read("app/promise/page.tsx"), /Nothing to buy monthly before Launch/);
   assert.ok(!/2 small updates/.test(allSource), "old care wording reconciled to one small fix");
 });
 
-test("care engine: monthly post, drafted review replies, one small fix, numbers snapshot", () => {
+test("care plan: monthly post, drafted review replies, one small fix, numbers snapshot", () => {
   for (const phrase of [
-    "monthly Google Business Profile post",
+    "one Google post a month",
     "review replies drafted for your approval",
     "one small fix a month",
     "monthly numbers snapshot",
-    "hosting oversight, SSL and uptime checks, and bug fixes",
-    "Care Plan is $99/month via Stripe Subscription",
+    "checks that your site stays up and secure, and bug fixes",
+    "Care Plan is $99/month through Stripe",
     "Cancel with 7 days notice",
   ]) {
-    assert.ok(offer.includes(phrase), `offer.ts missing care engine phrase: ${phrase}`);
+    assert.ok(offer.includes(phrase), `offer.ts missing care plan phrase: ${phrase}`);
   }
 });
 
-test("missed-call text-back is a Launch add-on quoted in Discovery, client-owned tools", () => {
-  assert.match(offer, /Missed-call text-back setup is a Launch add-on, quoted in Discovery/);
-  assert.match(offer, /No reselling and no AI receptionist/);
+test("missed-call text-back is a Launch add-on priced in Discovery, tools you own", () => {
+  assert.match(offer, /Missed-call text-back is a Launch add-on, priced in Discovery/);
+  assert.match(offer, /No reselling\. No AI receptionist/);
   assert.ok(!/text-back[^.]*\$\d/i.test(allSource), "text-back price is not approved, stays unpriced");
 });
 
@@ -108,17 +106,17 @@ test("scorecard numbers are dated, exact, and zero clients is plain", () => {
     assert.ok(offer.includes(row), `scorecard row missing: ${row}`);
   }
   const page = read("app/scorecard/page.tsx");
-  assert.match(page, /Zero clients\./);
-  assert.match(page, /headline, not the footnote/);
+  assert.match(page, /Zero clients,/);
+  assert.match(page, /in writing\./);
   assert.match(page, /primaryHref=\{offer\.applyHref\}/);
   assert.ok(!/<form\b/i.test(page), "scorecard has no form");
 });
 
-test("proof is generalist across categories, concept labeled, demos from content", () => {
+test("proof crosses categories, concept labeled, demos from content", () => {
   const page = read("app/proof/page.tsx");
   assert.match(page, /getProject\("spec-demos"\)/);
-  assert.match(page, /generalist studio for local service businesses with booking\s+friction/);
-  assert.match(page, /Orlando, Florida, and working remote across the United States/);
+  assert.match(page, /Seven labeled concept demos\. Different trades, same booking problem/);
+  assert.match(page, /founding\.priceLabel/);
   assert.match(page, /Concept/);
   assert.match(page, /not clients/);
   assert.ok(!/serrano-[a-z0-9-]+\.pages\.dev/.test(page), "demo URLs come from projects.ts");
@@ -137,14 +135,21 @@ test("public copy names Orlando, Florida only, never the neighborhood", () => {
   }
 });
 
-test("Gon pricing answers carry guarantee, care engine, text-back, scorecard pointer", () => {
-  for (const rel of ["content/conversation.ts", "content/gonKnowledge.ts", "lib/gonCorpus.ts"]) {
-    const text = read(rel);
-    assert.match(text, /deliveryGuaranteeLabel|preview in 7 days/, `${rel} guarantee`);
-    assert.match(text, /carePlanLabel/, `${rel} care engine via offer label`);
-    assert.match(text, /textBackAddonLabel|text-back/i, `${rel} text-back`);
-    assert.match(text, /\/scorecard\//, `${rel} scorecard pointer`);
-  }
+test("Gon help answer stays short; detail lives behind cost, proof, and promise", () => {
+  const conversation = read("content/conversation.ts");
+  const services = conversation.slice(conversation.indexOf("  services: {"), conversation.indexOf('  "get-first": {'));
+  assert.match(services, /Marco finds where your site loses calls and bookings/);
+  assert.match(services, /What do I get first\?/);
+  assert.match(services, /What does it cost\?/);
+  assert.match(services, /Show me proof/);
+  assert.ok(!/carePlanLabel|deliveryGuaranteeLabel|textBackAddonLabel/.test(services),
+    "services answer must not dump terms labels");
+  const corpus = read("lib/gonCorpus.ts");
+  assert.match(corpus, /Preview in 7 days or the second half is waived/);
+  assert.match(corpus, /href: "\/scorecard\/",/);
+  assert.match(corpus, /href: "\/proof\/",/);
+  assert.match(corpus, /href: "\/promise\/",/);
+  assert.match(corpus, /href: "\/orlando\/",/);
 });
 
 test("audit fix round: exact categories, non-salon first, repetition caps, one Apply path", () => {
@@ -156,10 +161,7 @@ test("audit fix round: exact categories, non-salon first, repetition caps, one A
 
   // Category line matches the actual seven demos; no Pilates demo exists.
   assert.ok(!/pilates/i.test(orlando), "orlando must not claim a Pilates demo");
-  assert.match(
-    orlando,
-    /one mobile detailing business, two house-cleaning companies, one Brazilian Jiu-Jitsu\s+academy, and three salons/,
-  );
+  assert.match(orlando, /detailing, house cleaning,\s+Brazilian Jiu-Jitsu, and salons/);
 
   // Non-salon demos lead on proof and orlando (hero is the detailing demo).
   for (const [rel, text] of [["orlando", orlando], ["proof", proof]]) {
@@ -167,11 +169,11 @@ test("audit fix round: exact categories, non-salon first, repetition caps, one A
     const detailing = text.indexOf("detailing");
     assert.ok(detailing !== -1, `${rel} names detailing`);
   }
-  assert.match(proof, /mobile detailing, house cleaning, Brazilian Jiu-Jitsu, and salons/);
+  assert.match(proof, /detailing, house cleaning, Brazilian Jiu-Jitsu, and salons/);
 
-  // Leak quotes are framed as findings, not template bugs.
-  assert.match(proof, /What we found on their site: \{demo\.friction\}/);
-  assert.match(proof, /quoted from what we found on their\s+site/);
+  // Findings are framed plainly: found, then concept fix.
+  assert.match(proof, /Found: \{demo\.friction\}/);
+  assert.match(proof, /what we found,\s+then the concept fix/);
 
   // Three-doors intros do not repeat the door labels verbatim.
   for (const [rel, text] of [["orlando", orlando], ["promise", promise]]) {
@@ -191,7 +193,7 @@ test("audit fix round: exact categories, non-salon first, repetition caps, one A
     assert.ok((text.match(/guarantee/gi) ?? []).length <= 2, `${rel} guarantee mentions over cap`);
     assert.ok((text.match(/text-?back/gi) ?? []).length <= 1, `${rel} text-back mentions over cap`);
   }
-  assert.match(promise, /Missed-call text-back setup is a Launch add-on/);
+  assert.match(promise, /Missed-call text-back is an add-on, priced in Discovery/);
   assert.match(orlando, /textBackAddonLabel/);
 
   // One proof link in the orlando concept section; shell has no Apply link
@@ -215,7 +217,7 @@ test("PR40 audit fix round: date, dedupe, care alignment, guarantee scope, Gon s
   assert.equal((desktop.match(/href="\/promise\/">Written promise/g) ?? []).length, 1);
   assert.match(orlando, /offer\.terms\.carePlanLabel/);
   assert.match(promise, /offer\.terms\.carePlanLabel/);
-  assert.match(offer, /preview is delivered within 7 days of kickoff or the second half/);
-  assert.match(offer, /full Discovery sprint.*7 to 10 days/);
+  assert.match(offer, /clickable Discovery preview arrives within 7 days after we start, or you do not pay the second half/);
+  assert.match(offer, /Full Discovery takes 7 to 10 days/);
   assert.ok(!chat.includes("if (state.turns.length <= 1) return;"), "initial Gon suggestions scroll into view");
 });

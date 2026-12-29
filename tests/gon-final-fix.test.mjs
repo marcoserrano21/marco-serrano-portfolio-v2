@@ -17,7 +17,7 @@ const corpus = [
     topic: "work",
     standalone: true,
     title: "Shipped work and projects",
-    text: "Start with Demo Drive Hub, the whiteboard fix people adopted. Virtual Office, RealCost, and Locked-In are shipped tools too. Concept Demos are concepts, not clients; coursework is labeled coursework; Easy Mode (killed concept, kept as portfolio proof only, sample data, not a live or selected product). Which one sounds like your problem?",
+    text: "Start with Demo Drive Hub, the whiteboard fix. Virtual Office, RealCost, and Locked-In are shipped tools. Concept demos are concepts, not clients. Coursework is labeled coursework. Easy Mode is a killed concept, portfolio proof only, sample data, not live. Which one sounds like your problem?",
     keywords: ["projects", "portfolio", "work", "best work", "best projects", "shipped work", "built", "shipped", "case study", "case studies"],
     facets: ["metrics"],
   },
@@ -27,10 +27,9 @@ const corpus = [
     standalone: true,
     title: "Who is Marco Serrano",
     text: [
-      "Marco Serrano is the designer and digital marketer behind Serrano Signal in Orlando. Born in the Philippines, with family in California, he moved from California to Florida in 2021 to reset and focus on building simpler tools.",
-      "He lives in Orlando, Florida with his girlfriend, his dog Penny, and two cats, Pixel and Spock. His favorite food is any Filipino food, and his favorite place is home, plus seriously Hawai'i because he felt like he belonged there.",
-      "By day he works as a customer experience advisor at a major EV company in Orlando. Off the clock: favorite anime is Hunter x Hunter (yes, that is why I am Gon), alongside Jujutsu Kaisen, One Punch Man, and Code Geass. He roots for the LA Lakers, 49ers, and Paper Rex, and plays Valorant, Marvel Rivals, and CS:GO.",
-      "Design taste is minimalist, music spans across decades, and his work through Serrano Signal focuses on turning clunky flows into calm ones. Curious about any part of that, or want to see what he has built?",
+      "Marco runs Serrano Signal in Orlando, Florida.",
+      "He lives with his girlfriend, Penny the dog, and cats Pixel and Spock.",
+      "Born in the Philippines, family in California, moved in 2021. Filipino food, Hawai'i, Hunter x Hunter, hence Gon.",
     ].join("\n\n"),
     keywords: ["who is marco", "about marco", "marco serrano", "who is he", "bio", "introduce", "personal"],
   },
@@ -67,50 +66,44 @@ test("Gon 'best work' asks route to shipped work/projects, not personal or fallb
     assert.match(text, /Demo Drive Hub/, `"${q}" must list shipped work`);
     assert.doesNotMatch(text, /Penny|Pixel|Spock/, `"${q}" must not answer with personal facts`);
     assert.doesNotMatch(text, /do not have|outside what I know|Blank on/i, `"${q}" must not fall back`);
-    assert.deepEqual(answer.choices.map((c) => c.label), ["Show me the case study","What else is on the proof page?","Who is Marco?"]);
+    assert.deepEqual(answer.choices.map((c) => c.label), ["Demo Drive Hub story","Concept demos (labeled)","How can Marco help my business?"]);
     for (const mobile of [true, false]) {
       const first = pickTurnChoices({topic: answer.topic,nodeId: answer.nodeId,baseChoices: answer.choices,turnIndex: 1,mobile});
       const second = pickTurnChoices({topic: answer.topic,nodeId: answer.nodeId,baseChoices: answer.choices,previousChoiceSetKey: first.setKey,turnIndex: 2,mobile});
       assert.equal(first.choices.length, 3);
       assert.equal(second.choices.length, 3);
-      assert.equal(second.reset, true);
-      assert.deepEqual(second.choices.map(c=>c.label), ["Who is Marco?","What has Marco built?","How can Serrano Signal help my business?"]);
+      assert.notEqual(second.reset, true);
+      assert.deepEqual(second.choices.map(c=>c.label), ["Demo Drive Hub story","Concept demos (labeled)","How can Marco help my business?"]);
     }
   }
   assert.equal(normalizeChoiceLabel("Show me Marco's best work"), "work");
   assert.equal(normalizeChoiceLabel("best work"), "work");
 });
 
-test("repeat 'Who is Marco?' varies paragraph order, never verbatim", () => {
+test("repeat 'Who is Marco?' stays short, plain, and capped", () => {
   const first = composeGonAnswer("Who is Marco?", corpus, undefined, { repeatCount: 0 });
-  const repeat1 = composeGonAnswer("Who is Marco?", corpus, undefined, { repeatCount: 1 });
-  const repeat2 = composeGonAnswer("Who is Marco?", corpus, undefined, { repeatCount: 2 });
-  assert.notEqual(textOf(repeat1), textOf(first), "first repeat must not replay verbatim");
-  assert.notEqual(textOf(repeat2), textOf(first), "second repeat must not replay verbatim");
-  assert.notEqual(textOf(repeat2), textOf(repeat1), "repeats must differ from each other");
-  // Same facts, different sequence: first bubble changes, facts all remain.
-  const firstBubble = (a) => a.messages.find((m) => m.kind === "text")?.text ?? "";
-  assert.notEqual(firstBubble(repeat1), firstBubble(first));
+  const repeat = composeGonAnswer("Who is Marco?", corpus, undefined, { repeatCount: 1 });
+  assert.equal(textOf(repeat), textOf(first), "plain answers stay consistent, no meta openers");
+  const bubbles = first.messages.filter((m) => m.kind === "text").map((m) => m.text);
+  assert.ok(bubbles.length <= 3, `max 3 bubbles, got ${bubbles.length}`);
+  assert.ok(bubbles.join(" ").split(/\s+/).length <= 55, "max 55 words");
   for (const fact of ["Orlando, Florida", "girlfriend", "Penny", "Pixel", "Spock", "Hunter x Hunter", "Philippines", "Serrano Signal"]) {
-    assert.ok(textOf(repeat1).includes(fact), `repeat missing fact ${fact}`);
+    assert.ok(textOf(first).includes(fact), `missing fact ${fact}`);
   }
-  // Chip path shares the counter and rotates instead of replaying the node.
-  const chat = read("components/Chat.tsx");
-  assert.match(chat, /next === "personal"[\s\S]*?askedCountsRef\.current\.get\("who is marco\?"\)/);
-  assert.match(chat, /Same Marco, fresh angle/);
+  assert.deepEqual(first.choices.map((c) => c.label), ["Tell me more about Marco", "What is Marco studying?", "What has Marco built?"]);
 });
 
 test("Gon work list labels Easy Mode a killed concept / portfolio proof, not selected or live product", () => {
   const work = composeGonAnswer("Show me Marco's best work", corpus);
-  assert.match(textOf(work), /Easy Mode \(killed concept, kept as portfolio proof only[^)]*not a live or selected product\)/);
+  assert.match(textOf(work), /Easy Mode is a killed concept, portfolio proof only, sample data, not live/);
   assert.doesNotMatch(textOf(work), /Selected work|live neighborhood rewards concept/);
 
   const corpusSrc = read("lib/gonCorpus.ts");
-  assert.match(corpusSrc, /Easy Mode \(killed concept, kept as portfolio proof only, sample data, not a live or selected product\)/);
+  assert.match(corpusSrc, /Easy Mode is a killed concept, portfolio proof only, sample data, not live/);
   assert.doesNotMatch(corpusSrc, /Easy Mode \(live neighborhood rewards concept/);
 
   const conversation = read("content/conversation.ts");
-  assert.match(conversation, /Easy Mode \(killed concept, kept as portfolio proof only\)/);
-  assert.match(conversation, /A killed neighborhood rewards club concept, kept as portfolio proof only/);
+  assert.match(conversation, /Killed concept\. Kept as portfolio proof only\./);
+  assert.match(conversation, /Not a live product\. No clients or revenue claimed\./);
   assert.doesNotMatch(conversation, /A live neighborhood rewards club concept/);
 });

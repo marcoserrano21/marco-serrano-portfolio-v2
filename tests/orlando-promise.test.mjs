@@ -33,7 +33,7 @@ test("metadata titles and descriptions match the approved draft without duplicat
   assert.match(orlando, /title:\s*\{\s*absolute:\s*title\s*\}/);
   assert.match(
     orlando,
-    /Orlando UI\/UX and digital marketing for small businesses\. Start with Discovery: an audit, a marketing check, and a clickable preview of the fix in \$\{discovery\.timelineLabel\}\. You own the site, domain, and source\./,
+    /Orlando booking fixes for small businesses\. Discovery shows a clickable fix in \$\{discovery\.timelineLabel\}\. Founding \$\{founding\.priceLabel\} for the first \$\{founding\.spots\} clients\. You own your site and domain\./,
   );
   assert.match(orlando, /alternates:\s*\{\s*canonical:\s*url\s*\}/);
 
@@ -44,7 +44,7 @@ test("metadata titles and descriptions match the approved draft without duplicat
   assert.match(promise, /title:\s*\{\s*absolute:\s*title\s*\}/);
   assert.match(
     promise,
-    /Fixed prices, written terms\. Discovery \$\{discovery\.priceLabel\}, founding \$\{founding\.priceLabel\} for the first \$\{founding\.spots\} clients\. Design \$\{design\.priceLabel\}\. Launch \$\{launch\.priceLabel\}\. You own hosting, domain, and source\. No lock-in, no revenue promises\./,
+    /Fixed prices, written terms\. Discovery \$\{founding\.priceLabel\} for the first \$\{founding\.spots\} clients, then \$\{discovery\.priceLabel\}\. Design \$\{design\.priceLabel\}\. Launch \$\{launch\.priceLabel\}\. You own your site and domain\./,
   );
   assert.match(promise, /alternates:\s*\{\s*canonical:\s*url\s*\}/);
 });
@@ -125,7 +125,7 @@ test("honesty, no-form, no-rating, and no-em-dash guardrails hold", () => {
   }
   assert.match(orlando, /Do you promise more bookings\?/);
   assert.match(orlando, /No\. Nobody honest can\./);
-  assert.match(promise, /No money-back guarantee,/);
+  assert.match(promise, /No money-back guarantee\./);
 });
 
 test("JSON-LD has BreadcrumbList and WebPage on both pages, FAQPage matching visible FAQ on orlando", () => {
@@ -206,7 +206,7 @@ test("QA fix round: no header Send a brief, promise hero has no CTA pair, no act
   // Price-row repetition trims on promise page.
   assert.match(
     promise,
-    /description:\s*"Audit of one flow, marketing check, clickable preview of the key fix, prioritized fix plan\."/,
+    /description:\s*\n?\s*"Marco checks one booking step, plus your marketing\. You get a clickable fix and a plan in order\."/,
   );
   const afterLaunchBlock = promise.match(/name:\s*"After launch",[\s\S]*?\n  \},/)?.[0] ?? "";
   assert.ok(afterLaunchBlock.length > 0, "missing After launch price row");
@@ -232,13 +232,13 @@ test("independent audit fixes: headlines, reply window, caption dedupe, column w
   const css = read("app/globals.css");
 
   // Exact hero headlines and removal of old ones.
-  assert.ok(orlando.includes("Orlando is trying to book you."));
-  assert.ok(orlando.includes("Your website is talking them out of it."));
+  assert.ok(orlando.includes("Orlando is trying"));
+  assert.ok(orlando.includes("to book you."));
   assert.ok(!orlando.includes("Your customers are trying to book."));
   assert.ok(!orlando.includes("Something is getting in the way."));
 
-  assert.ok(promise.includes("Every Serrano Signal price, in writing,"));
-  assert.ok(promise.includes("before you pay a dollar."));
+  assert.ok(promise.includes("Every price, in writing,"));
+  assert.ok(promise.includes("before you pay."));
   assert.ok(!promise.includes("Everything in writing,"));
   assert.ok(!promise.includes("before you pay anything."));
 

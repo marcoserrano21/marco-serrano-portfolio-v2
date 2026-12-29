@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import { OfferCtaPair, OfferPageShell } from "@/components/OfferPageShell";
-import { offer, scorecard } from "@/content/offer";
+import { founding, offer, scorecard } from "@/content/offer";
 import { ogImage, siteName, siteUrl, studioName } from "@/lib/site";
 
 const title = "Honest Scorecard: Zero Clients, In Writing | Serrano Signal";
@@ -78,17 +78,15 @@ export default function ScorecardPage() {
         <p className="op-eyebrow">Serrano Signal · Scorecard · {scorecard.asOfLabel}</p>
         <h1 className="op-h1">
           <span className="op-reveal-line" style={{ "--op-delay": "0ms" } as CSSProperties}>
-            Zero clients.
+            Zero clients,
           </span>{" "}
           <span className="op-reveal-line" style={{ "--op-delay": "90ms" } as CSSProperties}>
-            That is the headline, not the footnote.
+            in writing.
           </span>
         </h1>
         <p className="op-subhead">
-          Most studios publish the highlight reel. Serrano Signal publishes the scoreboard while
-          it is still embarrassing, dated and updated weekly, so when the numbers move you can
-          see exactly when and how. No rounding up, no borrowed logos, no results that have not
-          happened.
+          Real numbers, updated weekly. No borrowed logos. Discovery: {founding.priceLabel},
+          first {founding.spots} clients.
         </p>
       </header>
 
@@ -108,23 +106,20 @@ export default function ScorecardPage() {
           ))}
         </dl>
         <p className="op-prose">
-          {scorecard.updatedLabel}. If a number has not moved, it stays printed as it is. A
-          founding spot leaves this page only when a signed agreement or a first payment claims
-          it, never on a maybe.
+          {scorecard.updatedLabel}. A founding spot leaves this page only on signed agreement or
+          first payment, never on a maybe.
         </p>
       </section>
 
       <section className="op-section" style={{ "--op-step": 2 } as CSSProperties}>
         <h2 className="op-h2">What exists instead of client results</h2>
         <p className="op-prose">
-          Seven concept demos, built before the pitch for local service businesses across
-          categories, each labeled concept with sample prices where real ones were not approved.
-          They prove how the work gets done. They do not prove what happened for a client,
-          because there is no client yet, and this page will say so until that changes.
+          Seven concept demos, built before the pitch, labeled concept. Sample prices where real
+          ones were not approved. They show how the work gets done, not client results.
         </p>
         <p className="op-inline-link-row">
           <Link href="/proof/" className="op-text-link">
-            See the concept proof across categories
+            See the proof page
           </Link>
         </p>
         <p className="op-inline-link-row">
@@ -137,7 +132,9 @@ export default function ScorecardPage() {
       <section className="op-section op-close" style={{ "--op-step": 3 } as CSSProperties}>
         <h2 className="op-h2">Want to be the first number that moves?</h2>
         <p className="op-prose">
-          Discovery is a preview-plus-plan, and the delivery guarantee is simple: the clickable preview is delivered within 7 days of kickoff or the second half of the Discovery fee is waived; the full sprint runs 7 to 10 days.
+          Discovery is {founding.priceLabel} for the first {founding.spots} clients, then{" "}
+          {founding.regularPriceLabel}, in {founding.timelineLabel}. Half to start, half on
+          delivery.
         </p>
         <OfferCtaPair
           primaryLabel="Start with a few questions"
@@ -145,7 +142,7 @@ export default function ScorecardPage() {
           secondaryLabel="Book a 30-minute call"
           secondaryHref={offer.calendlyUrl}
           secondaryExternal={true}
-          purposeLine={`Prefer email? ${offer.email} goes straight to Marco. Replies within one business day, Tuesday to Saturday.`}
+          purposeLine={`Prefer email? ${offer.email} goes straight to Marco.`}
         />
       </section>
     </OfferPageShell>

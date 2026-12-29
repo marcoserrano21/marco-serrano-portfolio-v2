@@ -69,12 +69,12 @@ const jsonLd = {
 };
 
 const deliverables = [
-  "A one-page bottleneck and funnel leak map: where the flow leaks, in the order it costs you most, with the evidence behind each call.",
-  "A marketing audit with a local SEO check: Google profile, reviews, and service-area presence. A check, not a ranking or traffic promise.",
-  "A data snapshot where the numbers are visible, plus 3 ranked growth moves in the order I would do them.",
-  "A prioritized fix list split into do-now, do-next, and skip, with rough effort for each.",
-  "A clickable working preview of the key fix, one core flow with sample data labeled. A preview you can click, not a finished rebuild.",
-  "A measurement plan, a recorded screen walkthrough checked for smooth playback, and the written teardown, yours either way. Marco runs the walkthrough call himself.",
+  "One page showing where customers give up, in the order it costs you most, with proof for each call.",
+  "A marketing check: Google listing, reviews, and where you show up in search. A check, not a ranking promise.",
+  "The numbers we can see, plus 3 fixes in the order I would do them.",
+  "A fix list in order: do now, do next, skip. Rough effort for each.",
+  "A clickable preview of the main fix, sample data labeled. A preview you can click, not a finished rebuild.",
+  "A plan for checking results, a recorded walkthrough, and the written teardown, yours either way. Marco runs the call himself.",
 ];
 
 export default function TeardownPage() {

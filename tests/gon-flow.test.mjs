@@ -6,7 +6,7 @@ const conv = readFileSync(new URL("../content/conversation.ts", import.meta.url)
 const chat = readFileSync(new URL("../components/Chat.tsx", import.meta.url), "utf8");
 const css = readFileSync(new URL("../app/globals.css", import.meta.url), "utf8");
 test("start exactly original 3, no booking opener, no Work with Marco", () => {
-  assert.deepEqual(GON_ORIGINAL_CHOICES.map(c=>c.label), ["Who is Marco?","What has Marco built?","How can Serrano Signal help my business?"]);
+  assert.deepEqual(GON_ORIGINAL_CHOICES.map(c=>c.label), ["Who is Marco?","What has Marco built?","How can Marco help my business?"]);
   for (const mobile of [true,false]) {
     const r = pickTurnChoices({nodeId:"start",turnIndex:0,mobile});
     assert.equal(r.choices.length,3); assert.equal(r.followUps,undefined);
@@ -22,11 +22,12 @@ test("each branch exactly 3, no repeats within set", () => {
     assert.deepEqual(r.choices.map(c=>c.label), GON_SCRIPTED_CHOICES[node].map(c=>c.label));
   }
 });
-test("reset after 2 steps returns original 3 with reset line", () => {
+test("no reset after 2 steps: choices follow the last answer at any depth", () => {
   const r = pickTurnChoices({nodeId:"work",turnIndex:2});
-  assert.equal(r.reset,true); assert.match(r.resetLine,/Want the tour again/);
-  assert.deepEqual(r.choices.map(c=>c.label), GON_ORIGINAL_CHOICES.map(c=>c.label));
-  assert.equal(gonFlowChoices("personal",2).reset,true);
+  assert.notEqual(r.reset,true); assert.equal(r.resetLine,undefined);
+  assert.deepEqual(r.choices.map(c=>c.label), ["Demo Drive Hub story","Concept demos (labeled)","How can Marco help my business?"]);
+  assert.equal(gonFlowChoices("personal",2).reset,false);
+  assert.deepEqual(gonFlowChoices("personal",9).choices.map(c=>c.label), ["Tell me more about Marco","What is Marco studying?","What has Marco built?"]);
 });
 test("mobile no scrollbars, stacked 44px choices, Ask Gon whole box", () => {
   assert.match(css, /\.chat-scroll::-webkit-scrollbar \{ display: none/);

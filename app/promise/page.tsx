@@ -14,7 +14,7 @@ const selfManagePrice = offer.terms.carePlanLabel.match(/\$0/)?.[0] ?? "";
 const smallChangeRate = "$75";
 
 const title = "Pricing & Written Promise | Serrano Signal, Orlando";
-const description = `Fixed prices, written terms. Discovery ${discovery.priceLabel}, founding ${founding.priceLabel} for the first ${founding.spots} clients. Design ${design.priceLabel}. Launch ${launch.priceLabel}. You own hosting, domain, and source. No lock-in, no revenue promises.`;
+const description = `Fixed prices, written terms. Discovery ${founding.priceLabel} for the first ${founding.spots} clients, then ${discovery.priceLabel}. Design ${design.priceLabel}. Launch ${launch.priceLabel}. You own your site and domain.`;
 const url = `${siteUrl}/promise/`;
 
 export const metadata: Metadata = {
@@ -74,23 +74,23 @@ const jsonLd = {
 const priceRows = [
   {
     name: discovery.name,
-    price: discovery.priceLabel,
-    note: `Founding ${founding.priceLabel}, first ${founding.spots} clients · ${discovery.timelineLabel}`,
+    price: founding.priceLabel,
+    note: `First ${founding.spots} clients · then ${discovery.priceLabel} · ${discovery.timelineLabel}`,
     description:
-      "Audit of one flow, marketing check, clickable preview of the key fix, prioritized fix plan.",
+      "Marco checks one booking step, plus your marketing. You get a clickable fix and a plan in order.",
   },
   {
     name: design.name,
     price: design.priceLabel,
     note: design.timelineLabel,
-    description: `Wireframes to a clickable prototype plus build-ready specs for one core flow. Your ${founding.priceLabel} Discovery credit applies here if booked within 30 days after Discovery.`,
+    description: `Page sketches, a clickable preview, and clear build notes for one main path. Your ${founding.priceLabel} Discovery credit applies here if booked within 30 days.`,
   },
   {
     name: launch.name,
     price: launch.priceLabel,
     note: launch.timelineLabel,
     description:
-      "Production build and deployment to hosting you own, domain connected, QA, source handoff. One landing page up to 8 sections, or an agreed small marketing site. Missed-call text-back setup is a Launch add-on, quoted in Discovery, on tools you own.",
+      "Your live site in accounts you own, domain connected, files handed over. One landing page up to 8 sections, or an agreed small site. Missed-call text-back is an add-on, priced in Discovery.",
   },
   {
     name: "After launch",
@@ -102,18 +102,18 @@ const priceRows = [
 
 const promises = [
   offer.terms.deliveryGuaranteeLabel,
-  "A clickable working preview in Discovery, not a slide deck about one.",
-  "Dates confirmed in writing after kickoff. If something slips, you hear it from me before the deadline, not after.",
-  "One consolidated revision round per sprint, and 14-day bug-fix support on delivered work.",
-  "A recorded walkthrough of every decision, so you can replay it without me.",
-  "You own the hosting account, the domain, and the source files at Launch. Forms go to your inbox. Analytics live in your account.",
-  "Replies within one business day, Tuesday to Saturday. Marco runs the calls himself.",
+  "A clickable preview in Discovery, not slides about one.",
+  "Dates in writing after we start. If something slips, you hear it before the deadline.",
+  "One round of changes per step, and 14-day bug-fix support.",
+  "A recorded walkthrough you can replay without me.",
+  "You own your site accounts, domain, and files at Launch. Forms go to your inbox.",
+  "Replies within one business day, Tuesday to Saturday. Marco runs the calls.",
 ];
 
 const nonPromises = [
-  "No rankings, traffic, bookings, or revenue numbers. Anyone promising those before seeing your business is guessing with your money.",
-  "No money-back guarantee, and no outcome is promised either. The delivery-timing promise on the Discovery preview is the only one of its kind. The rest of the risk control is the structure: small fixed start, half on delivery, preview before the bigger commitment, credit toward Design.",
-  "Ecommerce, member accounts, custom booking engines, custom backends, and complex migrations are quoted separately, never quietly stuffed into Launch.",
+  "No rankings, traffic, bookings, or revenue numbers. Anyone promising those is guessing with your money.",
+  "No money-back guarantee. The timing promise above is the only one of its kind. Risk stays low: small fixed start, half on delivery, preview first.",
+  "Online stores, member accounts, custom booking, and complex moves are priced separately, never stuffed into Launch.",
 ];
 
 export default function PromisePage() {
@@ -131,15 +131,15 @@ export default function PromisePage() {
         <p className="op-eyebrow">Serrano Signal · Written Terms</p>
         <h1 className="op-h1">
           <span className="op-reveal-line" style={{ "--op-delay": "0ms" } as CSSProperties}>
-            Every Serrano Signal price, in writing,
+            Every price, in writing,
           </span>{" "}
           <span className="op-reveal-line" style={{ "--op-delay": "90ms" } as CSSProperties}>
-            before you pay a dollar.
+            before you pay.
           </span>
         </h1>
         <p className="op-subhead">
-          Most agencies make you book a call to learn the price. Here is the price, what it
-          includes, what it does not, and what happens if you walk away.
+          No call needed to learn the price. Discovery is {founding.priceLabel} for the first{" "}
+          {founding.spots} clients, then {discovery.priceLabel}.
         </p>
       </header>
 
@@ -160,18 +160,16 @@ export default function PromisePage() {
           ))}
         </dl>
         <p className="op-prose">
-          Payment: {offer.terms.paymentLabel}, Stripe Invoicing. Founding Client Discovery is{" "}
-          {foundingHalf} and {foundingHalf}. A founding spot is claimed on signed agreement or
-          first payment, first-come, confirmed in writing before you pay.
+          Payment: {offer.terms.paymentLabel}, through Stripe Invoicing. Founding Client Discovery is{" "}
+          {foundingHalf} and {foundingHalf}. A spot is claimed on signed agreement or first
+          payment, confirmed in writing before you pay.
         </p>
       </section>
 
       <section className="op-section" style={{ "--op-step": 2 } as CSSProperties}>
         <h2 className="op-h2">Three ways in, kept separate</h2>
         <p className="op-prose">
-          These are separate commitments with separate prices, not a bundle you slide into.
-          There is no separate monthly product to buy before Launch: the Care Plan starts only
-          after a site is live.
+          Separate steps, separate prices. Nothing to buy monthly before Launch.
         </p>
         <ol className="op-step-list">
           {threeDoors.map((door, index) => (
@@ -191,7 +189,7 @@ export default function PromisePage() {
         </p>
         <p className="op-inline-link-row">
           <a href="/proof/" className="op-text-link">
-            See the concept proof across categories
+            See the proof page
           </a>
         </p>
       </section>
@@ -217,32 +215,31 @@ export default function PromisePage() {
       <section className="op-section" style={{ "--op-step": 4 } as CSSProperties}>
         <h2 className="op-h2">If you walk away</h2>
         <p className="op-prose">
-          You keep the Discovery plan and preview. At Launch you keep the site, domain, and source.
-          Care Plan cancels with 7 days notice, or self-manage for {selfManagePrice}. There is no
-          hostage clause and no exit fee. Ending a sprint early means you pay for work done,
-          stated in the proposal before we start.
+          You keep the Discovery plan and preview. At Launch, you keep the site, domain, and
+          files. No exit fee. Ending a step early means you pay for work done, stated before we
+          start.
         </p>
       </section>
 
       <section className="op-section" style={{ "--op-step": 5 } as CSSProperties}>
         <h2 className="op-h2">Who this is not for</h2>
         <p className="op-prose">
-          If you need ads managed, daily social posting, cold calls, or a full-time marketing
-          department, I am not that, and I will say so on the first call. Discovery is for owners
-          who suspect the website or booking flow is costing them customers and want to see the fix
-          before paying for the rebuild.
+          Need ads managed, daily posting, or cold calls? I am not that, and I will say so fast.
+          Discovery is for owners who think their site is costing them customers.
         </p>
       </section>
 
       <section className="op-section op-close" style={{ "--op-step": 6 } as CSSProperties}>
-        <h2 className="op-h2">Still reading? Good. That means the terms work for you.</h2>
+        <h2 className="op-h2">
+          Start with Discovery: {founding.priceLabel}, first {founding.spots} clients.
+        </h2>
         <OfferCtaPair
           primaryLabel="Start with a few questions"
           primaryHref={offer.applyHref}
           secondaryLabel="Book a 30-minute call"
           secondaryHref={offer.calendlyUrl}
           secondaryExternal={true}
-          purposeLine={`Prefer email? ${offer.email} goes straight to Marco. Replies within one business day, Tuesday to Saturday.`}
+          purposeLine={`Prefer email? ${offer.email} goes straight to Marco.`}
         />
       </section>
     </OfferPageShell>

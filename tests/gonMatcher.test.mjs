@@ -36,7 +36,7 @@ test("contact, timeline, and process signals route to retrieval chunks", () => {
 
 test("no stale offer terms in Gon engine copy", () => {
   const combined = `${matcher}\n${compose}\n${corpus}`.toLowerCase();
-  for (const stale of ["two revision rounds", "30 days", "three orlando locations", "three locations"]) {
+  for (const stale of ["two revision rounds", "three orlando locations", "three locations", "preview-plus-plan", "funnel leak"]) {
     assert.ok(!combined.includes(stale), `stale term in Gon engine: ${stale}`);
   }
 });

@@ -70,7 +70,7 @@ test("spec-demos project exists with 7 live concept demos, screenshots, and hone
     assert.equal(bytes.toString("ascii", 8, 12), "WEBP", `screenshot is not WebP: ${src}`);
   }
   assert.match(block, /width:\s*1200,\s*\n\s*height:\s*844/);
-  assert.match(block, /Not clients, no endorsement, no results claimed/i);
+  assert.match(block, /Not clients\. No results claimed\./i);
   assert.match(block, /0.*Clients claimed|0 clients claimed/i);
   assert.match(block, /sample data labeled/i);
   assert.match(block, /Dec 17 to 23, 2026/);
@@ -312,7 +312,7 @@ test("Gon knowledge, compose, corpus, and conversation enforce approved facts an
     "customer experience advisor at a major EV company",
     "minimalist",
     "across decades",
-    "any Filipino food",
+    "Filipino food",
     "born in the Philippines",
     "Hawai'i",
     "belonged there",

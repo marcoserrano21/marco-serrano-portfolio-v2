@@ -196,72 +196,37 @@ test("item 3: no duplicate visible Live or Resume labels on the same screen", ()
   assert.equal(resumeMatches.length, 1, "Everything sheet must have exactly one Resume entry");
 });
 
-test("item 4: Gon work density is tight and visible suggestions cap at 4 total", () => {
+test("item 4: Gon work answer is capped and visible suggestions are exactly 3", () => {
   const workStart = conv.indexOf("  work: {");
   const workBlock = conv.slice(workStart, conv.indexOf("  services: {", workStart));
-  const convWorkText = workBlock.match(/text:\s*"([^"]+)"/)?.[1] ?? "";
-  const convWords = wordCount(convWorkText);
-  assert.ok(convWords >= 40 && convWords <= 58, `conversation.ts work message must be 40-58 words, got ${convWords}`);
-  assert.ok(workBlock.includes("Easy Mode (killed concept, kept as portfolio proof only"));
-  assert.match(workBlock, /concepts,\s*not clients/i);
-  assert.match(workBlock, /coursework/i);
+  const bubbles = [...workBlock.matchAll(/text\("([^"]+)"\)/g)].map((m) => m[1]);
+  assert.ok(bubbles.length >= 1 && bubbles.length <= 3, `work bubbles ${bubbles.length}`);
+  const convWords = bubbles.reduce((sum, b) => sum + wordCount(b), 0);
+  assert.ok(convWords <= 55, `conversation.ts work answer must be <= 55 words, got ${convWords}`);
+  assert.match(workBlock, /Concept demos are labeled concepts, not clients/);
 
   const corpusWorkBlock = corpus.slice(corpus.indexOf('id: "work-overview"'), corpus.indexOf('id: "coursework-overview"'));
   const corpusWorkText = corpusWorkBlock.match(/text:\s*"([^"]+)"/)?.[1] ?? "";
   const corpusWords = wordCount(corpusWorkText);
-  assert.ok(corpusWords >= 40 && corpusWords <= 58, `gonCorpus.ts work-overview must be 40-58 words, got ${corpusWords}`);
-  assert.ok(
-    corpusWorkText.includes("Easy Mode (killed concept, kept as portfolio proof only, sample data, not a live or selected product)"),
-  );
+  assert.ok(corpusWords <= 55, `gonCorpus.ts work-overview must be <= 55 words, got ${corpusWords}`);
+  assert.ok(corpusWorkText.includes("Easy Mode is a killed concept, portfolio proof only, sample data, not live"));
   assert.ok(corpusWorkText.includes("Demo Drive Hub"));
   assert.ok(corpusWorkText.includes("Virtual Office"));
 
-  const workChoices = [
-    { label: "Virtual Office", next: "virtual-office" },
-    { label: "Concept demos (7 local businesses)", next: "spec-demos" },
-    { label: "RealCost", next: "realcost" },
-    { label: "Digital marketing coursework", next: "coursework" },
-    { label: "Demo Drive Hub", next: "demo-drive-hub" },
-    { label: "Locked-In", next: "locked-in" },
-    { label: "Easy Mode (killed concept)", next: "easy-mode" },
-    { label: "The Shape of AI Anxiety", next: "the-shape-of-ai-anxiety" },
-  ];
-
   for (const mobile of [false, true]) {
-    // Start turn cap (even if caller passes 2 follow-ups)
-    const start = pickTurnChoices({
-      nodeId: "start",
-      topic: "start",
-      baseChoices: [
-        { label: "Tell me the whiteboard story", next: "demo-drive-hub" },
-        { label: "Show me the work", next: "work" },
-        { label: "Who is Marco?", next: "personal" },
-      ],
-      baseFollowUps: [
-        { label: "Concept demos", next: "spec-demos" },
-        { label: "Okay, what does it cost?", next: "services" },
-      ],
-      turnIndex: 0,
-      mobile,
-    });
-    assert.ok(
-      start.choices.length + (start.followUps?.length ?? 0) <= 4,
-      `start turn exceeds 4 visible suggestions (mobile=${mobile})`,
-    );
-
-    const w1 = pickTurnChoices({ nodeId: "work", topic: "work", baseChoices: workChoices, turnIndex: 1, mobile });
-    const w2 = pickTurnChoices({ nodeId: "work", topic: "work", baseChoices: workChoices, previousChoiceSetKey: w1.setKey, turnIndex: 2, mobile });
+    const start = pickTurnChoices({ nodeId: "start", topic: "start", turnIndex: 0, mobile });
+    assert.equal(start.choices.length, 3, `start exactly 3 (mobile=${mobile})`);
+    assert.equal(start.followUps, undefined, "no 4th follow-up row");
+    const w1 = pickTurnChoices({ nodeId: "work", topic: "work", turnIndex: 1, mobile });
+    const w2 = pickTurnChoices({ nodeId: "work", topic: "work", previousChoiceSetKey: w1.setKey, turnIndex: 2, mobile });
     assert.equal(w1.choices.length, 3);
     assert.equal(w2.choices.length, 3);
-    assert.equal(w2.reset, true);
-
-    // Other node types stay <= 4 total
+    assert.notEqual(w2.reset, true, "work choices never reset mid-chain");
+    assert.deepEqual(w2.choices.map((c) => c.label), ["Demo Drive Hub story", "Concept demos (labeled)", "How can Marco help my business?"]);
     for (const nodeId of ["demo-drive-hub", "personal", "services", "unknown-x"]) {
       const r = pickTurnChoices({ nodeId, topic: nodeId, turnIndex: 3, mobile });
-      assert.ok(
-        r.choices.length + (r.followUps?.length ?? 0) <= 4,
-        `${nodeId} exceeds 4 visible suggestions (mobile=${mobile})`,
-      );
+      assert.equal(r.choices.length, 3, `${nodeId} exactly 3 (mobile=${mobile})`);
+      assert.equal(r.followUps, undefined, `${nodeId} no follow-up row`);
     }
   }
 

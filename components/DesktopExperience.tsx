@@ -933,10 +933,6 @@ export function DesktopExperience() {
                   Read my story
                 </button>
               </div>
-              <nav className="discover-links" aria-label="Work with Marco">
-                <a href="/orlando/">Orlando businesses</a>
-                <a href="/promise/">Written promise</a>
-              </nav>
               <nav className="bento-socials" aria-label="Social links">
                 {socialLinks.map((link) => (
                   <a

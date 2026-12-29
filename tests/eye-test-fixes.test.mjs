@@ -122,15 +122,15 @@ test("contact window never restores open on load and nudge is engagement-gated, 
   assert.ok(mobile.length > 0);
 });
 
-test("Demo Drive Hub Notion readMoreHref is typed, set only on demo-drive-hub, and rendered safely", () => {
-  const notionUrl = "https://crimson-surgeon-4c9.notion.site/The-Demo-Drive-Hub-28dc2787689780abbd0dda2d88ff91c4";
+test("Demo Drive Hub case study readMoreHref is typed, set only on demo-drive-hub, and rendered safely", () => {
+  const caseStudyUrl = "/case-study/demo-drive-hub/";
 
   assert.match(projects, /readMoreHref\?:\s*string;/);
   assert.match(projects, /readMoreLabel\?:\s*string;/);
 
   const hrefAssignments = projects.match(/readMoreHref:\s*"/g) ?? [];
   assert.equal(hrefAssignments.length, 1, "readMoreHref must be set only on demo-drive-hub");
-  assert.ok(projects.includes(`readMoreHref: "${notionUrl}"`), "demo-drive-hub must link the Notion case study");
+  assert.ok(projects.includes(`readMoreHref: "${caseStudyUrl}"`), "demo-drive-hub must link the canonical case study");
 
   const ddhStart = projects.indexOf('slug: "demo-drive-hub"');
   const ddhEnd = projects.indexOf('slug: "virtual-office"', ddhStart);

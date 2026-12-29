@@ -60,7 +60,7 @@ test("spec-demos project exists with 7 live concept demos, screenshots, and hone
     // Binaries travel as .b64 text (see scripts/decode-og.mjs), so a
     // fresh checkout has the .b64 until the decode step runs at build.
     const file = join(root, "public", src);
-    const stored = existsSync(file) ? file : `${file}.b64`;
+    const stored = existsSync(file) ? file : join(root, "assets-src", `${src}.b64`);
     assert.ok(existsSync(stored), `screenshot file missing on disk: ${src}`);
     const bytes = stored.endsWith(".b64")
       ? Buffer.from(readFileSync(stored, "utf8"), "base64")

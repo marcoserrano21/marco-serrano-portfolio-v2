@@ -18,7 +18,7 @@ test("easy-mode project exists with live link, screenshots, honest labels", () =
   assert.ok(block.includes("https://serrano-easy-mode-club.pages.dev/"));
   for (const src of ["/work/easy-mode-hero.webp", "/work/easy-mode-customer.webp", "/work/easy-mode-business.webp", "/work/easy-mode-mobile.webp"]) {
     assert.ok(block.includes(src), `missing visual ${src}`);
-    assert.ok(existsSync(join(root, "public", src)) || existsSync(join(root, "public", `${src}.b64`)), `visual file missing ${src}`);
+    assert.ok(existsSync(join(root, "public", src)) || existsSync(join(root, "assets-src", `${src}.b64`)), `visual file missing ${src}`);
   }
   assert.match(block, /sample data/i);
   assert.match(block, /0 clients claimed|Clients or revenue claimed \(concept\)/i);

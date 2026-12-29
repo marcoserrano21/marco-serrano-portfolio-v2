@@ -33,7 +33,7 @@ test("each flagship project has two labeled visuals that exist on disk", () => {
       const file = join(root, "public", src);
       // Binaries travel as .b64 text (see scripts/decode-og.mjs), so a
       // fresh checkout has the .b64 until the decode step runs.
-      const stored = existsSync(file) ? file : `${file}.b64`;
+      const stored = existsSync(file) ? file : join(root, "assets-src", `${src}.b64`);
       assert.ok(existsSync(stored), `visual missing on disk: ${src}`);
       assert.ok(statSync(stored).size < 220_000, `visual too heavy: ${src}`);
     }
@@ -140,7 +140,7 @@ test("AI Anxiety case carries live-essay artwork, honestly captioned", () => {
   assert.equal(srcs.length, 2, "AI Anxiety should carry two visuals");
   for (const src of srcs) {
     const file = join(root, "public", src);
-    const stored = existsSync(file) ? file : `${file}.b64`;
+    const stored = existsSync(file) ? file : join(root, "assets-src", `${src}.b64`);
     assert.ok(existsSync(stored), `visual missing on disk: ${src}`);
     assert.ok(statSync(stored).size < 220_000, `visual too heavy: ${src}`);
   }

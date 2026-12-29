@@ -74,6 +74,7 @@ const mobileShort: Record<string, { messages: Message[]; choices?: Choice[] }> =
       { label: "Whiteboard story", next: "demo-drive-hub" },
       { label: "Show the work", next: "work" },
       { label: "Who is Marco?", next: "personal" },
+      { label: "Work with Marco", href: "/apply/" },
     ],
   },
   work: { messages: [{ kind: "text", text: "Eight projects. Which problem looks familiar?" }] },
@@ -628,8 +629,7 @@ export function Chat({
                     <a
                       key={i}
                       href={message.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
+                      {...(message.href.startsWith("/") ? {} : { target: "_blank", rel: "noopener noreferrer" })}
                       className="bubble incoming inline-flex min-h-11 items-center font-semibold underline"
                     >
                       {message.label}
@@ -691,28 +691,32 @@ export function Chat({
               {turn.showResume && !onOpenResume ? <ResumeView /> : null}
               {isLatest && !turn.typing && turn.choices.length > 0 ? (
                 <div className="choice-sheet mt-2 overflow-hidden rounded-[18px] border">
-                  {turn.choices.map((choice) => (
-                    <button
-                      type="button"
-                      key={choice.label}
-                      onClick={() => visit(choice.next, choice.label)}
-                      className="choice-row flex min-h-12 w-full items-center justify-between gap-3 px-4 py-2.5 text-left text-sm font-medium"
-                    >
-                      <span className="min-w-0 flex-1 whitespace-normal break-words leading-snug">{choice.label}</span>
-                      <span className="shrink-0" aria-hidden="true">›</span>
-                    </button>
-                  ))}
-                  {turn.followUps?.map((choice) => (
-                    <button
-                      type="button"
-                      key={choice.label}
-                      onClick={() => visit(choice.next, choice.label)}
-                      className="choice-row flex min-h-12 w-full items-center justify-between gap-3 px-4 py-2.5 text-left text-sm font-medium text-[var(--app-muted)]"
-                    >
-                      <span className="min-w-0 flex-1 whitespace-normal break-words leading-snug">{choice.label}</span>
-                      <span className="shrink-0" aria-hidden="true">›</span>
-                    </button>
-                  ))}
+                  {turn.choices.map((choice) =>
+                    choice.href ? (
+                      <a key={choice.label} href={choice.href} className="choice-row flex min-h-12 w-full items-center justify-between gap-3 px-4 py-2.5 text-left text-sm font-medium">
+                        <span className="min-w-0 flex-1 whitespace-normal break-words leading-snug">{choice.label}</span>
+                        <span className="shrink-0" aria-hidden="true">›</span>
+                      </a>
+                    ) : (
+                      <button type="button" key={choice.label} onClick={() => choice.next && visit(choice.next, choice.label)} className="choice-row flex min-h-12 w-full items-center justify-between gap-3 px-4 py-2.5 text-left text-sm font-medium">
+                        <span className="min-w-0 flex-1 whitespace-normal break-words leading-snug">{choice.label}</span>
+                        <span className="shrink-0" aria-hidden="true">›</span>
+                      </button>
+                    ),
+                  )}
+                  {turn.followUps?.map((choice) =>
+                    choice.href ? (
+                      <a key={choice.label} href={choice.href} className="choice-row flex min-h-12 w-full items-center justify-between gap-3 px-4 py-2.5 text-left text-sm font-medium text-[var(--app-muted)]">
+                        <span className="min-w-0 flex-1 whitespace-normal break-words leading-snug">{choice.label}</span>
+                        <span className="shrink-0" aria-hidden="true">›</span>
+                      </a>
+                    ) : (
+                      <button type="button" key={choice.label} onClick={() => choice.next && visit(choice.next, choice.label)} className="choice-row flex min-h-12 w-full items-center justify-between gap-3 px-4 py-2.5 text-left text-sm font-medium text-[var(--app-muted)]">
+                        <span className="min-w-0 flex-1 whitespace-normal break-words leading-snug">{choice.label}</span>
+                        <span className="shrink-0" aria-hidden="true">›</span>
+                      </button>
+                    ),
+                  )}
                 </div>
               ) : null}
             </div>

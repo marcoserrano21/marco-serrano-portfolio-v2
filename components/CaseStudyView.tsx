@@ -242,18 +242,15 @@ export function CaseStudyView({
           </p>
         </div>
         <div className="case-actions">
-          {onContact ? (
-            <button type="button" className="lime-chip-btn" onClick={onContact}>
-              Start a brief
-            </button>
-          ) : (
-            <a
-              className="lime-chip-btn inline-flex items-center justify-center"
-              href={`mailto:${contactEmail}?subject=${encodeURIComponent(`Serrano Signal brief: ${project.title}`)}`}
-            >
-              Start a brief
-            </a>
-          )}
+          <a className="lime-chip-btn inline-flex items-center justify-center" href="/apply/">
+            Start a brief
+          </a>
+          <a className="case-secondary-btn" href="/orlando/">
+            Orlando businesses
+          </a>
+          <a className="case-secondary-btn" href="/promise/">
+            Written promise
+          </a>
           <a className="case-secondary-btn" href={calendlyUrl} target="_blank" rel="noopener noreferrer">
             Book a 30-min call ↗
           </a>

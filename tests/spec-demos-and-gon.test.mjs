@@ -81,7 +81,7 @@ test("spec-demos is wired into stage, sitemap, conversation, and CaseStudyView C
   assert.match(view, /aspectRatio:\s*`\$\{demo\.visual\.width\} \/ \$\{demo\.visual\.height\}`/);
   assert.match(view, /Want one built for your business\? Start with Founding Client Discovery, \$400\./);
   assert.match(view, /onContact/);
-  assert.match(view, /mailto:\$\{contactEmail\}/);
+  assert.match(view, /href="\/apply\/">/);
   assert.match(view, /calendlyUrl/);
 });
 
@@ -354,7 +354,7 @@ test("main stage stays minimal: plain-English hero, price-free Discovery tile, a
   assert.ok(stage.includes("We find the bottleneck first, before anyone builds the wrong thing."));
   assert.ok(stage.includes("See how it works"));
   assert.ok(stage.includes("Start a brief"));
-  assert.ok(stage.includes("See a sample teardown →"));
+  assert.ok(stage.includes("Sample teardown"));
 
   const offerStart = stage.indexOf('aria-label="Serrano Signal founding offer"');
   assert.ok(offerStart >= 0, "stage offer aside must keep aria-label for analytics");

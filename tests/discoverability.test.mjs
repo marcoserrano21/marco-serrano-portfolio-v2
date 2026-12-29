@@ -1,0 +1,21 @@
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import test from "node:test";
+const read = (p) => readFileSync(new URL(`../${p}`, import.meta.url), "utf8");
+test("apply/orlando/promise are discoverable", () => {
+  const desk = read("components/DesktopExperience.tsx");
+  assert.match(desk, /className="bento-primary-btn" href="\/apply\/"/);
+  assert.match(desk, /href="\/orlando\/">Orlando businesses/);
+  assert.match(desk, /href="\/promise\/">Written promise/);
+  assert.match(desk, /Starting a project\? <a href="\/apply\/">Apply instead/);
+  const cs = read("components/CaseStudyView.tsx");
+  assert.match(cs, /href="\/apply\/">\s*Start a brief/);
+  assert.match(cs, /href="\/orlando\/"/); assert.match(cs, /href="\/promise\/"/);
+  assert.doesNotMatch(cs, /mailto:.*Serrano Signal brief/);
+  const conv = read("content/conversation.ts") + read("content/gonKnowledge.ts") + read("components/Chat.tsx");
+  assert.match(conv, /Work with Marco", href: "\/apply\/"/);
+  assert.match(conv, /Orlando businesses", href: "\/orlando\/"/);
+  assert.match(conv, /written promise", href: "\/promise\/"/);
+  assert.match(read("components/OfferPageShell.tsx"), /href="\/apply\/">Apply/);
+  assert.match(read("app/globals.css"), /\.discover-links a \{[^}]*min-height:44px/);
+});

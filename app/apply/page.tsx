@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
-import { siteName, siteUrl } from "@/lib/site";
+import { ogImageFor, siteName, siteUrl } from "@/lib/site";
 import { ApplyFlow } from "./ApplyFlow";
 import "./apply.css";
 
 const url = `${siteUrl}/apply/`;
+const pageOg = ogImageFor("apply", "Apply to work with Serrano Signal, Orlando, Florida");
 
 export const metadata: Metadata = {
   title: { absolute: "Apply to work with Serrano Signal" },
@@ -23,9 +24,19 @@ export const metadata: Metadata = {
     siteName,
     type: "website",
     locale: "en_US",
+    images: [
+      {
+        url: pageOg.url,
+        width: pageOg.width,
+        height: pageOg.height,
+        type: pageOg.type,
+        alt: pageOg.alt,
+      },
+    ],
   },
   twitter: {
-    card: "summary",
+    card: "summary_large_image",
+    images: [{ url: pageOg.url, alt: pageOg.alt }],
     title: "Apply to work with Serrano Signal",
     description:
       "Tell Marco Serrano where customers hesitate and what better would look like. 12 questions, about 4 minutes.",

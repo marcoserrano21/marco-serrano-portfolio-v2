@@ -30,3 +30,12 @@ for (const rel of ["public/apply/coffee-croissant.webp", "public/apply/fonts/sat
   writeFileSync(new URL(`../${rel}`, import.meta.url), Buffer.from(encoded, "base64"));
   console.log(`${rel} decoded`);
 }
+
+// P1 per-page OG cards + resume PDF travel as .b64 too.
+for (const name of readdirSync(publicDir)) {
+  if (!/^og-(home|orlando|proof|promise|scorecard|resume|apply)\.png\.b64$/.test(name) &&
+      name !== "marco-serrano-resume.pdf.b64") continue;
+  const encoded = readFileSync(new URL(name, publicDir), "utf8");
+  writeFileSync(new URL(name.slice(0, -".b64".length), publicDir), Buffer.from(encoded, "base64"));
+  console.log(`public/${name.slice(0, -".b64".length)} decoded`);
+}

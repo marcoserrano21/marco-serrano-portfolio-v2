@@ -24,11 +24,21 @@ export function ResumeView() {
             </a>
           </p>
         </div>
-        <button type="button" className="resume-print-btn print-hide" onClick={() => window.print()}>
-          Print / Save PDF
-        </button>
+        <div className="resume-header-actions print-hide">
+          <a
+            className="lime-chip-btn resume-download-btn"
+            href="/marco-serrano-resume.pdf"
+            download="marco-serrano-resume.pdf"
+          >
+            Download PDF
+          </a>
+          <button type="button" className="resume-print-btn" onClick={() => window.print()}>
+            Print
+          </button>
+        </div>
       </header>
 
+      <p className="resume-target">{resume.targetRoles}</p>
       <p className="resume-summary">{resume.summary}</p>
 
       <section className="resume-skills-section">

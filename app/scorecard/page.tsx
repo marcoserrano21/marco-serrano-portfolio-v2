@@ -3,11 +3,13 @@ import Link from "next/link";
 import type { CSSProperties } from "react";
 import { FoundingRiskReversal, OfferCtaPair, OfferPageShell } from "@/components/OfferPageShell";
 import { founding, offer, scorecard, servicesWording } from "@/content/offer";
-import { ogImage, siteName, siteUrl, studioName } from "@/lib/site";
+import { ogImageFor, siteName, siteUrl, studioName } from "@/lib/site";
 
 const title = "Honest Scorecard: Zero Clients, In Writing | Serrano Signal";
 const description = `Serrano Signal numbers as of ${scorecard.asOfLabel}: 7 businesses contacted, 1 reply, 0 calls, 0 clients, $0 collected, 3 founding spots open. Updated weekly, never rounded up.`;
 const url = `${siteUrl}/scorecard/`;
+
+const pageOg = ogImageFor("scorecard", "Serrano Signal honest scorecard: zero clients, in writing");
 
 export const metadata: Metadata = {
   title: { absolute: title },
@@ -22,11 +24,11 @@ export const metadata: Metadata = {
     locale: "en_US",
     images: [
       {
-        url: ogImage.url,
-        width: ogImage.width,
-        height: ogImage.height,
-        type: ogImage.type,
-        alt: ogImage.alt,
+        url: pageOg.url,
+        width: pageOg.width,
+        height: pageOg.height,
+        type: pageOg.type,
+        alt: pageOg.alt,
       },
     ],
   },
@@ -34,7 +36,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title,
     description,
-    images: [{ url: ogImage.url, alt: ogImage.alt }],
+    images: [{ url: pageOg.url, alt: pageOg.alt }],
   },
 };
 
@@ -127,6 +129,11 @@ export default function ScorecardPage() {
         <p className="op-inline-link-row">
           <Link href="/promise/" className="op-text-link">
             Read the prices and written promise
+          </Link>
+        </p>
+        <p className="op-inline-link-row">
+          <Link href="/orlando/" className="op-text-link">
+            See how Discovery works in Orlando, Florida
           </Link>
         </p>
       </section>

@@ -9,7 +9,7 @@ import {
 } from "@/components/OfferPageShell";
 import { founding, getSprint, offer, serviceDoors, servicesWording, threeDoors } from "@/content/offer";
 import { getProject } from "@/content/projects";
-import { ogImage, siteName, siteUrl, studioName } from "@/lib/site";
+import { ogImageFor, siteName, siteUrl, studioName } from "@/lib/site";
 
 const discovery = getSprint("discovery");
 const design = getSprint("design");
@@ -34,6 +34,8 @@ const title = "Websites, Marketing & Numbers for Orlando Businesses | Marco Serr
 const description = `Websites people finish using, plus marketing, numbers, and customer experience in Orlando, Florida. Discovery shows a clickable fix in ${discovery.timelineLabel}. Founding ${founding.priceLabel} for the first ${founding.spots} clients.`;
 const url = `${siteUrl}/orlando/`;
 
+const pageOg = ogImageFor("orlando", "Serrano Signal in Orlando, Florida: websites, marketing, and numbers");
+
 export const metadata: Metadata = {
   title: { absolute: title },
   description,
@@ -47,11 +49,11 @@ export const metadata: Metadata = {
     locale: "en_US",
     images: [
       {
-        url: ogImage.url,
-        width: ogImage.width,
-        height: ogImage.height,
-        type: ogImage.type,
-        alt: ogImage.alt,
+        url: pageOg.url,
+        width: pageOg.width,
+        height: pageOg.height,
+        type: pageOg.type,
+        alt: pageOg.alt,
       },
     ],
   },
@@ -59,7 +61,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title,
     description,
-    images: [{ url: ogImage.url, alt: ogImage.alt }],
+    images: [{ url: pageOg.url, alt: pageOg.alt }],
   },
 };
 
@@ -224,6 +226,28 @@ export default function OrlandoPage() {
         <p className="op-prose">
           Sound like your week? Discovery finds that spot and shows the fix working. Based in
           Orlando, Florida, remote across the United States. No template with your logo swapped in.
+        </p>
+      </section>
+
+      <section className="op-section" style={{ "--op-step": 2 } as CSSProperties}>
+        <h2 className="op-h2">Orlando, plainly</h2>
+        <p className="op-prose">
+          Marco is based in Orlando, Florida, and works remote across the United States. Calls
+          Sundays and Mondays, plus Tuesday to Saturday after 8 PM ET. Replies within one
+          business day, Tuesday to Saturday.
+        </p>
+        <ul className="op-plain-list">
+          <li><strong>Google listing.</strong> Hours, phone, and services match your site.</li>
+          <li><strong>Reviews.</strong> What people praise, what they warn about, answered plainly.</li>
+          <li><strong>Search and social.</strong> Same name, same prices, same next step everywhere.</li>
+          <li><strong>AI answers.</strong> What AI tools say about you, checked against your real facts.</li>
+          <li><strong>Your main path on a phone.</strong> Prices, contact, and the main button, finished in taps.</li>
+        </ul>
+        <p className="op-prose">
+          That check is inside Discovery, with 3 fixes in order. No rankings or bookings promised.
+        </p>
+        <p className="op-inline-link-row">
+          <Link href="/promise/" className="op-text-link">Read prices and the written promise</Link>
         </p>
       </section>
 

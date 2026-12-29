@@ -5,7 +5,7 @@ import {
   calendlyUrl,
   contactEmail,
   offers,
-  ogImage,
+  ogImageFor,
   projectTitles,
   selectedProjectSlugs,
   siteDescription,
@@ -14,6 +14,8 @@ import {
   siteUrl,
   studioName,
 } from "@/lib/site";
+
+const pageOg = ogImageFor("home", "Marco Serrano, UI/UX, product, and digital marketing strategist in Orlando, Florida");
 
 export const metadata: Metadata = {
   title: { absolute: siteTitle },
@@ -28,11 +30,11 @@ export const metadata: Metadata = {
     locale: "en_US",
     images: [
       {
-        url: ogImage.url,
-        width: ogImage.width,
-        height: ogImage.height,
-        type: ogImage.type,
-        alt: ogImage.alt,
+        url: pageOg.url,
+        width: pageOg.width,
+        height: pageOg.height,
+        type: pageOg.type,
+        alt: pageOg.alt,
       },
     ],
   },
@@ -40,7 +42,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: siteTitle,
     description: siteDescription,
-    images: [{ url: ogImage.url, alt: ogImage.alt }],
+    images: [{ url: pageOg.url, alt: pageOg.alt }],
   },
 };
 
@@ -113,7 +115,7 @@ const jsonLd = {
         "Conversion measurement",
       ],
       description: siteDescription,
-      image: `${siteUrl}${ogImage.url}`,
+      image: `${siteUrl}${pageOg.url}`,
       address: {
         "@type": "PostalAddress",
         addressLocality: "Orlando",
@@ -138,7 +140,7 @@ const jsonLd = {
       url: `${siteUrl}/`,
       email: contactEmail,
       description: siteDescription,
-      image: `${siteUrl}${ogImage.url}`,
+      image: `${siteUrl}${pageOg.url}`,
       founder: { "@id": personId },
       address: {
         "@type": "PostalAddress",
@@ -180,9 +182,9 @@ const jsonLd = {
       about: { "@id": organizationId },
       primaryImageOfPage: {
         "@type": "ImageObject",
-        url: `${siteUrl}${ogImage.url}`,
-        width: ogImage.width,
-        height: ogImage.height,
+        url: `${siteUrl}${pageOg.url}`,
+        width: pageOg.width,
+        height: pageOg.height,
       },
       inLanguage: "en-US",
     },

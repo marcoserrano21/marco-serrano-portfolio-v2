@@ -126,7 +126,7 @@ export const foundingOffer = {
   id: "founding-offer",
   kicker: "Serrano Signal · Founding Client Discovery",
   title: "Founding Client Discovery: $400 (regular $600, first 3 clients)",
-  body: "Yo, I'm Marco. Websites, marketing + AI tools for people ready to grow. Marco builds websites people actually finish using. Start with Discovery, in Orlando, Florida, or remote across the United States.",
+  body: "Yo, I'm Marco. Websites, marketing + AI tools for people ready to grow. Start with Discovery, in Orlando, Florida, or remote across the United States.",
   ctaLine: "Want one built for your business? Start with Founding Client Discovery, $400.",
   priceLabel: founding.priceLabel,
   regularPriceLabel: founding.regularPriceLabel,
@@ -172,10 +172,10 @@ export const threeDoors = [
 // example path, never the identity. No bookings, revenue, or ranking
 // promises on any door.
 export const servicesWording =
-  "Yo, I'm Marco, Filipino kid in Orlando. I design websites, marketing, and AI tools for makers, freelancers, and small shops ready to grow and look legit online. Penny supervises. Also startups, creators, brands, and orgs. Marco builds websites people actually finish using. Pick the door you need. Start small, see a working preview, then decide.";
+  "Yo, I'm Marco, Filipino kid in Orlando. I design websites, marketing, and AI tools for makers, freelancers, and small shops ready to grow and look legit online. Penny supervises. Also startups, creators, brands, and orgs. Pick the door you need. Start small, see a working preview, then decide.";
 
 export const serviceDoors = [
-  { name: "Website build or redesign", body: "A site people can read, trust, and finish using on a phone." },
+  { name: "Website build or redesign", body: "A site people can read and trust on a phone, with the next step clear." },
   { name: "UI/UX and product", body: "Screens and steps that match how people already think." },
   { name: "Digital marketing", body: "Google listing, reviews, search, social, and what AI answers say about you. Same facts everywhere, 3 fixes in order, numbers checked after. No ranking promises." },
   { name: "Analytics and numbers", body: "What people actually do, counted clean, no guessing." },

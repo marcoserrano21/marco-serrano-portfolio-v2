@@ -47,6 +47,7 @@ const BANNED = [
   "30-day bug",
   "alumniOf",
   "/og.svg",
+  "finish using",
   "\u2014",
 ];
 

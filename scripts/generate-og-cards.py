@@ -3,11 +3,11 @@
 # via scripts/decode-og.mjs. Re-run after copy changes.
 from PIL import Image, ImageDraw, ImageFont
 import base64, pathlib
-R=pathlib.Path.home()/"workspace/portfolio-deep-forest/public"
+R=pathlib.Path.home()/"workspace/portfolio-p2/public"
 FOREST=(16,35,27); CREAM=(247,246,243); SPROUT=(216,243,165); MUTED=(196,212,200)
 B="/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"; N="/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
 cards={
- "home":("MARCO SERRANO",["Websites people","finish using."],"UI/UX, product, digital marketing. Orlando, Florida."),
+ "home":("MARCO SERRANO",["Websites, marketing,","and AI tools."],"For people ready to grow. Orlando, Florida."),
  "orlando":("SERRANO SIGNAL · ORLANDO",["Websites, marketing,","and numbers."],"Orlando, Florida, and remote. Discovery $400, first 3 clients."),
  "proof":("SERRANO SIGNAL · PROOF",["Seven businesses.","Same stuck step."],"Concept demos, labeled concept. No client results claimed."),
  "promise":("SERRANO SIGNAL · PROMISE",["Every price,","in writing."],"Discovery $400 first 3, then $600. Design $1,500. Launch $900."),

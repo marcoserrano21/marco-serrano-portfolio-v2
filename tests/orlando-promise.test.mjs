@@ -33,7 +33,7 @@ test("metadata titles and descriptions match the approved draft without duplicat
   assert.match(orlando, /title:\s*\{\s*absolute:\s*title\s*\}/);
   assert.match(
     orlando,
-    /Websites people finish using, plus marketing, numbers, and customer experience in Orlando, Florida\. Discovery shows a clickable fix in \$\{discovery\.timelineLabel\}\. Founding \$\{founding\.priceLabel\} for the first \$\{founding\.spots\} clients\./,
+    /Websites, marketing, and AI tools for people ready to grow in Orlando, Florida\. Discovery shows a clickable fix in \$\{discovery\.timelineLabel\}\. Founding \$\{founding\.priceLabel\} for the first \$\{founding\.spots\} clients\./,
   );
   assert.match(orlando, /alternates:\s*\{\s*canonical:\s*url\s*\}/);
 
@@ -232,8 +232,8 @@ test("independent audit fixes: headlines, reply window, caption dedupe, column w
   const css = read("app/globals.css");
 
   // Exact hero headlines and removal of old ones.
-  assert.ok(orlando.includes("Websites people"));
-  assert.ok(orlando.includes("actually finish using."));
+  assert.ok(orlando.includes("Websites, marketing,"));
+  assert.ok(orlando.includes("and AI tools."));
   assert.ok(!orlando.includes("Your customers are trying to book."));
   assert.ok(!orlando.includes("Something is getting in the way."));
 

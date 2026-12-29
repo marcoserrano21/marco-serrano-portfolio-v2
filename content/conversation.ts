@@ -66,7 +66,7 @@ export const conversation: Record<NodeId, ConversationNode> = {
     id: "start",
     messages: [
       text("Yo, I'm Gon."),
-      text("Marco builds websites people finish using. Pick one."),
+      text("Marco builds websites, marketing, and AI tools for people ready to grow. Pick one."),
     ],
     choices: startChoices,
   },
@@ -151,7 +151,7 @@ export const conversation: Record<NodeId, ConversationNode> = {
   websites: {
     id: "websites",
     messages: [
-      text("A site people finish using. That is the bar."),
+      text("A website that makes sense and looks legit. That is the bar."),
       text("New build or redesign. Clear prices, easy contact, works on phones first."),
       text("Booking is one example path. Not the whole job, never a promise."),
     ],
@@ -410,7 +410,7 @@ export const conversation: Record<NodeId, ConversationNode> = {
     id: "returning",
     messages: [
       text("Yo, welcome back."),
-      text("Marco builds websites people finish using. Pick one."),
+      text("Marco builds websites, marketing, and AI tools for people ready to grow. Pick one."),
     ],
     choices: startChoices,
   },

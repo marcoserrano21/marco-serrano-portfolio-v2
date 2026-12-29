@@ -12,7 +12,7 @@ const knowledge = readFileSync(new URL("../content/gonKnowledge.ts", import.meta
 test("Gon opening hooks with a question, no pricing", () => {
   const start = conversation.slice(conversation.indexOf("  start: {"), conversation.indexOf("  about: {"));
   assert.match(start, /Yo, I'm Gon\./);
-  assert.match(start, /Marco builds websites people finish using\. Pick one\./);
+  assert.match(start, /Marco builds websites, marketing, and AI tools for people ready to grow\. Pick one\./);
   assert.doesNotMatch(start, /booking easy/);
   assert.doesNotMatch(start, /\$\d|pricing|Discovery|Founding/i);
   assert.match(start, /choices: startChoices/);
@@ -32,7 +32,7 @@ test("mobile Gon opening has no price and stays short", () => {
 
 test("typed greeting does not lead with pricing", () => {
   assert.doesNotMatch(corpus, /Ask about Discovery pricing/);
-  assert.match(corpus, /Yo, I'm Gon\. Marco builds websites people finish using/);
+  assert.match(corpus, /Yo, I'm Gon\. Marco builds websites, marketing, and AI tools for people ready to grow/);
   assert.doesNotMatch(knowledge, /Want to talk work \(Discovery/);
 });
 

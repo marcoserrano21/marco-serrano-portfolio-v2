@@ -3534,16 +3534,16 @@ html[data-palette="bone"] .lime-field [aria-invalid="true"] {
   z-index: 120;
   left: auto;
   right: 16px;
-  bottom: calc(98px + env(safe-area-inset-bottom));
+  bottom: calc(16px + env(safe-area-inset-bottom));
   transform: none;
   display: flex;
   flex-direction: column;
   align-items: stretch;
-  gap: 6px;
-  width: min(410px, calc(100vw - 32px));
-  padding: 8px 12px;
+  gap: 10px;
+  width: min(400px, calc(100vw - 32px));
+  padding: 14px 16px;
   border: 1px solid var(--desk-edge);
-  border-radius: 4px;
+  border-radius: 14px;
   background: var(--glass-fill-strong);
   color: var(--desk-text);
   box-shadow: var(--glass-shadow);
@@ -3585,7 +3585,7 @@ html[data-palette="bone"] .lime-field [aria-invalid="true"] {
   flex: 0 0 auto;
   min-height: 48px;
   padding: 0 14px;
-  border-radius: 4px;
+  border-radius: 10px;
   font-size: 14px;
   font-weight: 600;
   line-height: 1.2;
@@ -3612,23 +3612,26 @@ html[data-palette="bone"] .lime-field [aria-invalid="true"] {
 }
 /* On wide desktop, sit beside the centered dock below the bento stage so
    Tile 4's "See a sample teardown" link stays uncovered and clickable. */
-@media (min-width: 1260px) {
-  .consent-banner {
-    bottom: calc(12px + env(safe-area-inset-bottom));
+@media (max-width: 1259px) {
+  html:has(.dock) .consent-banner {
+    bottom: calc(98px + env(safe-area-inset-bottom));
   }
 }
 @media (max-width: 767px) {
   .consent-banner {
-    left: 8px;
-    right: 8px;
-    bottom: calc(90px + env(safe-area-inset-bottom));
+    left: 12px;
+    right: 12px;
+    bottom: calc(12px + env(safe-area-inset-bottom));
     transform: none;
     width: auto;
-    padding: 6px 10px;
-    gap: 4px;
-    border-radius: 4px;
+    padding: 12px 14px;
+    gap: 8px;
+    border-radius: 14px;
   }
-  html[data-gon-ai-chip="1"] .consent-banner {
+  html:has(.composer-dock) .consent-banner {
+    bottom: calc(92px + env(safe-area-inset-bottom));
+  }
+  html[data-gon-ai-chip="1"]:has(.composer-dock) .consent-banner {
     bottom: calc(142px + env(safe-area-inset-bottom));
   }
   .consent-banner-note {
@@ -3640,12 +3643,14 @@ html[data-palette="bone"] .lime-field [aria-invalid="true"] {
     padding: 0 6px;
   }
   .consent-banner-actions {
+    flex-wrap: nowrap;
     gap: 8px;
   }
   .consent-banner-accept,
   .consent-banner-decline {
     min-height: 48px;
-    padding: 0 12px;
+    min-width: 0;
+    padding: 0 10px;
     font-size: 13px;
   }
 }
@@ -5030,7 +5035,7 @@ html[data-consent-banner="visible"] body {
 }
 .consent-banner { max-height: calc(100dvh - 28px); overflow-y: auto; }
 .consent-banner-accept, .consent-banner-decline { min-height: 48px; flex: 1 1 0; }
-.consent-banner-actions { flex: 1 1 240px; }
+.consent-banner-actions { flex: none; }
 .consent-banner button:focus-visible, .consent-banner a:focus-visible {
   outline: 2px solid currentColor; outline-offset: 3px;
 }
@@ -5162,4 +5167,22 @@ html:has(.apply-shell) .consent-banner-decline {
   .message-nudge {
     display: none;
   }
+/* On Signal Notes the banner speaks blog lime-on-black, compact, opaque. */
+html:has(.blog-shell) .consent-banner {
+  background: #101511; color: #f2f5ef; border-color: #2a352c;
+  box-shadow: 0 16px 40px rgba(0,0,0,.45); backdrop-filter: none;
+}
+html:has(.blog-shell) .consent-banner-note { color: #c9d4c5; }
+html:has(.blog-shell) .consent-banner-privacy { color: #b6f09c; }
+html:has(.blog-shell) .consent-banner-accept {
+  background: #b6f09c; color: #0a120a; border-color: transparent;
+}
+html:has(.blog-shell) .consent-banner-decline {
+  background: transparent; color: #f2f5ef; border-color: #435244;
+}
+@media (max-width: 360px) {
+  .consent-banner-privacy { padding: 0 2px; font-size: 12px; }
+  .consent-banner-accept, .consent-banner-decline { padding: 0 6px; font-size: 12px; }
+  .consent-banner-actions { gap: 6px; }
+}
 }

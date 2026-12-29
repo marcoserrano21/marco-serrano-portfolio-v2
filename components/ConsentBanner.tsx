@@ -84,7 +84,7 @@ export function ConsentBanner() {
     }
     const el = bannerRef.current;
     const apply = () => {
-      root.style.setProperty("--consent-banner-height", `${el.offsetHeight + 28}px`);
+      root.style.setProperty("--consent-banner-height", `${el.offsetHeight + 24}px`);
       root.dataset.consentBanner = "visible";
     };
     apply();

@@ -50,10 +50,10 @@ test("Gon speaks the same order everywhere", () => {
   const conversation = read("content/conversation.ts");
   const workBlock = conversation.slice(conversation.indexOf("  work: {"), conversation.indexOf("  services: {"));
   const labels = [...workBlock.matchAll(/label: "([^"]+)"/g)].map((entry) => entry[1]);
-  assert.deepEqual(labels, ["Show me the case study","What else is on the proof page?","Who is Marco?"]);
+  assert.deepEqual(labels, ["Demo Drive Hub story","Concept demos (labeled)","How can Marco help my business?"]);
   for (const path of ["content/conversation.ts", "lib/gonCorpus.ts"]) {
     const source = read(path);
-    assert.match(source, /Easy Mode \(killed concept, kept as portfolio proof only/, `${path} keeps killed label`);
+    assert.match(source, /[Kk]illed concept/, `${path} keeps killed label`);
     assert.match(source, /concepts, not clients/i, `${path} keeps concept label`);
   }
 });
@@ -62,6 +62,6 @@ test("Gon shipped-work chips follow the same order", () => {
   const conversation = read("content/conversation.ts");
   const work = conversation.slice(conversation.indexOf("  work: {"));
   const workBlock2 = work.slice(0, work.indexOf("  services: {"));
-  assert.match(workBlock2, /Show me the case study/);
-  assert.match(workBlock2, /proof page/);
+  assert.match(workBlock2, /Demo Drive Hub story/);
+  assert.match(workBlock2, /Concept demos \(labeled\)/);
 });

@@ -23,7 +23,7 @@ export const offer = {
   brand: "Serrano Signal",
   owner: "Marco Serrano",
   disciplines: "UI/UX, product, and digital marketing",
-  audience: "local service businesses with booking friction, plus startups and creators",
+  audience: "local service businesses that take bookings, plus startups and creators",
   locationLabel: "Orlando + remote",
   email: "hello@serranosignal.com",
   emailHref: "mailto:hello@serranosignal.com",
@@ -31,37 +31,37 @@ export const offer = {
   calendlyLabel: "calendly.com/mhmjay15/30min",
   calendlyUrl: "https://calendly.com/mhmjay15/30min",
   oneLiner:
-    "Serrano Signal is Marco Serrano's studio for UI/UX, product, and digital marketing, built for local service businesses with booking friction in Orlando, Florida, and remote across the United States.",
+    "Marco Serrano runs Serrano Signal, a UI/UX, product, and digital marketing studio for local service businesses in Orlando, Florida, and remote across the United States.",
   availability: {
     callsLabel: "Marco runs the calls: Sundays and Mondays, plus Tuesdays to Saturdays after 8:00 PM ET, by appointment",
-    asyncLabel: "Async Tuesdays to Saturdays, reply within 1 business day",
+    asyncLabel: "Messages Tuesday to Saturday, reply within 1 business day",
     summary:
-      "Marco runs the kickoff, walkthrough, and close calls himself: Sundays and Mondays, plus Tuesdays to Saturdays after 8:00 PM ET, by appointment. Async messages get a reply within 1 business day, Tuesdays to Saturdays.",
+      "Marco runs the first call, walkthrough, and closing call himself: Sundays and Mondays, plus Tuesdays to Saturdays after 8:00 PM ET, by appointment. Messages get a reply within 1 business day, Tuesday to Saturday.",
   },
   terms: {
     paymentLabel: "50% upfront, 50% on delivery",
     paymentSummary:
-      "Every sprint is 50% upfront and 50% on delivery via Stripe Invoicing: Founding Client Discovery $200/$200, Discovery $300/$300, Design $750/$750, Launch $450/$450.",
-    revisionLabel: "One consolidated revision round per sprint",
+      "50% upfront, 50% on delivery, through Stripe Invoicing. Founding Client Discovery $200/$200. Discovery $300/$300. Design $750/$750. Launch $450/$450.",
+    revisionLabel: "One round of changes per step",
     bugFixLabel: "14-day bug-fix support",
-    upgradeCreditLabel: "$400 upgrade credit toward Design only if booked within 30 days after Discovery",
+    upgradeCreditLabel: "$400 credit toward Design only if booked within 30 days after Discovery",
     summary:
-      "Each sprint includes one consolidated revision round and 14-day bug-fix support. Discovery carries a $400 upgrade credit toward Design only if booked within 30 days after Discovery.",
-    walkthroughLabel: "a recorded screen walkthrough, checked for smooth playback",
+      "Each step includes one round of changes and 14-day bug-fix support. Discovery gives a $400 credit toward Design only if booked within 30 days after Discovery.",
+    walkthroughLabel: "a recorded walkthrough you can replay",
     handoffLabel:
-      "At Launch the site is deployed to hosting you own, your domain is connected, and the source files are handed over with a handoff doc on final payment, so the site and domain stay yours if you ever leave.",
+      "At Launch, your site lives in accounts you own. Your domain stays yours, and Marco hands over the files and a short guide on final payment.",
     carePlanLabel:
-      "After launch, the optional Care Plan is $99/month via Stripe Subscription: a monthly Google Business Profile post, review replies drafted for your approval, one small fix a month (no rollover), a monthly numbers snapshot, plus hosting oversight, SSL and uptime checks, and bug fixes. Cancel with 7 days notice. Or self-manage for $0 after handoff.",
+      "After launch, the optional Care Plan is $99/month through Stripe: one Google post a month, review replies drafted for your approval, one small fix a month (no rollover), a monthly numbers snapshot, checks that your site stays up and secure, and bug fixes. Cancel with 7 days notice. Or run it yourself for $0.",
     careEngineLabel:
-      "The Care Plan runs like a small monthly engine: a monthly Google Business Profile post, review replies drafted for your approval, one small fix a month (no rollover), a monthly numbers snapshot, plus hosting oversight, SSL and uptime checks, and bug fixes.",
+      "Care Plan: one Google post a month, review replies drafted for your approval, one small fix a month (no rollover), a monthly numbers snapshot, checks that your site stays up and secure, and bug fixes.",
     previewPlusPlanLabel:
-      "Discovery is a preview-plus-plan: a clickable working preview of the key fix plus a prioritized fix plan, not a report alone.",
+      "Discovery shows a clickable fix and a fix plan in order. Not just a report.",
     deliveryGuaranteeLabel:
-      "Delivery guarantee: the clickable Discovery preview is delivered within 7 days of kickoff or the second half of the Discovery fee is waived. The full Discovery sprint, audit plus preview plus prioritized plan, runs 7 to 10 days; the guarantee covers the preview milestone and delivery timing only, never rankings, traffic, bookings, or revenue, and it does not change the Design timeline.",
+      "Timing promise: your clickable Discovery preview arrives within 7 days after we start, or you do not pay the second half. Full Discovery takes 7 to 10 days. This covers timing only, never rankings, traffic, bookings, or revenue.",
     leakSnapshotLabel:
-      "The free 48-hour leak snapshot is outreach-only: when Marco reaches out, it is one screenshot and one named leak, not a full build and not something you can order.",
+      "The free 48-hour snapshot is outreach-only: when Marco reaches out, it is one screenshot and one problem named. Not a full build, and not something you can order.",
     textBackAddonLabel:
-      "Missed-call text-back setup is a Launch add-on, quoted in Discovery, set up on tools you own. No reselling and no AI receptionist.",
+      "Missed-call text-back is a Launch add-on, priced in Discovery, set up on tools you own. No reselling. No AI receptionist.",
   },
 } as const;
 
@@ -75,9 +75,9 @@ export const sprints: Sprint[] = [
     foundingPriceLabel: money(400),
     timelineLabel: "7 to 10 days",
     includes:
-      "audit of one flow, a marketing audit (local SEO check, funnel leak map, data snapshot where visible, and 3 ranked growth moves), a clickable working preview of the key fix, and a prioritized fix plan",
+      "a check of one booking path, a marketing check (Google listing, reviews, where customers drop off, and 3 fixes in order), a clickable preview of the main fix, and a fix plan in order",
     summary:
-      "Audit of one flow plus a marketing audit: local SEO check, funnel leak map, data snapshot where visible, and 3 ranked growth moves. Includes a clickable working preview of the key fix and a prioritized fix plan: a preview-plus-plan, not a report alone. Delivery guarantee: the clickable preview is delivered within 7 days of kickoff or the second half of the Discovery fee is waived; the full Discovery sprint runs 7 to 10 days. No rankings or traffic promised. Recommended starting point before committing to a larger sprint.",
+      "Marco checks one booking step, plus your marketing: Google listing, reviews, where customers drop off, and 3 fixes in order. You get a clickable preview and a fix plan, not just a report. Preview within 7 days after we start or the second half is waived. Full Discovery takes 7 to 10 days. No rankings or traffic promised. Start here before a bigger step.",
     recommended: true,
   },
   {
@@ -86,9 +86,9 @@ export const sprints: Sprint[] = [
     price: 1500,
     priceLabel: money(1500),
     timelineLabel: "14 to 21 days",
-    includes: "wireframes to a clickable prototype plus build-ready specs",
+    includes: "page sketches, a clickable preview, and clear build notes",
     summary:
-      "Wireframes to a clickable prototype plus build-ready specs for one core flow. Discovery carries a $400 upgrade credit toward Design only if booked within 30 days after Discovery.",
+      "Page sketches, a clickable preview, and clear build notes for one main path. Discovery gives a $400 credit toward Design only if booked within 30 days after Discovery.",
   },
   {
     id: "launch",
@@ -97,9 +97,9 @@ export const sprints: Sprint[] = [
     priceLabel: money(900),
     timelineLabel: "14 days",
     includes:
-      "production build and deployment to client-owned hosting, domain connection, QA, and source handoff for one landing page (up to 8 sections) or an agreed small marketing site",
+      "your live site in accounts you own, domain connected, checked on phones and computers, and files handed over for one landing page (up to 8 sections) or an agreed small marketing site",
     summary:
-      "Production build and live deployment to hosting you own, domain connection, QA, and source handoff with a handoff doc on final payment. Launch covers one landing page (up to 8 sections) or an agreed small marketing site; ecommerce, member areas, custom booking, backend work, and complex migrations are quoted separately. Missed-call text-back setup is a Launch add-on quoted in Discovery, on tools you own.",
+      "Your live site in accounts you own, domain connected, checked on phones and computers, files and a short guide handed over on final payment. Launch covers one landing page (up to 8 sections) or an agreed small marketing site. Online stores, member areas, custom booking, behind-the-scenes systems, and complex moves are priced separately. Missed-call text-back is a Launch add-on priced in Discovery, on tools you own.",
   },
 ];
 
@@ -115,7 +115,7 @@ export const founding = {
   timelineLabel: "7 to 10 days",
   label: "Founding Client Discovery: $400 (regular $600, first 3 clients)",
   summary:
-    "Founding Client Discovery: $400 (regular $600, first 3 clients). Same sprint, same 7 to 10 day timeline while those first 3 client spots are open.",
+    "Founding Client Discovery: $400 (regular $600, first 3 clients). Same work, same 7 to 10 days, while those first 3 spots are open.",
 } as const;
 
 // Tile data for the stage. This replaces the old rotating field-notes tile:
@@ -124,7 +124,7 @@ export const foundingOffer = {
   id: "founding-offer",
   kicker: "Serrano Signal · Founding Client Discovery",
   title: "Founding Client Discovery: $400 (regular $600, first 3 clients)",
-  body: "UI/UX, product, and digital marketing for local service businesses with booking friction. Discovery is the recommended starting point, in Orlando, Florida, or remote across the United States.",
+  body: "Marco helps local service businesses turn lookers into bookings. Start with Discovery, in Orlando, Florida, or remote across the United States.",
   ctaLine: "Want one built for your business? Start with Founding Client Discovery, $400.",
   priceLabel: founding.priceLabel,
   regularPriceLabel: founding.regularPriceLabel,
@@ -142,26 +142,26 @@ export const sprintInclusionsLine =
 
 export const offerTermsLine = `${offer.terms.paymentSummary} ${offer.terms.summary} ${offer.terms.handoffLabel} ${offer.terms.carePlanLabel}`;
 
-export const processLine = `Marco runs the kickoff, walkthrough, and close calls himself. Walkthroughs also come as ${offer.terms.walkthroughLabel}, so you can replay every decision.`;
+export const processLine = `Marco runs the first call, walkthrough, and closing call himself. You also get ${offer.terms.walkthroughLabel}.`;
 
 // Three doors, Marco Dec 28, 2026. The free snapshot is an outreach
-// gesture, Discovery is the paid preview-plus-plan, and there is no
+// gesture, Discovery is the paid see-the-fix-first step, and there is no
 // separate $99 product: $99 is the monthly Care Plan after Launch only.
 export const threeDoors = [
   {
-    name: "Free 48-hour leak snapshot",
+    name: "Free 48-hour snapshot",
     priceLabel: "Free, outreach-only",
-    body: "When Marco reaches out to a business, the snapshot is one screenshot and one named leak within 48 hours. It is not a full build and it is not something you can order.",
+    body: "When Marco reaches out, you get one screenshot and one problem named within 48 hours. Not a full build. Not for order.",
   },
   {
-    name: "Discovery preview-plus-plan",
+    name: "Discovery: see the fix first",
     priceLabel: founding.label,
-    body: "The paid starting point: an audit of one flow, a marketing check, a clickable preview of the key fix, and a prioritized fix plan.",
+    body: "Marco checks one booking step, plus your marketing. You get a clickable fix and a plan in order.",
   },
   {
     name: "Design, then Launch",
     priceLabel: `Design ${getSprint("design").priceLabel} · Launch ${getSprint("launch").priceLabel}`,
-    body: "Only if the preview earns it. After Launch, the optional Care Plan keeps the monthly engine running, or you self-manage.",
+    body: "Only if the preview earns it. After Launch, add the Care Plan or run it yourself.",
   },
 ] as const;
 
@@ -171,10 +171,10 @@ export const scorecard = {
   updatedLabel: "Updated weekly",
   rows: [
     { label: "Businesses contacted", value: "7", note: "Outreach sent as of December 28, 2026." },
-    { label: "Replies", value: "1", note: "One reply so far. No call booked from it yet." },
-    { label: "Calls booked", value: "0", note: "Plain zero. The next number that has to move." },
-    { label: "Clients", value: "0", note: "Zero clients. That is the headline, not the footnote." },
-    { label: "Collected", value: "$0", note: "No revenue claimed, because none exists yet." },
+    { label: "Replies", value: "1", note: "One reply so far." },
+    { label: "Calls booked", value: "0", note: "The next number to move." },
+    { label: "Clients", value: "0", note: "That is the headline, not the footnote." },
+    { label: "Collected", value: "$0", note: "No revenue yet." },
     { label: "Founding spots open", value: "3", note: "Claimed only on signed agreement or first payment." },
     { label: "Concept demos built", value: "7", note: "Labeled concept, built before the pitch, not client work." },
   ],

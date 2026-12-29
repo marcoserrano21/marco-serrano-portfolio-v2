@@ -94,7 +94,7 @@ test("pricing v5.2: no superseded prices, credit and splits exact", () => {
   assert.ok(!/Launch \$1,500/.test(allSource), "$1,500 is Design now, never Launch");
   assert.match(allSource, /Design \$1,500/);
   assert.match(allSource, /Launch \$900/);
-  assert.match(allSource, /\$400 upgrade credit toward Design only if booked within 30 days after Discovery/);
+  assert.match(allSource, /\$400 credit toward Design only if booked within 30 days after Discovery/);
   for (const split of ["$200/$200", "$300/$300", "$750/$750", "$450/$450"]) {
     assert.ok(allSource.includes(split), `missing 50/50 split ${split}`);
   }
@@ -155,8 +155,9 @@ test("Gon answers digital marketing from coursework facts", () => {
   const corpus = read("lib/gonCorpus.ts");
   const matcher = read("lib/gonMatcher.ts");
   const compose = read("lib/gonCompose.mjs");
-  assert.match(corpus, /growth-minded digital marketer/);
-  assert.match(corpus, /GA4 and Mixpanel analytics/);
+  assert.match(corpus, /Marco studies marketing, not just design/);
+  assert.match(corpus, /ads, search, social, and website numbers/);
+  assert.match(corpus, /Labeled coursework, not client results/);
   assert.ok(!corpus.includes("Full Sail"));
   assert.ok(!matcher.includes("Full Sail"));
   assert.ok(!compose.includes("Full Sail"));
@@ -258,14 +259,14 @@ test("second-pass polish: resume dates deduped, non-sticky submit, project thumb
   assert.match(desktop, /loading="lazy"/);
 });
 
-test("Discovery scope includes marketing audit and working preview, price unchanged", () => {
+test("Discovery scope includes marketing check and clickable preview, price unchanged", () => {
   const offer = read("content/offer.ts");
-  assert.match(offer, /marketing audit \(local SEO check, funnel leak map, data snapshot where visible, and 3 ranked growth moves\)/);
-  assert.match(offer, /clickable working preview of the key fix/);
+  assert.match(offer, /marketing check \(Google listing, reviews, where customers drop off, and 3 fixes in order\)/);
+  assert.match(offer, /clickable preview of the main fix/);
   assert.match(offer, /No rankings or traffic promised/);
-  assert.match(read("app/teardown/page.tsx"), /3 ranked growth moves/);
-  assert.match(read("components/CaseStudyView.tsx"), /marketing audit/);
-  assert.match(read("lib/site.ts"), /funnel leak map/);
+  assert.match(read("app/teardown/page.tsx"), /3 fixes in the order I would do them/);
+  assert.match(read("components/CaseStudyView.tsx"), /checks one booking step/);
+  assert.match(read("lib/site.ts"), /3 fixes in order/);
   assert.ok(!allSource.includes("Marketing Strategy"), "unconfirmed add-on stays off site");
   assert.ok(!allSource.includes("$2,000"), "unconfirmed add-on price stays off site");
 });

@@ -68,18 +68,18 @@ const mobileShort: Record<string, { messages: Message[]; choices?: Choice[] }> =
   start: {
     messages: [
       { kind: "text", text: "Yo, I'm Gon." },
-      { kind: "text", text: "I help you get to know Marco and what he's building. Pick one." },
+      { kind: "text", text: "Marco helps Orlando shops turn lookers into bookings. Pick one." },
     ],
     choices: [
       { label: "Who is Marco?", next: "personal" },
       { label: "What has Marco built?", next: "work" },
-      { label: "How can Serrano Signal help my business?", next: "services" },
+      { label: "How can Marco help my business?", next: "services" },
     ],
   },
   contact: { messages: [{ kind: "text", text: "Tell Marco what is stuck, in your own words." }] },
   resume: { messages: [{ kind: "text", text: "The official version, below." }] },
-  returning: { messages: [{ kind: "text", text: "Yo, welcome back. Where were we?" }] },
-  fallback: { messages: [{ kind: "text", text: "Outside what I know, so no guessing. Try the work." }] },
+  returning: { messages: [{ kind: "text", text: "Yo, welcome back." }, { kind: "text", text: "Marco helps Orlando shops turn lookers into bookings. Pick one." }] },
+  fallback: { messages: [{ kind: "text", text: "I do not know that one. No guessing." }, { kind: "text", text: "Ask me about Marco, his work, or help for your business." }] },
   thanks: { messages: [{ kind: "text", text: "Got it. That went straight to Marco." }] },
 };
 
@@ -130,7 +130,7 @@ function mobileTurn(turn: TranscriptTurn): TranscriptTurn {
 
 // Pricing lives in its own Gon node when content provides one; fall back to
 // the services node, then the brief, so the choice never dead-ends.
-const pricingNodeId = (["pricing", "services", "contact"] as const).find(
+const pricingNodeId = (["cost", "services", "contact"] as const).find(
   (id) => id in conversation,
 ) as NodeId;
 
@@ -442,25 +442,7 @@ export function Chat({
   function visit(next: NodeId, userPrompt?: string) {
     if (next === "resume" && onOpenResume) onOpenResume();
     const node = conversation[next] ?? conversation.contact;
-    // Repeat "Who is Marco?" chip taps vary instead of replaying verbatim:
-    // rotate the personal paragraphs and vary the opener, sharing the
-    // typed-question repeat counter so chip-then-type varies too.
-    let messages = node.messages;
-    if (next === "personal") {
-      const prior = askedCountsRef.current.get("who is marco?") ?? 0;
-      askedCountsRef.current.set("who is marco?", prior + 1);
-      if (prior > 0) {
-        const texts = node.messages.filter(
-          (m): m is Extract<Message, { kind: "text" }> => m.kind === "text",
-        );
-        const shift = texts.length > 1 ? prior % texts.length : 0;
-        const rotated = [...texts.slice(shift), ...texts.slice(0, shift)];
-        const openers = ["Same Marco, fresh angle: ", "Quick recap, different order: ", "One more look at that: "];
-        messages = rotated.map((m, i) =>
-          i === 0 ? { kind: "text" as const, text: `${openers[prior % openers.length]}${m.text}` } : m,
-        );
-      }
-    }
+    const messages = node.messages;
     pushAnswer(
       userPrompt,
       {

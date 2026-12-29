@@ -11,12 +11,14 @@ const knowledge = readFileSync(new URL("../content/gonKnowledge.ts", import.meta
 // visitor asks or taps for it. Offer stays reachable, never the opener.
 test("Gon opening hooks with a question, no pricing", () => {
   const start = conversation.slice(conversation.indexOf("  start: {"), conversation.indexOf("  about: {"));
-  assert.match(start, /Yo, I'm Gon\. I help you get to know Marco/);
+  assert.match(start, /Yo, I'm Gon\./);
+  assert.match(start, /Marco helps Orlando shops turn lookers into bookings\. Pick one\./);
   assert.doesNotMatch(start, /booking easy/);
   assert.doesNotMatch(start, /\$\d|pricing|Discovery|Founding/i);
-  assert.match(start, /Who is Marco\?/);
-  assert.match(start, /What has Marco built\?/);
-  assert.match(start, /How can Serrano Signal help my business\?/);
+  assert.match(start, /choices: startChoices/);
+  assert.match(conversation, /label: "Who is Marco\?"/);
+  assert.match(conversation, /label: "What has Marco built\?"/);
+  assert.match(conversation, /label: "How can Marco help my business\?"/);
   assert.doesNotMatch(start, /Work with Marco|followUps/);
 });
 
@@ -30,7 +32,7 @@ test("mobile Gon opening has no price and stays short", () => {
 
 test("typed greeting does not lead with pricing", () => {
   assert.doesNotMatch(corpus, /Ask about Discovery pricing/);
-  assert.match(corpus, /Yo, welcome in\. I am Gon/);
+  assert.match(corpus, /Yo, I'm Gon\. Marco helps Orlando shops/);
   assert.doesNotMatch(knowledge, /Want to talk work \(Discovery/);
 });
 

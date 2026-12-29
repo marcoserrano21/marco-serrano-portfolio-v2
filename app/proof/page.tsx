@@ -2,22 +2,21 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import { OfferCtaPair, OfferPageShell } from "@/components/OfferPageShell";
-import { offer } from "@/content/offer";
+import { founding, offer } from "@/content/offer";
 import { getProject } from "@/content/projects";
 import { ogImage, siteName, siteUrl, studioName } from "@/lib/site";
 
-// Non-salon demos first (detailing, cleaning, martial arts, then salons):
-// generalist proof leads, salons do not carry the page.
+// Non-salon demos first (detailing, cleaning, martial arts, then salons)
+// so varied proof leads, salons do not carry the page.
 const categoryRank = (area: string) =>
   /detailing/i.test(area) ? 0 : /cleaning/i.test(area) ? 1 : /jiu-jitsu/i.test(area) ? 2 : 3;
 const conceptDemos = [...(getProject("spec-demos")?.demos ?? [])].sort(
   (a, b) => categoryRank(a.area) - categoryRank(b.area),
 );
-const categories = "mobile detailing, house cleaning, Brazilian Jiu-Jitsu, and salons";
 
 const title = "Concept Proof Across Categories | Serrano Signal, Orlando";
 const description =
-  "Seven concept demos for local service businesses, labeled concept: mobile detailing, house cleaning, Brazilian Jiu-Jitsu, and salons. Generalist proof of how Serrano Signal rebuilds booking flows, with no client results claimed.";
+  "Seven concept demos, labeled concept: detailing, house cleaning, Brazilian Jiu-Jitsu, and salons. See how Serrano Signal rebuilds booking, with no client results claimed.";
 const url = `${siteUrl}/proof/`;
 
 export const metadata: Metadata = {
@@ -96,20 +95,16 @@ export default function ProofPage() {
           </span>
         </h1>
         <p className="op-subhead">
-          Serrano Signal is a generalist studio for local service businesses with booking
-          friction, based in Orlando, Florida, and working remote across the United States. The
-          proof below crosses categories on purpose: {categories}. Different trades, same leak,
-          customers hesitating where the booking path should be obvious.
+          Seven labeled concept demos. Different trades, same booking problem. Discovery:{" "}
+          {founding.priceLabel}, first {founding.spots} clients, {founding.timelineLabel}.
         </p>
       </header>
 
       <section className="op-section" style={{ "--op-step": 1 } as CSSProperties}>
         <h2 className="op-h2">Concept demos, labeled concept</h2>
         <p className="op-prose">
-          Each demo was built before the pitch, around the business and its real services where
-          they were published. The leak under each name is quoted from what we found on their
-          site, placeholder text and all. Open one and try to book. That thirty-second test is
-          the whole argument.
+          Built before the pitch, around real published services. Under each name: what we found,
+          then the concept fix. Open one and try to book.
         </p>
         <ul className="op-demo-list">
           {conceptDemos.map((demo) => (
@@ -117,9 +112,7 @@ export default function ProofPage() {
               <div className="op-demo-meta">
                 <span className="op-demo-name">{demo.name}</span>
                 <span className="op-demo-area">{demo.area}</span>
-                <span className="op-demo-area">
-                  What we found on their site: {demo.friction}
-                </span>
+                <span className="op-demo-area">Found: {demo.friction}</span>
                 <span className="op-demo-area">Concept fix: {demo.fix}</span>
               </div>
               <div className="op-demo-actions">
@@ -147,9 +140,8 @@ export default function ProofPage() {
       <section className="op-section" style={{ "--op-step": 2 } as CSSProperties}>
         <h2 className="op-h2">What this proof does not claim</h2>
         <p className="op-prose">
-          These are concepts, not clients. No bookings, revenue, rankings, or testimonials are
-          claimed from them. The current business numbers, including zero clients, live on the
-          scorecard and update weekly.
+          Concepts, not clients. No bookings, revenue, rankings, or testimonials claimed. Current
+          numbers live on the scorecard, updated weekly.
         </p>
         <p className="op-inline-link-row">
           <Link href="/scorecard/" className="op-text-link">
@@ -164,9 +156,11 @@ export default function ProofPage() {
       </section>
 
       <section className="op-section op-close" style={{ "--op-step": 3 } as CSSProperties}>
-        <h2 className="op-h2">Your booking flow could be the next one.</h2>
+        <h2 className="op-h2">Your booking page could be next.</h2>
         <p className="op-prose">
-          Discovery is a preview-plus-plan built around your real services. The clickable preview is delivered within 7 days of kickoff or the second half of the Discovery fee is waived; the full sprint runs 7 to 10 days.
+          Discovery is {founding.priceLabel} for the first {founding.spots} clients, then{" "}
+          {founding.regularPriceLabel}, in {founding.timelineLabel}. You see a clickable fix
+          built around your real services.
         </p>
         <OfferCtaPair
           primaryLabel="Start with a few questions"
@@ -174,7 +168,7 @@ export default function ProofPage() {
           secondaryLabel="Book a 30-minute call"
           secondaryHref={offer.calendlyUrl}
           secondaryExternal={true}
-          purposeLine={`Prefer email? ${offer.email} goes straight to Marco. Replies within one business day, Tuesday to Saturday.`}
+          purposeLine={`Prefer email? ${offer.email} goes straight to Marco.`}
         />
       </section>
     </OfferPageShell>

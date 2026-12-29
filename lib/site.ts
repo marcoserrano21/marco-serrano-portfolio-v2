@@ -45,7 +45,7 @@ export type Offer = {
 export const offers: Offer[] = [
   {
     id: "discovery",
-    name: "Discovery sprint",
+    name: "Discovery",
     price: 600,
     priceLabel: "$600",
     foundingPrice: 400,
@@ -53,25 +53,25 @@ export const offers: Offer[] = [
     foundingNote: "Founding Client Discovery: $400 (regular $600, first 3 clients).",
     timeline: "7 to 10 calendar days",
     description:
-      "A focused audit of one workflow, booking flow, signup, checkout, or landing page, plus a marketing audit (local SEO check, funnel leak map, data snapshot where visible, 3 ranked growth moves), a clickable working preview of the key fix, and a prioritized fix plan: a preview-plus-plan, not a report alone. Delivery guarantee: the clickable preview is delivered within 7 days of kickoff or the second half of the Discovery fee is waived; the full Discovery sprint runs 7 to 10 days. No rankings or traffic promised. Founding Client Discovery: $400 (regular $600, first 3 clients).",
+      "Marco checks one booking step, plus your marketing: Google listing, reviews, where customers drop off, and 3 fixes in order. You get a clickable preview and a fix plan, not just a report. Preview within 7 days after we start or the second half is waived. Full Discovery takes 7 to 10 days. No rankings or traffic promised. Founding Client Discovery: $400 for the first 3 clients, then $600.",
   },
   {
     id: "design",
-    name: "Design sprint",
+    name: "Design",
     price: 1500,
     priceLabel: "$1,500",
     timeline: "14 to 21 calendar days",
     description:
-      "Product and web design for one core flow, from wireframes to a clickable prototype and build-ready specs. Price $1,500.",
+      "Page sketches, a clickable preview, and clear build notes for one main path. Price $1,500.",
   },
   {
     id: "launch",
-    name: "Launch sprint",
+    name: "Launch",
     price: 900,
     priceLabel: "$900",
     timeline: "14 calendar days",
     description:
-      "Production build and deployment to client-owned hosting, domain connection, QA, and source handoff for one landing page (up to 8 sections) or an agreed small marketing site. Ecommerce, member areas, custom booking, backend work, and complex migrations quoted separately. Optional Care Plan $99/month via Stripe Subscription: a monthly Google Business Profile post, review replies drafted for your approval, one small fix a month, a monthly numbers snapshot, plus hosting oversight, SSL and uptime checks, and bug fixes. Cancel with 7 days notice, or self-manage for $0. Missed-call text-back setup is a Launch add-on quoted in Discovery, using tools you own. Price $900.",
+      "Your live site in accounts you own, domain connected, checked on phones and computers, files handed over. One landing page up to 8 sections, or an agreed small site. Online stores, member areas, custom booking, and complex moves priced separately. Optional Care Plan $99/month: one Google post a month, review replies drafted for approval, one small fix a month, a monthly numbers snapshot, site and security checks, and bug fixes. Cancel with 7 days notice, or run it yourself for $0. Price $900.",
   },
 ];
 

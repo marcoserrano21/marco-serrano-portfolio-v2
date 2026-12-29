@@ -382,7 +382,7 @@ export const projects: Project[] = [
     slug: "spec-demos",
     title: "Concept Demos: Built Before the Pitch",
     summary:
-      "Seven real Orlando-area businesses researched from public websites (verified Dec 17 to 23, 2026), seven working concept demos built speculatively before any pitch. Simulated booking flows with sample data labeled. Not clients, no endorsement, no results claimed.",
+      "Seven Orlando-area businesses, researched from public sites Dec 17 to 23, 2026. Seven concept demos built before any pitch. Sample data labeled. Not clients. No results claimed.",
     metric: "7 live concept demos · 7 real businesses researched · 0 clients claimed",
     tags: ["Concept demos", "Local business", "Booking", "Sample data"],
     status: "Speculative concept demos, not clients",
@@ -392,8 +392,8 @@ export const projects: Project[] = [
         name: "UB Hair Salon & Spa",
         area: "Winter Garden · Salon & Spa",
         friction:
-          "Grand-opening salon listed 9 services with no prices, hours were not listed as times (the site said hours were shared on Instagram), and the booking link was buried in the footer.",
-        fix: "Service menu with sample prices labeled, sample hours visible up front, and a 3-step simulated booking request that finishes in under a minute.",
+          "9 services, no prices. Hours only on Instagram. Booking link buried in the footer.",
+        fix: "Sample prices and hours up front. 3-step sample booking in under a minute.",
         href: "https://serrano-ub-hair.pages.dev/",
         visual: {
           src: "/work/spec-demo-ub-hair.webp",
@@ -408,8 +408,8 @@ export const projects: Project[] = [
         name: "Maid To Clean Orlando",
         area: "Orlando · House Cleaning",
         friction:
-          'Main call CTA literally read "Call [PHONE NUMBER]", an unfilled template placeholder, and the page promised transparent upfront pricing with no dollar figure anywhere.',
-        fix: "Working tap-to-call button (sample number labeled), starting-price cards labeled sample, and a 60-second instant quote flow with a live estimate range.",
+          'Call button read "Call [PHONE NUMBER]". No prices, despite promising upfront pricing.',
+        fix: "Tap-to-call with sample number labeled. Sample starting prices. 60-second quote with a range.",
         href: "https://serrano-maid-to-clean.pages.dev/",
         visual: {
           src: "/work/spec-demo-maid-to-clean.webp",
@@ -424,8 +424,8 @@ export const projects: Project[] = [
         name: "Lam's Mobile Detailing",
         area: "Orlando · Mobile Detailing",
         friction:
-          'Headline promised "Book Your Mobile Detail in 60 Seconds" while booking meant filling a form and waiting for a text back with no instant time selection, and the water spigot and power outlet requirement appeared late.',
-        fix: "Package picker, tappable sample time slots, upfront water spigot and power outlet check, an on-screen 60-second timer, and instant simulated confirmation with no real booking sent.",
+          "Promised 60-second booking. Real booking was a form, then waiting for a text.",
+        fix: "Pick a package and sample time. Water and power check up front. Sample confirmation, nothing sent.",
         href: "https://serrano-lams-detailing.pages.dev/",
         visual: {
           src: "/work/spec-demo-lams-detailing.webp",
@@ -440,8 +440,8 @@ export const projects: Project[] = [
         name: "AD Cleaning Orlando",
         area: "Orlando · House Cleaning",
         friction:
-          'Booking asked for date, time, and details before showing any price, and every service card said "Ask for a quote."',
-        fix: "Instant estimate first: labeled sample price ranges and time windows up front, then a 3-step request flow with a receipt-style summary.",
+          'Every service said "Ask for a quote." Price came after date and details.',
+        fix: "Sample price range first. Then a 3-step request with a clear summary.",
         href: "https://serrano-ad-cleaning.pages.dev/",
         visual: {
           src: "/work/spec-demo-ad-cleaning.webp",
@@ -456,8 +456,8 @@ export const projects: Project[] = [
         name: "Trio Salon and Boutique",
         area: "Downtown Orlando · Salon & Boutique",
         friction:
-          "Booking meant calling or sending a DM, the contact page had no form, and hair services listed no starting prices.",
-        fix: "Request-a-time flow with labeled sample hair prices, real published lash prices credited, and a simulated confirmation that sends nothing.",
+          "Booking meant calling or a DM. No contact form. No hair starting prices.",
+        fix: "Request a time online. Sample hair prices labeled. Real lash prices credited.",
         href: "https://serrano-trio.pages.dev/",
         visual: {
           src: "/work/spec-demo-trio.webp",
@@ -472,8 +472,8 @@ export const projects: Project[] = [
         name: "FRBJJ Lake Nona",
         area: "Lake Nona · Brazilian Jiu-Jitsu",
         friction:
-          "The free-week claim linked to a generic contact form with no track or first-class choice and no instant confirmation, and pricing was unpublished.",
-        fix: "Free-week claim built on their real published Mon-Sat schedule, with class choice, instant simulated pass preview, and sample pricing labeled.",
+          "Free-week link went to a plain contact form. No class choice. No prices shown.",
+        fix: "Pick a class from their real Mon-Sat schedule. Sample pass and prices labeled.",
         href: "https://serrano-frbjj.pages.dev/",
         visual: {
           src: "/work/spec-demo-frbjj.webp",
@@ -488,8 +488,8 @@ export const projects: Project[] = [
         name: "Leal Marston Salon",
         area: "Downtown Orlando · Salon",
         friction:
-          'A priced menu, then phone-only booking: no call to action above the fold, a literal "undefined" on the homepage, and a phone number that was not tappable.',
-        fix: "Published starting prices up front, a 3-step online request flow with labeled sample availability, and a tappable call button.",
+          'Phone-only booking. Homepage literally showed "undefined". Phone number was not tappable.',
+        fix: "Starting prices up front. 3-step online request, sample times labeled. Tap-to-call button.",
         href: "https://serrano-leal-marston.pages.dev/",
         visual: {
           src: "/work/spec-demo-leal-marston.webp",
@@ -502,7 +502,7 @@ export const projects: Project[] = [
       },
     ],
     story: {
-      lede: "Seven real Orlando-area businesses researched from public websites (verified Dec 17 to 23, 2026), seven working concept demos built speculatively before any pitch. Simulated booking flows with sample data labeled. Not clients, no endorsement, no results claimed.",
+      lede: "Seven Orlando-area businesses, researched from public sites Dec 17 to 23, 2026. Seven concept demos built before any pitch. Sample data labeled. Not clients. No results claimed.",
       metrics: [
         { value: "7", label: "Live concept demos shipped" },
         { value: "7", label: "Real businesses researched" },

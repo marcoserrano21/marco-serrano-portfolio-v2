@@ -119,8 +119,8 @@ test("corpus derives from real content sources, not a copy", () => {
   for (const source of ["@/content/projects", "@/content/offer", "@/content/resume", "@/content/conversation"]) {
     assert.ok(corpus.includes(source), `corpus must import ${source}`);
   }
-  assert.match(corpus, /pricingLine/);
   assert.match(corpus, /founding\.priceLabel/);
+  assert.match(corpus, /getSprint\("design"\)\.priceLabel/);
 });
 
 test("on-device LLM: Prompt API only, no download without tap, no window.ai", () => {

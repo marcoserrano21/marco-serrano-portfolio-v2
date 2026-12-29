@@ -15,8 +15,8 @@ const discovery = getSprint("discovery");
 const design = getSprint("design");
 const launch = getSprint("launch");
 const specDemosProject = getProject("spec-demos");
-// Non-salon demos first (detailing, cleaning, martial arts, then salons) so
-// the generalist proof leads and the hero image is a detailing concept.
+// Non-salon demos first (detailing, cleaning, martial arts, then salons)
+// so varied proof leads and the hero image is a detailing concept.
 const categoryRank = (area: string) =>
   /detailing/i.test(area) ? 0 : /cleaning/i.test(area) ? 1 : /jiu-jitsu/i.test(area) ? 2 : 3;
 const conceptDemos = [...(specDemosProject?.demos ?? [])].sort(
@@ -31,7 +31,7 @@ const heroCaption = heroDemo
   : "";
 
 const title = "Web Design & Booking Fixes for Orlando Small Businesses | Marco Serrano";
-const description = `Orlando UI/UX and digital marketing for small businesses. Start with Discovery: an audit, a marketing check, and a clickable preview of the fix in ${discovery.timelineLabel}. You own the site, domain, and source.`;
+const description = `Orlando booking fixes for small businesses. Discovery shows a clickable fix in ${discovery.timelineLabel}. Founding ${founding.priceLabel} for the first ${founding.spots} clients. You own your site and domain.`;
 const url = `${siteUrl}/orlando/`;
 
 export const metadata: Metadata = {
@@ -67,22 +67,22 @@ const orlandoFaqs: ReadonlyArray<OfferFaqItem> = [
   {
     question: "Do I own my website?",
     answer:
-      "Yes. At Launch it deploys to hosting you own, your domain, source files handed over. If you leave, it stays yours.",
+      "Yes. Your site lives in accounts you own, your domain stays yours, and Marco hands over the files. If you leave, it stays yours.",
   },
   {
     question: "What if I just want the audit?",
     answer:
-      "That is Discovery, a preview-plus-plan: clickable preview and prioritized plan included, no obligation after. The clickable preview is delivered within 7 days of kickoff or the second half of the Discovery fee is waived; the full sprint runs 7 to 10 days.",
+      "That is Discovery. You get a clickable fix and a plan in order, in 7 to 10 days. No obligation after.",
   },
   {
     question: "Do you promise more bookings?",
     answer:
-      "No. Nobody honest can. I promise a working preview, a ranked plan, and numbers we can both check.",
+      "No. Nobody honest can. I promise a clickable fix, a plan in order, and numbers we can both check.",
   },
   {
     question: "Where are you?",
     answer:
-      "Orlando, Florida. Remote works too. Calls Sundays and Mondays, plus Tuesday to Saturday after 8 PM ET, by appointment. Marco replies within one business day, Tuesday to Saturday.",
+      "Orlando, Florida. Remote works too. Calls Sundays and Mondays, plus Tuesday to Saturday after 8 PM ET. Replies within one business day, Tuesday to Saturday.",
   },
 ];
 
@@ -124,26 +124,26 @@ const jsonLd = {
 };
 
 const leaks = [
-  "Prices or hours are missing, so people call, DM, or leave instead of booking.",
-  "The booking button exists, but it is buried, broken on phones, or sends people in a circle.",
-  "Your Google profile, Instagram, and website each say something different, so nobody is sure what is true.",
+  "No prices or hours, so people call, DM, or leave.",
+  "The booking button is buried or broken on phones.",
+  "Google, Instagram, and your site all say different things.",
 ];
 
 const steps = [
   {
     num: "01",
     lead: "We talk.",
-    body: "Thirty minutes, your business, how customers find you, where they hesitate. No pitch, just questions.",
+    body: "Thirty minutes. Your business, how customers find you, where they give up. No pitch.",
   },
   {
     num: "02",
-    lead: "I audit and build.",
-    body: "One flow, plus a marketing check: Google profile, reviews, where each channel leaks, three ranked growth moves. Then a clickable preview of the key fix, on your real services and prices where you approve them.",
+    lead: "I check and build.",
+    body: "One booking path, plus Google listing and reviews. Then a clickable preview of the main fix, using your real services where you approve them.",
   },
   {
     num: "03",
     lead: "You decide.",
-    body: `You get the preview, a recorded walkthrough, and a prioritized fix plan in ${discovery.timelineLabel}. Keep going, or stop there. The plan is yours either way.`,
+    body: `You get the preview, a recorded walkthrough, and a fix plan in ${discovery.timelineLabel}. Keep going, or stop there. The plan is yours.`,
   },
 ];
 
@@ -162,16 +162,15 @@ export default function OrlandoPage() {
         <p className="op-eyebrow">Serrano Signal · Orlando</p>
         <h1 className="op-h1">
           <span className="op-reveal-line" style={{ "--op-delay": "0ms" } as CSSProperties}>
-            Orlando is trying to book you.
+            Orlando is trying
           </span>{" "}
           <span className="op-reveal-line" style={{ "--op-delay": "90ms" } as CSSProperties}>
-            Your website is talking them out of it.
+            to book you.
           </span>
         </h1>
         <p className="op-subhead">
-          I am Marco Serrano. I run Serrano Signal. I find where people hesitate on your site or
-          booking flow, then I build you a clickable preview of the fix before you commit to
-          anything bigger.
+          I find where customers give up, then show a clickable fix. Discovery, first {founding.spots}{" "}
+          clients: {founding.priceLabel}, {founding.timelineLabel}.
         </p>
         <OfferCtaPair
           primaryLabel="Start with a few questions"
@@ -179,7 +178,7 @@ export default function OrlandoPage() {
           secondaryLabel="See how Discovery works"
           secondaryHref="#how-discovery-works"
           secondaryExternal={false}
-          purposeLine="A few questions about where customers get stuck, no pitch deck. Marco replies within one business day, Tuesday to Saturday."
+          purposeLine="A few questions about where customers get stuck. No pitch deck."
         />
 
         {heroDemo ? (
@@ -208,10 +207,8 @@ export default function OrlandoPage() {
           ))}
         </ul>
         <p className="op-prose">
-          If one of those sounds like your week, that is the leak. Discovery finds it, proves it,
-          and shows the fix working. Serrano Signal is a generalist studio for local service
-          businesses with booking friction, based in Orlando, Florida, and working remote across
-          the United States. No single trade, no template with your logo swapped in.
+          Sound like your week? Discovery finds that spot and shows the fix working. Based in
+          Orlando, Florida, remote across the United States. No template with your logo swapped in.
         </p>
       </section>
 
@@ -236,8 +233,7 @@ export default function OrlandoPage() {
       <section className="op-section" style={{ "--op-step": 3 } as CSSProperties}>
         <h2 className="op-h2">Three ways in, kept separate</h2>
         <p className="op-prose">
-          Free previews and paid work are different things here, on purpose. Each door below
-          starts and stops on its own terms, so a free look never quietly becomes a bill.
+          Free and paid work stay separate here. A free look never quietly becomes a bill.
         </p>
         <ol className="op-step-list">
           {threeDoors.map((door, index) => (
@@ -256,21 +252,18 @@ export default function OrlandoPage() {
       <section className="op-section" style={{ "--op-step": 3 } as CSSProperties}>
         <h2 className="op-h2">See the kind of thing I mean</h2>
         <p className="op-prose">
-          Concept demos, labeled concept, built before the pitch for Orlando-area businesses:
-          one mobile detailing business, two house-cleaning companies, one Brazilian Jiu-Jitsu
-          academy, and three salons. Each one shows a booking flow rebuilt
-          around real services. No client results are claimed here. These are proof of how I work,
-          not proof of what happened for a client, because founding clients are exactly who I am
-          looking for right now.
+          Concept demos, labeled concept, built before the pitch: detailing, house cleaning,
+          Brazilian Jiu-Jitsu, and salons. Each shows booking rebuilt around real services. No
+          client results claimed. This is proof of how I work.
         </p>
         <p className="op-inline-link-row">
           <Link href="/proof/" className="op-text-link">
-            See the generalist proof page
+            See the proof page
           </Link>
         </p>
         <p className="op-inline-link-row">
           <Link href="/scorecard/" className="op-text-link">
-            See the honest scorecard, zero clients and all
+            See the honest scorecard
           </Link>
         </p>
         <ul className="op-demo-list">
@@ -300,12 +293,10 @@ export default function OrlandoPage() {
       <section className="op-section" style={{ "--op-step": 4 } as CSSProperties}>
         <h2 className="op-h2">What it costs</h2>
         <p className="op-prose">
-          Founding Client Discovery is {founding.priceLabel} for the first {founding.spots}{" "}
-          clients, regular {founding.regularPriceLabel}, {founding.timelineLabel}. Half to start,
-          half on delivery, through Stripe Invoicing. If we keep going, Design is{" "}
-          {design.priceLabel} and Launch is {launch.priceLabel}, and {founding.priceLabel} of your
-          Discovery fee credits toward Design if you book it within 30 days. Full terms are on the
-          promise page.
+          Discovery is {founding.priceLabel} for the first {founding.spots} clients, then{" "}
+          {founding.regularPriceLabel}, in {founding.timelineLabel}. Half to start, half on
+          delivery. Design is {design.priceLabel}. Launch is {launch.priceLabel}. Your{" "}
+          {founding.priceLabel} Discovery fee credits toward Design if booked within 30 days.
         </p>
         <p className="op-prose">{offer.terms.carePlanLabel}</p>
         <p className="op-prose">{offer.terms.textBackAddonLabel}</p>
@@ -322,14 +313,18 @@ export default function OrlandoPage() {
       </section>
 
       <section className="op-section op-close" style={{ "--op-step": 6 } as CSSProperties}>
-        <h2 className="op-h2">Tell me where customers hesitate.</h2>
+        <h2 className="op-h2">Tell me where customers give up.</h2>
+        <p className="op-prose">
+          Discovery is {founding.priceLabel} for the first {founding.spots} clients, then{" "}
+          {founding.regularPriceLabel}, in {founding.timelineLabel}.
+        </p>
         <OfferCtaPair
           primaryLabel="Start with a few questions"
           primaryHref={offer.applyHref}
           secondaryLabel="Book a 30-minute call"
           secondaryHref={offer.calendlyUrl}
           secondaryExternal={true}
-          purposeLine={`Prefer email? ${offer.email} goes straight to Marco. Replies within one business day, Tuesday to Saturday.`}
+          purposeLine={`Prefer email? ${offer.email} goes straight to Marco.`}
         />
       </section>
     </OfferPageShell>

@@ -5206,3 +5206,19 @@ html:has(.blog-shell) .consent-banner-decline {
 .choice-sheet { grid-template-columns: 1fr; }
 .choice-row { min-height: 48px; width: 100%; }
 .choice-row:focus-visible { outline: 2px solid var(--app-text); outline-offset: -2px; }
+
+/* Button border stability (Marco Dec 29): reserve 1px border in every state,
+   neutral inset focus ring, no outline, no weight/size change. Hero/main-stage untouched. */
+.op-btn,.lime-btn,.lime-chip-btn,.choice-row,.suggest-chip,.consent-choice-button{
+  border:1px solid transparent;box-sizing:border-box;outline:none;
+}
+.op-btn-primary{border-color:var(--lime)}
+.op-btn-secondary,.choice-row,.suggest-chip,.lime-btn-outline{border-color:var(--line,var(--app-border))}
+.op-btn:hover,.op-btn:active,.lime-chip-btn:focus-visible{transform:none}
+.op-btn:focus-visible,.lime-btn:focus-visible,.lime-chip-btn:focus-visible,
+.choice-row:focus-visible,.suggest-chip:focus-visible,.consent-choice-button:focus-visible{
+  outline:none;box-shadow:inset 0 0 0 2px currentColor;
+}
+.op-btn[aria-pressed="true"],.choice-row[aria-pressed="true"],.suggest-chip[aria-pressed="true"]{
+  font-weight:inherit;box-shadow:inset 0 0 0 1px currentColor;
+}

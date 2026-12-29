@@ -11,7 +11,7 @@ import type { GonChunk } from "./gonBrain";
 
 const brief = { href: offer.emailHref, hrefLabel: "Email Marco" };
 const book = { href: offer.calendlyUrl, hrefLabel: "Book a 30-min call" };
-const META_NODE_IDS = new Set(["start", "fallback", "returning", "thanks", "work", "services", "personal", "marco-more", "studying", "get-first", "cost", "proof", "about"]);
+const META_NODE_IDS = new Set(["start", "fallback", "returning", "thanks", "work", "services", "websites", "marketing", "analytics", "discovery", "guarantee", "personal", "marco-more", "studying", "get-first", "cost", "proof", "about"]);
 
 // Keep Gon speaking about Marco in one warm, consistent third-person voice
 // even when deriving corpus chunks from Marco's first-person notes/resume.
@@ -135,7 +135,7 @@ function offerChunks(): GonChunk[] {
       standalone: true,
       title: "Orlando businesses",
       text: [
-        "Orlando is trying to book you.",
+        "Websites, marketing, numbers, customer experience. Pick your door.",
         "Marco finds where customers give up, then shows a clickable fix.",
         "Discovery is $400 for the first 3 clients, in 7 to 10 days.",
       ].join("\n\n"),
@@ -143,6 +143,39 @@ function offerChunks(): GonChunk[] {
       facets: ["price"],
       href: "/orlando/",
       hrefLabel: "Orlando businesses",
+    },
+    {
+      id: "offer-websites",
+      topic: "websites",
+      standalone: true,
+      title: "Websites",
+      text: "A site people finish using. That is the bar. New build or redesign, clear prices, easy contact, phones first. Booking is one example path, never a promise.",
+      keywords: ["website", "websites", "redesign", "web design", "site", "landing page", "ui ux", "product design"],
+      facets: [],
+      href: "/orlando/",
+      hrefLabel: "Orlando businesses",
+    },
+    {
+      id: "offer-marketing",
+      topic: "marketing",
+      standalone: true,
+      title: "Marketing",
+      text: "Marketing people can actually check. Google listing, reviews, search, and social, same facts everywhere. No ranking or booking promises, just fixes you can see.",
+      keywords: ["marketing", "google listing", "reviews", "search", "social", "local seo", "ads"],
+      facets: [],
+      href: "/orlando/",
+      hrefLabel: "Orlando businesses",
+    },
+    {
+      id: "offer-analytics",
+      topic: "analytics",
+      standalone: true,
+      title: "Analytics and numbers",
+      text: "Numbers first. Opinions second. Marco counts what people actually do, where they stop or leave, then fixes one thing at a time.",
+      keywords: ["analytics", "numbers", "data", "ga4", "measurement", "customer experience", "ai tools", "ai workflows"],
+      facets: ["metrics"],
+      href: "/proof/",
+      hrefLabel: "See proof page",
     },
     {
       id: "offer-inclusions",
@@ -232,8 +265,8 @@ function offerChunks(): GonChunk[] {
       topic: "business",
       standalone: true,
       title: "Who Serrano Signal is for",
-      text: "Marco helps local service businesses that take bookings, plus startups and creators. Based in Orlando, Florida, working remote. Start with Discovery. Marco runs the calls himself.",
-      keywords: ["who for", "startups", "creators", "small business", "hire", "services"],
+      text: "Marco helps freelancers, makers, small shops and brands, startups, and creators. Based in Orlando, Florida, working remote across the United States. Marco runs the calls himself.",
+      keywords: ["who for", "freelancers", "makers", "small shops", "startups", "creators", "hire", "services"],
       facets: [],
       href: "/promise/",
       hrefLabel: "See pricing & written promise",
@@ -262,9 +295,9 @@ function offerChunks(): GonChunk[] {
       standalone: true,
       title: "Serrano Signal",
       text: [
-        "Marco, through Serrano Signal, finds where your site loses bookings.",
-        "He checks phone booking, prices, reviews, and your Google listing. You get a clickable fix and plan in order.",
-        "Discovery is $400 for the first 3 clients, then $600. No ranking or booking promises.",
+        "Marco helps you look legit online.",
+        "Websites, marketing, numbers, customer experience, AI tools. For makers, freelancers, small shops, startups, and creators. Pick the door you need.",
+        "Start small, see a working preview, then decide. No booking, revenue, or ranking promises.",
       ].join("\n\n"),
       keywords: ["serrano signal", "business", "orlando business", "small business", "services", "freelance", "studio", "offer", "website", "redesign", "hire", "what do you do", "help my business"],
       facets: [],
@@ -481,7 +514,7 @@ function personalChunks(): GonChunk[] {
       standalone: true,
       title: "Who is Marco Serrano",
       text: [
-        "Marco runs Serrano Signal in Orlando, Florida.",
+        "Marco is a Filipino kid in Orlando, Florida. He runs Serrano Signal.",
         "He lives with his girlfriend, Penny the dog, and cats Pixel and Spock.",
         "Born in the Philippines, family in California, moved in 2021. Filipino food, Hawai'i, Hunter x Hunter, hence Gon.",
       ].join("\n\n"),
@@ -620,7 +653,7 @@ function personalChunks(): GonChunk[] {
       id: "personal-greeting",
       topic: "greeting",
       title: "Hello from Gon",
-      text: "Yo, I'm Gon. Marco helps Orlando shops turn lookers into bookings. Pick one.",
+      text: "Yo, I'm Gon. Marco builds websites people finish using. Pick one.",
       keywords: ["hello", "hey", "hi", "how are you", "yo", "morning", "evening"],
       facets: ["smalltalk"],
     },

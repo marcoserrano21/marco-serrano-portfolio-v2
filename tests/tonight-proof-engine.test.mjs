@@ -115,7 +115,7 @@ test("scorecard numbers are dated, exact, and zero clients is plain", () => {
 test("proof crosses categories, concept labeled, demos from content", () => {
   const page = read("app/proof/page.tsx");
   assert.match(page, /getProject\("spec-demos"\)/);
-  assert.match(page, /Seven labeled concept demos\. Different trades, same booking problem/);
+  assert.match(page, /Yo, I'm Marco\. Websites, marketing \+ AI tools for people ready to grow\. Discovery /);
   assert.match(page, /founding\.priceLabel/);
   assert.match(page, /Concept/);
   assert.match(page, /not clients/);
@@ -138,10 +138,15 @@ test("public copy names Orlando, Florida only, never the neighborhood", () => {
 test("Gon help answer stays short; detail lives behind cost, proof, and promise", () => {
   const conversation = read("content/conversation.ts");
   const services = conversation.slice(conversation.indexOf("  services: {"), conversation.indexOf('  "get-first": {'));
-  assert.match(services, /Marco finds where your site loses calls and bookings/);
-  assert.match(services, /What do I get first\?/);
-  assert.match(services, /What does it cost\?/);
-  assert.match(services, /Show me proof/);
+  // Gon talks about Marco, never as Marco; personal facts stay in Who is Marco.
+  assert.match(services, /Marco helps you look legit online\./);
+  assert.doesNotMatch(services, /I'm Marco|Filipino|Penny supervises/);
+  const personal = conversation.slice(conversation.indexOf("  personal: {"), conversation.indexOf('  "marco-more": {'));
+  assert.match(personal, /Marco is a Filipino kid in Orlando, Florida\./);
+  assert.match(personal, /Penny supervises\./);
+  assert.match(services, /Websites/);
+  assert.match(services, /Marketing/);
+  assert.match(services, /Analytics and numbers/);
   assert.ok(!/carePlanLabel|deliveryGuaranteeLabel|textBackAddonLabel/.test(services),
     "services answer must not dump terms labels");
   const corpus = read("lib/gonCorpus.ts");

@@ -7,7 +7,7 @@ import {
   OfferPageShell,
   type OfferFaqItem,
 } from "@/components/OfferPageShell";
-import { founding, getSprint, offer, threeDoors } from "@/content/offer";
+import { founding, getSprint, offer, serviceDoors, servicesWording, threeDoors } from "@/content/offer";
 import { getProject } from "@/content/projects";
 import { ogImage, siteName, siteUrl, studioName } from "@/lib/site";
 
@@ -30,8 +30,8 @@ const heroCaption = heroDemo
     )}`
   : "";
 
-const title = "Web Design & Booking Fixes for Orlando Small Businesses | Marco Serrano";
-const description = `Orlando booking fixes for small businesses. Discovery shows a clickable fix in ${discovery.timelineLabel}. Founding ${founding.priceLabel} for the first ${founding.spots} clients. You own your site and domain.`;
+const title = "Websites, Marketing & Numbers for Orlando Businesses | Marco Serrano";
+const description = `Websites people finish using, plus marketing, numbers, and customer experience in Orlando, Florida. Discovery shows a clickable fix in ${discovery.timelineLabel}. Founding ${founding.priceLabel} for the first ${founding.spots} clients.`;
 const url = `${siteUrl}/orlando/`;
 
 export const metadata: Metadata = {
@@ -125,7 +125,7 @@ const jsonLd = {
 
 const leaks = [
   "No prices or hours, so people call, DM, or leave.",
-  "The booking button is buried or broken on phones.",
+  "The main button is buried or broken on phones.",
   "Google, Instagram, and your site all say different things.",
 ];
 
@@ -138,7 +138,7 @@ const steps = [
   {
     num: "02",
     lead: "I check and build.",
-    body: "One booking path, plus Google listing and reviews. Then a clickable preview of the main fix, using your real services where you approve them.",
+    body: "One main path, plus Google listing, reviews, and what AI answers say about you. Then a clickable preview of the main fix.",
   },
   {
     num: "03",
@@ -162,15 +162,14 @@ export default function OrlandoPage() {
         <p className="op-eyebrow">Serrano Signal · Orlando</p>
         <h1 className="op-h1">
           <span className="op-reveal-line" style={{ "--op-delay": "0ms" } as CSSProperties}>
-            Orlando is trying
+            Websites people
           </span>{" "}
           <span className="op-reveal-line" style={{ "--op-delay": "90ms" } as CSSProperties}>
-            to book you.
+            actually finish using.
           </span>
         </h1>
         <p className="op-subhead">
-          I find where customers give up, then show a clickable fix. Discovery, first {founding.spots}{" "}
-          clients: {founding.priceLabel}, {founding.timelineLabel}.
+          Yo, I'm Marco. Websites, marketing + AI tools for people ready to grow. Discovery {founding.priceLabel}, first {founding.spots} clients.
         </p>
         <OfferCtaPair
           primaryLabel="Start with a few questions"
@@ -198,6 +197,22 @@ export default function OrlandoPage() {
           </figure>
         ) : null}
       </header>
+
+      <section className="op-section" style={{ "--op-step": 1 } as CSSProperties}>
+        <h2 className="op-h2">Pick the door you need</h2>
+        <p className="op-prose">{servicesWording}</p>
+        <ul className="op-plain-list">
+          {serviceDoors.map((door) => (
+            <li key={door.name}>
+              <strong>{door.name}.</strong> {door.body}
+            </li>
+          ))}
+        </ul>
+        <p className="op-prose">
+          Orlando, Florida, and remote across the United States. Booking is one example,
+          never the promise.
+        </p>
+      </section>
 
       <section className="op-section" style={{ "--op-step": 1 } as CSSProperties}>
         <h2 className="op-h2">Sound familiar?</h2>
@@ -253,7 +268,7 @@ export default function OrlandoPage() {
         <h2 className="op-h2">See the kind of thing I mean</h2>
         <p className="op-prose">
           Concept demos, labeled concept, built before the pitch: detailing, house cleaning,
-          Brazilian Jiu-Jitsu, and salons. Each shows booking rebuilt around real services. No
+          Brazilian Jiu-Jitsu, and salons. Each shows one stuck path rebuilt around real services. No
           client results claimed. This is proof of how I work.
         </p>
         <p className="op-inline-link-row">

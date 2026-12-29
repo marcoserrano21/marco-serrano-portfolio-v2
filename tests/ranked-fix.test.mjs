@@ -169,7 +169,7 @@ test("item 2: adjacent interactive controls have >= 8px breathing gaps", () => {
   assert.match(rule(css, ".choice-sheet"), /display:\s*grid;/);
   assert.match(rule(css, ".choice-sheet"), /padding:\s*8px;/);
   assert.match(rule(css, ".choice-row"), /border:\s*1px solid var\(--app-border\);/);
-  assert.match(rule(css, ".choice-row"), /border-radius:\s*12px;/);
+  assert.match(rule(css, ".choice-row"), /border-radius:\s*999px;/);
   assert.ok(!/choice-row[^"]*\bborder-b\b/.test(chat), "Chat choice rows must not rely on border-b dividers");
 
   assert.match(rule(css, ".cmd-list"), /display:\s*grid;/);

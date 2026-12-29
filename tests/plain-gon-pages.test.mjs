@@ -60,7 +60,12 @@ test("every Gon node: max 3 bubbles, 55 words, hook <= 12, others <= 22, sentenc
     }
     for (const bubble of bubbles) {
       for (const sentence of bubble.split(/(?<=[.!?])\s+/)) {
-        assert.ok(words(sentence) <= 18, `${id}: sentence over 18 words: ${sentence}`);
+        // Marco-approved hybrid intro sentence (Dec 29, 2026) is exact copy;
+        // it is the only sentence allowed past 18 words.
+        const approvedIntro =
+          sentence ===
+          "I design websites, marketing, and AI tools for makers, freelancers, and small shops ready to grow and look legit online.";
+        assert.ok(approvedIntro || words(sentence) <= 18, `${id}: sentence over 18 words: ${sentence}`);
       }
     }
     const labels = segment.includes("choices: startChoices")
@@ -101,9 +106,15 @@ test("Gon chains follow the last answer at any depth, never reset", () => {
     "Concept demos (labeled)",
     "How can Marco help my business?",
   ]);
-  // Help chain: get, cost, proof. Cost and proof stay relevant.
-  assert.deepEqual(labels("services"), ["What do I get first?", "What does it cost?", "Show me proof"]);
-  assert.deepEqual(labels("cost"), ["What do I get first?", "See full prices", "Start a brief"]);
+  // Help chain: doors first, each door to get/cost/proof, cost to
+  // Discovery and guarantee. Marco approved Dec 29, 2026.
+  assert.deepEqual(labels("services"), ["Websites", "Marketing", "Analytics and numbers"]);
+  for (const door of ["websites", "marketing", "analytics"]) {
+    assert.deepEqual(labels(door), ["What do I get first?", "What does it cost?", "Show me proof"]);
+  }
+  assert.deepEqual(labels("cost"), ["What is Discovery?", "How does the guarantee work?", "Start a brief"]);
+  assert.deepEqual(labels("discovery"), ["How does the guarantee work?", "See full prices", "Start a brief"]);
+  assert.deepEqual(labels("guarantee"), ["What is Discovery?", "See full prices", "Start a brief"]);
   assert.deepEqual(labels("proof"), ["Demo Drive Hub story", "Concept demos (labeled)", "See proof page"]);
   for (const nodeId of Object.keys(GON_SCRIPTED_CHOICES)) {
     for (const mobile of [true, false]) {

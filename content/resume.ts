@@ -71,7 +71,7 @@ export const resume = {
   linkedin: "https://www.linkedin.com/in/marco-serrano25/",
   courseworkUrl: COURSEWORK_DRIVE_URL,
   summary:
-    "Founder of Serrano Signal, a UI/UX, product, and digital marketing studio for startups, creators, and small business owners, in Orlando and remote. I spot where a workflow wastes people's time, turn that into a smaller tool or a clearer page, and stay with it until the team actually uses it.",
+    "Founder of Serrano Signal, a UI/UX, product, and digital marketing studio for freelancers, makers, small shops and brands, startups, and creators, in Orlando and remote. I spot where a workflow wastes people's time, turn that into a smaller tool or a clearer page, and stay with it until the team actually uses it.",
   skillGroups,
   skills: skillGroups.map((group) => `${group.label}: ${group.skills.join(", ")}`),
   selectedWork,

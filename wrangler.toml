@@ -9,11 +9,14 @@ compatibility_date = "2026-12-28"
 # Optional recipient overrides can also be set in the dashboard:
 #   APPLY_TO_EMAIL (defaults to hello@serranosignal.com)
 #   BRIEF_TO_EMAIL (defaults to hello@serranosignal.com)
-
 [vars]
 APPLY_FROM_EMAIL = "apply@marco-serrano.com"
 VO_APPLICATIONS_URL = "https://serranosignal.com/api/applications/intake"
+NODE_VERSION = "22"
+SKIP_DEPENDENCY_INSTALL = "true"
 
 [env.preview.vars]
 APPLY_FROM_EMAIL = "apply@marco-serrano.com"
 VO_APPLICATIONS_URL = "https://serranosignal.com/api/applications/intake"
+NODE_VERSION = "22"
+SKIP_DEPENDENCY_INSTALL = "true"

@@ -95,7 +95,7 @@ export default function ProofPage() {
           </span>
         </h1>
         <p className="op-subhead">
-          Seven labeled concept demos. Websites, marketing, numbers. Discovery:{" "}
+          Design, marketing + AI tools for businesses ready to grow. Discovery:{" "}
           {founding.priceLabel}, first {founding.spots} clients, {founding.timelineLabel}.
         </p>
       </header>

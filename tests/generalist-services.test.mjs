@@ -13,7 +13,7 @@ test("approved services wording and six doors live in offer source", () => {
   const offer = read("content/offer.ts");
   assert.match(
     offer,
-    /Marco builds websites people actually finish using\. Design, marketing, numbers, customer experience, AI tools that save time\. Pick the door you need\. Start small, see a working preview, then decide\./,
+    /Design, marketing \+ AI tools for businesses ready to grow\. For freelancers, makers, small shops and brands, startups, and creators\. Marco builds websites people actually finish using\. Pick the door you need\. Start small, see a working preview, then decide\./,
   );
   for (const door of [
     "Website build or redesign",
@@ -25,7 +25,8 @@ test("approved services wording and six doors live in offer source", () => {
   ]) {
     assert.ok(offer.includes(door), `missing door: ${door}`);
   }
-  assert.match(offer, /startups, creators, freelancers, and small businesses/);
+  assert.match(offer, /bio: "Design, marketing \+ AI tools for businesses ready to grow"/);
+  assert.match(offer, /freelancers, makers, small shops and brands, startups, and creators/);
   assert.doesNotMatch(offer, /turn lookers into bookings|local service businesses that take bookings/);
 });
 
@@ -47,7 +48,7 @@ test("Gon and pages carry doors, no booking funnel identity", () => {
   assert.match(sources.orlando, /serviceDoors\.map/);
   assert.match(sources.promise, /serviceDoors\.map/);
   assert.match(sources.scorecard, /servicesWording/);
-  assert.match(sources.apply, /Websites, marketing, numbers, customer experience/);
+  assert.match(sources.apply, /Design, marketing \+ AI tools for businesses ready to grow/);
   assert.match(sources.gon, /Booking is one example path\. Not the whole job, never a promise\./);
 });
 

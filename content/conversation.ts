@@ -139,8 +139,8 @@ export const conversation: Record<NodeId, ConversationNode> = {
     id: "services",
     messages: [
       text("Marco builds websites people actually finish using."),
-      text("Design, marketing, numbers, customer experience, AI tools that save time."),
-      text("Pick the door you need. Start small, see a working preview, then decide."),
+      text("Design, marketing + AI tools for businesses ready to grow."),
+      text("Freelancers, makers, small shops, startups, creators. Pick your door."),
     ],
     choices: [
       { label: "Websites", next: "websites" },
@@ -501,7 +501,7 @@ export const desktopCopy = {
   openLive: "Open live project",
   hero: {
     eyebrow: `${offer.brand} · ${offer.locationLabel}`,
-    subline: `UI/UX, product, and digital marketing for ${offer.audience}.`,
+    subline: `${offer.bio}. For ${offer.audience}.`,
     offerLine: `Founding Client Discovery: ${founding.priceLabel} (regular ${founding.regularPriceLabel}, first ${founding.spots} clients, ${founding.timelineLabel}).`,
     primaryCta: "Send a brief",
     secondaryCta: "See pricing and process",

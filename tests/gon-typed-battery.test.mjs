@@ -65,8 +65,8 @@ const batteryCorpus = [
     standalone: true,
     title: "Serrano Signal",
     text: [
-      "Marco builds websites people actually finish using.",
-      "Design, marketing, numbers, customer experience, AI tools that save time. Pick the door you need.",
+      "Design, marketing + AI tools for businesses ready to grow.",
+      "For freelancers, makers, small shops and brands, startups, and creators. Pick the door you need.",
       `Discovery is ${foundingPrice} for the first 3 clients, then ${discoveryPrice}. No ranking or booking promises.`,
     ].join("\n\n"),
     keywords: ["serrano signal", "business", "orlando business", "small business", "services", "freelance", "studio", "offer", "website", "redesign", "hire", "what do you do", "help my business"],
@@ -79,7 +79,7 @@ const batteryCorpus = [
     topic: "business",
     standalone: true,
     title: "Who Serrano Signal is for",
-    text: "Marco helps startups, creators, freelancers, and small businesses. Websites, design, marketing, numbers, customer experience, AI tools. Based in Orlando, Florida, working remote. Marco runs the calls himself.",
+    text: "Design, marketing + AI tools for businesses ready to grow. Marco helps freelancers, makers, small shops and brands, startups, and creators. Based in Orlando, Florida, working remote. Marco runs the calls himself.",
     keywords: ["who for", "startups", "creators", "small business", "hire", "services"],
     facets: [],
     href: "/promise/",
@@ -650,7 +650,7 @@ test("Gon re-audit fixes: pets > scheduling, business vs pricing distinct, work 
     const allTxt = fullText(ans);
     const words = allTxt.split(/\s+/).filter(Boolean).length;
     assert.ok(words <= 55, `business answer for "${q}" too long (${words} words): ${allTxt}`);
-    assert.match(allTxt, /finish using|startups, creators/i);
+    assert.match(allTxt, /ready to grow|freelancers, makers/i);
     const hasAllPrices = /\$600/.test(allTxt) && /\$1,500/.test(allTxt) && /\$900/.test(allTxt);
     assert.equal(hasAllPrices, false, `business answer for "${q}" must not dump full price list: ${allTxt}`);
     assert.deepEqual(

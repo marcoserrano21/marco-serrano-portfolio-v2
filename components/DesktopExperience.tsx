@@ -1058,7 +1058,7 @@ export function DesktopExperience() {
             <div className="bento-offer-copy">
               <h2 className="bento-offer-heading">Start with Discovery</h2>
               <p className="bento-note-quote">
-                We find the bottleneck first, before anyone builds the wrong thing.
+                Design, marketing + AI tools for businesses ready to grow. For freelancers, makers, small shops, startups, and creators.
               </p>
               <p className="bento-offer-meta tabular-nums">
                 {offerCopy.timeline} · Marco runs the calls

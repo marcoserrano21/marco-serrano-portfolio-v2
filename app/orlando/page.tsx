@@ -169,7 +169,7 @@ export default function OrlandoPage() {
           </span>
         </h1>
         <p className="op-subhead">
-          Design, marketing, numbers, customer experience. Discovery, first {founding.spots} clients:{" "}
+          Design, marketing + AI tools for businesses ready to grow. Discovery, first {founding.spots} clients:{" "}
           {founding.priceLabel}, {founding.timelineLabel}.
         </p>
         <OfferCtaPair
@@ -210,8 +210,8 @@ export default function OrlandoPage() {
           ))}
         </ul>
         <p className="op-prose">
-          Startups, creators, freelancers, and small businesses. Orlando, Florida, and remote
-          across the United States. Booking is one example, never the promise.
+          Orlando, Florida, and remote across the United States. Booking is one example,
+          never the promise.
         </p>
       </section>
 

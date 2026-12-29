@@ -115,7 +115,7 @@ test("scorecard numbers are dated, exact, and zero clients is plain", () => {
 test("proof crosses categories, concept labeled, demos from content", () => {
   const page = read("app/proof/page.tsx");
   assert.match(page, /getProject\("spec-demos"\)/);
-  assert.match(page, /Seven labeled concept demos\. Websites, marketing, numbers/);
+  assert.match(page, /Design, marketing \+ AI tools for businesses ready to grow\. Discovery:/);
   assert.match(page, /founding\.priceLabel/);
   assert.match(page, /Concept/);
   assert.match(page, /not clients/);

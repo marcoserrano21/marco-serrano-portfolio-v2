@@ -23,7 +23,8 @@ export const offer = {
   brand: "Serrano Signal",
   owner: "Marco Serrano",
   disciplines: "UI/UX, product, and digital marketing",
-  audience: "startups, creators, freelancers, and small businesses",
+  bio: "Design, marketing + AI tools for businesses ready to grow",
+  audience: "freelancers, makers, small shops and brands, startups, and creators",
   locationLabel: "Orlando + remote",
   email: "hello@serranosignal.com",
   emailHref: "mailto:hello@serranosignal.com",
@@ -31,7 +32,7 @@ export const offer = {
   calendlyLabel: "calendly.com/mhmjay15/30min",
   calendlyUrl: "https://calendly.com/mhmjay15/30min",
   oneLiner:
-    "Marco Serrano runs Serrano Signal, a UI/UX, product, and digital marketing studio for startups, creators, freelancers, and small businesses in Orlando, Florida, and remote across the United States.",
+    "Design, marketing + AI tools for businesses ready to grow. Marco Serrano runs Serrano Signal for freelancers, makers, small shops and brands, startups, and creators, in Orlando, Florida, and remote across the United States.",
   availability: {
     callsLabel: "Marco runs the calls: Sundays and Mondays, plus Tuesdays to Saturdays after 8:00 PM ET, by appointment",
     asyncLabel: "Messages Tuesday to Saturday, reply within 1 business day",
@@ -124,7 +125,7 @@ export const foundingOffer = {
   id: "founding-offer",
   kicker: "Serrano Signal · Founding Client Discovery",
   title: "Founding Client Discovery: $400 (regular $600, first 3 clients)",
-  body: "Marco builds websites people actually finish using. Design, marketing, numbers, customer experience, AI tools that save time. Start with Discovery, in Orlando, Florida, or remote across the United States.",
+  body: "Design, marketing + AI tools for businesses ready to grow. Marco builds websites people actually finish using. Start with Discovery, in Orlando, Florida, or remote across the United States.",
   ctaLine: "Want one built for your business? Start with Founding Client Discovery, $400.",
   priceLabel: founding.priceLabel,
   regularPriceLabel: founding.regularPriceLabel,
@@ -170,7 +171,7 @@ export const threeDoors = [
 // example path, never the identity. No bookings, revenue, or ranking
 // promises on any door.
 export const servicesWording =
-  "Marco builds websites people actually finish using. Design, marketing, numbers, customer experience, AI tools that save time. Pick the door you need. Start small, see a working preview, then decide.";
+  "Design, marketing + AI tools for businesses ready to grow. For freelancers, makers, small shops and brands, startups, and creators. Marco builds websites people actually finish using. Pick the door you need. Start small, see a working preview, then decide.";
 
 export const serviceDoors = [
   { name: "Website build or redesign", body: "A site people can read, trust, and finish using on a phone." },

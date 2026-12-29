@@ -137,6 +137,18 @@ export default function ProofPage() {
       </section>
 
       <section className="op-section" style={{ "--op-step": 2 } as CSSProperties}>
+        <h2 className="op-h2">For makers and creators</h2>
+        <p className="op-prose">
+          Concept example, sample only, not a client: a handmade shop where prices, shipping,
+          and custom orders hide in DMs. Concept fix: one clear product page, price and shipping
+          up front, custom order in two taps. Same Discovery, built around your real products.
+        </p>
+        <p className="op-inline-link-row">
+          <Link href="/apply/" className="op-text-link">Start a brief for your shop</Link>
+        </p>
+      </section>
+
+      <section className="op-section" style={{ "--op-step": 2 } as CSSProperties}>
         <h2 className="op-h2">What this proof does not claim</h2>
         <p className="op-prose">
           Concepts, not clients. No bookings, revenue, rankings, or testimonials claimed. Current

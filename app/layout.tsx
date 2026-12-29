@@ -113,8 +113,8 @@ const themeInitScript = `
         ? saved.theme
         : (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "ios");
     document.documentElement.dataset.theme = t;
-    var palettes = ["porcelain", "midnight", "bone"];
-    var palette = palettes.indexOf(q) >= 0 ? q : palettes.indexOf(saved.palette) >= 0 ? saved.palette : null;
+    var palettes = ["porcelain", "midnight", "bone", "deep-forest", "mono"];
+    var palette = palettes.indexOf(q) >= 0 ? q : palettes.indexOf(saved.palette) >= 0 ? saved.palette : saved.palette === null ? null : "deep-forest";
     if (palette && q !== "light" && q !== "dark" && q !== "ios" && q !== "lime" && q !== "default") {
       document.documentElement.dataset.palette = palette;
     }

@@ -141,5 +141,5 @@ test("Demo Drive Hub case study readMoreHref is typed, set only on demo-drive-hu
   }
 
   assert.match(caseView, /project\.readMoreHref[\s\S]*?target="_blank"[\s\S]*?rel="noopener noreferrer"/);
-  assert.match(exp, /flagshipProject\.readMoreHref[\s\S]*?target="_blank"[\s\S]*?rel="noopener noreferrer"/);
+  assert.ok(!exp.includes("flagshipProject.readMoreHref"), "desktop flagship must not duplicate Read case study");
 });

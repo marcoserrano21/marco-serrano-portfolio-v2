@@ -209,6 +209,94 @@ html[data-palette="bone"] {
   --player-shadow: 0 16px 38px rgba(28, 36, 28, 0.08);
 }
 
+/* Deep Forest preview (?theme=deep-forest): 60 cream #F7F6F3 ground,
+   30 forest #10231B structure/text/dark cards, 10 sprout #D8F3A5 accent
+   fills only (never small text on cream: fails AA). Tints are mixes of
+   the three. Preview only, default lime themes untouched. */
+html[data-palette="deep-forest"] {
+  color-scheme: light;
+  --lime: #D8F3A5;
+  --lime-ink: #10231B;
+  --accent-bg: #D8F3A5;
+  --accent-ink: #10231B;
+  --accent-text: #10231B;
+  --bg: #F7F6F3;
+  --desktop-bg: #F7F6F3;
+  --desktop-dot: rgba(16, 35, 27, 0.07);
+  --aura-cyan: rgba(216, 243, 165, 0.35);
+  --aura-violet: rgba(16, 35, 27, 0.06);
+  --text: #10231B;
+  --muted: #3E5548;
+  --incoming: #FFFFFF;
+  --outgoing: #D8F3A5;
+  --outgoing-ink: #10231B;
+  --surface: color-mix(in srgb, #FFFFFF 88%, transparent);
+  --line: rgba(16, 35, 27, 0.12);
+  --app-bg: #F7F6F3;
+  --app-panel: #FFFFFF;
+  --app-panel-2: color-mix(in srgb, #D8F3A5 38%, #F7F6F3);
+  --app-text: #10231B;
+  --app-muted: #3E5548;
+  --app-border: rgba(16, 35, 27, 0.12);
+  --field-bg: #FFFFFF;
+  --glass-fill: color-mix(in srgb, #F7F6F3 86%, transparent);
+  --glass-fill-strong: color-mix(in srgb, #F7F6F3 96%, transparent);
+  --glass-edge: rgba(16, 35, 27, 0.12);
+  --glass-highlight: rgba(255, 255, 255, 0.72);
+  --glass-shadow: 0 20px 48px rgba(16, 35, 27, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  --desk-surface: #10231B;
+  --desk-surface-hover: #183528;
+  --desk-edge: rgba(16, 35, 27, 0.2);
+  --desk-text: #F7F6F3;
+  --desk-muted: #C4D4C8;
+  --desk-ctrl-bg: rgba(247, 246, 243, 0.12);
+  --desk-ctrl-hover: rgba(247, 246, 243, 0.2);
+  --player-shadow: 0 16px 38px rgba(16, 35, 27, 0.16);
+}
+/* Mono preview (?theme=mono): 60 cream #F7F6F3 ground, 30 ink #141416
+   structure/text/dark cards, 10 ink accent fills with cream ink.
+   No hue anywhere; hierarchy is weight and inversion only. */
+html[data-palette="mono"] {
+  color-scheme: light;
+  --lime: #141416;
+  --lime-ink: #F7F6F3;
+  --accent-bg: #141416;
+  --accent-ink: #F7F6F3;
+  --accent-text: #141416;
+  --bg: #F7F6F3;
+  --desktop-bg: #F7F6F3;
+  --desktop-dot: rgba(20, 20, 22, 0.07);
+  --aura-cyan: rgba(20, 20, 22, 0.05);
+  --aura-violet: rgba(20, 20, 22, 0.04);
+  --text: #141416;
+  --muted: #49494E;
+  --incoming: #FFFFFF;
+  --outgoing: #141416;
+  --outgoing-ink: #F7F6F3;
+  --surface: color-mix(in srgb, #FFFFFF 88%, transparent);
+  --line: rgba(20, 20, 22, 0.12);
+  --app-bg: #F7F6F3;
+  --app-panel: #FFFFFF;
+  --app-panel-2: #EAE8E2;
+  --app-text: #141416;
+  --app-muted: #49494E;
+  --app-border: rgba(20, 20, 22, 0.12);
+  --field-bg: #FFFFFF;
+  --glass-fill: color-mix(in srgb, #F7F6F3 86%, transparent);
+  --glass-fill-strong: color-mix(in srgb, #F7F6F3 96%, transparent);
+  --glass-edge: rgba(20, 20, 22, 0.12);
+  --glass-highlight: rgba(255, 255, 255, 0.72);
+  --glass-shadow: 0 20px 48px rgba(20, 20, 22, 0.13), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  --desk-surface: #141416;
+  --desk-surface-hover: #222226;
+  --desk-edge: rgba(20, 20, 22, 0.2);
+  --desk-text: #F7F6F3;
+  --desk-muted: #C9C9C4;
+  --desk-ctrl-bg: rgba(247, 246, 243, 0.12);
+  --desk-ctrl-hover: rgba(247, 246, 243, 0.2);
+  --player-shadow: 0 16px 38px rgba(20, 20, 22, 0.15);
+}
+
 /* Hide-stage wave tokens: one set per theme mode so the particle wave
    renders theme-appropriately in light, dark, and every palette.
    Canvas reads these via getComputedStyle (components/ParticleWave.tsx). */
@@ -249,6 +337,21 @@ html[data-palette="bone"] {
   --wave-alpha: 1.1;
 }
 
+html[data-palette="deep-forest"] {
+  --wave-bg: #f7f6f3;
+  --wave-particle: 16 35 27;
+  --wave-crest: 74 128 84;
+  --wave-glow: rgba(216, 243, 165, 0.45);
+  --wave-alpha: 1.1;
+}
+html[data-palette="mono"] {
+  --wave-bg: #f7f6f3;
+  --wave-particle: 20 20 22;
+  --wave-crest: 90 90 96;
+  --wave-glow: rgba(20, 20, 22, 0.14);
+  --wave-alpha: 1.1;
+}
+
 /* Palette-scoped fixes for the few hardcoded lime spots, so a palette
    no lime leaks through. Default themes keep their exact colors. */
 html[data-palette] .dock-chat,
@@ -264,6 +367,12 @@ html[data-palette="midnight"] .status-dot {
 }
 html[data-palette="bone"] .status-dot {
   background: #9a4a08;
+}
+html[data-palette="deep-forest"] .status-dot {
+  background: #10231B;
+}
+html[data-palette="mono"] .status-dot {
+  background: #141416;
 }
 
 @layer base {
@@ -5059,13 +5168,13 @@ html[data-theme="dark"]:has(.apply-shell) .consent-banner {
   background: #1c1c1f; color: #f7f6f3; border-color: rgba(247,246,243,.16);
 }
 html:has(.apply-shell) .consent-banner-note { color: inherit; opacity: .78; }
-html:has(.apply-shell) .consent-banner-note a { color: #b54426; }
-html[data-theme="dark"]:has(.apply-shell) .consent-banner-note a { color: #f0937a; }
+html:has(.apply-shell) .consent-banner-note a { color: #10231b; }
+html[data-theme="dark"]:has(.apply-shell) .consent-banner-note a { color: #d8f3a5; }
 html:has(.apply-shell) .consent-banner-actions { gap: 12px; }
 html:has(.apply-shell) .consent-banner-accept,
 html:has(.apply-shell) .consent-banner-decline { padding: 0 20px; }
 html:has(.apply-shell) .consent-banner-accept {
-  background: #d85a38; color: #fff; border: 1px solid #d85a38; border-radius: 14px;
+  background: #10231b; color: #f7f6f3; border: 1px solid #10231b; border-radius: 999px;
 }
 html:has(.apply-shell) .consent-banner-decline {
   background: transparent; color: inherit; border: 1px solid rgba(128,128,128,.45); border-radius: 14px;
@@ -5207,6 +5316,36 @@ html:has(.blog-shell) .consent-banner-decline {
 .choice-row { min-height: 48px; width: 100%; }
 .choice-row:focus-visible { outline: 2px solid var(--app-text); outline-offset: -2px; }
 
+/* Deep Forest / Mono preview fixes: accent text inside dark bento cards
+   must flip light (token accent-text is dark for cream surfaces), the
+   hardcoded lime BrandMark follows the palette, and Mono's primary CTA
+   inverts on ink cards so it never disappears into the surface. */
+html[data-palette="deep-forest"] .bento-card .studio-headline-accent,
+html[data-palette="deep-forest"] .bento-card .bento-kicker,
+html[data-palette="deep-forest"] .bento-card .studio-note-kicker,
+html[data-palette="deep-forest"] .bento-card .bento-offer-meta {
+  color: #D8F3A5;
+}
+html[data-palette="mono"] .bento-card .studio-headline-accent,
+html[data-palette="mono"] .bento-card .bento-kicker,
+html[data-palette="mono"] .bento-card .studio-note-kicker,
+html[data-palette="mono"] .bento-card .bento-offer-meta {
+  color: #F7F6F3;
+}
+html[data-palette="deep-forest"] svg rect[fill="#c8f531"] {
+  fill: #D8F3A5;
+}
+html[data-palette="mono"] svg rect[fill="#c8f531"] {
+  fill: #F7F6F3;
+}
+html[data-palette="mono"] .bento-card .bento-primary-btn {
+  background: #F7F6F3;
+  color: #141416;
+}
+.choice-sheet { grid-template-columns: 1fr; }
+.choice-row { min-height: 48px; width: 100%; }
+.choice-row:focus-visible { outline: 2px solid var(--app-text); outline-offset: -2px; }
+
 /* Button border stability (Marco Dec 29): reserve 1px border in every state,
    neutral inset focus ring, no outline, no weight/size change. Hero/main-stage untouched. */
 .op-btn,.lime-btn,.lime-chip-btn,.choice-row,.suggest-chip,.consent-choice-button{
@@ -5222,3 +5361,22 @@ html:has(.blog-shell) .consent-banner-decline {
 .op-btn[aria-pressed="true"],.choice-row[aria-pressed="true"],.suggest-chip[aria-pressed="true"]{
   box-shadow:inset 0 0 0 1px currentColor;
 }
+
+/* Traversal Dec 29: banner never covers Gon choices/composer or Apply CTAs.
+   Reserve space inside Gon's own scroll area, keep actions one row that
+   fits 320px, fat-pill geometry matching main stage. */
+html[data-consent-banner="visible"] .chat-scroll{padding-bottom:calc(var(--consent-banner-height,120px) + 24px);scroll-padding-bottom:calc(var(--consent-banner-height,120px) + 24px)}
+.consent-banner-accept,.consent-banner-decline{border-radius:999px;white-space:normal;text-align:center}
+@media (max-width:767px){
+ .consent-banner-actions{flex-wrap:nowrap}
+ .consent-banner-privacy{padding:0 2px}
+ .consent-banner-accept,.consent-banner-decline{flex:1 1 0;min-width:0;padding:0 8px;font-size:13px}
+ html:has(.apply-shell) .consent-banner{left:12px;right:12px;padding:12px 14px}
+ html:has(.apply-shell) .consent-banner-accept,html:has(.apply-shell) .consent-banner-decline{padding:0 8px}
+}
+/* Desktop owner door + Ask Gon visible above stage, not only in dock. */
+.owner-door{flex:1 1 100%;display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+.owner-door a,.owner-door button{min-height:48px;padding:0 18px;border-radius:999px;display:inline-flex;align-items:center;font-weight:650;border:1px solid transparent;box-sizing:border-box}
+.owner-door a{background:var(--accent-bg);color:var(--accent-ink)}
+.owner-door button{background:transparent;color:inherit;border-color:currentColor;cursor:pointer}
+.owner-door a:focus-visible,.owner-door button:focus-visible{outline:none;box-shadow:inset 0 0 0 2px currentColor}

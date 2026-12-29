@@ -23,7 +23,7 @@ export const offer = {
   brand: "Serrano Signal",
   owner: "Marco Serrano",
   disciplines: "UI/UX, product, and digital marketing",
-  audience: "startups, creators, and small business owners",
+  audience: "local service businesses with booking friction, plus startups and creators",
   locationLabel: "Orlando + remote",
   email: "hello@serranosignal.com",
   emailHref: "mailto:hello@serranosignal.com",
@@ -31,7 +31,7 @@ export const offer = {
   calendlyLabel: "calendly.com/mhmjay15/30min",
   calendlyUrl: "https://calendly.com/mhmjay15/30min",
   oneLiner:
-    "Serrano Signal is Marco Serrano's studio for UI/UX, product, and digital marketing, built for startups, creators, and small business owners in Orlando and remote.",
+    "Serrano Signal is Marco Serrano's studio for UI/UX, product, and digital marketing, built for local service businesses with booking friction in Orlando, Florida, and remote across the United States.",
   availability: {
     callsLabel: "Marco runs the calls: Sundays and Mondays, plus Tuesdays to Saturdays after 8:00 PM ET, by appointment",
     asyncLabel: "Async Tuesdays to Saturdays, reply within 1 business day",
@@ -51,7 +51,17 @@ export const offer = {
     handoffLabel:
       "At Launch the site is deployed to hosting you own, your domain is connected, and the source files are handed over with a handoff doc on final payment, so the site and domain stay yours if you ever leave.",
     carePlanLabel:
-      "After launch, the optional Care Plan is $99/month via Stripe Subscription (hosting oversight, SSL and uptime checks, bug fixes, and 2 small updates a month, no rollover), cancel with 7 days notice. Or self-manage for $0 after handoff.",
+      "After launch, the optional Care Plan is $99/month via Stripe Subscription: a monthly Google Business Profile post, review replies drafted for your approval, one small fix a month (no rollover), a monthly numbers snapshot, plus hosting oversight, SSL and uptime checks, and bug fixes. Cancel with 7 days notice. Or self-manage for $0 after handoff.",
+    careEngineLabel:
+      "The Care Plan runs like a small monthly engine: one Google Business Profile post, review replies drafted for your approval, one small fix, and a monthly numbers snapshot, plus hosting oversight, SSL and uptime checks, and bug fixes.",
+    previewPlusPlanLabel:
+      "Discovery is a preview-plus-plan: a clickable working preview of the key fix plus a prioritized fix plan, not a report alone.",
+    deliveryGuaranteeLabel:
+      "Delivery guarantee: your Discovery preview in 7 days or the second half is waived. That covers delivery timing only, never rankings, traffic, bookings, or revenue.",
+    leakSnapshotLabel:
+      "The free 48-hour leak snapshot is outreach-only: when Marco reaches out, it is one screenshot and one named leak, not a full build and not something you can order.",
+    textBackAddonLabel:
+      "Missed-call text-back setup is a Launch add-on, quoted in Discovery, set up on tools you own. No reselling and no AI receptionist.",
   },
 } as const;
 
@@ -67,7 +77,7 @@ export const sprints: Sprint[] = [
     includes:
       "audit of one flow, a marketing audit (local SEO check, funnel leak map, data snapshot where visible, and 3 ranked growth moves), a clickable working preview of the key fix, and a prioritized fix plan",
     summary:
-      "Audit of one flow plus a marketing audit: local SEO check, funnel leak map, data snapshot where visible, and 3 ranked growth moves. Includes a clickable working preview of the key fix and a prioritized fix plan. No rankings or traffic promised. Recommended starting point before committing to a larger sprint.",
+      "Audit of one flow plus a marketing audit: local SEO check, funnel leak map, data snapshot where visible, and 3 ranked growth moves. Includes a clickable working preview of the key fix and a prioritized fix plan: a preview-plus-plan, not a report alone. Delivery guarantee: your Discovery preview in 7 days or the second half is waived. No rankings or traffic promised. Recommended starting point before committing to a larger sprint.",
     recommended: true,
   },
   {
@@ -89,7 +99,7 @@ export const sprints: Sprint[] = [
     includes:
       "production build and deployment to client-owned hosting, domain connection, QA, and source handoff for one landing page (up to 8 sections) or an agreed small marketing site",
     summary:
-      "Production build and live deployment to hosting you own, domain connection, QA, and source handoff with a handoff doc on final payment. Launch covers one landing page (up to 8 sections) or an agreed small marketing site; ecommerce, member areas, custom booking, backend work, and complex migrations are quoted separately.",
+      "Production build and live deployment to hosting you own, domain connection, QA, and source handoff with a handoff doc on final payment. Launch covers one landing page (up to 8 sections) or an agreed small marketing site; ecommerce, member areas, custom booking, backend work, and complex migrations are quoted separately. Missed-call text-back setup is a Launch add-on quoted in Discovery, on tools you own.",
   },
 ];
 
@@ -114,7 +124,7 @@ export const foundingOffer = {
   id: "founding-offer",
   kicker: "Serrano Signal · Founding Client Discovery",
   title: "Founding Client Discovery: $400 (regular $600, first 3 clients)",
-  body: "UI/UX, product, and digital marketing for startups, creators, and small business owners. Discovery is the recommended starting point, in Orlando or remote.",
+  body: "UI/UX, product, and digital marketing for local service businesses with booking friction. Discovery is the recommended starting point, in Orlando, Florida, or remote across the United States.",
   ctaLine: "Want one built for your business? Start with Founding Client Discovery, $400.",
   priceLabel: founding.priceLabel,
   regularPriceLabel: founding.regularPriceLabel,
@@ -133,3 +143,39 @@ export const sprintInclusionsLine =
 export const offerTermsLine = `${offer.terms.paymentSummary} ${offer.terms.summary} ${offer.terms.handoffLabel} ${offer.terms.carePlanLabel}`;
 
 export const processLine = `Marco runs the kickoff, walkthrough, and close calls himself. Walkthroughs also come as ${offer.terms.walkthroughLabel}, so you can replay every decision.`;
+
+// Three doors, Marco Dec 28, 2026. The free snapshot is an outreach
+// gesture, Discovery is the paid preview-plus-plan, and there is no
+// separate $99 product: $99 is the monthly Care Plan after Launch only.
+export const threeDoors = [
+  {
+    name: "Free 48-hour leak snapshot",
+    priceLabel: "Free, outreach-only",
+    body: "When Marco reaches out to a business, the snapshot is one screenshot and one named leak within 48 hours. It is not a full build and it is not something you can order.",
+  },
+  {
+    name: "Discovery preview-plus-plan",
+    priceLabel: founding.label,
+    body: "The paid starting point: an audit of one flow, a marketing check, a clickable preview of the key fix, and a prioritized fix plan. Delivery guarantee: your Discovery preview in 7 days or the second half is waived.",
+  },
+  {
+    name: "Design, then Launch",
+    priceLabel: `Design ${getSprint("design").priceLabel} · Launch ${getSprint("launch").priceLabel}`,
+    body: "Only if the preview earns it. Launch can add missed-call text-back setup, quoted in Discovery and set up on tools you own. After Launch, the optional Care Plan keeps the monthly engine running, or you self-manage.",
+  },
+] as const;
+
+// Honest scorecard, dated. Update weekly; never round up, never invent.
+export const scorecard = {
+  asOfLabel: "December 28, 2026",
+  updatedLabel: "Updated weekly",
+  rows: [
+    { label: "Businesses contacted", value: "7", note: "Outreach sent as of December 28, 2026." },
+    { label: "Replies", value: "1", note: "One reply so far. No call booked from it yet." },
+    { label: "Calls booked", value: "0", note: "Plain zero. The next number that has to move." },
+    { label: "Clients", value: "0", note: "Zero clients. That is the headline, not the footnote." },
+    { label: "Collected", value: "$0", note: "No revenue claimed, because none exists yet." },
+    { label: "Founding spots open", value: "3", note: "Claimed only on signed agreement or first payment." },
+    { label: "Concept demos built", value: "7", note: "Labeled concept, built before the pitch, not client work." },
+  ],
+} as const;

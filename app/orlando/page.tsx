@@ -7,7 +7,7 @@ import {
   OfferPageShell,
   type OfferFaqItem,
 } from "@/components/OfferPageShell";
-import { founding, getSprint, offer } from "@/content/offer";
+import { founding, getSprint, offer, threeDoors } from "@/content/offer";
 import { getProject } from "@/content/projects";
 import { ogImage, siteName, siteUrl, studioName } from "@/lib/site";
 
@@ -65,7 +65,8 @@ const orlandoFaqs: ReadonlyArray<OfferFaqItem> = [
   },
   {
     question: "What if I just want the audit?",
-    answer: "That is Discovery. Preview and plan included, no obligation after.",
+    answer:
+      "That is Discovery, a preview-plus-plan: clickable preview and prioritized plan included, no obligation after. Delivery guarantee: your Discovery preview in 7 days or the second half is waived.",
   },
   {
     question: "Do you promise more bookings?",
@@ -202,7 +203,9 @@ export default function OrlandoPage() {
         </ul>
         <p className="op-prose">
           If one of those sounds like your week, that is the leak. Discovery finds it, proves it,
-          and shows the fix working.
+          and shows the fix working. Serrano Signal is a generalist studio for local service
+          businesses with booking friction, based in Orlando, Florida, and working remote across
+          the United States. No single trade, no template with your logo swapped in.
         </p>
       </section>
 
@@ -225,6 +228,26 @@ export default function OrlandoPage() {
       </section>
 
       <section className="op-section" style={{ "--op-step": 3 } as CSSProperties}>
+        <h2 className="op-h2">Three ways in, kept separate</h2>
+        <p className="op-prose">
+          Free previews and paid work are different things here, on purpose. {offer.terms.leakSnapshotLabel}{" "}
+          {offer.terms.previewPlusPlanLabel}
+        </p>
+        <ol className="op-step-list">
+          {threeDoors.map((door, index) => (
+            <li key={door.name} className="op-step-row">
+              <span className="op-step-num">{String(index + 1).padStart(2, "0")}</span>
+              <p className="op-prose">
+                <strong className="op-step-lead">{door.name}.</strong> {door.priceLabel}.{" "}
+                {door.body}
+              </p>
+            </li>
+          ))}
+        </ol>
+        <p className="op-prose">{offer.terms.deliveryGuaranteeLabel}</p>
+      </section>
+
+      <section className="op-section" style={{ "--op-step": 3 } as CSSProperties}>
         <h2 className="op-h2">See the kind of thing I mean</h2>
         <p className="op-prose">
           Concept demos, labeled concept, built before the pitch for Orlando-area businesses:
@@ -236,6 +259,16 @@ export default function OrlandoPage() {
         <p className="op-inline-link-row">
           <Link href="/work/spec-demos/" className="op-text-link">
             Read the full concept demos breakdown
+          </Link>
+        </p>
+        <p className="op-inline-link-row">
+          <Link href="/proof/" className="op-text-link">
+            See the generalist proof page
+          </Link>
+        </p>
+        <p className="op-inline-link-row">
+          <Link href="/scorecard/" className="op-text-link">
+            See the honest scorecard, zero clients and all
           </Link>
         </p>
         <ul className="op-demo-list">
@@ -272,6 +305,10 @@ export default function OrlandoPage() {
           Discovery fee credits toward Design if you book it within 30 days. Full terms are on the
           promise page.
         </p>
+        <p className="op-prose">
+          After Launch, {offer.terms.careEngineLabel} {offer.terms.carePlanLabel}
+        </p>
+        <p className="op-prose">{offer.terms.textBackAddonLabel}</p>
         <p className="op-inline-link-row">
           <Link href="/promise/" className="op-text-link">
             Read the written promise

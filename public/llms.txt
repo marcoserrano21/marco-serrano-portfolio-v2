@@ -7,7 +7,10 @@
 - Discovery sprint: $600, Founding Client Discovery $400 for the first 3 clients. 7 to 10 calendar days. Audit of one workflow, booking flow, signup, checkout, or landing page, plus a marketing audit, a clickable preview of the key fix, and a prioritized fix plan. No rankings or traffic promised.
 - Design sprint: $1,500. 14 to 21 calendar days. Product and web design for one core flow, wireframes to clickable prototype and build-ready specs.
 - Launch sprint: $900. 14 calendar days. Production build and deployment to client-owned hosting for one landing page (up to 8 sections) or an agreed small marketing site.
-- Optional Care Plan: $99/month via Stripe Subscription, cancel with 7 days notice, or self-manage for $0.
+- Optional Care Plan after Launch: $99/month via Stripe Subscription (monthly Google Business Profile post, review replies drafted for approval, one small fix a month, monthly numbers snapshot, hosting oversight, SSL and uptime checks, bug fixes), cancel with 7 days notice, or self-manage for $0. There is no separate $99 product before Launch.
+- Discovery is a preview-plus-plan. Delivery guarantee: Discovery preview in 7 days or the second half is waived. Delivery timing only, never revenue.
+- Free 48-hour leak snapshot is outreach-only: one screenshot, one named leak, not a full build and not orderable.
+- Missed-call text-back setup is a Launch add-on quoted in Discovery, on client-owned tools. No reselling, no AI receptionist.
 - Terms: 50% upfront, 50% on delivery via Stripe Invoicing. $400 credit toward Design only if booked within 30 days after Discovery.
 
 ## Key pages
@@ -21,6 +24,10 @@
 - [Concept demos case study](https://marco-serrano.com/work/spec-demos/): concept demos, labeled as concepts, not client results
 - [The Shape of AI Anxiety](https://marco-serrano.com/work/the-shape-of-ai-anxiety/)
 - [Sample Discovery teardown](https://marco-serrano.com/teardown/): fictional sample business, no client results claimed
+- [Concept proof](https://marco-serrano.com/proof/): seven concept demos across categories, labeled concept, no client results claimed
+- [Honest scorecard](https://marco-serrano.com/scorecard/): dated numbers updated weekly; as of December 28, 2026, 7 businesses contacted, 1 reply, 0 calls, 0 clients, $0 collected, 3 founding spots open
+- [Orlando](https://marco-serrano.com/orlando/): local service businesses with booking friction, Orlando, Florida, and remote across the United States
+- [Written promise](https://marco-serrano.com/promise/): fixed prices and terms
 - [Resume](https://marco-serrano.com/resume/)
 
 ## Facts

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 
-type ActiveOfferRoute = "orlando" | "promise";
+type ActiveOfferRoute = "orlando" | "promise" | "scorecard" | "proof";
 
 type OfferPageShellProps = {
   active: ActiveOfferRoute;
@@ -39,6 +39,20 @@ export function OfferPageShell({ active, smallPrint, children }: OfferPageShellP
             >
               Promise
             </Link>
+            <Link
+              href="/proof/"
+              className="op-nav-link"
+              aria-current={active === "proof" ? "page" : undefined}
+            >
+              Proof
+            </Link>
+            <Link
+              href="/scorecard/"
+              className="op-nav-link"
+              aria-current={active === "scorecard" ? "page" : undefined}
+            >
+              Scorecard
+            </Link>
           </div>
         </nav>
       </header>
@@ -55,6 +69,8 @@ export function OfferPageShell({ active, smallPrint, children }: OfferPageShellP
           <Link href={active === "orlando" ? "/promise/" : "/orlando/"}>
             {active === "orlando" ? "Written promise" : "Orlando"}
           </Link>
+          {active !== "proof" ? <Link href="/proof/">Proof</Link> : null}
+          {active !== "scorecard" ? <Link href="/scorecard/">Scorecard</Link> : null}
           <Link href="/privacy/">Privacy</Link>
         </nav>
       </footer>

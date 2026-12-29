@@ -41,7 +41,7 @@ test("scorecard and proof routes, loadings, and sitemap entries exist", () => {
 });
 
 test("delivery guarantee is preview in 7 days or second half waived, never revenue", () => {
-  assert.match(offer, /Discovery preview in 7 days or the second half is waived/);
+  assert.match(offer, /preview is delivered within 7 days of kickoff or the second half/);
   for (const rel of [
     "app/orlando/page.tsx",
     "app/promise/page.tsx",
@@ -53,7 +53,7 @@ test("delivery guarantee is preview in 7 days or second half waived, never reven
   ]) {
     const text = read(rel);
     assert.ok(
-      /deliveryGuaranteeLabel|preview in 7 days or the second half is waived/.test(text),
+      /deliveryGuaranteeLabel|preview is delivered within 7 days of kickoff or the second half|Discovery preview in 7 days or the second half is waived/.test(text),
       `${rel} must carry the delivery guarantee`,
     );
     assert.ok(
@@ -81,7 +81,7 @@ test("care engine: monthly post, drafted review replies, one small fix, numbers 
     "monthly numbers snapshot",
     "hosting oversight, SSL and uptime checks, and bug fixes",
     "Care Plan is $99/month via Stripe Subscription",
-    "cancel with 7 days notice",
+    "Cancel with 7 days notice",
   ]) {
     assert.ok(offer.includes(phrase), `offer.ts missing care engine phrase: ${phrase}`);
   }
@@ -117,7 +117,7 @@ test("scorecard numbers are dated, exact, and zero clients is plain", () => {
 test("proof is generalist across categories, concept labeled, demos from content", () => {
   const page = read("app/proof/page.tsx");
   assert.match(page, /getProject\("spec-demos"\)/);
-  assert.match(page, /generalist studio for local service businesses with booking friction/);
+  assert.match(page, /generalist studio for local service businesses with booking\s+friction/);
   assert.match(page, /Orlando, Florida, and working remote across the United States/);
   assert.match(page, /Concept/);
   assert.match(page, /not clients/);
@@ -201,4 +201,21 @@ test("audit fix round: exact categories, non-salon first, repetition caps, one A
   assert.ok(!shell.includes('href="/apply/"'), "shell nav/footer carry no Apply duplicate");
   assert.match(shell, /href="\/proof\/"/);
   assert.match(shell, /href="\/scorecard\/"/);
+});
+
+test("PR40 audit fix round: date, dedupe, care alignment, guarantee scope, Gon scroll", () => {
+  const offer = read("content/offer.ts");
+  const orlando = read("app/orlando/page.tsx");
+  const promise = read("app/promise/page.tsx");
+  const desktop = read("components/DesktopExperience.tsx");
+  const chat = read("components/Chat.tsx");
+  assert.match(offer, /asOfLabel: "December 28, 2026"/);
+  assert.ok(!/July 15/.test(offer + read("app/scorecard/page.tsx")), "no stale July scorecard date");
+  assert.equal((desktop.match(/href="\/orlando\/">Orlando businesses/g) ?? []).length, 1);
+  assert.equal((desktop.match(/href="\/promise\/">Written promise/g) ?? []).length, 1);
+  assert.match(orlando, /offer\.terms\.carePlanLabel/);
+  assert.match(promise, /offer\.terms\.carePlanLabel/);
+  assert.match(offer, /preview is delivered within 7 days of kickoff or the second half/);
+  assert.match(offer, /full Discovery sprint.*7 to 10 days/);
+  assert.ok(!chat.includes("if (state.turns.length <= 1) return;"), "initial Gon suggestions scroll into view");
 });

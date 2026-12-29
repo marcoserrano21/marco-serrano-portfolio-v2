@@ -96,12 +96,12 @@ const priceRows = [
     name: "After launch",
     price: `${selfManagePrice} / ${carePlanPrice}`,
     note: "Optional",
-    description: `${offer.terms.careEngineLabel} Care Plan cancels with 7 days notice. Small changes outside a plan are ${smallChangeRate} each.`,
+    description: `${offer.terms.carePlanLabel} Small changes outside a plan are ${smallChangeRate} each.`,
   },
 ];
 
 const promises = [
-  "Delivery guarantee: your Discovery preview in 7 days or the second half is waived. Discovery is a preview-plus-plan, and that timing promise covers delivery only.",
+  offer.terms.deliveryGuaranteeLabel,
   "A clickable working preview in Discovery, not a slide deck about one.",
   "Dates confirmed in writing after kickoff. If something slips, you hear it from me before the deadline, not after.",
   "One consolidated revision round per sprint, and 14-day bug-fix support on delivered work.",

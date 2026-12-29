@@ -137,8 +137,7 @@ export default function ScorecardPage() {
       <section className="op-section op-close" style={{ "--op-step": 3 } as CSSProperties}>
         <h2 className="op-h2">Want to be the first number that moves?</h2>
         <p className="op-prose">
-          Discovery is a preview-plus-plan, and the delivery guarantee is simple: your Discovery
-          preview in 7 days or the second half is waived.
+          Discovery is a preview-plus-plan, and the delivery guarantee is simple: the clickable preview is delivered within 7 days of kickoff or the second half of the Discovery fee is waived; the full sprint runs 7 to 10 days.
         </p>
         <OfferCtaPair
           primaryLabel="Start with a few questions"

@@ -53,7 +53,7 @@ export const offers: Offer[] = [
     foundingNote: "Founding Client Discovery: $400 (regular $600, first 3 clients).",
     timeline: "7 to 10 calendar days",
     description:
-      "A focused audit of one workflow, booking flow, signup, checkout, or landing page, plus a marketing audit (local SEO check, funnel leak map, data snapshot where visible, 3 ranked growth moves), a clickable working preview of the key fix, and a prioritized fix plan: a preview-plus-plan, not a report alone. Delivery guarantee: your Discovery preview in 7 days or the second half is waived. No rankings or traffic promised. Founding Client Discovery: $400 (regular $600, first 3 clients).",
+      "A focused audit of one workflow, booking flow, signup, checkout, or landing page, plus a marketing audit (local SEO check, funnel leak map, data snapshot where visible, 3 ranked growth moves), a clickable working preview of the key fix, and a prioritized fix plan: a preview-plus-plan, not a report alone. Delivery guarantee: the clickable preview is delivered within 7 days of kickoff or the second half of the Discovery fee is waived; the full Discovery sprint runs 7 to 10 days. No rankings or traffic promised. Founding Client Discovery: $400 (regular $600, first 3 clients).",
   },
   {
     id: "design",

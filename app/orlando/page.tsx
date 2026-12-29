@@ -72,7 +72,7 @@ const orlandoFaqs: ReadonlyArray<OfferFaqItem> = [
   {
     question: "What if I just want the audit?",
     answer:
-      "That is Discovery, a preview-plus-plan: clickable preview and prioritized plan included, no obligation after. Delivery guarantee: your Discovery preview in 7 days or the second half is waived.",
+      "That is Discovery, a preview-plus-plan: clickable preview and prioritized plan included, no obligation after. The clickable preview is delivered within 7 days of kickoff or the second half of the Discovery fee is waived; the full sprint runs 7 to 10 days.",
   },
   {
     question: "Do you promise more bookings?",

@@ -1075,8 +1075,6 @@ export function DesktopExperience() {
             </div>
             <nav className="discover-links discover-links-card" aria-label="Serrano Signal pages">
               <a href="/apply/">Apply</a>
-              <a href="/orlando/">Orlando businesses</a>
-              <a href="/promise/">Written promise</a>
               <a href="/teardown/">Sample teardown</a>
             </nav>
           </aside>

@@ -16,6 +16,8 @@ test("apply/orlando/promise are discoverable", () => {
   assert.match(conv, /Work with Marco", href: "\/apply\/"/);
   assert.match(conv, /Orlando businesses", href: "\/orlando\/"/);
   assert.match(conv, /written promise", href: "\/promise\/"/);
-  assert.match(read("components/OfferPageShell.tsx"), /href="\/apply\/">Apply/);
+  assert.doesNotMatch(read("components/OfferPageShell.tsx"), /href="\/apply\/">Apply/);
+  assert.match(read("components/OfferPageShell.tsx"), /href="\/proof\//);
+  assert.match(read("components/OfferPageShell.tsx"), /href="\/scorecard\//);
   assert.match(read("app/globals.css"), /\.discover-links a \{[^}]*min-height:44px/);
 });

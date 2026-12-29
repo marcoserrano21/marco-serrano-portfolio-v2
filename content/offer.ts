@@ -53,11 +53,11 @@ export const offer = {
     carePlanLabel:
       "After launch, the optional Care Plan is $99/month via Stripe Subscription: a monthly Google Business Profile post, review replies drafted for your approval, one small fix a month (no rollover), a monthly numbers snapshot, plus hosting oversight, SSL and uptime checks, and bug fixes. Cancel with 7 days notice. Or self-manage for $0 after handoff.",
     careEngineLabel:
-      "The Care Plan runs like a small monthly engine: one Google Business Profile post, review replies drafted for your approval, one small fix, and a monthly numbers snapshot, plus hosting oversight, SSL and uptime checks, and bug fixes.",
+      "The Care Plan runs like a small monthly engine: a monthly Google Business Profile post, review replies drafted for your approval, one small fix a month (no rollover), a monthly numbers snapshot, plus hosting oversight, SSL and uptime checks, and bug fixes.",
     previewPlusPlanLabel:
       "Discovery is a preview-plus-plan: a clickable working preview of the key fix plus a prioritized fix plan, not a report alone.",
     deliveryGuaranteeLabel:
-      "Delivery guarantee: your Discovery preview in 7 days or the second half is waived. That covers delivery timing only, never rankings, traffic, bookings, or revenue.",
+      "Delivery guarantee: the clickable Discovery preview is delivered within 7 days of kickoff or the second half of the Discovery fee is waived. The full Discovery sprint, audit plus preview plus prioritized plan, runs 7 to 10 days; the guarantee covers the preview milestone and delivery timing only, never rankings, traffic, bookings, or revenue, and it does not change the Design timeline.",
     leakSnapshotLabel:
       "The free 48-hour leak snapshot is outreach-only: when Marco reaches out, it is one screenshot and one named leak, not a full build and not something you can order.",
     textBackAddonLabel:
@@ -77,7 +77,7 @@ export const sprints: Sprint[] = [
     includes:
       "audit of one flow, a marketing audit (local SEO check, funnel leak map, data snapshot where visible, and 3 ranked growth moves), a clickable working preview of the key fix, and a prioritized fix plan",
     summary:
-      "Audit of one flow plus a marketing audit: local SEO check, funnel leak map, data snapshot where visible, and 3 ranked growth moves. Includes a clickable working preview of the key fix and a prioritized fix plan: a preview-plus-plan, not a report alone. Delivery guarantee: your Discovery preview in 7 days or the second half is waived. No rankings or traffic promised. Recommended starting point before committing to a larger sprint.",
+      "Audit of one flow plus a marketing audit: local SEO check, funnel leak map, data snapshot where visible, and 3 ranked growth moves. Includes a clickable working preview of the key fix and a prioritized fix plan: a preview-plus-plan, not a report alone. Delivery guarantee: the clickable preview is delivered within 7 days of kickoff or the second half of the Discovery fee is waived; the full Discovery sprint runs 7 to 10 days. No rankings or traffic promised. Recommended starting point before committing to a larger sprint.",
     recommended: true,
   },
   {

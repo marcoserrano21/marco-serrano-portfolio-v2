@@ -166,8 +166,7 @@ export default function ProofPage() {
       <section className="op-section op-close" style={{ "--op-step": 3 } as CSSProperties}>
         <h2 className="op-h2">Your booking flow could be the next one.</h2>
         <p className="op-prose">
-          Discovery is a preview-plus-plan built around your real services. Delivery guarantee:
-          your Discovery preview in 7 days or the second half is waived.
+          Discovery is a preview-plus-plan built around your real services. The clickable preview is delivered within 7 days of kickoff or the second half of the Discovery fee is waived; the full sprint runs 7 to 10 days.
         </p>
         <OfferCtaPair
           primaryLabel="Start with a few questions"

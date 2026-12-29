@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { VISITOR_STORAGE_KEY } from "@/lib/personalization.mjs";
 import {
   ANALYTICS_CONSENT_RESET_EVENT,
   analyticsBannerDismissedForSession,
@@ -64,6 +65,13 @@ export function ConsentBanner() {
 
   function decline() {
     storeAnalyticsConsent("declined");
+    // Declining also clears returning-visitor memory (P2): a no to
+    // analytics is a no to being remembered on this device.
+    try {
+      window.localStorage.removeItem(VISITOR_STORAGE_KEY);
+    } catch {
+      /* storage unavailable: nothing stored to clear */
+    }
     setVisible(false);
   }
 

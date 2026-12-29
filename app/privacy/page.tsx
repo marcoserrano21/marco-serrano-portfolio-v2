@@ -79,6 +79,19 @@ export default function PrivacyPage() {
         </section>
 
         <section>
+          <h2>Remembered choices on this device</h2>
+          <p>
+            So Gon can greet returning visitors and prefill one Apply answer, this site may store
+            three non-personal choices in your browser: that you visited, the last topic you
+            looked at, and a service door you picked (websites, marketing, or analytics). No name,
+            email, phone, answers, or typed questions are stored this way, and nothing leaves
+            your device. Declining analytics clears it, Do Not Track or Global Privacy Control
+            turns it off, and the Apply page offers a clear button whenever a saved choice is
+            used.
+          </p>
+        </section>
+
+        <section>
           <h2>Applications (/apply/)</h2>
           <p>
             When you submit the application at{" "}

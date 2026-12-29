@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import test from "node:test";
 const wave = readFileSync("components/ParticleWave.tsx", "utf8");
 const desktop = readFileSync("components/DesktopExperience.tsx", "utf8");
-const css = readFileSync("app/globals.css", "utf8");
+const css = readFileSync("app/tokens.css", "utf8") + readFileSync("app/globals.css", "utf8");
 test("wave mounts only when stage hidden, desktop only", () => {
   assert.match(desktop, /stageHidden \? <ParticleWave \/> : null/);
   assert.doesNotMatch(readFileSync("components/Chat.tsx", "utf8"), /ParticleWave/);

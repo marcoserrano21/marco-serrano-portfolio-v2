@@ -7,8 +7,8 @@
 import { writeFileSync } from "node:fs";
 import { deflateSync } from "node:zlib";
 
-const LIME = [0xc8, 0xf5, 0x31, 0xff]; // #c8f531
-const INK = [0x0a, 0x0a, 0x0a, 0xff]; // #0a0a0a
+const FOREST = [0x10, 0x23, 0x1b, 0xff]; // #10231B Deep Forest tile
+const SPROUT = [0xd8, 0xf3, 0xa5, 0xff]; // #D8F3A5 sprout M, fill only
 const CLEAR = [0x00, 0x00, 0x00, 0x00];
 
 // Exact polygon from components/BrandMark.tsx & public/favicon.svg:
@@ -70,8 +70,8 @@ function renderMarkRGBA(size, samples = 4) {
           const color = !insideRoundedSquare(x, y)
             ? CLEAR
             : pointInPoly(x, y, M_POLY)
-              ? INK
-              : LIME;
+              ? SPROUT
+              : FOREST;
           const a = color[3] / 255;
           rAcc += color[0] * a;
           gAcc += color[1] * a;

@@ -9,7 +9,16 @@ import type { GonAnswer } from "@/lib/gonMatcher";
 import type { OnDeviceStatus } from "@/lib/gonOnDevice";
 import { pickTurnChoices } from "@/lib/gonSuggestions.mjs";
 import { useTheme } from "@/lib/theme";
-import { track, trackGonQuestion } from "@/lib/tracking";
+import {
+  canPersistVisitor,
+  nextVisitorState,
+  parseVisitorState,
+  returningGreeting,
+  SERVICE_DOORS,
+  VISITOR_STORAGE_KEY,
+} from "@/lib/personalization.mjs";
+import type { VisitorState } from "@/lib/personalization";
+import { privacyBlocked, readAnalyticsConsent, track, trackGonQuestion } from "@/lib/tracking";
 import { SocialIcon } from "./Icons";
 
 // Brief form and resume load when a visitor actually reaches them.
@@ -59,6 +68,37 @@ type State = {
 };
 
 const storageKey = "marco-portfolio-v1";
+
+// Returning-visitor memory (P2): non-PII only (visited, last topic,
+// service door). Declined consent or DNT/GPC means no read, no write,
+// and any stored value is cleared. See lib/personalization.mjs.
+function readVisitor(): VisitorState | null {
+  try {
+    if (!canPersistVisitor(readAnalyticsConsent(), privacyBlocked())) {
+      localStorage.removeItem(VISITOR_STORAGE_KEY);
+      return null;
+    }
+    return parseVisitorState(localStorage.getItem(VISITOR_STORAGE_KEY)) as VisitorState | null;
+  } catch {
+    return null;
+  }
+}
+
+function rememberVisitor(patch: { lastTopic?: string; serviceDoor?: string }) {
+  try {
+    if (!canPersistVisitor(readAnalyticsConsent(), privacyBlocked())) {
+      localStorage.removeItem(VISITOR_STORAGE_KEY);
+      return;
+    }
+    const next = nextVisitorState(
+      parseVisitorState(localStorage.getItem(VISITOR_STORAGE_KEY)) as VisitorState | null,
+      patch,
+    );
+    localStorage.setItem(VISITOR_STORAGE_KEY, JSON.stringify(next));
+  } catch {
+    /* storage unavailable: Gon still works, nothing remembered */
+  }
+}
 
 // Full multi-bubble copy shows on mobile for personal, about, and services
 // (including Founding Client Discovery pricing) so nothing important is
@@ -312,20 +352,34 @@ export function Chat({
   }
 
   useEffect(() => {
-    const startTurn = turnFromNode("start", "start");
-    const picked = pickTurnChoices({
-      nodeId: "start",
-      baseChoices: startTurn.choices,
-      baseFollowUps: startTurn.followUps,
-      turnIndex: 0,
-      mobile: !desktopFrame,
-    });
+    const visitor = readVisitor();
+    const greeting = returningGreeting(visitor);
+    const startTurn: TranscriptTurn = greeting
+      ? {
+          key: "returning",
+          nodeId: "returning",
+          messages: greeting.messages.map((text) => ({ kind: "text" as const, text })),
+          choices: greeting.choices,
+        }
+      : turnFromNode("start", "start");
+    // A returning greeting keeps its own 3 relevant choices; the
+    // suggestion picker would reset them to the first-visit set.
+    const picked = greeting
+      ? { choices: greeting.choices, followUps: undefined, setKey: "returning" }
+      : pickTurnChoices({
+          nodeId: startTurn.nodeId,
+          baseChoices: startTurn.choices,
+          baseFollowUps: startTurn.followUps,
+          turnIndex: 0,
+          mobile: !desktopFrame,
+        });
     dispatch({
       type: "load",
       state: {
         turns: [{ ...startTurn, choices: picked.choices, followUps: picked.followUps, choiceSetKey: picked.setKey }],
       },
     });
+    rememberVisitor({});
     track("chat_start");
   }, [desktopFrame]);
 
@@ -456,6 +510,10 @@ export function Chat({
       },
       userPrompt ? 520 : 0,
     );
+    rememberVisitor({
+      lastTopic: next,
+      serviceDoor: (SERVICE_DOORS as string[]).includes(next) ? next : undefined,
+    });
     track("gon_chip_click", { chip_id: next });
     if (next === "resume") track("resume_view");
     if (/pricing/i.test(next)) track("pricing_view");
@@ -474,7 +532,13 @@ export function Chat({
       turnIndex: turnCount.current,
       repeatCount,
     });
-    if (answer.topic) lastTopic.current = answer.topic;
+    if (answer.topic) {
+      lastTopic.current = answer.topic;
+      rememberVisitor({
+        lastTopic: answer.topic,
+        serviceDoor: (SERVICE_DOORS as string[]).includes(answer.topic) ? answer.topic : undefined,
+      });
+    }
     pushAnswer(trimmed, answer, 680);
     // Topic only, never the typed question text.
     trackGonQuestion(answer.topic ?? answer.nodeId ?? "custom_query");

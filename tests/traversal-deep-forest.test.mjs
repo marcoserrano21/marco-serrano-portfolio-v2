@@ -80,6 +80,12 @@ test("Deep Forest is default palette, 60/30/10 tokens present", () => {
   // The light/dark toggle must never clear the palette again.
   const toggle = theme.slice(theme.indexOf("export function toggleTheme"));
   assert.doesNotMatch(toggle.slice(0, toggle.indexOf("}")), /applyPalette/);
+  // Dark toggle must visibly flip Deep Forest: a dark variant with
+  // higher specificity than the light palette block (Marco Dec 29,
+  // toggle changed data-theme but tokens stayed cream).
+  const tokens = read("app/tokens.css");
+  assert.match(tokens, /html\[data-theme="dark"\]\[data-palette="deep-forest"\] \{[^}]*color-scheme: dark;[^}]*--bg: #08150F;[^}]*--text: #F7F6F3;/s);
+  assert.ok(tokens.indexOf('html[data-theme="dark"][data-palette="deep-forest"]') > tokens.indexOf('html[data-palette="deep-forest"]'));
   assert.ok(!read("app/apply/apply.css").includes("#d85a38"), "terracotta retired on Apply");
 });
 

@@ -20,6 +20,9 @@ html[data-palette="bone"] .status-dot {
 html[data-palette="deep-forest"] .status-dot {
   background: #10231B;
 }
+html[data-theme="dark"][data-palette="deep-forest"] .status-dot {
+  background: #D8F3A5;
+}
 html[data-palette="mono"] .status-dot {
   background: #141416;
 }
@@ -5082,4 +5085,37 @@ html[data-consent-banner="visible"] .chat-scroll{padding-bottom:calc(var(--conse
 /* Anchored offer sections clear the sticky header (P1 partner door). */
 .op-section[id] {
   scroll-margin-top: 96px;
+}
+
+/* Hover contrast fix (Marco Dec 29): controls inside dark bento cards
+   must never inherit dark-on-cream tokens. The live pill used --app-text
+   (forest) on the forest card, and discover/shipped hovers used
+   --accent-text (forest), so hovered text went black-on-dark. Inside
+   bento cards every state now uses desk tokens, with sprout hover text
+   in Deep Forest and cream in Mono. */
+.bento-card .project-live-pill{
+  color:var(--desk-text);background:var(--desk-ctrl-bg);border-color:var(--desk-edge);
+  transition:background .15s ease,color .15s ease;
+}
+.bento-card .project-live-pill:hover,
+.bento-card .project-live-pill:focus-visible{
+  color:var(--desk-text);background:var(--desk-ctrl-hover);
+}
+html[data-palette="deep-forest"] .bento-card .project-live-pill:hover,
+html[data-palette="deep-forest"] .bento-card .project-live-pill:focus-visible,
+html[data-palette="deep-forest"] .bento-card .discover-links a:hover,
+html[data-palette="deep-forest"] .bento-card .discover-links a:focus-visible,
+html[data-palette="deep-forest"] .bento-card .bento-shipped-main:hover .bento-shipped-cue,
+html[data-palette="deep-forest"] .bento-card .bento-shipped-main:focus-visible .bento-shipped-cue,
+html[data-palette="deep-forest"] .bento-card .bento-shipped-live:hover,
+html[data-palette="deep-forest"] .bento-card .bento-shipped-live:focus-visible{
+  color:#D8F3A5;
+}
+html[data-palette="mono"] .bento-card .discover-links a:hover,
+html[data-palette="mono"] .bento-card .discover-links a:focus-visible,
+html[data-palette="mono"] .bento-card .bento-shipped-main:hover .bento-shipped-cue,
+html[data-palette="mono"] .bento-card .bento-shipped-main:focus-visible .bento-shipped-cue,
+html[data-palette="mono"] .bento-card .bento-shipped-live:hover,
+html[data-palette="mono"] .bento-card .bento-shipped-live:focus-visible{
+  color:#F7F6F3;
 }

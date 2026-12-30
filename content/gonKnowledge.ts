@@ -221,10 +221,10 @@ export function greetingAnswer(): GonAnswer {
     topic: "greeting",
     messages: [
       text(
-        "Yo, welcome in. Glad you stopped by. I am Gon, Marco's guide around here, and I stick to real facts from this site. Zero fluff.",
+        "Hey, welcome in! I'm Gon, Marco's guide around here. I stick to real facts from this site, okay?",
       ),
       text(
-        "Yo, I'm Gon. I help you get to know Marco and what he's building. Pick one.",
+        "Hey, I'm Gon! I'll help you get to know Marco and what he's building. What sounds good?",
       ),
     ],
     choices: [

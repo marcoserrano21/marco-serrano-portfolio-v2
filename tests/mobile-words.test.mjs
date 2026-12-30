@@ -7,7 +7,7 @@ const css = readFileSync(new URL("../app/globals.css", import.meta.url), "utf8")
 const conv = readFileSync(new URL("../content/conversation.ts", import.meta.url), "utf8");
 
 test("mobile Gon opener hook stays short while personal, about, and services show in full", () => {
-  assert.match(chat, /Yo, I'm Gon\./);
+  assert.match(chat, /Hey, I'm Gon!/);
   assert.doesNotMatch(chat, /booking easy/);
   assert.match(chat, /What has Marco built\?/);
   assert.match(chat, /desktopFrame \? state\.turns : state\.turns\.map\(mobileTurn\)/);

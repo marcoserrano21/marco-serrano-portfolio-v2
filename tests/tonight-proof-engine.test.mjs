@@ -139,10 +139,10 @@ test("Gon help answer stays short; detail lives behind cost, proof, and promise"
   const conversation = read("content/conversation.ts");
   const services = conversation.slice(conversation.indexOf("  services: {"), conversation.indexOf('  "get-first": {'));
   // Gon talks about Marco, never as Marco; personal facts stay in Who is Marco.
-  assert.match(services, /Marco helps you look legit online\./);
+  assert.match(services, /Got it\. Let's look at your business first\./);
   assert.doesNotMatch(services, /I'm Marco|Filipino|Penny supervises/);
   const personal = conversation.slice(conversation.indexOf("  personal: {"), conversation.indexOf('  "marco-more": {'));
-  assert.match(personal, /Marco is a Filipino kid in Orlando, Florida\./);
+  assert.match(personal, /Filipino kid in Orlando, Florida!/);
   assert.match(personal, /Penny supervises\./);
   assert.match(services, /Websites/);
   assert.match(services, /Marketing/);

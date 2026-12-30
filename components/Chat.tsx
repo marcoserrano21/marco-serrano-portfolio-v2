@@ -19,6 +19,7 @@ import {
 } from "@/lib/personalization.mjs";
 import type { VisitorState } from "@/lib/personalization";
 import { privacyBlocked, readAnalyticsConsent, track, trackGonQuestion } from "@/lib/tracking";
+import { GonAvatar } from "./GonAvatar";
 import { SocialIcon } from "./Icons";
 
 // Brief form and resume load when a visitor actually reaches them.
@@ -107,8 +108,9 @@ function rememberVisitor(patch: { lastTopic?: string; serviceDoor?: string }) {
 const mobileShort: Record<string, { messages: Message[]; choices?: Choice[] }> = {
   start: {
     messages: [
-      { kind: "text", text: "Yo, I'm Gon." },
-      { kind: "text", text: "Marco builds websites, marketing, and AI tools for people ready to grow. Pick one." },
+      { kind: "text", text: "Hey, I'm Gon!" },
+      { kind: "text", text: "I'll help you get to know Marco." },
+      { kind: "text", text: "Websites, marketing, and AI tools for people ready to grow. What sounds good?" },
     ],
     choices: [
       { label: "Who is Marco?", next: "personal" },
@@ -118,9 +120,9 @@ const mobileShort: Record<string, { messages: Message[]; choices?: Choice[] }> =
   },
   contact: { messages: [{ kind: "text", text: "Tell Marco what is stuck, in your own words." }] },
   resume: { messages: [{ kind: "text", text: "The official version, below." }] },
-  returning: { messages: [{ kind: "text", text: "Yo, welcome back." }, { kind: "text", text: "Marco builds websites, marketing, and AI tools for people ready to grow. Pick one." }] },
-  fallback: { messages: [{ kind: "text", text: "I do not know that one. No guessing." }, { kind: "text", text: "Ask me about Marco, his work, or help for your business." }] },
-  thanks: { messages: [{ kind: "text", text: "Got it. That went straight to Marco." }] },
+  returning: { messages: [{ kind: "text", text: "Hey, welcome back!" }, { kind: "text", text: "I'll help you get to know Marco." }, { kind: "text", text: "Websites, marketing, and AI tools for people ready to grow. What sounds good?" }] },
+  fallback: { messages: [{ kind: "text", text: "Hmm, I don't know that one yet." }, { kind: "text", text: "I won't guess. Ask me about Marco, his work, or your business, okay?" }] },
+  thanks: { messages: [{ kind: "text", text: "Got it! That went straight to Marco." }] },
 };
 
 const mobileChoiceLabels: Record<string, string> = {
@@ -445,7 +447,7 @@ export function Chat({
     const raf1 = requestAnimationFrame(() => {
       raf2 = requestAnimationFrame(() => {
         container.scrollTo({
-          top: container.scrollHeight,
+          top: state.turns.length <= 1 ? 0 : container.scrollHeight,
           behavior: reduced || state.turns.length <= 1 ? "auto" : "smooth",
         });
       });
@@ -594,9 +596,7 @@ export function Chat({
     <div className={`gon-chat relative flex h-full min-h-0 flex-col overflow-hidden ${desktopFrame ? "" : "mesh"}`}>
       <header className="gon-header flex shrink-0 items-center justify-between border-b">
         <div className="gon-header-brand">
-          <span className="gon-avatar" aria-hidden="true">
-            G
-          </span>
+          <GonAvatar />
           <div className="gon-header-title">
             {desktopFrame ? (
               <strong className="block text-sm font-semibold leading-tight">Gon</strong>

@@ -52,7 +52,7 @@ test("Gon and pages carry doors, no booking funnel identity", () => {
   assert.match(sources.promise, /serviceDoors\.map/);
   assert.match(sources.scorecard, /servicesWording/);
   assert.ok(sources.apply.includes(BIO_SHORT));
-  assert.ok(sources.gon.includes("Marco is a Filipino kid in Orlando, Florida."));
+  assert.ok(sources.gon.includes("Filipino kid in Orlando, Florida!"));
   assert.ok(!sources.gon.includes("Yo, I'm Marco"), "Gon never speaks as Marco");
   assert.match(sources.gon, /Booking is one example path\. Not the whole job, never a promise\./);
 });

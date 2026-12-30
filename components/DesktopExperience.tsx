@@ -55,7 +55,7 @@ const STORAGE_KEY = "marco-portfolio-v2";
 const NUDGE_DISMISS_KEY = "marco-message-nudge-dismissed";
 
 const windowSizes: Record<WindowApp, { w: number; h: number }> = {
-  chat: { w: 660, h: 560 },
+  chat: { w: 430, h: 680 },
   work: { w: 820, h: 600 },
   about: { w: 760, h: 580 },
   contact: { w: 740, h: 540 },
@@ -156,7 +156,7 @@ function centeredRect(id: WindowApp, cascade = 0): WindowRect {
   const vh = window.innerHeight;
   const cw = Math.min(w, vw - 40);
   const ch = Math.min(h, vh - 176);
-  const x = Math.max(20, Math.round((vw - cw) / 2) + cascade * 18);
+  const x = id === "chat" ? Math.max(20, vw - cw - 24) : Math.max(20, Math.round((vw - cw) / 2) + cascade * 18);
   const y = Math.max(64, Math.round((vh - ch - 76) / 2) + cascade * 14);
   return { x, y, w: cw, h: ch };
 }
@@ -463,7 +463,7 @@ function CommandPalette({
 
 function initialWindows(): Record<WindowApp, WinState> {
   return {
-    chat: { open: false, minimized: false, maximized: false, z: 1, rect: centeredRect("chat", 0) },
+    chat: { open: true, minimized: false, maximized: false, z: 11, rect: centeredRect("chat", 0) },
     work: { open: false, minimized: false, maximized: false, z: 1, rect: centeredRect("work", 0) },
     about: { open: false, minimized: false, maximized: false, z: 1, rect: centeredRect("about", 0) },
     contact: { open: false, minimized: false, maximized: false, z: 1, rect: centeredRect("contact", 0) },
@@ -518,10 +518,11 @@ export function DesktopExperience() {
             const w = saved.windows[id];
             if (!w) return;
             const forceClosed = id === "contact";
+            const forceOpen = id === "chat";
             next[id] = {
               ...prev[id],
-              open: forceClosed ? false : !!w.open,
-              minimized: forceClosed ? false : !!w.minimized,
+              open: forceClosed ? false : forceOpen ? true : !!w.open,
+              minimized: forceClosed || forceOpen ? false : !!w.minimized,
               maximized: forceClosed ? false : !!w.maximized,
               rect: w.rect ? { ...centeredRect(id, 0), ...w.rect } : centeredRect(id, 0),
               z: typeof w.z === "number" ? w.z : prev[id].z,

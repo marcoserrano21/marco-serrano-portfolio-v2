@@ -154,7 +154,7 @@ test("typed answers cap at 3 bubbles and 55 words with no meta openers or closer
   }
   const unknown = composeGonAnswer("What is the capital of France?", corpus);
   const unknownText = unknown.messages.filter((m) => m.kind === "text").map((m) => m.text).join(" ");
-  assert.match(unknownText, /I do not know that one\. No guessing\./);
+  assert.match(unknownText, /Hmm, I do not know that one yet\. I will not guess\./);
   assert.ok(words(unknownText) <= 55);
   assert.equal(unknown.choices.length, 3);
 });

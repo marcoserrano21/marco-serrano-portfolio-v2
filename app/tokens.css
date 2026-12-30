@@ -259,6 +259,51 @@ html[data-palette="deep-forest"] {
   --desk-ctrl-hover: rgba(247, 246, 243, 0.2);
   --player-shadow: 0 16px 38px rgba(16, 35, 27, 0.16);
 }
+/* Deep Forest dark: same brand, inverted. Forest ground, lighter forest
+   cards, cream text, sprout accent. The palette block above is light-only
+   in effect because it follows the base dark tokens, so without this
+   higher-specificity variant the light/dark toggle changed data-theme
+   but every token stayed cream (Marco Dec 29). */
+html[data-theme="dark"][data-palette="deep-forest"] {
+  color-scheme: dark;
+  --lime: #D8F3A5;
+  --lime-ink: #10231B;
+  --accent-bg: #D8F3A5;
+  --accent-ink: #10231B;
+  --accent-text: #D8F3A5;
+  --bg: #08150F;
+  --desktop-bg: #08150F;
+  --desktop-dot: rgba(247, 246, 243, 0.06);
+  --aura-cyan: rgba(216, 243, 165, 0.10);
+  --aura-violet: rgba(74, 128, 84, 0.12);
+  --text: #F7F6F3;
+  --muted: #B9CDBD;
+  --incoming: #183528;
+  --outgoing: #D8F3A5;
+  --outgoing-ink: #10231B;
+  --surface: color-mix(in srgb, #10231B 88%, transparent);
+  --line: rgba(247, 246, 243, 0.12);
+  --app-bg: #08150F;
+  --app-panel: #10231B;
+  --app-panel-2: #183528;
+  --app-text: #F7F6F3;
+  --app-muted: #B9CDBD;
+  --app-border: rgba(247, 246, 243, 0.12);
+  --field-bg: #10231B;
+  --glass-fill: color-mix(in srgb, #10231B 86%, transparent);
+  --glass-fill-strong: color-mix(in srgb, #10231B 96%, transparent);
+  --glass-edge: rgba(247, 246, 243, 0.12);
+  --glass-highlight: rgba(247, 246, 243, 0.06);
+  --glass-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(247, 246, 243, 0.06);
+  --desk-surface: #10231B;
+  --desk-surface-hover: #183528;
+  --desk-edge: rgba(247, 246, 243, 0.12);
+  --desk-text: #F7F6F3;
+  --desk-muted: #C4D4C8;
+  --desk-ctrl-bg: rgba(247, 246, 243, 0.10);
+  --desk-ctrl-hover: rgba(247, 246, 243, 0.18);
+  --player-shadow: 0 20px 44px rgba(0, 0, 0, 0.45);
+}
 /* Mono preview (?theme=mono): 60 cream #F7F6F3 ground, 30 ink #141416
    structure/text/dark cards, 10 ink accent fills with cream ink.
    No hue anywhere; hierarchy is weight and inversion only. */
@@ -349,6 +394,13 @@ html[data-palette="deep-forest"] {
   --wave-crest: 74 128 84;
   --wave-glow: rgba(216, 243, 165, 0.45);
   --wave-alpha: 1.1;
+}
+html[data-theme="dark"][data-palette="deep-forest"] {
+  --wave-bg: #08150f;
+  --wave-particle: 216 243 165;
+  --wave-crest: 247 246 243;
+  --wave-glow: rgba(216, 243, 165, 0.28);
+  --wave-alpha: 1;
 }
 html[data-palette="mono"] {
   --wave-bg: #f7f6f3;

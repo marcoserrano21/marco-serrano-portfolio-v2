@@ -69,7 +69,17 @@ test("Deep Forest is default palette, 60/30/10 tokens present", () => {
   assert.match(css, /html\[data-palette="deep-forest"\]/);
   for (const hex of ["#F7F6F3", "#10231B", "#D8F3A5"]) assert.ok(css.includes(hex), hex);
   assert.match(read("app/layout.tsx"), /"deep-forest"/);
-  assert.match(read("lib/theme.ts"), /return saved\.palette === null \? null : "deep-forest"/);
+  // Legacy saves (palette: null from the old toggle) must migrate to the
+  // Deep Forest default; only paletteVersion 2 choices are honored.
+  const theme = read("lib/theme.ts");
+  assert.match(theme, /PALETTE_VERSION = 2/);
+  assert.match(theme, /saved\.paletteVersion === PALETTE_VERSION/);
+  assert.match(theme, /return DEFAULT_PALETTE/);
+  assert.doesNotMatch(theme, /saved\.palette === null \? null : "deep-forest"/);
+  assert.match(read("app/layout.tsx"), /saved\.paletteVersion === 2/);
+  // The light/dark toggle must never clear the palette again.
+  const toggle = theme.slice(theme.indexOf("export function toggleTheme"));
+  assert.doesNotMatch(toggle.slice(0, toggle.indexOf("}")), /applyPalette/);
   assert.ok(!read("app/apply/apply.css").includes("#d85a38"), "terracotta retired on Apply");
 });
 

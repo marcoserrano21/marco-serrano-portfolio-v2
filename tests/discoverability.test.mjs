@@ -4,7 +4,7 @@ import test from "node:test";
 const read = (p) => readFileSync(new URL(`../${p}`, import.meta.url), "utf8");
 test("apply/orlando/promise are discoverable", () => {
   const desk = read("components/DesktopExperience.tsx");
-  assert.match(desk, /className="bento-primary-btn" href="\/apply\/"/);
+  assert.match(desk, /className="bento-primary-btn is-magnetic"\s+href="\/apply\/"/);
   // Orlando/Promise live once on the Serrano Signal card, not duplicated under hero actions.
   assert.equal(desk.match(/href="\/orlando\/">Orlando businesses/g)?.length, 1);
   assert.equal(desk.match(/href="\/promise\/">Written promise/g)?.length, 1);

@@ -1,6 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
+import Link from "next/link";
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type MouseEvent as ReactMouseEvent, type PointerEvent as ReactPointerEvent } from "react";
 import { playlist } from "@/content/playlist";
 import { desktopCopy, desktopNotes, socialLinks } from "@/content/conversation";
@@ -180,26 +181,31 @@ function NotesApp({ activeId, onChange }: { activeId: string; onChange: (id: str
 
   return (
     <div className="notes-app">
-      <div className="notes-sidebar" role="tablist" aria-label={desktopCopy.notesLabel}>
-        {desktopNotes.map((item, index) => (
-          <button
-            key={item.id}
-            ref={(el) => {
-              tabRefs.current[index] = el;
-            }}
-            id={`note-tab-${item.id}`}
-            type="button"
-            role="tab"
-            aria-selected={item.id === note.id}
-            aria-controls="note-panel"
-            tabIndex={item.id === note.id ? 0 : -1}
-            className={`note-tab ${item.id === note.id ? "is-active" : ""}`}
-            onClick={() => onChange(item.id)}
-            onKeyDown={(event) => onTabKeyDown(event, index)}
-          >
-            {item.title}
-          </button>
-        ))}
+      <div className="notes-sidebar">
+        <div className="notes-tablist" role="tablist" aria-label={desktopCopy.notesLabel}>
+          {desktopNotes.map((item, index) => (
+            <button
+              key={item.id}
+              ref={(el) => {
+                tabRefs.current[index] = el;
+              }}
+              id={`note-tab-${item.id}`}
+              type="button"
+              role="tab"
+              aria-selected={item.id === note.id}
+              aria-controls="note-panel"
+              tabIndex={item.id === note.id ? 0 : -1}
+              className={`note-tab ${item.id === note.id ? "is-active" : ""}`}
+              onClick={() => onChange(item.id)}
+              onKeyDown={(event) => onTabKeyDown(event, index)}
+            >
+              {item.title}
+            </button>
+          ))}
+        </div>
+        <Link href="/blog/" className="notes-blog-link">
+          Signal Notes →
+        </Link>
       </div>
       <article className={`note-paper ${note.id === "ideas" || note.id === "now" ? "is-handwritten" : ""}`} role="tabpanel" id="note-panel" aria-labelledby={`note-tab-${note.id}`}>
         <div className="note-paper-inner">
@@ -762,6 +768,13 @@ export function DesktopExperience() {
         run: () => { window.location.href = "/promise/"; },
       },
       {
+        id: "page-blog",
+        group: "Notes & Apps",
+        label: "Signal Notes",
+        hint: "Blog & newsletter",
+        run: () => { window.location.href = "/blog/"; },
+      },
+      {
         id: "app-pricing",
         group: "Notes & Apps",
         label: "Serrano Signal pricing",
@@ -829,6 +842,9 @@ export function DesktopExperience() {
               <span className="menu-brand">Marco Serrano</span>
             </button>
           </h1>
+          <Link href="/blog/" className="menu-blog-link">
+            Signal Notes
+          </Link>
           {activeTitle ? (
             <>
               <span className="menu-sep" aria-hidden="true">

@@ -25,7 +25,7 @@ for (const name of readdirSync(publicDir)) {
 }
 
 // Apply flow binaries (coffee photo + Satoshi) travel as .b64 too.
-for (const rel of ["public/apply/coffee-croissant.webp", "public/apply/fonts/satoshi-400.woff2", "public/apply/fonts/satoshi-500.woff2", "public/apply/fonts/satoshi-700.woff2", "public/apply/fonts/satoshi-900.woff2"]) {
+for (const rel of ["public/apply/coffee-croissant.webp", "public/blog/signal-notes-hero.webp", "public/apply/fonts/satoshi-400.woff2", "public/apply/fonts/satoshi-500.woff2", "public/apply/fonts/satoshi-700.woff2", "public/apply/fonts/satoshi-900.woff2"]) {
   const encoded = readFileSync(new URL(`../${rel}.b64`, import.meta.url), "utf8");
   writeFileSync(new URL(`../${rel}`, import.meta.url), Buffer.from(encoded, "base64"));
   console.log(`${rel} decoded`);

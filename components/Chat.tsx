@@ -858,6 +858,14 @@ export function Chat({
                   <span aria-hidden="true">›</span>
                 </button>
               ))}
+              <Link
+                href="/blog/"
+                className="everything-row"
+                onClick={() => setMenu(false)}
+              >
+                <span>Signal Notes</span>
+                <span aria-hidden="true">›</span>
+              </Link>
             </div>
 
             <p className="everything-label">{uiCopy.socialsHeading}</p>

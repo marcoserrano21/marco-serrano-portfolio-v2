@@ -367,6 +367,33 @@ html[data-palette="mono"] .status-dot {
   filter: brightness(0.96);
 }
 
+/* Magnetic hero CTA (Marco, Dec 29): the button leans a few px toward
+   the cursor and springs back on leave. Transform only, so siblings
+   never move and border width never changes. Fine pointers only;
+   touch gets a press response instead. */
+.bento-primary-btn.is-magnetic {
+  transition: transform 0.35s cubic-bezier(0.22, 1.4, 0.36, 1), filter 0.14s ease;
+  will-change: transform;
+}
+
+.bento-primary-btn.is-magnetic:hover {
+  transform: translate(var(--mag-x, 0px), var(--mag-y, 0px));
+  transition: transform 0.12s ease-out, filter 0.14s ease;
+}
+
+.bento-primary-btn.is-magnetic:active {
+  transform: translate(var(--mag-x, 0px), var(--mag-y, 0px)) scale(0.98);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bento-primary-btn.is-magnetic,
+  .bento-primary-btn.is-magnetic:hover,
+  .bento-primary-btn.is-magnetic:active {
+    transform: none;
+    transition: filter 0.14s ease;
+  }
+}
+
 .bento-secondary-btn {
   display: inline-flex;
   min-height: 48px;

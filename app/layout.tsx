@@ -114,9 +114,21 @@ const themeInitScript = `
         : (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "ios");
     document.documentElement.dataset.theme = t;
     var palettes = ["porcelain", "midnight", "bone", "deep-forest", "mono"];
-    var palette = palettes.indexOf(q) >= 0 ? q : palettes.indexOf(saved.palette) >= 0 ? saved.palette : saved.palette === null ? null : "deep-forest";
-    if (palette && q !== "light" && q !== "dark" && q !== "ios" && q !== "lime" && q !== "default") {
-      document.documentElement.dataset.palette = palette;
+    // Deep Forest is the default palette. Only explicit choices saved at
+    // paletteVersion 2 are honored; legacy saves (palette: null from the
+    // old toggle, or an old preview palette) migrate to Deep Forest.
+    // ?theme=lime|default is a one-load escape and is never persisted.
+    var palette;
+    if (palettes.indexOf(q) >= 0) palette = q;
+    else if (q === "lime" || q === "default" || q === "none") palette = null;
+    else if (saved.paletteVersion === 2 && palettes.indexOf(saved.palette) >= 0) palette = saved.palette;
+    else if (saved.paletteVersion === 2 && saved.palette === null) palette = null;
+    else palette = "deep-forest";
+    if (palette) document.documentElement.dataset.palette = palette;
+    if (q !== "lime" && q !== "default" && q !== "none" && saved.paletteVersion !== 2) {
+      saved.palette = palette;
+      saved.paletteVersion = 2;
+      localStorage.setItem("marco-portfolio-v1", JSON.stringify(saved));
     }
   } catch (e) {
     document.documentElement.dataset.theme = "dark";

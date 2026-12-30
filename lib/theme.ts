@@ -9,6 +9,13 @@ export const PALETTES: Palette[] = ["porcelain", "midnight", "bone", "deep-fores
 
 const STORAGE_KEY = "marco-portfolio-v1";
 const THEME_EVENT = "marco-theme-change";
+// Deep Forest became the brand default Dec 29, 2026. Saves from before
+// that (paletteVersion missing) may carry palette: null, written by the
+// old light/dark toggle clearing the palette, or an old preview palette.
+// Those legacy saves must not override the new default, so only palette
+// choices saved at this version or later are honored.
+const PALETTE_VERSION = 2;
+export const DEFAULT_PALETTE: Palette = "deep-forest";
 
 function isPalette(value: unknown): value is Palette {
   return value === "porcelain" || value === "midnight" || value === "bone" || value === "deep-forest" || value === "mono";
@@ -50,30 +57,38 @@ export function applyTheme(next: Theme) {
 /**
  * Token-only palettes. A palette only sets data-palette on <html>; every
  * color change lives in app/globals.css as CSS variable overrides, so
- * layout, type, and spacing never move. Passing null clears the palette
- * and returns to the default lime light/dark themes.
+ * layout, type, and spacing never move. Deep Forest is the default;
+ * passing null clears the palette back to the lime light/dark themes.
+ * Explicit choices are stamped with PALETTE_VERSION so they survive,
+ * while legacy pre-Deep-Forest saves are migrated to the default.
  */
 export function applyPalette(next: Palette | null) {
   if (typeof window === "undefined") return;
   if (next) document.documentElement.dataset.palette = next;
   else delete document.documentElement.dataset.palette;
-  persist({ palette: next });
+  persist({ palette: next, paletteVersion: PALETTE_VERSION });
 }
 
 export function readStoredPalette(): Palette | null {
   if (typeof window === "undefined") return null;
-  const current = document.documentElement.dataset.palette;
-  if (isPalette(current)) return current;
   const saved = readSaved();
-  if (isPalette(saved.palette)) return saved.palette;
-  return saved.palette === null ? null : "deep-forest";
+  if (saved.paletteVersion === PALETTE_VERSION) {
+    if (isPalette(saved.palette)) return saved.palette;
+    if (saved.palette === null) return null;
+  }
+  // Legacy save (or none): Deep Forest default wins over any old
+  // palette: null left behind by the pre-Deep-Forest toggle.
+  return DEFAULT_PALETTE;
 }
 
 /**
- * Resolve the palette on load. ?theme=porcelain|midnight|bone|deep-forest|mono wins and is
- * persisted; ?theme=light|dark|ios|lime|default clears any palette (and
- * light/dark also set the base theme). With no query param, the persisted
- * palette is restored. Returns the active palette, if any.
+ * Resolve the palette on load. ?theme=porcelain|midnight|bone|deep-forest|mono
+ * wins and is persisted as an explicit choice. ?theme=lime|default shows
+ * the old lime themes for that load only and is never persisted, so the
+ * next plain visit is Deep Forest again. ?theme=light|ios|dark set the
+ * base theme only and keep the palette. With no query param, an explicit
+ * saved choice is restored, otherwise Deep Forest. Returns the active
+ * palette, if any.
  */
 export function initPalette(): Palette | null {
   if (typeof window === "undefined") return null;
@@ -82,30 +97,27 @@ export function initPalette(): Palette | null {
     applyPalette(param);
     return param;
   }
-  if (param === "light" || param === "ios") {
-    applyPalette(null);
-    applyTheme("ios");
-    return null;
-  }
-  if (param === "dark") {
-    applyPalette(null);
-    applyTheme("dark");
-    return null;
-  }
   if (param === "lime" || param === "default" || param === "none") {
-    applyPalette(null);
+    delete document.documentElement.dataset.palette;
     return null;
   }
+  if (param === "light" || param === "ios") applyTheme("ios");
+  if (param === "dark") applyTheme("dark");
   const stored = readStoredPalette();
   if (stored) document.documentElement.dataset.palette = stored;
   else delete document.documentElement.dataset.palette;
+  // One-time migration: stamp legacy saves so the Deep Forest default
+  // is what future loads read, instead of the old palette: null.
+  if (readSaved().paletteVersion !== PALETTE_VERSION) {
+    persist({ palette: stored, paletteVersion: PALETTE_VERSION });
+  }
   return stored;
 }
 
 export function toggleTheme(): Theme {
   const next: Theme = readStoredTheme() === "dark" ? "ios" : "dark";
-  // Toggling light/dark is an explicit return to the lime themes.
-  applyPalette(null);
+  // Toggling light/dark only flips the base theme. It must never clear
+  // the palette: that is what stranded returning visitors on lime.
   applyTheme(next);
   return next;
 }

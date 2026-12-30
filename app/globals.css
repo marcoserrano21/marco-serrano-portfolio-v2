@@ -710,6 +710,7 @@ html[data-palette="mono"] .status-dot {
 
 .bento-offer-meta {
   color: var(--accent-text);
+  font-family: var(--font-mono), ui-monospace, monospace;
   font-size: 12px;
   font-weight: 600;
   line-height: 1.45;
@@ -736,13 +737,9 @@ html[data-palette="mono"] .status-dot {
 .bento-offer-actions {
   flex-wrap: wrap;
   gap: 8px;
-  justify-content: space-between;
-}
-
-.bento-offer-cta {
-  min-height: 48px;
-  padding: 0 15px;
-  font-size: 12.5px;
+  justify-content: flex-start;
+  /* Marco Dec 29, 2026: See how it works sits a little lower in the card. */
+  margin-top: 10px;
 }
 
 /* Command Palette (Cmd+K) */
@@ -4713,8 +4710,7 @@ a.min-h-11 {
   .bento-secondary-btn,
   .bento-card-link,
   .bento-proof-readmore,
-  .studio-note-next,
-  .bento-offer-cta {
+  .studio-note-next {
     min-height: 44px;
   }
 
@@ -4969,7 +4965,8 @@ html:has(.blog-shell) .consent-banner-decline {
 .discover-links { display:flex; flex-wrap:wrap; align-items:center; gap:4px 20px; }
 .discover-links a { display:inline-flex; min-height:44px; align-items:center; padding:0 4px; color:var(--desk-muted); font-size:13px; font-weight:600; text-decoration:underline; text-underline-offset:4px; text-decoration-color:color-mix(in srgb, currentColor 35%, transparent); transition:color .15s ease; }
 .discover-links a:hover, .discover-links a:focus-visible { color:var(--accent-text); }
-.discover-links-card { margin-top:8px; }
+.discover-links-card { margin-top:8px; flex-wrap:nowrap; gap:0 12px; white-space:nowrap; }
+.discover-links-card a { padding:0; font-size:12px; }
 .contact-apply-line { margin-top:12px; font-size:14px; }
 .contact-apply-line a { display:inline-flex; min-height:44px; align-items:center; padding:0 4px; font-weight:700; text-decoration:underline; text-underline-offset:4px; }
 .bento-hero-actions a.bento-primary-btn { text-decoration:none; }

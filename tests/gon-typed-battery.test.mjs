@@ -700,10 +700,14 @@ test("Gon re-audit fixes: pets > scheduling, business vs pricing distinct, work 
   assert.match(corpusSrc, /META_NODE_IDS = new Set\(\[[^\]]*"work"[^\]]*"services"[^\]]*"personal"/);
 });
 
-test("UI re-audit fixes: single stage Start a brief, chat SW resize clearance, desktop consent placement", () => {
+test("UI re-audit fixes: one stage Start a brief in hero only, chat SW resize clearance, desktop consent placement", () => {
   const desktop = readFileSync(join(root, "components/DesktopExperience.tsx"), "utf8");
   const startBriefCount = (desktop.match(/>[\s\n]*Start a brief[\s\n]*</g) ?? []).length;
-  assert.equal(startBriefCount, 1, `DesktopExperience stage must render only one "Start a brief" CTA, found ${startBriefCount}`);
+  // Marco Dec 29, 2026: the Serrano Signal card duplicate "Start a brief"
+  // (and the duplicate bottom "Apply" link to the same /apply/) were
+  // removed; the hero card carries the only stage Start a brief.
+  assert.equal(startBriefCount, 1, `DesktopExperience stage must render exactly one hero "Start a brief" CTA, found ${startBriefCount}`);
+  assert.ok(!desktop.includes('href="/apply/">Apply</a>'), "stage must not duplicate the hero /apply/ CTA as a bottom Apply link");
 
   const css = readFileSync(join(root, "app/globals.css"), "utf8");
   assert.ok(!/\.is-chat-window\s+\.desk-resize/.test(css), "chat window must not override resize handle dimensions");

@@ -933,10 +933,6 @@ export function DesktopExperience() {
                   Read my story
                 </button>
               </div>
-              <div className="owner-door">
-                <a href="/orlando/">Business owner? Start here</a>
-                <button type="button" onClick={() => openApp("chat")}>Ask Gon</button>
-              </div>
               <nav className="bento-socials" aria-label="Social links">
                 {socialLinks.map((link) => (
                   <a
@@ -1051,7 +1047,7 @@ export function DesktopExperience() {
             <div className="bento-offer-copy">
               <h2 className="bento-offer-heading">Start with Discovery</h2>
               <p className="bento-note-quote">
-                Yo, I'm Marco, Filipino kid in Orlando. I design websites, marketing, and AI tools for makers, freelancers, and small shops ready to grow and look legit online. Penny supervises.
+                We find the bottleneck first, before anyone builds the wrong thing.
               </p>
               <p className="bento-offer-meta tabular-nums">
                 {offerCopy.timeline} · Marco runs the calls
@@ -1063,10 +1059,9 @@ export function DesktopExperience() {
               </button>
             </div>
             <nav className="discover-links discover-links-card" aria-label="Serrano Signal pages">
-              <a href="/apply/">Apply</a>
+              <a href="/teardown/">Sample teardown</a>
               <a href="/orlando/">Orlando businesses</a>
               <a href="/promise/">Written promise</a>
-              <a href="/teardown/">Sample teardown</a>
             </nav>
           </aside>
         </div>

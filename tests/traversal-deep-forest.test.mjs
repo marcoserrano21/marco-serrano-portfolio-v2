@@ -73,15 +73,16 @@ test("Deep Forest is default palette, 60/30/10 tokens present", () => {
   assert.ok(!read("app/apply/apply.css").includes("#d85a38"), "terracotta retired on Apply");
 });
 
-test("banner, Apply validation escape, owner door, maker proof, plain AI chip", () => {
+test("banner, Apply validation escape, clean hero footer, maker proof, plain AI chip", () => {
   const css = read("app/globals.css");
   assert.match(css, /data-consent-banner="visible"\] \.chat-scroll/);
   const apply = read("app/apply/ApplyFlow.tsx");
   assert.match(apply, /Prefer a call\?/);
   assert.match(apply, /apply-nav-error/);
   const desk = read("components/DesktopExperience.tsx");
-  assert.match(desk, /Business owner\? Start here/);
-  assert.match(desk, /Ask Gon/);
+  // Marco Dec 29: hero footer back to old uncrowded look, no owner-door pills.
+  assert.ok(!desk.includes("owner-door"), "hero owner-door pills removed");
+  assert.ok(!desk.includes("Business owner? Start here"));
   assert.ok(!desk.includes("flagshipProject.readMoreHref"));
   assert.match(read("app/proof/page.tsx"), /For makers and creators/);
   assert.match(read("components/Chat.tsx"), /Gon works fine without it/);

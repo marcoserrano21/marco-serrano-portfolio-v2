@@ -361,7 +361,7 @@ test("main stage stays minimal: plain-English hero, price-free Discovery tile, a
   );
   assert.ok(stage.includes("Manual whiteboard to shared booking in 30 to 60 seconds."));
   assert.ok(stage.includes("Start with Discovery"));
-  assert.ok(stage.includes("Yo, I'm Marco, Filipino kid in Orlando. I design websites, marketing, and AI tools for makers, freelancers, and small shops ready to grow and look legit online. Penny supervises."));
+  assert.ok(stage.includes("We find the bottleneck first, before anyone builds the wrong thing."));
   assert.ok(stage.includes("See how it works"));
   assert.ok(stage.includes("Start a brief"));
   assert.ok(stage.includes("Sample teardown"));

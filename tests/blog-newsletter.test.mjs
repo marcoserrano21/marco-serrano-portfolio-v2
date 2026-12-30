@@ -151,3 +151,13 @@ test("tracked read_more_click and docs gates intact", () => {
   assert.match(docs, /One Thing I Stole/);
   assert.match(posts, /Co-creation gate/);
 });
+
+test("mobile index wraps filters, no repetitive pillar block, hero media present", () => {
+  assert.doesNotMatch(css, /\.blog-pillars/);
+  assert.doesNotMatch(css, /overflow-x:\s*auto/);
+  assert.doesNotMatch(indexList, /blog-pillars/);
+  assert.match(css, /@media \(max-width: 760px\) \{[\s\S]*?\.blog-filter-bar \{\s*flex-wrap: wrap;/);
+  assert.match(blogIndex, /signal-notes-hero\.webp/);
+  assert.match(css, /\.blog-hero-media img/);
+  assert.match(css, /bottom: calc\(12px \+ env\(safe-area-inset-bottom\)/);
+});

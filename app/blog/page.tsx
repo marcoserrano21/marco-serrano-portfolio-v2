@@ -55,12 +55,24 @@ export default function BlogPage() {
       />
       <main id="main-content" className="blog-inner">
         <header className="blog-hero">
-          <p className="blog-kicker">Signal Notes · Orlando, Florida</p>
-          <h1 className="blog-title">Building it in public, honestly.</h1>
-          <p className="blog-dek">
-            Real notes on building Serrano Signal, design decisions, and marketing
-            experiments. Tuesday, Thursday, and Saturday. No highlight reel.
-          </p>
+          <div className="blog-hero-copy">
+            <p className="blog-kicker">Signal Notes · Orlando, Florida</p>
+            <h1 className="blog-title">Building it in public, honestly.</h1>
+            <p className="blog-dek">
+              Real notes on building Serrano Signal, design decisions, and marketing
+              experiments. Tuesday, Thursday, and Saturday. No highlight reel.
+            </p>
+          </div>
+          <figure className="blog-hero-media">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/blog/signal-notes-hero.webp"
+              alt="Studio desk under a whiteboard scoreboard grid with tally marks, morning light and palm shadows"
+              width={1400}
+              height={1504}
+              fetchPriority="high"
+            />
+          </figure>
         </header>
 
         <BlogIndexList posts={posts} pillars={pillars} />

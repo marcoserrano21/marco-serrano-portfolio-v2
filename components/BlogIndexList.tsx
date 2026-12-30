@@ -55,19 +55,8 @@ export function BlogIndexList({
       </div>
 
       {selectedPillarMeta ? (
-        <p className="blog-pillar-active-note">
-          <strong>{selectedPillarMeta.name}:</strong> {selectedPillarMeta.promise}
-        </p>
-      ) : (
-        <section className="blog-pillars" aria-label="What I write about">
-          {pillars.map((pillar) => (
-            <div className="blog-pillar" key={pillar.name}>
-              <h2>{pillar.name}</h2>
-              <p>{pillar.promise}</p>
-            </div>
-          ))}
-        </section>
-      )}
+        <p className="blog-pillar-active-note">{selectedPillarMeta.promise}</p>
+      ) : null}
 
       <section className="blog-list" aria-label="Latest notes">
         {filtered.length === 0 ? (

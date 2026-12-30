@@ -23,7 +23,12 @@ export function BlogChrome() {
     }
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    // Auto-hide so the hint never sits on copy: first scroll or 3s, whichever first.
+    const timer = window.setTimeout(() => setScrolled(true), 3000);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.clearTimeout(timer);
+    };
   }, []);
 
   return (

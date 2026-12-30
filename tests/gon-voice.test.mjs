@@ -11,8 +11,8 @@ const knowledge = readFileSync(new URL("../content/gonKnowledge.ts", import.meta
 // visitor asks or taps for it. Offer stays reachable, never the opener.
 test("Gon opening hooks with a question, no pricing", () => {
   const start = conversation.slice(conversation.indexOf("  start: {"), conversation.indexOf("  about: {"));
-  assert.match(start, /Yo, I'm Gon\./);
-  assert.match(start, /Marco builds websites, marketing, and AI tools for people ready to grow\. Pick one\./);
+  assert.match(start, /Hey, I'm Gon!/);
+  assert.match(start, /Websites, marketing, and AI tools for people ready to grow\. What sounds good\?/);
   assert.doesNotMatch(start, /booking easy/);
   assert.doesNotMatch(start, /\$\d|pricing|Discovery|Founding/i);
   assert.match(start, /choices: startChoices/);
@@ -25,14 +25,14 @@ test("Gon opening hooks with a question, no pricing", () => {
 test("mobile Gon opening has no price and stays short", () => {
   const block = chat.slice(chat.indexOf("const mobileShort"), chat.indexOf("const mobileChoiceLabels"));
   const start = block.slice(block.indexOf("start: {"), block.indexOf("contact: {"));
-  assert.match(start, /Yo, I'm Gon\./);
+  assert.match(start, /Hey, I'm Gon!/);
   assert.doesNotMatch(start, /booking easy|Work with Marco/);
   assert.doesNotMatch(start, /\$|Pricing|Discovery|Founding/);
 });
 
 test("typed greeting does not lead with pricing", () => {
   assert.doesNotMatch(corpus, /Ask about Discovery pricing/);
-  assert.match(corpus, /Yo, I'm Gon\. Marco builds websites, marketing, and AI tools for people ready to grow/);
+  assert.match(corpus, /Hey, I'm Gon! I'll help you get to know Marco\. Websites, marketing, and AI tools for people ready to grow/);
   assert.doesNotMatch(knowledge, /Want to talk work \(Discovery/);
 });
 

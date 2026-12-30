@@ -5119,3 +5119,246 @@ html[data-palette="mono"] .bento-card .bento-shipped-live:hover,
 html[data-palette="mono"] .bento-card .bento-shipped-live:focus-visible{
   color:#F7F6F3;
 }
+/* Dock label contrast fix (Marco Dec 30): the dock surface is forest
+   in BOTH Deep Forest light and dark, but the active label used
+   --accent-text (forest in light mode), so the active label went
+   dark-on-dark and inactive labels sat dim at 10px muted sage.
+   Labels are full cream in both modes, active/hover sprout, same
+   in Mono whose dock is ink in both modes. Cream on forest is
+   15.2:1, sprout on forest 13.5:1, both AA at label size. */
+html[data-palette="deep-forest"] .dock-label,
+html[data-palette="mono"] .dock-label{
+  color:#F7F6F3;font-size:11px;font-weight:650;
+}
+html[data-palette="deep-forest"] .dock-slot:hover .dock-label,
+html[data-palette="deep-forest"] .dock-slot:focus-visible .dock-label,
+html[data-palette="deep-forest"] .dock-slot.is-active .dock-label{
+  color:#D8F3A5;
+}
+html[data-palette="mono"] .dock-slot:hover .dock-label,
+html[data-palette="mono"] .dock-slot:focus-visible .dock-label,
+html[data-palette="mono"] .dock-slot.is-active .dock-label{
+  color:#FFFFFF;
+}
+html[data-palette="deep-forest"] .dock-slot.is-active::after{
+  background:#D8F3A5;
+}
+html[data-palette="mono"] .dock-slot.is-active::after{
+  background:#F7F6F3;
+}
+/* ============================================================
+   Mobile loading intro v4 (Marco Dec 30 2026, preview).
+   Smoothness redesign: the M is final-weight filled geometry
+   from the first visible pixel, revealed by a rising mask.
+   No thin stroke, no fill crossfade, no weight jump. Type uses
+   transform/opacity only; letter-spacing never animates.
+     beat 1  M reveals top-down through mask   (0-32%)
+     beat 2  MARCO SERRANO settles             (36-58%)
+     beat 3  tagline settles                   (56-76%)
+     beat 4  hold still, frame fades to Gon    (76-100%)
+   Reserved rows keep 52px / 28px breathing room. No studio
+   eyebrow text. Gon lives in the chat header after load.
+   ============================================================ */
+.mobile-loader {
+  --loader-total: 4500ms;
+  --loader-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background:
+    radial-gradient(120% 90% at 50% 0%, #173527 0%, #10231B 55%, #0B1A13 100%);
+  color: #F7F6F3;
+  opacity: 1;
+  transition: opacity 450ms ease;
+  animation: mobile-loader-failsafe 1ms linear 6500ms forwards;
+}
+.mobile-loader[data-variant="returning"] { --loader-total: 2600ms; }
+.mobile-loader[data-variant="reduced"] { --loader-total: 700ms; }
+.mobile-loader.is-leaving {
+  opacity: 0;
+  pointer-events: none;
+}
+@keyframes mobile-loader-failsafe {
+  to { opacity: 0; visibility: hidden; pointer-events: none; }
+}
+@media (min-width: 768px) {
+  .mobile-loader { display: none !important; }
+}
+html[data-mobile-loader="active"] .consent-banner {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.consent-banner { transition: opacity 350ms ease, visibility 350ms; }
+
+.mobile-loader-stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 52px;
+  width: min(100%, 390px);
+  padding: 0 28px;
+  text-align: center;
+  transform: translateY(-3dvh);
+}
+
+.mobile-loader-mark {
+  width: 104px;
+  height: 104px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  /* Rising mask reveal of the final-weight M. The clip edge is
+     softened by the paired opacity ramp on the mark itself. */
+  clip-path: inset(0 0 100% 0);
+  animation: mobile-loader-mark-reveal var(--loader-total) var(--loader-ease) both;
+  will-change: clip-path, transform, opacity;
+}
+@keyframes mobile-loader-mark-reveal {
+  0% {
+    clip-path: inset(0 0 100% 0);
+    opacity: 0;
+    transform: translate3d(0, -10px, 0) scale(0.985);
+  }
+  10% { opacity: 1; }
+  32%, 100% {
+    clip-path: inset(0 0 0 0);
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+.mobile-loader-m { width: 92px; height: 92px; display: block; }
+.mobile-loader-m-fill { opacity: 1; }
+
+.mobile-loader-words {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+  min-height: 122px;
+}
+.mobile-loader-name {
+  margin: 0;
+  min-height: 36px;
+  font-size: clamp(25px, 7.7vw, 33px);
+  font-weight: 800;
+  letter-spacing: 0.035em;
+  line-height: 1.08;
+  color: #F7F6F3;
+  white-space: nowrap;
+  opacity: 0;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  animation: mobile-loader-name var(--loader-total) var(--loader-ease) both;
+  will-change: transform, opacity;
+}
+@keyframes mobile-loader-name {
+  0%, 36% { opacity: 0; transform: translate3d(0, 16px, 0); }
+  58%, 100% { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+.mobile-loader-tagline {
+  margin: 0;
+  min-height: 48px;
+  max-width: 300px;
+  font-size: 16px;
+  line-height: 1.5;
+  color: rgba(247, 246, 243, 0.86);
+  opacity: 0;
+  -webkit-font-smoothing: antialiased;
+  animation: mobile-loader-tagline var(--loader-total) var(--loader-ease) both;
+  will-change: transform, opacity;
+}
+@keyframes mobile-loader-tagline {
+  0%, 56% { opacity: 0; transform: translate3d(0, 12px, 0); }
+  76%, 100% { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+.mobile-loader-skip {
+  position: absolute;
+  z-index: 4;
+  left: 20px;
+  bottom: calc(20px + env(safe-area-inset-bottom));
+  min-width: 104px;
+  min-height: 48px;
+  padding: 0 20px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: rgba(247, 246, 243, 0.14);
+  color: #F7F6F3;
+  font-size: 15px;
+  font-weight: 600;
+  animation: mobile-loader-skip-in 400ms ease 250ms both;
+}
+.mobile-loader-skip:active { background: rgba(247, 246, 243, 0.26); }
+.mobile-loader-skip:focus-visible {
+  outline: none;
+  box-shadow: inset 0 0 0 2px #F7F6F3;
+}
+@keyframes mobile-loader-skip-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mobile-loader *, .mobile-loader {
+    animation: none !important;
+    transition: opacity 300ms ease !important;
+  }
+  .mobile-loader-mark { clip-path: none; opacity: 1; transform: none; }
+  .mobile-loader-m-fill { opacity: 1; }
+  .mobile-loader-name, .mobile-loader-tagline { opacity: 1; transform: none; }
+}
+
+/* ============================================================
+   Gon header avatar (Marco Dec 30 2026, preview).
+   Generated portrait image, no SVG. Three movements on one
+   6s loop, sequential, then a rest beat, then repeat:
+     1. nod and tilt        (0-30%)
+     2. happy bounce        (36-58%)
+     3. side-to-side wiggle (64-92%)
+   Transform-only inside a fixed circle: zero header layout
+   shift, no border changes. Reduced motion: still image.
+   ============================================================ */
+.gon-avatar {
+  display: block;
+  width: 42px;
+  height: 42px;
+  flex: none;
+  border-radius: 999px;
+  overflow: hidden;
+  background: #10231B;
+}
+.gon-avatar-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform-origin: 50% 88%;
+  animation: gon-avatar-move 6s ease-in-out infinite;
+  will-change: transform;
+}
+@keyframes gon-avatar-move {
+  0%, 8% { transform: scale(1.14) rotate(0deg) translateY(0); }
+  14% { transform: scale(1.14) rotate(-4deg) translateY(1px); }
+  20% { transform: scale(1.14) rotate(3deg) translateY(1.5px); }
+  26%, 36% { transform: scale(1.14) rotate(0deg) translateY(0); }
+  42% { transform: scale(1.2) rotate(0deg) translateY(-2.5px); }
+  48% { transform: scale(1.13) rotate(0deg) translateY(1px); }
+  54%, 64% { transform: scale(1.14) rotate(0deg) translateY(0); }
+  70% { transform: scale(1.16) rotate(-5deg) translateX(-1px); }
+  76% { transform: scale(1.16) rotate(5deg) translateX(1px); }
+  82% { transform: scale(1.16) rotate(-3deg) translateX(-0.5px); }
+  88%, 100% { transform: scale(1.14) rotate(0deg) translate(0, 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gon-avatar-img {
+    animation: none !important;
+    transform: scale(1.14);
+  }
+}
+

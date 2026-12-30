@@ -65,7 +65,7 @@ const batteryCorpus = [
     standalone: true,
     title: "Serrano Signal",
     text: [
-      "Marco helps you look legit online.",
+      "Got it. Let's look at your business first.",
       "Websites, marketing, numbers, customer experience, AI tools. For makers, freelancers, small shops, startups, and creators. Pick the door you need.",
       `Discovery is ${foundingPrice} for the first 3 clients, then ${discoveryPrice}. No ranking or booking promises.`,
     ].join("\n\n"),

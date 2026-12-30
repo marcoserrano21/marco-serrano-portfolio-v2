@@ -65,15 +65,16 @@ export const conversation: Record<NodeId, ConversationNode> = {
   start: {
     id: "start",
     messages: [
-      text("Yo, I'm Gon."),
-      text("Marco builds websites, marketing, and AI tools for people ready to grow. Pick one."),
+      text("Hey, I'm Gon!"),
+      text("I'll help you get to know Marco."),
+      text("Websites, marketing, and AI tools for people ready to grow. What sounds good?"),
     ],
     choices: startChoices,
   },
   about: {
     id: "about",
     messages: [
-      text("Marco spots where customers quietly give up."),
+      text("Oh! You want the quick version? Got it."),
       text("Websites, marketing, numbers, customer experience. He fixes the stuck step first."),
       text("Client work runs through Serrano Signal, his Orlando studio. Want proof or prices?"),
     ],
@@ -86,7 +87,7 @@ export const conversation: Record<NodeId, ConversationNode> = {
   personal: {
     id: "personal",
     messages: [
-      text("Marco is a Filipino kid in Orlando, Florida."),
+      text("Oh, Marco? Filipino kid in Orlando, Florida!"),
       text("He lives with his girlfriend, Penny the dog, and cats Pixel and Spock."),
       text("Born in the Philippines. Family in California. Moved here in 2021. Penny supervises."),
     ],
@@ -99,7 +100,7 @@ export const conversation: Record<NodeId, ConversationNode> = {
   "marco-more": {
     id: "marco-more",
     messages: [
-      text("Off the clock, Marco keeps it simple."),
+      text("Hehe, okay. The off-the-clock stuff!"),
       text("Filipino food, home, and Hawai'i are his favorites. Hunter x Hunter is why I am Gon."),
       text("He also likes Lakers, 49ers, Paper Rex, Valorant, and minimalist design."),
     ],
@@ -112,7 +113,7 @@ export const conversation: Record<NodeId, ConversationNode> = {
   studying: {
     id: "studying",
     messages: [
-      text("Marco studies marketing, not just design."),
+      text("Wait, his studying? Good question!"),
       text("B.S. Digital Marketing, expected 2027. Business Certificate earned May 2025."),
       text("His classwork is labeled coursework. It is not client work or client results."),
     ],
@@ -125,7 +126,7 @@ export const conversation: Record<NodeId, ConversationNode> = {
   work: {
     id: "work",
     messages: [
-      text("Start with the whiteboard story."),
+      text("Oh, his builds? Start with the whiteboard!"),
       text("Demo Drive Hub cut booking from 3 to 5 minutes to 30 to 60 seconds."),
       text("147 drives, 15 advisors, zero reported double-bookings. Concept demos are labeled concepts, not clients."),
     ],
@@ -138,9 +139,9 @@ export const conversation: Record<NodeId, ConversationNode> = {
   services: {
     id: "services",
     messages: [
-      text("Marco helps you look legit online."),
-      text("Websites, marketing, numbers, customer experience, AI tools. Pick the door you need."),
-      text("Start small. See a working preview, then decide."),
+      text("Got it. Let's look at your business first."),
+      text("Which part feels stuck: website, marketing, numbers, customer experience, or AI tools?"),
+      text("Pick one, and I'll explain it simply. Start small, see a preview, then decide."),
     ],
     choices: [
       { label: "Websites", next: "websites" },
@@ -151,7 +152,7 @@ export const conversation: Record<NodeId, ConversationNode> = {
   websites: {
     id: "websites",
     messages: [
-      text("A website that makes sense and looks legit. That is the bar."),
+      text("A website! Okay, here's the simple version."),
       text("New build or redesign. Clear prices, easy contact, works on phones first."),
       text("Booking is one example path. Not the whole job, never a promise."),
     ],
@@ -164,7 +165,7 @@ export const conversation: Record<NodeId, ConversationNode> = {
   marketing: {
     id: "marketing",
     messages: [
-      text("Marketing people can actually check."),
+      text("Marketing! Got it. Let's make it checkable."),
       text("Google listing, reviews, search, social, and what AI answers say. Same facts everywhere, 3 fixes in order."),
       text("No ranking or booking promises. Just fixes you can see working."),
     ],
@@ -177,7 +178,7 @@ export const conversation: Record<NodeId, ConversationNode> = {
   analytics: {
     id: "analytics",
     messages: [
-      text("Numbers first. Opinions second."),
+      text("Numbers? Perfect. Let's see what's really happening."),
       text("Marco counts what people actually do. Where they stop, tap, or leave."),
       text("Then one fix at a time, checked against the starting number."),
     ],
@@ -190,7 +191,7 @@ export const conversation: Record<NodeId, ConversationNode> = {
   discovery: {
     id: "discovery",
     messages: [
-      text("Discovery shows the fix. Not just a report."),
+      text("Discovery? That's where Marco shows the fix!"),
       text("One main step checked, marketing checked, clickable preview, plan in order."),
       text("$400 for the first 3 clients, then $600. Seven to ten days."),
     ],
@@ -203,7 +204,7 @@ export const conversation: Record<NodeId, ConversationNode> = {
   guarantee: {
     id: "guarantee",
     messages: [
-      text("Timing promise only. Said plainly."),
+      text("The guarantee? Okay, I'll say it plainly."),
       text("Clickable preview within 7 days after we start, or second half waived."),
       text("Never bookings, revenue, rankings, or AI placement. Anyone promising those is guessing."),
     ],
@@ -216,7 +217,7 @@ export const conversation: Record<NodeId, ConversationNode> = {
   "get-first": {
     id: "get-first",
     messages: [
-      text("First, you see the fix. Not just a report."),
+      text("First? You see the fix, not just a report!"),
       text("Marco checks one main path, prices, reviews, and your Google listing."),
       text("In 7 to 10 days, you get a clickable preview and a fix plan in order."),
     ],
@@ -229,7 +230,7 @@ export const conversation: Record<NodeId, ConversationNode> = {
   cost: {
     id: "cost",
     messages: [
-      text("Discovery starts at $400 for three clients."),
+      text("The cost? Got it. Here it is, no surprises."),
       text("Then it is $600. Half to start, half when Marco delivers."),
       text("Design is $1,500. Launch is $900. Care after launch is optional."),
     ],
@@ -242,7 +243,7 @@ export const conversation: Record<NodeId, ConversationNode> = {
   proof: {
     id: "proof",
     messages: [
-      text("Real numbers first. Concepts labeled clearly."),
+      text("Proof? Yes! Real numbers first, concepts labeled."),
       text("Demo Drive Hub: 147 drives, 15 advisors, zero reported double-bookings."),
       text("Seven concept demos show the work. They are not clients or results."),
     ],
@@ -382,7 +383,7 @@ export const conversation: Record<NodeId, ConversationNode> = {
   contact: {
     id: "contact",
     messages: [
-      text("Tell Marco what is stuck."),
+      text("Okay, tell Marco what feels stuck."),
       text("Your timeline, a link if you have one, and the problem in your words."),
       text("This goes straight to Marco, not me. He replies within one business day."),
       { kind: "form" },
@@ -396,7 +397,7 @@ export const conversation: Record<NodeId, ConversationNode> = {
   thanks: {
     id: "thanks",
     messages: [
-      text("Got it. That went straight to Marco."),
+      text("Got it! That went straight to Marco."),
       text("He replies by email first. Want to talk sooner?"),
       { kind: "link", label: "Book a 30-min call", href: offer.calendlyUrl },
     ],
@@ -409,16 +410,17 @@ export const conversation: Record<NodeId, ConversationNode> = {
   returning: {
     id: "returning",
     messages: [
-      text("Yo, welcome back."),
-      text("Marco builds websites, marketing, and AI tools for people ready to grow. Pick one."),
+      text("Hey, welcome back!"),
+      text("I'll help you get to know Marco."),
+      text("Websites, marketing, and AI tools for people ready to grow. What sounds good?"),
     ],
     choices: startChoices,
   },
   fallback: {
     id: "fallback",
     messages: [
-      text("I do not know that one. No guessing."),
-      text("Ask me about Marco, his work, or help for your business."),
+      text("Hmm, I don't know that one yet."),
+      text("I won't guess. Ask me about Marco, his work, or your business, okay?"),
     ],
     choices: startChoices,
   },

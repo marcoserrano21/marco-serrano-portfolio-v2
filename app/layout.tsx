@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Caveat, Inter, JetBrains_Mono } from "next/font/google";
 import { Analytics } from "@/components/Analytics";
 import { ConsentBanner } from "@/components/ConsentBanner";
+import { MobileLoader } from "@/components/MobileLoader";
 import { contactEmail, ogImage, siteDescription, siteName, siteTitle, siteUrl, studioName } from "@/lib/site";
 import "./globals.css";
 
@@ -169,6 +170,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           <input type="text" name="bot-field" />
         </form>
         {children}
+        <MobileLoader />
         <Analytics />
         <ConsentBanner />
       </body>

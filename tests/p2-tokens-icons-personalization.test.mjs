@@ -98,7 +98,7 @@ test("Gon returning greeting: pre-P2 welcome-back wording, no last-time recap (M
   assert.equal(returningGreeting(null), null);
   assert.equal(returningGreeting({ v: 1, visited: false }), null);
   const expected = {
-    messages: ["Yo, welcome back.", "Marco builds websites, marketing, and AI tools for people ready to grow. Pick one."],
+    messages: ["Hey, welcome back!", "I'll help you get to know Marco.", "Websites, marketing, and AI tools for people ready to grow. What sounds good?"],
     choices: [
       { label: "Who is Marco?", next: "personal" },
       { label: "What has Marco built?", next: "work" },

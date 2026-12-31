@@ -12,7 +12,7 @@ import { useEffect, useRef } from "react";
  *
  * Performance contract:
  * - Mounts only while the stage is hidden; zero cost otherwise.
- * - DPR capped at 1.5, frame rate capped at 30fps.
+ * - DPR capped at 1.25, frame rate capped at 30fps.
  * - Point count scales with width and is hard-capped.
  * - Pauses when the tab is hidden or the canvas leaves the viewport.
  * - prefers-reduced-motion renders one static frame, no loop.
@@ -55,7 +55,7 @@ export function ParticleWave() {
     let height = 0;
 
     const resize = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.25);
       width = canvas.clientWidth;
       height = canvas.clientHeight;
       canvas.width = Math.round(width * dpr);
@@ -68,8 +68,8 @@ export function ParticleWave() {
       ctx.fillStyle = palette.bg;
       ctx.fillRect(0, 0, width, height);
 
-      const cols = Math.min(220, Math.max(80, Math.floor(width / 6.5)));
-      const rows = 58;
+      const cols = Math.min(168, Math.max(72, Math.floor(width / 8.5)));
+      const rows = 46;
       const horizon = height * 0.44;
 
       for (let r = 0; r < rows; r++) {

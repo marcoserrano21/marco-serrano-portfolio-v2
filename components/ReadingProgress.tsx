@@ -36,7 +36,7 @@ export function ReadingProgress({ slug }: { slug: string }) {
 
   return (
     <div className="fixed inset-x-0 top-0 z-50 h-1">
-      <div className="h-full bg-[var(--outgoing)]" style={{ width: `${progress}%` }} />
+      <div className="h-full w-full bg-[var(--outgoing)]" style={{ transform: `scaleX(${progress / 100})`, transformOrigin: "left" }} />
     </div>
   );
 }

@@ -10,7 +10,7 @@ test("wave mounts for intro sequence and stage hidden, desktop only", () => {
   assert.doesNotMatch(readFileSync("components/Chat.tsx", "utf8"), /ParticleWave/);
 });
 test("performance guards pinned", () => {
-  assert.match(wave, /Math\.min\(window\.devicePixelRatio \|\| 1, 1\.5\)/);
+  assert.match(wave, /Math\.min\(window\.devicePixelRatio \|\| 1, 1\.25\)/);
   assert.match(wave, /time - lastFrame < 33/);
   assert.match(wave, /visibilitychange/);
   assert.match(wave, /IntersectionObserver/);

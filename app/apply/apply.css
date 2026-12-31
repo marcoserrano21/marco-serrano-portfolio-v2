@@ -43,14 +43,17 @@
   --apply-signal-ink: #ffffff;
   --apply-line: #e2ded4;
   --apply-line-strong: #8f8a7d;
-  --apply-selected: #d8f3a5;
+  --apply-selected: #10231b;
+  --apply-selected-ink: #f7f6f3;
+  --apply-selected-indicator: #d8f3a5;
+  --apply-selected-indicator-ink: #10231b;
   --apply-good: #146c43;
   --apply-good-ink: #ffffff;
   --apply-error: #8a2a1a;
   --apply-skeleton-base: #e8e4da;
   --apply-skeleton-shimmer: #f7f6f3;
   --apply-ease: cubic-bezier(0.22, 1, 0.36, 1);
-  --apply-font: "Satoshi", system-ui, -apple-system, sans-serif;
+  --apply-font: var(--font-sans), system-ui, -apple-system, sans-serif; /* portfolio Inter, Dec 30 consistency */
 
   background: var(--apply-bg);
   color: var(--apply-ink);
@@ -81,7 +84,10 @@
     --apply-signal-ink: #141416;
     --apply-line: rgba(247, 246, 243, 0.18);
     --apply-line-strong: #7d7a70;
-    --apply-selected: #244636;
+    --apply-selected: #d8f3a5;
+    --apply-selected-ink: #10231b;
+  --apply-selected-indicator: #10231b;
+    --apply-selected-indicator-ink: #d8f3a5;
     --apply-good: #7fd6a8;
     --apply-good-ink: #10231a;
     --apply-error: #ffb4a2;
@@ -106,7 +112,10 @@ html[data-theme="dark"] .apply-shell {
   --apply-signal-ink: #141416;
   --apply-line: rgba(247, 246, 243, 0.18);
   --apply-line-strong: #7d7a70;
-  --apply-selected: #244636;
+  --apply-selected: #d8f3a5;
+    --apply-selected-ink: #10231b;
+  --apply-selected-indicator: #10231b;
+  --apply-selected-indicator-ink: #d8f3a5;
   --apply-good: #7fd6a8;
   --apply-good-ink: #10231a;
   --apply-error: #ffb4a2;
@@ -558,6 +567,11 @@ html[data-theme="dark"]:has(.apply-shell) body {
   font-size: 1.0625rem;
   border-radius: 999px;
 }
+/* Magnetic Start (Marco Dec 30): transform only, siblings never move */
+.apply-start-btn.is-magnetic{transition:transform .35s cubic-bezier(.22,1.4,.36,1),background .14s ease;will-change:transform}
+.apply-start-btn.is-magnetic:hover{transform:translate(var(--mag-x,0px),var(--mag-y,0px));transition:transform .12s ease-out,background .14s ease}
+.apply-start-btn.is-magnetic:active{transform:translate(var(--mag-x,0px),var(--mag-y,0px)) scale(.98)}
+@media (prefers-reduced-motion:reduce){.apply-start-btn.is-magnetic,.apply-start-btn.is-magnetic:hover,.apply-start-btn.is-magnetic:active{transform:none}}
 
 .apply-shell .apply-price-line {
   margin-top: 20px;
@@ -845,6 +859,8 @@ html[data-theme="dark"]:has(.apply-shell) body {
 .apply-choice {
   display: flex;
   align-items: center;
+  justify-content: center;
+  text-align: center;
   gap: 10px;
   background: var(--apply-surface);
   font-size: 0.95rem;
@@ -891,9 +907,11 @@ html[data-theme="dark"]:has(.apply-shell) body {
 }
 
 /* Fill only! Zero border change, zero bolding, zero size shift */
-.apply-choice:has(input:checked) {
+.apply-choice:has(input:checked),
+.apply-choice:has(input:checked):hover {
   background: var(--apply-selected);
-  border-color: var(--apply-line);
+  color: var(--apply-selected-ink);
+  border-color: transparent;
   border-width: 1px;
 }
 
@@ -904,6 +922,21 @@ html[data-theme="dark"]:has(.apply-shell) body {
 .apply-choice-text {
   min-width: 0;
   overflow-wrap: anywhere;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  line-height: 1.25;
+}
+
+/* Platform chips (step 3 social): one fixed icon column, text starts at the
+   same x on every chip including Other, icon and text center-aligned */
+.apply-choice--platform {
+  align-items: center;
+}
+
+.apply-choice--platform .apply-choice-text {
+  min-height: 22px;
 }
 
 /* Real checkbox indicator: rendered ONLY on "Other" choice tile */
@@ -928,7 +961,8 @@ html[data-theme="dark"]:has(.apply-shell) body {
 }
 
 .apply-choice:has(input:checked) .apply-choice-indicator {
-  background: var(--apply-signal);
+  background: var(--apply-selected-indicator);
+  color: var(--apply-selected-indicator-ink);
   border-color: transparent;
 }
 
@@ -973,15 +1007,18 @@ html[data-theme="dark"]:has(.apply-shell) body {
 }
 
 .apply-check-row input:checked {
-  background: var(--apply-signal);
+  background: var(--apply-selected-indicator);
   border-color: transparent;
 }
 
-.apply-check-row:has(input:checked) {
+.apply-check-row:has(input:checked),
+.apply-check-row:has(input:checked):hover {
   background: var(--apply-selected);
+  color: var(--apply-selected-ink);
   border-width: 1px;
-  border-color: var(--apply-line);
+  border-color: transparent;
 }
+.apply-check-row:has(input:checked) .apply-check-box { color: var(--apply-selected-indicator-ink); }
 
 .apply-check-row:has(input:focus-visible) {
   box-shadow: inset 0 0 0 2px var(--apply-muted);
@@ -1116,12 +1153,18 @@ html[data-theme="dark"]:has(.apply-shell) body {
   height: 22px;
   align-items: center;
   justify-content: center;
+  line-height: 0;
 }
 
 .apply-platform-icon svg {
   width: 20px;
   height: 20px;
   display: block;
+  flex: none;
+}
+
+.apply-platform-icon .apply-choice-indicator {
+  margin: 0 auto;
 }
 
 .apply-pick-hint {
@@ -1599,8 +1642,16 @@ html[data-theme="dark"]:has(.apply-shell) body {
 .apply-prefill-clear{
   min-height:48px;padding:0 20px;border-radius:999px;
   border:1px solid transparent;box-sizing:border-box;outline:none;
-  background:var(--apply-selected);color:var(--apply-ink);
+  background:var(--apply-selected);color:var(--apply-selected-ink);
   font-weight:700;cursor:pointer;
 }
 .apply-prefill-clear:focus-visible{outline:none;box-shadow:inset 0 0 0 2px currentColor}
 @media (prefers-reduced-motion:reduce){.apply-prefill-note{animation:none}}
+
+/* Portfolio design-system type consistency (Marco Dec 30): Inter via
+   --font-sans, headings 600 / -0.02em / balanced like .op-h1/.op-h2,
+   body 1.0625-1.1875rem muted subhead scale, mono eyebrow labels. */
+.apply-shell{font-family:var(--font-sans),system-ui,-apple-system,sans-serif}
+.apply-shell h1,.apply-shell h2,.apply-shell .apply-start-h,.apply-shell .apply-brand-name{font-weight:600;letter-spacing:-0.02em;line-height:1.08;text-wrap:balance}
+.apply-shell .apply-promise,.apply-shell .apply-brand-sub{color:var(--apply-muted);line-height:1.6;text-wrap:pretty}
+.apply-shell button,.apply-shell input,.apply-shell textarea,.apply-shell select{font-family:inherit}

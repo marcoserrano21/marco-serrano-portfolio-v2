@@ -96,8 +96,8 @@ test("mobile .gon-header has >= 12px gap, >= 12px padding, and >= 16px button pa
 });
 
 test("contact window never restores open on load and nudge is engagement-gated, dismissible, and consent-aware", () => {
-  assert.match(exp, /const forceClosed = id === "contact";/);
-  assert.match(exp, /open: forceClosed \? false : forceOpen \? true : !!w\.open/);
+  assert.match(exp, /const forceClosed = id === "contact" \|\| id === "chat";/);
+  assert.match(exp, /open: forceClosed \? false : !!w\.open/);
   assert.match(exp, /open: id === "contact" \? false : wins\[id\]\.open/);
 
   assert.match(exp, /const NUDGE_DISMISS_KEY = "marco-message-nudge-dismissed";/);

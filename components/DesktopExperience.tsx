@@ -479,7 +479,8 @@ function CommandPalette({
 
 function initialWindows(): Record<WindowApp, WinState> {
   return {
-    chat: { open: true, minimized: false, maximized: false, z: 11, rect: centeredRect("chat", 0) },
+    // Marco Dec 30: Main Stage first, Gon does not pop up.
+    chat: { open: false, minimized: false, maximized: false, z: 11, rect: centeredRect("chat", 0) },
     work: { open: false, minimized: false, maximized: false, z: 1, rect: centeredRect("work", 0) },
     about: { open: false, minimized: false, maximized: false, z: 1, rect: centeredRect("about", 0) },
     contact: { open: false, minimized: false, maximized: false, z: 1, rect: centeredRect("contact", 0) },
@@ -533,12 +534,13 @@ export function DesktopExperience() {
           (Object.keys(windowSizes) as WindowApp[]).forEach((id) => {
             const w = saved.windows[id];
             if (!w) return;
-            const forceClosed = id === "contact";
-            const forceOpen = id === "chat";
+            // Main Stage first (Marco Dec 30): Gon and Message never
+            // pop up on load, even if a prior visit left them open.
+            const forceClosed = id === "contact" || id === "chat";
             next[id] = {
               ...prev[id],
-              open: forceClosed ? false : forceOpen ? true : !!w.open,
-              minimized: forceClosed || forceOpen ? false : !!w.minimized,
+              open: forceClosed ? false : !!w.open,
+              minimized: forceClosed ? false : !!w.minimized,
               maximized: forceClosed ? false : !!w.maximized,
               // Forced desktop on a phone: saved rects from a real
               // desktop can sit outside the 1280x800 screen, recenter.
@@ -707,6 +709,28 @@ export function DesktopExperience() {
     openApp(name);
   }
 
+  // Dock keyboard shortcuts (Marco Dec 30): G Gon, P Projects,
+  // N Notes, M Message, R Resume, D Dark/Light. Same toggle as dock
+  // tap. Never while typing, with modifiers, or command palette open.
+  useEffect(() => {
+    const map: Record<string, AppName> = {
+      g: "chat", p: "work", n: "about", m: "contact", r: "resume", d: "theme",
+    };
+    const onKey = (event: KeyboardEvent) => {
+      if (event.metaKey || event.ctrlKey || event.altKey || cmdOpen) return;
+      const t = event.target as HTMLElement | null;
+      if (t && (t.isContentEditable || ["INPUT","TEXTAREA","SELECT"].includes(t.tagName))) return;
+      const app = map[event.key.toLowerCase()];
+      if (!app) return;
+      event.preventDefault();
+      toggleApp(app);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+    // toggleApp reads current wins/focused/theme; rebind each render state
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [wins, focused, theme, cmdOpen]);
+
   function openWork(slug: Project["slug"] | null = null) {
     if (slug) track("project_click", { project_slug: slug });
     setSelectedProject(slug);
@@ -813,16 +837,17 @@ export function DesktopExperience() {
     [theme, zTop],
   );
 
-  const apps: { name: AppName; label: string; short: string }[] = [
-    { name: "chat", label: desktopCopy.apps.chat, short: "Gon" },
-    { name: "work", label: desktopCopy.apps.work, short: "Projects" },
-    { name: "about", label: desktopCopy.apps.about, short: "Notes" },
-    { name: "contact", label: desktopCopy.apps.contact, short: "Message" },
-    { name: "resume", label: desktopCopy.apps.resume, short: "Resume" },
+  const apps: { name: AppName; label: string; short: string; key: string }[] = [
+    { name: "chat", label: desktopCopy.apps.chat, short: "Gon", key: "G" },
+    { name: "work", label: desktopCopy.apps.work, short: "Projects", key: "P" },
+    { name: "about", label: desktopCopy.apps.about, short: "Notes", key: "N" },
+    { name: "contact", label: desktopCopy.apps.contact, short: "Message", key: "M" },
+    { name: "resume", label: desktopCopy.apps.resume, short: "Resume", key: "R" },
     {
       name: "theme",
       label: theme === "ios" ? "Switch to dark mode" : "Switch to light mode",
       short: theme === "ios" ? "Dark" : "Light",
+      key: "D",
     },
   ];
 
@@ -879,7 +904,7 @@ export function DesktopExperience() {
         </div>
       </header>
 
-      {stageHidden ? <ParticleWave /> : null}
+      <ParticleWave />
 
       {/* Stage Hide / Show Control: sits above the Bento grid and reveals the full canvas */}
       {!focused ? (
@@ -999,8 +1024,21 @@ export function DesktopExperience() {
                   href={flagshipProject.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="project-live-pill"
+                  className="project-live-pill is-magnetic"
                   aria-label="Open live Demo Drive Hub"
+                  onPointerMove={(event: ReactPointerEvent<HTMLAnchorElement>) => {
+                    if (event.pointerType !== "mouse") return;
+                    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+                    const rect = event.currentTarget.getBoundingClientRect();
+                    const x = ((event.clientX - rect.left) / rect.width - 0.5) * 10;
+                    const y = ((event.clientY - rect.top) / rect.height - 0.5) * 6;
+                    event.currentTarget.style.setProperty("--mag-x", `${x.toFixed(1)}px`);
+                    event.currentTarget.style.setProperty("--mag-y", `${y.toFixed(1)}px`);
+                  }}
+                  onPointerLeave={(event: ReactPointerEvent<HTMLAnchorElement>) => {
+                    event.currentTarget.style.setProperty("--mag-x", "0px");
+                    event.currentTarget.style.setProperty("--mag-y", "0px");
+                  }}
                 >
                   Demo Drive Hub live ↗
                 </a>
@@ -1226,7 +1264,9 @@ export function DesktopExperience() {
               type="button"
               onClick={() => toggleApp(app.name)}
               className={`dock-slot ${isActive ? "is-active" : ""} ${isOpen ? "is-open" : ""}`}
-              aria-label={app.label}
+              aria-label={`${app.label} (press ${app.key})`}
+              aria-keyshortcuts={app.key}
+              title={`${app.short} · press ${app.key}`}
               aria-current={app.name !== "theme" && isActive ? "true" : undefined}
               aria-expanded={app.name === "theme" ? undefined : !!(win?.open && !win?.minimized)}
               aria-controls={app.name === "theme" ? undefined : `window-${app.name}`}

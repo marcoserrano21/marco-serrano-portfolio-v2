@@ -5,6 +5,7 @@ import dynamic from "next/dynamic";
 import { initPalette } from "@/lib/theme";
 import {
   VIEW_MODE_KEY,
+  LOADER_RESTART_KEY,
   desktopViewportContent,
   MOBILE_VIEWPORT_CONTENT,
   resolveViewMode,
@@ -70,5 +71,27 @@ export function PortfolioShell() {
     );
   }
 
-  return <DesktopExperience />;
+  return (
+    <>
+      <DesktopExperience />
+      {desktopVersion && (
+        <button
+          type="button"
+          className="mobile-version-return"
+          onClick={() => {
+            try {
+              sessionStorage.setItem(VIEW_MODE_KEY, "mobile");
+              sessionStorage.setItem(LOADER_RESTART_KEY, "1");
+            } catch {}
+            const url = new URL(window.location.href);
+            url.pathname = "/";
+            url.searchParams.set("view", "mobile");
+            window.location.assign(url.toString());
+          }}
+        >
+          Mobile version
+        </button>
+      )}
+    </>
+  );
 }

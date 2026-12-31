@@ -45,3 +45,11 @@ test("shell forces desktop only on small screens, with CSS fallback", () => {
   assert.match(shell, /isMobile && !desktopVersion/);
   assert.match(css, /html\[data-view-mode="desktop"\] \.desktop \{ display: block; \}/);
 });
+
+test("forced desktop shows visible Mobile version return button", () => {
+  assert.match(shell, /className="mobile-version-return"/);
+  assert.match(shell, /desktopVersion && \(/);
+  assert.match(shell, /sessionStorage\.setItem\(VIEW_MODE_KEY, "mobile"\)/);
+  assert.match(shell, /url\.searchParams\.set\("view", "mobile"\)/);
+  assert.match(css, /\.mobile-version-return \{/);
+});

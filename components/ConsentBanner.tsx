@@ -40,7 +40,11 @@ export function ConsentBanner() {
   useEffect(() => {
     const onReset = () => {
       if (privacyBlocked()) return;
+      // /privacy/ renders inline Accept/Decline in view; a second
+      // banner copy there read as nothing happening (Marco Dec 30).
+      if (window.location.pathname.startsWith("/privacy")) { setVisible(false); return; }
       if (readAnalyticsConsent() === null) setVisible(true);
+      else setVisible(false);
     };
     window.addEventListener(ANALYTICS_CONSENT_RESET_EVENT, onReset);
     return () =>

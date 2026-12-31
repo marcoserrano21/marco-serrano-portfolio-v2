@@ -19,7 +19,7 @@ import {
 } from "@/lib/personalization.mjs";
 import type { VisitorState } from "@/lib/personalization";
 import { privacyBlocked, readAnalyticsConsent, track, trackGonQuestion } from "@/lib/tracking";
-import { VIEW_MODE_KEY, resolveViewMode } from "@/lib/viewMode.mjs";
+import { LOADER_RESTART_KEY, VIEW_MODE_KEY, resolveViewMode } from "@/lib/viewMode.mjs";
 import { GonAvatar } from "./GonAvatar";
 import { SocialIcon } from "./Icons";
 
@@ -331,6 +331,7 @@ export function Chat({
     track("view_mode_changed", { mode });
     try {
       sessionStorage.setItem(VIEW_MODE_KEY, mode);
+      if (mode === "mobile") sessionStorage.setItem(LOADER_RESTART_KEY, "1");
     } catch {}
     persistRef.current();
     const url = new URL(window.location.href);
@@ -340,6 +341,7 @@ export function Chat({
   }
   const [text, setText] = useState("");
   const scrollRef = useRef<HTMLElement>(null);
+  const scrollSaveFrame = useRef(0);
   const latestTurnRef = useRef<HTMLDivElement>(null);
   const menuTriggerRef = useRef<HTMLButtonElement>(null);
   const dialogRef = useRef<HTMLElement>(null);
@@ -349,6 +351,9 @@ export function Chat({
   const askedCountsRef = useRef<Map<string, number>>(new Map());
   const [aiStatus, setAiStatus] = useState<OnDeviceStatus>("unavailable");
   const [aiProgress, setAiProgress] = useState<number | null>(null);
+  // Smarter answers is optional (Marco Dec 31): exit button, and it
+  // auto-hides after the first 5 seconds so nobody feels obligated.
+  const [aiChipVisible, setAiChipVisible] = useState(false);
   const latestRef = useRef({ state, text });
   latestRef.current = { state, text };
   const restoredPendingRef = useRef<string | null>(null);
@@ -399,7 +404,7 @@ export function Chat({
 
   // Sync AI chip visibility to root attribute so mobile consent banner clears it.
   useEffect(() => {
-    const showAiChip = aiStatus === "downloadable" || aiStatus === "downloading";
+    const showAiChip = aiChipVisible && (aiStatus === "downloadable" || aiStatus === "downloading");
     if (showAiChip) {
       document.documentElement.dataset.gonAiChip = "1";
     } else {
@@ -408,7 +413,26 @@ export function Chat({
     return () => {
       delete document.documentElement.dataset.gonAiChip;
     };
+  }, [aiStatus, aiChipVisible]);
+
+  // Show the optional smarter-answers offer for 5 seconds, then hide
+  // it. Dismissing with the exit button keeps it gone for the tab.
+  // While downloading it stays visible so progress is never hidden.
+  useEffect(() => {
+    if (aiStatus === "downloading") { setAiChipVisible(true); return; }
+    if (aiStatus !== "downloadable") { setAiChipVisible(false); return; }
+    try {
+      if (sessionStorage.getItem("gon-smart-answers-dismissed-v1") === "1") return;
+    } catch {}
+    setAiChipVisible(true);
+    const t = window.setTimeout(() => setAiChipVisible(false), 5000);
+    return () => window.clearTimeout(t);
   }, [aiStatus]);
+
+  function dismissAiChip() {
+    setAiChipVisible(false);
+    try { sessionStorage.setItem("gon-smart-answers-dismissed-v1", "1"); } catch {}
+  }
 
   // Availability check only. No session, no model download on load.
   useEffect(() => {
@@ -775,12 +799,20 @@ export function Chat({
       <section
         ref={scrollRef}
         onScroll={(e) => {
-          try {
-            const prev = JSON.parse(sessionStorage.getItem(transcriptKey) || "{}");
-            if (Array.isArray(prev.turns)) {
-              sessionStorage.setItem(transcriptKey, JSON.stringify({ ...prev, scrollTop: e.currentTarget.scrollTop }));
-            }
-          } catch {}
+          // Perf (Marco Dec 31): never serialize to sessionStorage on
+          // every scroll event; that synchronous write jittered Chrome,
+          // Firefox, and Safari. Coalesce to one write per frame.
+          const top = e.currentTarget.scrollTop;
+          if (scrollSaveFrame.current) return;
+          scrollSaveFrame.current = requestAnimationFrame(() => {
+            scrollSaveFrame.current = 0;
+            try {
+              const prev = JSON.parse(sessionStorage.getItem(transcriptKey) || "{}");
+              if (Array.isArray(prev.turns)) {
+                sessionStorage.setItem(transcriptKey, JSON.stringify({ ...prev, scrollTop: top }));
+              }
+            } catch {}
+          });
         }}
         className="chat-scroll chat-column mx-auto flex min-h-0 w-full flex-1 flex-col gap-3 overflow-y-auto px-4 pt-5 pb-6 lg:px-6"
         aria-label="Conversation with Gon"
@@ -932,8 +964,8 @@ export function Chat({
 
       <footer className="composer-dock safe-bottom shrink-0 border-t px-3 py-3">
         <div className="chat-column mx-auto">
-          {aiStatus === "downloadable" || aiStatus === "downloading" ? (
-            <div className="flex flex-col items-start gap-1 pb-2">
+          {aiChipVisible && (aiStatus === "downloadable" || aiStatus === "downloading") ? (
+            <div className="smart-answers-offer flex flex-col items-start gap-1 pb-2">
               <button
                 type="button"
                 disabled={aiStatus === "downloading"}
@@ -945,6 +977,11 @@ export function Chat({
                   ? `Turning on smarter answers${aiProgress !== null ? ` ${aiProgress}%` : "..."}`
                   : "Smarter answers on this device (optional)"}
               </button>
+              {aiStatus === "downloadable" ? (
+                <button type="button" className="smart-answers-exit" aria-label="Dismiss smarter answers offer" onClick={dismissAiChip}>
+                  <span aria-hidden="true">×</span>
+                </button>
+              ) : null}
               <p className="px-1 text-[11px] text-[var(--app-muted)]">Optional. Downloads once, stays on your device, free. Gon works fine without it.</p>
             </div>
           ) : null}

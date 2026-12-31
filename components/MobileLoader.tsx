@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { LOADER_RESTART_KEY } from "@/lib/viewMode.mjs";
 
 /**
  * Mobile-only loading intro (Marco, Dec 30 2026). Preview build.
@@ -85,10 +86,17 @@ export function MobileLoader() {
     // straight back in the retained conversation (Marco Dec 30): no
     // intro replay between the visitor and where they left off. A true
     // refresh (navigation type "reload") still replays it, per Marco.
+    let restartLoader = false;
     try {
+      // Mobile version button (Marco Dec 31): restart the loading
+      // screen on arrival, conversation retained underneath. The
+      // one-shot flag is consumed here so later page returns still
+      // land straight back in the conversation with no replay.
+      restartLoader = sessionStorage.getItem(LOADER_RESTART_KEY) === "1";
+      if (restartLoader) sessionStorage.removeItem(LOADER_RESTART_KEY);
       const nav = performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined;
       const saved = JSON.parse(sessionStorage.getItem("gon-transcript-v1") || "null");
-      if (nav?.type !== "reload" && saved && Array.isArray(saved.turns) && saved.turns.length > 1) return;
+      if (!restartLoader && nav?.type !== "reload" && saved && Array.isArray(saved.turns) && saved.turns.length > 1) return;
     } catch {}
     const isMobile = window.matchMedia("(max-width: 767px)").matches;
     setDevice(isMobile ? "mobile" : "desktop");

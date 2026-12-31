@@ -87,18 +87,18 @@ export const projects: Project[] = [
     visual: "/work/demo-drive-hub.svg",
     visuals: [
       {
-        src: "/work/demo-drive-hub-booking-flow.webp",
-        alt: "Illustrative diagram of the Demo Drive Hub booking flow: pick a vehicle, pick a time, book it, then check the handoff log",
+        src: "/work/demo-drive-hub-real-fleet.webp",
+        alt: "Real Demo Drive Hub fleet screen showing sample vehicles, availability, battery, and one overdue banner",
         caption:
-          "Illustrative diagram with sample data, not a screenshot. The real pilot logged 147 drives with 15 advisors and 0 reported double-bookings.",
+          "Real screenshot of the live Demo Drive Hub demo store. Sample vehicles and advisors; the pilot logged 147 drives with 15 advisors and 0 reported double-bookings.",
         width: 1200,
         height: 750,
       },
       {
-        src: "/work/demo-drive-hub-schedule.webp",
-        alt: "Illustrative diagram of a shared vehicle schedule showing sample vehicles as available, out now, or returning",
+        src: "/work/demo-drive-hub-real-checkout.webp",
+        alt: "Real Demo Drive Hub checkout panel choosing co-pilot, purpose, and duration for a sample vehicle",
         caption:
-          "Illustrative diagram with sample vehicles and times, not a screenshot. One live schedule every advisor reads instead of a whiteboard.",
+          "Real screenshot of the live checkout flow. One panel, purpose and duration, confirm the demo. Sample data only.",
         width: 1200,
         height: 750,
       },

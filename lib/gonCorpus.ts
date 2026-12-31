@@ -80,9 +80,8 @@ function offerChunks(): GonChunk[] {
       standalone: true,
       title: "Serrano Signal pricing",
       text: [
-        `Discovery: ${founding.priceLabel} for the first ${founding.spots} clients.`,
-        `Then ${founding.regularPriceLabel}, in ${founding.timelineLabel}. Half to start, half on delivery.`,
-        `Design ${getSprint("design").priceLabel}. Launch ${getSprint("launch").priceLabel}. Optional care $99/month, or run it yourself for $0.`,
+        `Founding Client Discovery is ${founding.priceLabel} for the first ${founding.spots} clients. Regular price is ${founding.regularPriceLabel}. Half to start, half on delivery.`,
+        `Design ${getSprint("design").priceLabel}. Launch ${getSprint("launch").priceLabel}. Optional Care $99/month, or $75 per small change.`,
       ].join("\n\n"),
       keywords: ["price", "pricing", "cost", "rate", "budget", "quote", "how much", "charge", "guarantee", "care plan", "text-back", "text back", "missed call"],
       facets: ["price", "payment", "revisions"],

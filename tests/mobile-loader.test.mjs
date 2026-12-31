@@ -33,8 +33,11 @@ test("refresh repeats: visited flag only picks the variant, runs every load", ()
   assert.match(loader, /LOADER_VISITED_KEY = "marco-loader-visited-v1"/);
   assert.match(loader, /localStorage\.getItem\(LOADER_VISITED_KEY\)/);
   assert.match(loader, /localStorage\.setItem\(LOADER_VISITED_KEY, "1"\)/);
-  // No sessionStorage gate that would suppress a refresh replay.
-  assert.doesNotMatch(loader, /sessionStorage/);
+  // Refresh still replays: the only session gate is returning from
+  // another page/link into a retained Gon conversation (Marco Dec 30),
+  // and it explicitly excludes navigation type "reload".
+  assert.match(loader, /gon-transcript-v1/);
+  assert.match(loader, /nav\?\.type !== "reload"/);
 });
 
 test("reduced motion gets a poster and a short fade, never a trap", () => {

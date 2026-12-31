@@ -67,6 +67,15 @@ export function MobileLoader() {
     // Home only: the loader fades into the Gon chat, which is the
     // mobile home shell. Other routes are never gated.
     if (window.location.pathname !== "/") return;
+    // Returning to Gon from any other page/link in the same tab lands
+    // straight back in the retained conversation (Marco Dec 30): no
+    // intro replay between the visitor and where they left off. A true
+    // refresh (navigation type "reload") still replays it, per Marco.
+    try {
+      const nav = performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined;
+      const saved = JSON.parse(sessionStorage.getItem("gon-transcript-v1") || "null");
+      if (nav?.type !== "reload" && saved && Array.isArray(saved.turns) && saved.turns.length > 1) return;
+    } catch {}
     // Mobile only. Desktop is untouched.
     if (!window.matchMedia("(max-width: 767px)").matches) return;
 

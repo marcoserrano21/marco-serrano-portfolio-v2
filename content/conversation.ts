@@ -10,6 +10,7 @@ export type NodeId =
   | "marco-more"
   | "studying"
   | "work"
+  | "work-more"
   | "services"
   | "websites"
   | "marketing"
@@ -30,7 +31,8 @@ export type Message =
   | { kind: "text"; text: string }
   | { kind: "card"; slug: Project["slug"] }
   | { kind: "form" }
-  | { kind: "link"; label: string; href: string };
+  | { kind: "link"; label: string; href: string }
+  | { kind: "projectList"; slugs: Project["slug"][] };
 
 export type Choice = { label: string; next?: NodeId; href?: string; event?: string };
 export type ConversationNode = {
@@ -126,14 +128,28 @@ export const conversation: Record<NodeId, ConversationNode> = {
   work: {
     id: "work",
     messages: [
-      text("Oh, his builds? Start with the whiteboard!"),
-      text("Demo Drive Hub cut booking from 3 to 5 minutes to 30 to 60 seconds."),
-      text("147 drives, 15 advisors, zero reported double-bookings. Concept demos are labeled concepts, not clients."),
+      text("Oh, his builds? Got it. Top 4 first!"),
+      text("147 drives, 15 advisors, zero reported double-bookings. Concepts are labeled, not clients."),
+      { kind: "projectList", slugs: ["demo-drive-hub", "virtual-office", "spec-demos", "realcost"] },
+      text("Do you want to see more projects?"),
     ],
     choices: [
-      { label: "Demo Drive Hub story", next: "demo-drive-hub" },
-      { label: "Concept demos (labeled)", next: "spec-demos" },
+      { label: "More?", next: "work-more" },
       { label: "How can Marco help my business?", next: "services" },
+      { label: "What does it cost?", next: "cost" },
+    ],
+  },
+  "work-more": {
+    id: "work-more",
+    messages: [
+      text("More? Okay, here is the rest!"),
+      { kind: "projectList", slugs: ["coursework", "locked-in", "easy-mode", "the-shape-of-ai-anxiety", "gon"] },
+      text("That is everything. Tap any project, or ask me anything."),
+    ],
+    choices: [
+      { label: "How can Marco help my business?", next: "services" },
+      { label: "Show me proof", next: "proof" },
+      { label: "What does it cost?", next: "cost" },
     ],
   },
   services: {
@@ -230,9 +246,9 @@ export const conversation: Record<NodeId, ConversationNode> = {
   cost: {
     id: "cost",
     messages: [
-      text("The cost? Got it. Here it is, no surprises."),
-      text("Then it is $600. Half to start, half when Marco delivers."),
-      text("Design is $1,500. Launch is $900. Care after launch is optional."),
+      text("The cost? Got it. Here it is, plain and clear."),
+      text("Founding Client Discovery is $400 for the first 3 clients. Regular price is $600. Half to start, half on delivery."),
+      text("Design $1,500. Launch $900. Optional Care $99/month, or $75 per small change."),
     ],
     choices: [
       { label: "What is Discovery?", next: "discovery" },

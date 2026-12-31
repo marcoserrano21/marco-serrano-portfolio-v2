@@ -5362,3 +5362,16 @@ html[data-mobile-loader="active"] .consent-banner {
   }
 }
 
+
+/* Gon project list (Marco Dec 30): top 4, then More? lists the rest. */
+.gon-project-list { display: grid; gap: 8px; width: 100%; }
+.gon-project-row {
+  display: flex; min-height: 56px; width: 100%; align-items: center;
+  justify-content: space-between; gap: 12px; padding: 10px 16px;
+  border: 1px solid var(--app-border); border-radius: 16px;
+  background: var(--app-panel); color: var(--app-text); text-align: left;
+}
+.gon-project-row:hover, .gon-project-row:focus-visible { background: var(--app-panel-2); }
+.gon-project-row-text { display: grid; gap: 2px; min-width: 0; }
+.gon-project-row-text strong { font-size: 15px; line-height: 1.25; }
+.gon-project-row-text small { font-size: 12px; line-height: 1.35; color: var(--app-muted); }

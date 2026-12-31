@@ -16,3 +16,16 @@ test("particle wave point budget stays capped", () => {
   assert.match(wave, /Math\.min\(168,/);
   assert.match(wave, /const rows = 46;/);
 });
+
+const gon = readFileSync(new URL("../lib/gonOnDevice.ts", import.meta.url), "utf8");
+test("CSP allows Cloudflare Insights beacon and Google Fonts explicitly", () => {
+  assert.match(headers, /script-src-elem 'self' 'unsafe-inline' https:\/\/gc\.zgo\.at https:\/\/www\.googletagmanager\.com https:\/\/static\.cloudflareinsights\.com/);
+  assert.match(headers, /style-src-elem[^;]*https:\/\/fonts\.googleapis\.com/);
+  assert.match(headers, /font-src 'self' data: https:\/\/fonts\.gstatic\.com/);
+  assert.match(headers, /connect-src[^;]*https:\/\/cloudflareinsights\.com/);
+});
+test("LanguageModel requests specify English output", () => {
+  assert.match(gon, /expectedOutputs: \[\{ type: "text", languages: \["en"\] \}\]/);
+  assert.match(gon, /lm\.availability\(ENGLISH\)/);
+  assert.match(gon, /\.\.\.ENGLISH,/);
+});

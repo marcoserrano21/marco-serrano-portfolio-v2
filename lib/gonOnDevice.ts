@@ -10,9 +10,19 @@ type LanguageModelSession = {
   destroy?: () => void;
 };
 
+type LanguageModelLanguageOptions = {
+  expectedInputs?: { type: string; languages: string[] }[];
+  expectedOutputs?: { type: string; languages: string[] }[];
+};
+
+const ENGLISH: LanguageModelLanguageOptions = {
+  expectedInputs: [{ type: "text", languages: ["en"] }],
+  expectedOutputs: [{ type: "text", languages: ["en"] }],
+};
+
 type LanguageModelApi = {
-  availability: () => Promise<string>;
-  create: (options?: {
+  availability: (options?: LanguageModelLanguageOptions) => Promise<string>;
+  create: (options?: LanguageModelLanguageOptions & {
     initialPrompts?: { role: string; content: string }[];
     monitor?: (m: { addEventListener: (type: string, cb: (e: { loaded: number }) => void) => void }) => void;
   }) => Promise<LanguageModelSession>;
@@ -31,7 +41,7 @@ export async function checkOnDevice(): Promise<OnDeviceStatus> {
   const lm = api();
   if (!lm) return "unavailable";
   try {
-    const state = await lm.availability();
+    const state = await lm.availability(ENGLISH);
     if (state === "available") return "available";
     if (state === "downloadable") return "downloadable";
     if (state === "downloading") return "downloading";
@@ -50,6 +60,7 @@ export function enableOnDevice(onProgress?: (loaded: number) => void): Promise<b
   if (!lm) return Promise.resolve(false);
   if (!sessionPromise) {
     sessionPromise = lm.create({
+      ...ENGLISH,
       initialPrompts: [
         {
           role: "system",

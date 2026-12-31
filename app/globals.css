@@ -1940,6 +1940,40 @@ html[data-palette="mono"] .status-dot {
   cursor: not-allowed;
 }
 
+/* Marco Dec 31: once the visitor types, Send becomes a teal paper-plane
+   pill like his reference. Empty stays quiet; icon space is reserved by
+   the collapsed slot so the label never jumps. */
+.gon-send-btn {
+  gap: 0;
+  transition: background-color 0.18s ease, color 0.18s ease, transform 0.14s ease, filter 0.14s ease;
+}
+.gon-send-btn .gon-send-plane {
+  width: 0;
+  height: 18px;
+  opacity: 0;
+  transform: translateX(-4px);
+  transition: width 0.18s ease, opacity 0.18s ease, transform 0.18s ease, margin 0.18s ease;
+}
+.gon-send-btn.is-ready {
+  background: #177e87;
+  color: #ffffff;
+}
+.gon-send-btn.is-ready .gon-send-plane {
+  width: 18px;
+  margin-right: 8px;
+  opacity: 1;
+  transform: translateX(0);
+}
+.gon-send-btn:disabled {
+  opacity: 0.45;
+}
+@media (prefers-reduced-motion: reduce) {
+  .gon-send-btn,
+  .gon-send-btn .gon-send-plane {
+    transition: none;
+  }
+}
+
 .composer-input {
   position: relative;
   z-index: 1;

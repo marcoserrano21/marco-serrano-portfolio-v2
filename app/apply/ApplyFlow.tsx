@@ -1057,7 +1057,24 @@ export function ApplyFlow() {
               </div>
             ) : null}
             <div className="apply-start-actions">
-              <button type="button" className="apply-btn primary apply-start-btn" onClick={startFlow}>
+              <button
+                type="button"
+                className="apply-btn primary apply-start-btn is-magnetic"
+                onClick={startFlow}
+                onPointerMove={(event) => {
+                  if (event.pointerType !== "mouse") return;
+                  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+                  const rect = event.currentTarget.getBoundingClientRect();
+                  const x = ((event.clientX - rect.left) / rect.width - 0.5) * 12;
+                  const y = ((event.clientY - rect.top) / rect.height - 0.5) * 8;
+                  event.currentTarget.style.setProperty("--mag-x", `${x.toFixed(1)}px`);
+                  event.currentTarget.style.setProperty("--mag-y", `${y.toFixed(1)}px`);
+                }}
+                onPointerLeave={(event) => {
+                  event.currentTarget.style.setProperty("--mag-x", "0px");
+                  event.currentTarget.style.setProperty("--mag-y", "0px");
+                }}
+              >
                 Start
               </button>
               <p className="apply-quiet">12 questions, about 4 minutes.</p>

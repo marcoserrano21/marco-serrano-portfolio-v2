@@ -1940,9 +1940,11 @@ html[data-palette="mono"] .status-dot {
   cursor: not-allowed;
 }
 
-/* Marco Dec 31: once the visitor types, Send becomes a teal paper-plane
-   pill like his reference. Empty stays quiet; icon space is reserved by
-   the collapsed slot so the label never jumps. */
+/* Marco Dec 31: once the visitor types, Send becomes a paper-plane pill
+   like his reference, in the portfolio accent (Deep Forest sprout
+   #D8F3A5 / forest #10231B via tokens) so it matches every other
+   primary button. Empty stays quiet; icon space is reserved by the
+   collapsed slot so the label never jumps. */
 .gon-send-btn {
   gap: 0;
   transition: background-color 0.18s ease, color 0.18s ease, transform 0.14s ease, filter 0.14s ease;
@@ -1955,8 +1957,9 @@ html[data-palette="mono"] .status-dot {
   transition: width 0.18s ease, opacity 0.18s ease, transform 0.18s ease, margin 0.18s ease;
 }
 .gon-send-btn.is-ready {
-  background: #177e87;
-  color: #ffffff;
+  background: var(--accent-bg);
+  color: var(--accent-ink);
+  opacity: 1;
 }
 .gon-send-btn.is-ready .gon-send-plane {
   width: 18px;

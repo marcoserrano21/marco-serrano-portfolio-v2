@@ -1007,9 +1007,19 @@ export function Chat({
             <button
               type="submit"
               disabled={!text.trim()}
-              className="lime-chip-btn disabled:cursor-not-allowed disabled:opacity-45"
+              aria-label={uiCopy.send}
+              className={`lime-chip-btn gon-send-btn disabled:cursor-not-allowed ${text.trim() ? "is-ready" : ""}`}
             >
-              {uiCopy.send}
+              <svg className="gon-send-plane" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+                <path
+                  d="M21 3 10.5 13.5M21 3l-6.8 18-3.7-7.5L3 9.8 21 3Z"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+              <span>{uiCopy.send}</span>
             </button>
           </form>
         </div>

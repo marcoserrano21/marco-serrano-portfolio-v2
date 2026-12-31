@@ -134,13 +134,13 @@ html:has(.apply-shell) body {
 @media (prefers-color-scheme: dark) {
   html:not([data-theme="ios"]):has(.apply-shell),
   html:not([data-theme="ios"]):has(.apply-shell) body {
-    background: #141416;
+    background: #08150F;
   }
 }
 
 html[data-theme="dark"]:has(.apply-shell),
 html[data-theme="dark"]:has(.apply-shell) body {
-  background: #141416;
+  background: #08150F;
 }
 
 .apply-shell *,

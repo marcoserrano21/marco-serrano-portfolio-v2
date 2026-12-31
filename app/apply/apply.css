@@ -340,8 +340,20 @@ html[data-theme="dark"]:has(.apply-shell) body {
   color: var(--apply-primary-ink);
 }
 
-.apply-btn.primary:hover,
-.apply-btn.primary:focus-visible {
+.apply-btn.primary:disabled {
+  background: var(--apply-surface2);
+  color: var(--apply-muted);
+  cursor: not-allowed;
+}
+
+/* Beat the submit wait-state rule below for plain greyed Continue. */
+.apply-shell .apply-btn.primary:disabled:not(.success-btn) {
+  opacity: 1;
+  cursor: not-allowed;
+}
+
+.apply-btn.primary:not(:disabled):hover,
+.apply-btn.primary:not(:disabled):focus-visible {
   background: var(--apply-primary-hover);
   color: var(--apply-primary-ink);
 }
@@ -753,7 +765,7 @@ html[data-theme="dark"]:has(.apply-shell) body {
   min-width: 0;
 }
 
-.apply-field label {
+.apply-field label:not(.apply-choice):not(.apply-check-row) {
   display: flex;
   flex-wrap: nowrap;
   align-items: baseline;
@@ -927,6 +939,10 @@ html[data-theme="dark"]:has(.apply-shell) body {
   justify-content: center;
   text-align: center;
   line-height: 1.25;
+  /* Optical center: trim to cap-height/baseline so equal space sits
+     above and below the visible letters (Marco Dec 31). */
+  text-box-trim: trim-both;
+  text-box-edge: cap alphabetic;
 }
 
 /* Platform chips (step 3 social): one fixed icon column, text starts at the
@@ -939,8 +955,13 @@ html[data-theme="dark"]:has(.apply-shell) body {
   min-height: 22px;
 }
 
+/* Other tile: checkbox box + text centered as one group, same center line */
+.apply-choice:has(.apply-choice-indicator) { gap: 8px; }
+.apply-choice:has(.apply-choice-indicator) .apply-choice-text { line-height: 1; }
+
 /* Real checkbox indicator: rendered ONLY on "Other" choice tile */
 .apply-choice-indicator {
+  align-self: center;
   width: 18px;
   height: 18px;
   flex: none;
@@ -1078,9 +1099,9 @@ html[data-theme="dark"]:has(.apply-shell) body {
   .apply-sub-grid {
     grid-template-columns: 1fr 1fr;
   }
-  .apply-link-grid .apply-field label,
-  .apply-sub-grid .apply-field label,
-  .apply-pair-grid .apply-field label {
+  .apply-link-grid .apply-field label:not(.apply-choice):not(.apply-check-row),
+  .apply-sub-grid .apply-field label:not(.apply-choice):not(.apply-check-row),
+  .apply-pair-grid .apply-field label:not(.apply-choice):not(.apply-check-row) {
     min-height: 2.6em;
     align-items: flex-end;
   }

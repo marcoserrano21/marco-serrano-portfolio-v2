@@ -23,5 +23,5 @@ test("bento link hovers are sprout in Deep Forest, never forest accent-text", ()
 test("apply primary is sprout fill with forest ink in light and dark", () => {
   assert.ok((apply.match(/--apply-primary-bg: #d8f3a5;/g) || []).length >= 3);
   assert.match(apply, /\.apply-btn\.primary \{\s*background: var\(--apply-primary-bg\);/);
-  assert.match(apply, /\.apply-btn\.primary:hover,\s*\.apply-btn\.primary:focus-visible/);
+  assert.match(apply, /\.apply-btn\.primary:not\(:disabled\):hover,\s*\.apply-btn\.primary:not\(:disabled\):focus-visible/);
 });

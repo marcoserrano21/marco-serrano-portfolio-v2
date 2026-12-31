@@ -186,10 +186,14 @@ html[data-palette="mono"] .status-dot {
 
 .stage-toggle-btn {
   display: inline-flex;
-  min-height: 44px;
+  box-sizing: border-box;
+  width: 136px;
+  height: 48px;
+  min-height: 48px;
   align-items: center;
+  justify-content: center;
   gap: 6px;
-  padding: 0 16px;
+  padding: 0 18px;
   border: 1px solid var(--desk-edge);
   border-radius: 999px;
   background: var(--desk-surface);
@@ -202,8 +206,6 @@ html[data-palette="mono"] .status-dot {
 }
 
 .stage-toggle-btn.is-stage-hidden {
-  min-height: 48px;
-  padding: 0 18px;
   color: var(--accent-ink);
   background: var(--accent-bg);
   border-color: transparent;
@@ -214,7 +216,6 @@ html[data-palette="mono"] .status-dot {
 .stage-toggle-btn:focus-visible {
   background: var(--desk-surface-hover);
   color: var(--desk-text);
-  transform: translateY(-1px);
 }
 
 .stage-toggle-btn.is-stage-hidden:hover,

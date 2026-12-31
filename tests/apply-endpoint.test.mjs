@@ -20,7 +20,7 @@ function validPayload(overrides = {}) {
     contact: {
       name: "Jordan Rivera",
       business: "Rivera Bakehouse",
-      email: "jordan@example.com",
+      email: "jordan@gmail.com",
       phone: "(407) 555-0248",
       preferred: "Text",
       preferredOther: "",
@@ -202,7 +202,7 @@ test("endpoint delivers via Resend and forwards signed HMAC copy to Virtual Offi
   assert.equal(calls[0].url, "https://api.resend.com/emails");
   const emailBody = JSON.parse(calls[0].init.body);
   assert.deepEqual(emailBody.to, ["hello@serranosignal.com"]);
-  assert.equal(emailBody.reply_to, "jordan@example.com");
+  assert.equal(emailBody.reply_to, "jordan@gmail.com");
   assert.match(emailBody.text, /Rivera Bakehouse/);
 
   // Verify VO HMAC signature
@@ -249,7 +249,7 @@ test("endpoint succeeds with warning when VO forwarding fails, and 502 when Rese
 
 test("mailto fallback preserves answers and points to hello@serranosignal.com", () => {
   const href = buildMailtoFallback({
-    contact: { name: "Jordan", business: "Bakehouse", email: "jordan@example.com", phone: "407-555-0248", preferred: "Text" },
+    contact: { name: "Jordan", business: "Bakehouse", email: "jordan@gmail.com", phone: "407-555-0248", preferred: "Text" },
     summaryLines: ["What you sell: Bread and coffee"],
   });
   assert.match(href, /^mailto:hello@serranosignal\.com\?subject=/);

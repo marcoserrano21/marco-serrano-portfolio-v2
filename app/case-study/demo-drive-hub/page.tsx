@@ -160,15 +160,43 @@ export default function DemoDriveHubCaseStudy() {
           routes around it.
         </p>
         <figure className="mt-8">
-          {/* Copy phase2-preview fleet PNGs to public/case-study/ in the landing PR. */}
           <img
-            src="/demo-drive-hub-fleet-mobile.png"
-            alt="Demo Drive Hub fleet screen on mobile showing sample vehicles, availability, and one overdue banner. Sample data."
-            className="w-full rounded-2xl"
+            src="/work/demo-drive-hub-real-fleet.webp"
+            alt="Real Demo Drive Hub fleet screen on desktop showing sample vehicles, availability, battery, and one overdue banner. Sample data."
+            className="h-auto w-full rounded-2xl"
             loading="lazy"
+            width={1200}
+            height={750}
           />
           <figcaption className="mt-3 text-sm text-neutral-400">
-            Fleet screen, sample data. One overdue banner, no popup pile-up.
+            Real fleet screen from the live demo store, sample data. Available first, one
+            overdue banner, no popup pile-up.
+          </figcaption>
+        </figure>
+        <figure className="mt-8">
+          <img
+            src="/work/demo-drive-hub-real-mobile.webp"
+            alt="Real Demo Drive Hub vehicle cards on mobile showing availability, battery, and a Start button. Sample data."
+            className="mx-auto h-auto w-full max-w-[420px] rounded-2xl"
+            loading="lazy"
+            width={780}
+            height={1200}
+          />
+          <figcaption className="mt-3 text-center text-sm text-neutral-400">
+            Same live fleet on a phone. Find the car, tap Start.
+          </figcaption>
+        </figure>
+        <figure className="mt-8">
+          <img
+            src="/work/demo-drive-hub-real-checkout.webp"
+            alt="Real Demo Drive Hub checkout panel choosing co-pilot, purpose, and duration for a sample vehicle"
+            className="h-auto w-full rounded-2xl"
+            loading="lazy"
+            width={1200}
+            height={750}
+          />
+          <figcaption className="mt-3 text-sm text-neutral-400">
+            Real checkout flow. Co-pilot, purpose, duration, confirm. Seconds, not minutes.
           </figcaption>
         </figure>
 

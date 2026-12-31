@@ -44,12 +44,19 @@ test("each flagship project has two labeled visuals that exist on disk", () => {
     }
     assert.match(block, /width: \d+,\s*\n\s*height: \d+/, `${slug} visuals need dimensions`);
   }
-  // Demo Drive and Locked-In have no real capture available, so their
-  // visuals must say diagram, never imply a screenshot.
-  for (const slug of ["demo-drive-hub", "locked-in"]) {
-    const start = projects.indexOf(`slug: "${slug}"`);
+  // Locked-In has no real capture available, so its visuals must say
+  // diagram, never imply a screenshot. Demo Drive Hub now carries real
+  // screenshots of the live demo store (sample data labeled in captions).
+  {
+    const start = projects.indexOf('slug: "locked-in"');
     const block = projects.slice(start, projects.indexOf("story: {", start));
-    assert.match(block, /not a screenshot/i, `${slug} must disclaim screenshot`);
+    assert.match(block, /not a screenshot/i, "locked-in must disclaim screenshot");
+  }
+  {
+    const start = projects.indexOf('slug: "demo-drive-hub"');
+    const block = projects.slice(start, projects.indexOf("story: {", start));
+    assert.match(block, /Real screenshot of the live/i, "demo-drive-hub must label real screenshots");
+    assert.doesNotMatch(block, /Illustrative diagram/i, "demo-drive-hub diagrams retired");
   }
   assert.match(projects, /15 advisors/, "Demo Drive stays at Marco-confirmed 15 advisors");
   assert.ok(!/12 advisors/.test(projects), "stale 12-advisor count must not return");

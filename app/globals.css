@@ -5078,10 +5078,10 @@ html:has(.blog-shell) .consent-banner-decline {
    must flip light (token accent-text is dark for cream surfaces), the
    hardcoded lime BrandMark follows the palette, and Mono's primary CTA
    inverts on ink cards so it never disappears into the surface. */
-html[data-palette="deep-forest"] .bento-card .studio-headline-accent,
-html[data-palette="deep-forest"] .bento-card .bento-kicker,
-html[data-palette="deep-forest"] .bento-card .studio-note-kicker,
-html[data-palette="deep-forest"] .bento-card .bento-offer-meta {
+html[data-theme="dark"][data-palette="deep-forest"] .bento-card .studio-headline-accent,
+html[data-theme="dark"][data-palette="deep-forest"] .bento-card .bento-kicker,
+html[data-theme="dark"][data-palette="deep-forest"] .bento-card .studio-note-kicker,
+html[data-theme="dark"][data-palette="deep-forest"] .bento-card .bento-offer-meta {
   color: #D8F3A5;
 }
 html[data-palette="mono"] .bento-card .studio-headline-accent,
@@ -5165,14 +5165,14 @@ html[data-consent-banner="visible"] .chat-scroll{padding-bottom:calc(var(--conse
 .bento-card .project-live-pill:focus-visible{
   color:var(--desk-text);background:var(--desk-ctrl-hover);
 }
-html[data-palette="deep-forest"] .bento-card .project-live-pill:hover,
-html[data-palette="deep-forest"] .bento-card .project-live-pill:focus-visible,
-html[data-palette="deep-forest"] .bento-card .discover-links a:hover,
-html[data-palette="deep-forest"] .bento-card .discover-links a:focus-visible,
-html[data-palette="deep-forest"] .bento-card .bento-shipped-main:hover .bento-shipped-cue,
-html[data-palette="deep-forest"] .bento-card .bento-shipped-main:focus-visible .bento-shipped-cue,
-html[data-palette="deep-forest"] .bento-card .bento-shipped-live:hover,
-html[data-palette="deep-forest"] .bento-card .bento-shipped-live:focus-visible{
+html[data-theme="dark"][data-palette="deep-forest"] .bento-card .project-live-pill:hover,
+html[data-theme="dark"][data-palette="deep-forest"] .bento-card .project-live-pill:focus-visible,
+html[data-theme="dark"][data-palette="deep-forest"] .bento-card .discover-links a:hover,
+html[data-theme="dark"][data-palette="deep-forest"] .bento-card .discover-links a:focus-visible,
+html[data-theme="dark"][data-palette="deep-forest"] .bento-card .bento-shipped-main:hover .bento-shipped-cue,
+html[data-theme="dark"][data-palette="deep-forest"] .bento-card .bento-shipped-main:focus-visible .bento-shipped-cue,
+html[data-theme="dark"][data-palette="deep-forest"] .bento-card .bento-shipped-live:hover,
+html[data-theme="dark"][data-palette="deep-forest"] .bento-card .bento-shipped-live:focus-visible{
   color:#D8F3A5;
 }
 html[data-palette="mono"] .bento-card .discover-links a:hover,
@@ -5190,24 +5190,24 @@ html[data-palette="mono"] .bento-card .bento-shipped-live:focus-visible{
    Labels are full cream in both modes, active/hover sprout, same
    in Mono whose dock is ink in both modes. Cream on forest is
    15.2:1, sprout on forest 13.5:1, both AA at label size. */
-html[data-palette="deep-forest"] .dock-label,
-html[data-palette="mono"] .dock-label{
+html[data-theme="dark"][data-palette="deep-forest"] .dock-label,
+html[data-theme="dark"][data-palette="mono"] .dock-label{
   color:#F7F6F3;font-size:11px;font-weight:650;
 }
-html[data-palette="deep-forest"] .dock-slot:hover .dock-label,
-html[data-palette="deep-forest"] .dock-slot:focus-visible .dock-label,
-html[data-palette="deep-forest"] .dock-slot.is-active .dock-label{
+html[data-theme="dark"][data-palette="deep-forest"] .dock-slot:hover .dock-label,
+html[data-theme="dark"][data-palette="deep-forest"] .dock-slot:focus-visible .dock-label,
+html[data-theme="dark"][data-palette="deep-forest"] .dock-slot.is-active .dock-label{
   color:#D8F3A5;
 }
-html[data-palette="mono"] .dock-slot:hover .dock-label,
-html[data-palette="mono"] .dock-slot:focus-visible .dock-label,
-html[data-palette="mono"] .dock-slot.is-active .dock-label{
+html[data-theme="dark"][data-palette="mono"] .dock-slot:hover .dock-label,
+html[data-theme="dark"][data-palette="mono"] .dock-slot:focus-visible .dock-label,
+html[data-theme="dark"][data-palette="mono"] .dock-slot.is-active .dock-label{
   color:#FFFFFF;
 }
-html[data-palette="deep-forest"] .dock-slot.is-active::after{
+html[data-theme="dark"][data-palette="deep-forest"] .dock-slot.is-active::after{
   background:#D8F3A5;
 }
-html[data-palette="mono"] .dock-slot.is-active::after{
+html[data-theme="dark"][data-palette="mono"] .dock-slot.is-active::after{
   background:#F7F6F3;
 }
 /* ============================================================
@@ -5573,3 +5573,37 @@ html[data-intro="toggle"] .desktop .stage-toggle-wrap {
     -webkit-backdrop-filter: blur(10px) saturate(140%);
   }
 }
+
+/* Theme everywhere (Marco Dec 31): toggling light/dark flips every
+   surface, text, popup, link and button. Light Deep Forest bento/dock/
+   menu are cream-white with forest text (tokens); accents that were
+   sprout-on-forest become forest-family on cream for AA. */
+html[data-palette="deep-forest"]:not([data-theme="dark"]) .bento-card .studio-headline-accent{color:#2E6B45}
+html[data-palette="deep-forest"]:not([data-theme="dark"]) .bento-card .bento-kicker,
+html[data-palette="deep-forest"]:not([data-theme="dark"]) .bento-card .studio-note-kicker,
+html[data-palette="deep-forest"]:not([data-theme="dark"]) .bento-card .bento-offer-meta{color:#2E6B45}
+html[data-palette="deep-forest"]:not([data-theme="dark"]) .dock-label{color:var(--desk-muted)}
+html[data-palette="deep-forest"]:not([data-theme="dark"]) .dock-slot:hover .dock-label,
+html[data-palette="deep-forest"]:not([data-theme="dark"]) .dock-slot:focus-visible .dock-label,
+html[data-palette="deep-forest"]:not([data-theme="dark"]) .dock-slot.is-active .dock-label{color:#10231B}
+html[data-palette="deep-forest"]:not([data-theme="dark"]) .dock-slot.is-active::after{background:#10231B}
+html[data-palette="mono"]:not([data-theme="dark"]) .dock-label{color:var(--desk-muted)}
+html[data-palette="mono"]:not([data-theme="dark"]) .dock-slot.is-active .dock-label{color:#141416}
+html[data-palette="mono"]:not([data-theme="dark"]) .dock-slot.is-active::after{background:#141416}
+/* Notes paper flips in dark instead of staying light. */
+html[data-theme="dark"] .note-paper{--paper:#10231B;--paper-ink:#F7F6F3;--paper-muted:#B9CDBD;--rule-line:rgba(216,243,165,.18);--margin-line:rgba(255,180,162,.45)}
+html[data-theme="dark"] .note-read-time{color:#D8F3A5}
+/* Loader follows theme: light cream/forest, dark forest/cream. */
+html:not([data-theme="dark"]) .mobile-loader{background:radial-gradient(120% 90% at 50% 0%, #FFFFFF 0%, #F7F6F3 55%, #EDF3E4 100%);color:#10231B}
+html:not([data-theme="dark"]) .mobile-loader-name{color:#10231B}
+html:not([data-theme="dark"]) .mobile-loader-tagline{color:rgba(16,35,27,.86)}
+html:not([data-theme="dark"]) .mobile-loader-skip{background:rgba(16,35,27,.08);color:#10231B}
+html:not([data-theme="dark"]) .mobile-loader-skip:active{background:rgba(16,35,27,.16)}
+html:not([data-theme="dark"]) .mobile-loader-skip:focus-visible{box-shadow:inset 0 0 0 2px #10231B}
+/* Apply/blog consent popups match Deep Forest in both modes. */
+html[data-theme="dark"]:has(.apply-shell) .consent-banner{background:#10231B;color:#F7F6F3;border-color:rgba(247,246,243,.16)}
+html:not([data-theme="dark"]):has(.blog-shell) .consent-banner{background:#F7F6F3;color:#10231B;border-color:rgba(16,35,27,.16);box-shadow:0 16px 40px rgba(16,35,27,.18)}
+html:not([data-theme="dark"]):has(.blog-shell) .consent-banner-note{color:#3E5548}
+html:not([data-theme="dark"]):has(.blog-shell) .consent-banner-privacy{color:#10231B}
+html:not([data-theme="dark"]):has(.blog-shell) .consent-banner-accept{background:#D8F3A5;color:#10231B}
+html:not([data-theme="dark"]):has(.blog-shell) .consent-banner-decline{background:transparent;color:#10231B;border-color:rgba(16,35,27,.3)}

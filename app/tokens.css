@@ -250,14 +250,17 @@ html[data-palette="deep-forest"] {
   --glass-edge: rgba(16, 35, 27, 0.12);
   --glass-highlight: rgba(255, 255, 255, 0.72);
   --glass-shadow: 0 20px 48px rgba(16, 35, 27, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.8);
-  --desk-surface: #10231B;
-  --desk-surface-hover: #183528;
-  --desk-edge: rgba(16, 35, 27, 0.2);
-  --desk-text: #F7F6F3;
-  --desk-muted: #C4D4C8;
-  --desk-ctrl-bg: rgba(247, 246, 243, 0.12);
-  --desk-ctrl-hover: rgba(247, 246, 243, 0.2);
-  --player-shadow: 0 16px 38px rgba(16, 35, 27, 0.16);
+  /* Light mode is light everywhere (Marco Dec 31): menu bar, bento
+     cards, dock, stage toggle and popups use cream/white surfaces
+     with forest text; dark variant below keeps forest surfaces. */
+  --desk-surface: rgba(255, 255, 255, 0.88);
+  --desk-surface-hover: #FFFFFF;
+  --desk-edge: rgba(16, 35, 27, 0.14);
+  --desk-text: #10231B;
+  --desk-muted: #3E5548;
+  --desk-ctrl-bg: rgba(16, 35, 27, 0.06);
+  --desk-ctrl-hover: rgba(216, 243, 165, 0.55);
+  --player-shadow: 0 16px 38px rgba(16, 35, 27, 0.14);
 }
 /* Deep Forest dark: same brand, inverted. Forest ground, lighter forest
    cards, cream text, sprout accent. The palette block above is light-only
@@ -338,16 +341,46 @@ html[data-palette="mono"] {
   --glass-edge: rgba(20, 20, 22, 0.12);
   --glass-highlight: rgba(255, 255, 255, 0.72);
   --glass-shadow: 0 20px 48px rgba(20, 20, 22, 0.13), inset 0 1px 0 rgba(255, 255, 255, 0.8);
-  --desk-surface: #141416;
-  --desk-surface-hover: #222226;
-  --desk-edge: rgba(20, 20, 22, 0.2);
-  --desk-text: #F7F6F3;
-  --desk-muted: #C9C9C4;
-  --desk-ctrl-bg: rgba(247, 246, 243, 0.12);
-  --desk-ctrl-hover: rgba(247, 246, 243, 0.2);
+  --desk-surface: rgba(255, 255, 255, 0.88);
+  --desk-surface-hover: #FFFFFF;
+  --desk-edge: rgba(20, 20, 22, 0.14);
+  --desk-text: #141416;
+  --desk-muted: #49494E;
+  --desk-ctrl-bg: rgba(20, 20, 22, 0.06);
+  --desk-ctrl-hover: rgba(20, 20, 22, 0.12);
   --player-shadow: 0 16px 38px rgba(20, 20, 22, 0.15);
 }
 
+html[data-theme="dark"][data-palette="mono"] {
+  color-scheme: dark;
+  --accent-text: #F7F6F3;
+  --bg: #0B0B0D;
+  --desktop-bg: #0B0B0D;
+  --desktop-dot: rgba(247, 246, 243, 0.06);
+  --text: #F7F6F3;
+  --muted: #C9C9C4;
+  --incoming: #1C1C1F;
+  --surface: color-mix(in srgb, #141416 88%, transparent);
+  --line: rgba(247, 246, 243, 0.12);
+  --app-bg: #0B0B0D;
+  --app-panel: #141416;
+  --app-panel-2: #222226;
+  --app-text: #F7F6F3;
+  --app-muted: #C9C9C4;
+  --app-border: rgba(247, 246, 243, 0.12);
+  --field-bg: #141416;
+  --glass-fill: color-mix(in srgb, #141416 86%, transparent);
+  --glass-fill-strong: color-mix(in srgb, #141416 96%, transparent);
+  --glass-edge: rgba(247, 246, 243, 0.12);
+  --glass-highlight: rgba(247, 246, 243, 0.06);
+  --desk-surface: #141416;
+  --desk-surface-hover: #222226;
+  --desk-edge: rgba(247, 246, 243, 0.12);
+  --desk-text: #F7F6F3;
+  --desk-muted: #C9C9C4;
+  --desk-ctrl-bg: rgba(247, 246, 243, 0.10);
+  --desk-ctrl-hover: rgba(247, 246, 243, 0.18);
+}
 /* Hide-stage wave tokens: one set per theme mode so the particle wave
    renders theme-appropriately in light, dark, and every palette.
    Canvas reads these via getComputedStyle (components/ParticleWave.tsx). */

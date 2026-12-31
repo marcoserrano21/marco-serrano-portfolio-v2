@@ -10,10 +10,10 @@ test("bento live pill never uses dark-on-cream app tokens", () => {
   assert.match(globals, /\.bento-card \.project-live-pill:hover/);
 });
 
-test("bento link hovers are sprout in Deep Forest, never forest accent-text", () => {
+test("bento link hovers are sprout on dark Deep Forest cards", () => {
   for (const sel of [".discover-links a:hover", ".bento-shipped-live:hover"]) {
     assert.ok(
-      globals.includes(`html[data-palette="deep-forest"] .bento-card ${sel}`),
+      globals.includes(`html[data-theme="dark"][data-palette="deep-forest"] .bento-card ${sel}`),
       sel,
     );
   }

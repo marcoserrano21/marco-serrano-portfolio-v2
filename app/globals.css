@@ -5375,3 +5375,49 @@ html[data-mobile-loader="active"] .consent-banner {
 .gon-project-row-text { display: grid; gap: 2px; min-width: 0; }
 .gon-project-row-text strong { font-size: 15px; line-height: 1.25; }
 .gon-project-row-text small { font-size: 12px; line-height: 1.35; color: var(--app-muted); }
+
+/* Desktop version on a phone (Marco Dec 30): Everything -> Appearance
+   -> Desktop version. PortfolioShell swaps the layout viewport to
+   1280px so the stage/dock/windows lay out as true desktop, scaled
+   to fit and pinch-zoomable. This block is the fallback for any
+   browser that ignores the viewport swap: desktop still shows,
+   dock/windows fit the small screen, nothing is trapped. */
+html[data-view-mode="desktop"] .desktop { display: block; }
+@media (max-width: 767px) {
+  html[data-view-mode="desktop"] .dock { gap: 4px; padding: 8px; max-width: calc(100vw - 16px); }
+  html[data-view-mode="desktop"] .dock-slot { min-width: 48px; }
+  html[data-view-mode="desktop"] .mac-menu { padding: 0 12px; gap: 8px; }
+  html[data-view-mode="desktop"] .menu-sep,
+  html[data-view-mode="desktop"] .menu-active { display: none; }
+  html[data-view-mode="desktop"] .desk-window,
+  html[data-view-mode="desktop"] .desk-window.is-maximized {
+    left: 12px !important; right: 12px !important;
+    top: 64px !important; bottom: 104px !important;
+    width: auto !important; height: auto !important;
+    min-width: 0; min-height: 0; border-radius: 20px;
+  }
+  html[data-view-mode="desktop"] .desk-resize { display: none; }
+  html[data-view-mode="desktop"] .studio-wall { inset: 120px 16px 104px 16px; }
+}
+
+/* Forced desktop screen: a true 1280x800 desktop, centered in the
+   phone's tall layout viewport instead of stretching stage/dock to
+   phone aspect. Compact stage values mirror the short-desktop
+   (1280x720) rules so all four tiles fit above the dock. */
+html[data-view-mode="desktop"] { background: var(--desktop-bg); }
+html[data-view-mode="desktop"] .desktop {
+  width: 1280px;
+  height: 800px;
+  margin: calc((100dvh - 800px) / 2) auto;
+}
+html[data-view-mode="desktop"] .stage-toggle-wrap { top: 60px; }
+html[data-view-mode="desktop"] .studio-wall { inset: 108px 24px 84px 24px; }
+html[data-view-mode="desktop"] .bento-stage { gap: 10px; min-height: 0; }
+html[data-view-mode="desktop"] .bento-card { padding: 12px 18px; gap: 8px; min-height: 0; }
+html[data-view-mode="desktop"] .bento-hero { --hero-pad: 12px; padding: var(--hero-pad); gap: 8px; }
+html[data-view-mode="desktop"] .studio-headline { font-size: clamp(22px, 2vw, 28px); }
+html[data-view-mode="desktop"] .message-nudge { bottom: 88px; }
+@media (max-width: 767px) {
+  /* Viewport-swap fallback only: no 1280 screen to frame. */
+  html[data-view-mode="desktop"] .desktop { width: 100vw; height: 100dvh; margin: 0; }
+}

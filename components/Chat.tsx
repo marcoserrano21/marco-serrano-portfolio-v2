@@ -19,6 +19,7 @@ import {
 } from "@/lib/personalization.mjs";
 import type { VisitorState } from "@/lib/personalization";
 import { privacyBlocked, readAnalyticsConsent, track, trackGonQuestion } from "@/lib/tracking";
+import { VIEW_MODE_KEY, resolveViewMode } from "@/lib/viewMode.mjs";
 import { GonAvatar } from "./GonAvatar";
 import { SocialIcon } from "./Icons";
 
@@ -314,6 +315,29 @@ export function Chat({
   const [state, dispatch] = useReducer(reducer, initial);
   const [theme, toggle] = useTheme();
   const [menu, setMenu] = useState(false);
+  // Desktop version on a phone (Marco Dec 30): true only when this
+  // Gon window is inside the forced desktop layout on a small screen,
+  // so Everything can offer Mobile version in the same spot.
+  const [forcedDesktop, setForcedDesktop] = useState(false);
+  useEffect(() => {
+    try {
+      setForcedDesktop(
+        window.screen.width <= 767 &&
+          resolveViewMode(window.location.search, sessionStorage.getItem(VIEW_MODE_KEY)) === "desktop",
+      );
+    } catch {}
+  }, []);
+  function switchViewMode(mode: "desktop" | "mobile") {
+    track("view_mode_changed", { mode });
+    try {
+      sessionStorage.setItem(VIEW_MODE_KEY, mode);
+    } catch {}
+    persistRef.current();
+    const url = new URL(window.location.href);
+    url.pathname = "/";
+    url.searchParams.set("view", mode);
+    window.location.assign(url.toString());
+  }
   const [text, setText] = useState("");
   const scrollRef = useRef<HTMLElement>(null);
   const latestTurnRef = useRef<HTMLDivElement>(null);
@@ -1042,6 +1066,16 @@ export function Chat({
                 <span>Appearance</span>
                 <span>{theme === "ios" ? "Light" : "Dark"}</span>
               </button>
+              {(!desktopFrame || forcedDesktop) && (
+                <button
+                  type="button"
+                  className="everything-row"
+                  onClick={() => switchViewMode(forcedDesktop ? "mobile" : "desktop")}
+                >
+                  <span>{forcedDesktop ? "Mobile version" : "Desktop version"}</span>
+                  <span aria-hidden="true">{forcedDesktop ? "Return ›" : "View ›"}</span>
+                </button>
+              )}
             </div>
             {!desktopFrame && (
               <details className="music-mobile">

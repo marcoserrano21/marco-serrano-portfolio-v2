@@ -7,6 +7,7 @@ import { desktopCopy, desktopNotes, socialLinks } from "@/content/conversation";
 import * as offerModule from "@/content/offer";
 import { getProject, projects, selectedProjectSlugs, type Project } from "@/content/projects";
 import { useTheme } from "@/lib/theme";
+import { VIEW_MODE_KEY, resolveViewMode } from "@/lib/viewMode.mjs";
 import { track } from "@/lib/tracking";
 import { BrandMark } from "./BrandMark";
 import { ParticleWave } from "./ParticleWave";
@@ -147,13 +148,28 @@ const offerCopy = {
   timeline: foundingOffer.discoveryTimeline ?? "7 to 10 days",
 };
 
+function isForcedDesktop(): boolean {
+  try {
+    return (
+      window.screen.width <= 767 &&
+      resolveViewMode(window.location.search, sessionStorage.getItem(VIEW_MODE_KEY)) === "desktop"
+    );
+  } catch {
+    return false;
+  }
+}
+
 function centeredRect(id: WindowApp, cascade = 0): WindowRect {
   const { w, h } = windowSizes[id];
   if (typeof window === "undefined") {
     return { x: 180 + cascade * 18, y: 72 + cascade * 14, w, h };
   }
-  const vw = window.innerWidth;
-  const vh = window.innerHeight;
+  // Desktop version on a phone lays out in a 1280x800 desktop screen
+  // (see globals.css), even though the phone's layout viewport is
+  // taller. Windows center in that screen, never below it.
+  const forcedDesktop = isForcedDesktop();
+  const vw = forcedDesktop ? 1280 : window.innerWidth;
+  const vh = forcedDesktop ? 800 : window.innerHeight;
   const cw = Math.min(w, vw - 40);
   const ch = Math.min(h, vh - 176);
   const x = id === "chat" ? Math.max(20, vw - cw - 24) : Math.max(20, Math.round((vw - cw) / 2) + cascade * 18);
@@ -524,7 +540,13 @@ export function DesktopExperience() {
               open: forceClosed ? false : forceOpen ? true : !!w.open,
               minimized: forceClosed || forceOpen ? false : !!w.minimized,
               maximized: forceClosed ? false : !!w.maximized,
-              rect: w.rect ? { ...centeredRect(id, 0), ...w.rect } : centeredRect(id, 0),
+              // Forced desktop on a phone: saved rects from a real
+              // desktop can sit outside the 1280x800 screen, recenter.
+              rect: isForcedDesktop()
+                ? centeredRect(id, 0)
+                : w.rect
+                  ? { ...centeredRect(id, 0), ...w.rect }
+                  : centeredRect(id, 0),
               z: typeof w.z === "number" ? w.z : prev[id].z,
             };
           });

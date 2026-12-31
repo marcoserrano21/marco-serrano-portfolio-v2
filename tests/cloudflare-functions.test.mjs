@@ -21,7 +21,7 @@ function validApplicationPayload(overrides = {}) {
     contact: {
       name: "Jordan Rivera",
       business: "Rivera Bakehouse",
-      email: "jordan@example.com",
+      email: "jordan@gmail.com",
       phone: "(407) 555-0248",
       preferred: "Text",
       preferredOther: "",
@@ -55,7 +55,7 @@ function validApplicationPayload(overrides = {}) {
 function validBriefPayload(overrides = {}) {
   return {
     name: "Alex Morgan",
-    email: "alex@example.com",
+    email: "alex@gmail.com",
     startingPoint: "discovery",
     timeline: "Next month",
     link: "https://example.com",
@@ -157,7 +157,7 @@ test("pages applications: sends Resend email and VO HMAC signature header via ru
   const emailBody = JSON.parse(calls[0].init.body);
   assert.equal(emailBody.from, "Serrano Signal <apply@marco-serrano.com>");
   assert.deepEqual(emailBody.to, ["hello@serranosignal.com"]);
-  assert.equal(emailBody.reply_to, "jordan@example.com");
+  assert.equal(emailBody.reply_to, "jordan@gmail.com");
   assert.equal(emailBody.subject, "New application: Rivera Bakehouse");
 
   assert.equal(calls[1].url, "https://vo.example/api/applications/intake");
@@ -255,7 +255,7 @@ test("brief handler: returns 503 when unconfigured, delivers to Resend with hell
   const emailBody = JSON.parse(calls[0].init.body);
   assert.equal(emailBody.from, "Serrano Signal <apply@marco-serrano.com>");
   assert.deepEqual(emailBody.to, ["hello@serranosignal.com"]);
-  assert.equal(emailBody.reply_to, "alex@example.com");
+  assert.equal(emailBody.reply_to, "alex@gmail.com");
   assert.equal(emailBody.subject, "Serrano Signal brief: Discovery");
   assert.match(emailBody.text, /Visitors check pricing/);
 

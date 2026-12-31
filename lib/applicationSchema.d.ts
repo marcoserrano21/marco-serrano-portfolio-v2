@@ -48,6 +48,8 @@ export const LIMITS: {
 export function stripControlChars(value: unknown): string;
 export function looksLikeLink(value: unknown): boolean;
 export function isValidEmail(raw: unknown): boolean;
+export function isLegitimateEmail(raw: unknown): boolean;
+export function emailDomain(raw: unknown): string;
 export function extractPhoneDigits(raw: unknown): string;
 export function isValidPhone(raw: unknown): boolean;
 

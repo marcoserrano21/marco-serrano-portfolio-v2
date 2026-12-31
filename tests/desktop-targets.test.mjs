@@ -57,8 +57,10 @@ test("menu bar and DesktopWindow MENU constant are 56px with >= 44px targets", (
 
 test("stage toggle, studio wall, and bento controls stay >= 44px even at receded scale", () => {
   assert.match(rule(css, ".stage-toggle-wrap"), /top:\s*64px;/);
-  assert.match(rule(css, ".stage-toggle-btn"), /min-height:\s*44px;/);
-  assert.match(rule(css, ".stage-toggle-btn.is-stage-hidden"), /min-height:\s*48px;/);
+  assert.match(rule(css, ".stage-toggle-btn"), /width:\s*136px;/);
+  assert.match(rule(css, ".stage-toggle-btn"), /height:\s*48px;/);
+  assert.match(rule(css, ".stage-toggle-btn"), /min-height:\s*48px;/);
+  assert.doesNotMatch(rule(css, ".stage-toggle-btn.is-stage-hidden"), /min-height|padding|width|height/);
   assert.match(rule(css, ".studio-wall"), /inset:\s*120px 24px 104px 24px;/);
 
   for (const sel of [".bento-primary-btn", ".bento-secondary-btn", ".bento-card-link", ".studio-note-next"]) {

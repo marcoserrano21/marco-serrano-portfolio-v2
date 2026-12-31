@@ -30,6 +30,7 @@ async function hmacHex(secret: string, message: string): Promise<string> {
 const handler = createPagesApplicationsHandler({
   hmacHex,
   idFn: () => `app-${crypto.randomUUID().slice(0, 12)}`,
+  enableMxCheck: true,
 });
 
 export async function onRequest(context: PagesContext): Promise<Response> {

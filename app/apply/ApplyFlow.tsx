@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
 import {
   buildMailtoFallback,
-  isValidEmail,
+  isLegitimateEmail,
   isValidPhone,
   LIMITS,
   looksLikeLink,
@@ -279,7 +279,7 @@ function validateStep(i: number, a: ApplicationAnswers): string {
 function validateContactFields(c: ApplicationContact): Record<string, string> {
   const errs: Record<string, string> = {};
   if (!c.name.trim()) errs.cName = "Please add your name.";
-  if (!c.email.trim() || !isValidEmail(c.email)) errs.cEmail = "Please enter a valid email address.";
+  if (!c.email.trim() || !isLegitimateEmail(c.email)) errs.cEmail = "Please enter a real email address Marco can reply to.";
   if (!c.phone.trim() || !isValidPhone(c.phone)) errs.cPhone = "Please enter a valid phone number (10 to 15 digits).";
   if (!c.consent) errs.consentBox = "Please select the consent line.";
   return errs;
@@ -287,7 +287,7 @@ function validateContactFields(c: ApplicationContact): Record<string, string> {
 
 function validateContact(c: ApplicationContact): [string, string] | null {
   if (!c.name.trim()) return ["Please add your name.", "cName"];
-  if (!c.email.trim() || !isValidEmail(c.email)) return ["Please enter a valid email address.", "cEmail"];
+  if (!c.email.trim() || !isLegitimateEmail(c.email)) return ["Please enter a real email address Marco can reply to.", "cEmail"];
   if (!c.phone.trim() || !isValidPhone(c.phone)) {
     return ["Please enter a valid phone number (10 to 15 digits).", "cPhone"];
   }
@@ -962,6 +962,11 @@ export function ApplyFlow() {
   }
 
   const item = QUESTIONS[index];
+  // Continue stays greyed out until this step has a usable answer
+  // (typed or selected) on every step (Marco Dec 31). Optional step
+  // 12 validates empty, so it never blocks skipping.
+  const stepReady = validateStep(index, answers) === "";
+  const contactReady = validateContact(contact) === null;
 
   // Summary diagnostics
   const summaryMissing: string[] = [];
@@ -1810,7 +1815,7 @@ export function ApplyFlow() {
                   </span>{" "}
                   Back
                 </button>
-                <button type="button" className="apply-btn primary" onClick={handleNext}>
+                <button type="button" className="apply-btn primary" onClick={handleNext} disabled={!stepReady}>
                   {returnToReview ? "Save to summary" : "Continue"}
                 </button>
               </div>
@@ -1890,13 +1895,15 @@ export function ApplyFlow() {
                     id="cPhone"
                     autoComplete="tel"
                     inputMode="tel"
+                    pattern="[0-9+\-().\s]*"
+                    enterKeyHint="done"
                     maxLength={LIMITS.phone}
                     required
                     value={contact.phone}
                     aria-invalid={Boolean(contactFieldErrors.cPhone)}
                     aria-describedby={contactFieldErrors.cPhone ? "cPhone-error" : undefined}
                     onChange={(e) => {
-                      setContact({ ...contact, phone: e.target.value });
+                      setContact({ ...contact, phone: e.target.value.replace(/[^0-9+\-().\s]/g, "") });
                       setContactFieldErrors((p) => ({ ...p, cPhone: "" }));
                     }}
                   />
@@ -1998,7 +2005,7 @@ export function ApplyFlow() {
                   </span>{" "}
                   Back
                 </button>
-                <button type="submit" className="apply-btn primary">
+                <button type="submit" className="apply-btn primary" disabled={!contactReady}>
                   {returnToReview ? "Save to summary" : "Review answers"}
                 </button>
               </div>

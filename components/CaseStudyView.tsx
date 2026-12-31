@@ -166,11 +166,24 @@ export function CaseStudyView({
 
                 <div className="case-demo-footer">
                   <a
-                    className="case-live-btn"
+                    className="case-live-btn is-magnetic"
                     href={demo.href}
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={`Open live concept demo: ${demo.name}`}
+                    onPointerMove={(event) => {
+                      if (event.pointerType !== "mouse") return;
+                      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+                      const rect = event.currentTarget.getBoundingClientRect();
+                      const x = ((event.clientX - rect.left) / rect.width - 0.5) * 12;
+                      const y = ((event.clientY - rect.top) / rect.height - 0.5) * 8;
+                      event.currentTarget.style.setProperty("--mag-x", `${x.toFixed(1)}px`);
+                      event.currentTarget.style.setProperty("--mag-y", `${y.toFixed(1)}px`);
+                    }}
+                    onPointerLeave={(event) => {
+                      event.currentTarget.style.setProperty("--mag-x", "0px");
+                      event.currentTarget.style.setProperty("--mag-y", "0px");
+                    }}
                   >
                     Open live concept demo ↗
                   </a>

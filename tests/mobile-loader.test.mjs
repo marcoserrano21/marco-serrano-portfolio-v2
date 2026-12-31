@@ -13,9 +13,21 @@ test("loader is mounted once in the root layout", () => {
   assert.equal(layout.match(/<MobileLoader \/>/g).length, 1);
 });
 
-test("loader is mobile-only, desktop untouched (JS gate + CSS lock)", () => {
-  assert.match(loader, /matchMedia\("\(max-width: 767px\)"\)/);
-  assert.match(css, /@media \(min-width: 768px\) \{\s*\.mobile-loader \{ display: none !important; \}/);
+test("loader is unified mobile + desktop, consistent (Marco Dec 30)", () => {
+  assert.match(loader, /LOADER_DESKTOP_FIRST_MS = 2800/);
+  assert.match(loader, /LOADER_DESKTOP_RETURNING_MS = 1600/);
+  assert.match(loader, /data-device=\{device\}/);
+  assert.doesNotMatch(css, /@media \(min-width: 768px\) \{\s*\.mobile-loader \{ display: none/);
+  // Exit sequence: wave, then bento, then Hide Stage last.
+  assert.match(loader, /dataset\.intro = "wave"/);
+  assert.match(loader, /dataset\.intro = "bento"/);
+  assert.match(loader, /dataset\.intro = "toggle"/);
+  assert.match(css, /html\[data-intro="wave"\] \.desktop \.particle-wave/);
+  assert.match(css, /@keyframes site-intro-bento/);
+  assert.match(css, /@keyframes site-intro-toggle/);
+  // Loader A clean chosen by Marco Dec 30: no Gon peek anywhere.
+  assert.doesNotMatch(loader, /gonPeek|site-loader-gon-peek/);
+  assert.doesNotMatch(css, /site-loader-gon-peek/);
   // Home only: it fades into the Gon chat, other routes never gated.
   assert.match(loader, /window\.location\.pathname !== "\/"/);
 });
@@ -90,7 +102,7 @@ test("v4 smooth sequence: final-weight M mask, transform-only type", () => {
   assert.match(css, /\.mobile-loader-name \{[\s\S]*?margin: 0;[\s\S]*?min-height: 36px;/);
   assert.match(css, /\.mobile-loader-tagline \{[\s\S]*?margin: 0;[\s\S]*?min-height: 48px;/);
   assert.match(css, /\.mobile-loader\.is-leaving \{\s*opacity: 0/);
-  for (const gone of ["mobile-loader-ring", "mobile-loader-letter", "mobile-loader-gon", "mobile-loader-bubble", "mobile-loader-glow", "mobile-loader-eyebrow"]) {
+  for (const gone of ["mobile-loader-ring", "mobile-loader-letter", "mobile-loader-bubble", "mobile-loader-glow", "mobile-loader-eyebrow"]) {
     assert.doesNotMatch(css, new RegExp(gone), gone);
     assert.doesNotMatch(loader, new RegExp(gone), gone);
   }

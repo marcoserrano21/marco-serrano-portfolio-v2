@@ -22,8 +22,8 @@ test("typed Gon uses LACE acknowledgement before facts", () => {
 
 test("desktop laptop tablet start with same Gon open and consistent dock icon", () => {
   const desktop = read("components/DesktopExperience.tsx");
-  assert.match(desktop, /chat: \{ open: true/);
-  assert.match(desktop, /forceOpen = id === "chat"/);
+  assert.match(desktop, /chat: \{ open: false/);
+  assert.match(desktop, /forceClosed = id === "contact" \|\| id === "chat"/); // Dec 30 stage first
   assert.doesNotMatch(desktop, /GonAvatar/);
   assert.match(desktop, /<AppIcon name=\{app\.name\} theme=\{theme\} \/>/);
   assert.match(desktop, /<Chat desktopFrame/);

@@ -50,7 +50,7 @@
   --apply-skeleton-base: #e8e4da;
   --apply-skeleton-shimmer: #f7f6f3;
   --apply-ease: cubic-bezier(0.22, 1, 0.36, 1);
-  --apply-font: "Satoshi", system-ui, -apple-system, sans-serif;
+  --apply-font: var(--font-sans), system-ui, -apple-system, sans-serif; /* portfolio Inter, Dec 30 consistency */
 
   background: var(--apply-bg);
   color: var(--apply-ink);
@@ -1604,3 +1604,11 @@ html[data-theme="dark"]:has(.apply-shell) body {
 }
 .apply-prefill-clear:focus-visible{outline:none;box-shadow:inset 0 0 0 2px currentColor}
 @media (prefers-reduced-motion:reduce){.apply-prefill-note{animation:none}}
+
+/* Portfolio design-system type consistency (Marco Dec 30): Inter via
+   --font-sans, headings 600 / -0.02em / balanced like .op-h1/.op-h2,
+   body 1.0625-1.1875rem muted subhead scale, mono eyebrow labels. */
+.apply-shell{font-family:var(--font-sans),system-ui,-apple-system,sans-serif}
+.apply-shell h1,.apply-shell h2,.apply-shell .apply-start-h,.apply-shell .apply-brand-name{font-weight:600;letter-spacing:-0.02em;line-height:1.08;text-wrap:balance}
+.apply-shell .apply-promise,.apply-shell .apply-brand-sub{color:var(--apply-muted);line-height:1.6;text-wrap:pretty}
+.apply-shell button,.apply-shell input,.apply-shell textarea,.apply-shell select{font-family:inherit}

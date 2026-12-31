@@ -38,15 +38,19 @@ import { useCallback, useEffect, useRef, useState } from "react";
 export const LOADER_VISITED_KEY = "marco-loader-visited-v1";
 export const LOADER_FIRST_MS = 4500;
 export const LOADER_RETURNING_MS = 2600;
+export const LOADER_DESKTOP_FIRST_MS = 2800;
+export const LOADER_DESKTOP_RETURNING_MS = 1600;
 export const LOADER_REDUCED_MS = 700;
 export const LOADER_FAILSAFE_MS = 6500;
 const FADE_MS = 450;
 
 type Variant = "first" | "returning" | "reduced";
+type Device = "mobile" | "desktop";
 
 
 export function MobileLoader() {
   const [variant, setVariant] = useState<Variant | null>(null);
+  const [device, setDevice] = useState<Device>("mobile");
   const [leaving, setLeaving] = useState(false);
   const doneRef = useRef(false);
   const timersRef = useRef<number[]>([]);
@@ -54,6 +58,16 @@ export function MobileLoader() {
   const dismiss = useCallback(() => {
     if (doneRef.current) return;
     doneRef.current = true;
+    // Desktop exit sequence (Marco Dec 30): wave fades in first,
+    // then bento cards, then Hide Stage button last. CSS keys off
+    // html[data-intro]; timers advance the phases.
+    if (window.matchMedia("(min-width: 768px)").matches) {
+      const root = document.documentElement;
+      root.dataset.intro = "wave";
+      timersRef.current.push(window.setTimeout(() => { root.dataset.intro = "bento"; }, 550));
+      timersRef.current.push(window.setTimeout(() => { root.dataset.intro = "toggle"; }, 1250));
+      timersRef.current.push(window.setTimeout(() => { delete root.dataset.intro; }, 2100));
+    }
     setLeaving(true);
     const t = window.setTimeout(() => {
       setVariant(null);
@@ -76,8 +90,9 @@ export function MobileLoader() {
       const saved = JSON.parse(sessionStorage.getItem("gon-transcript-v1") || "null");
       if (nav?.type !== "reload" && saved && Array.isArray(saved.turns) && saved.turns.length > 1) return;
     } catch {}
-    // Mobile only. Desktop is untouched.
-    if (!window.matchMedia("(max-width: 767px)").matches) return;
+    const isMobile = window.matchMedia("(max-width: 767px)").matches;
+    setDevice(isMobile ? "mobile" : "desktop");
+    // Loader A clean (Marco Dec 30): M, name, tagline. No Gon.
 
     const reduced = window.matchMedia(
       "(prefers-reduced-motion: reduce)",
@@ -103,8 +118,8 @@ export function MobileLoader() {
       next === "reduced"
         ? LOADER_REDUCED_MS
         : next === "returning"
-          ? LOADER_RETURNING_MS
-          : LOADER_FIRST_MS;
+          ? isMobile ? LOADER_RETURNING_MS : LOADER_DESKTOP_RETURNING_MS
+          : isMobile ? LOADER_FIRST_MS : LOADER_DESKTOP_FIRST_MS;
 
     document.documentElement.dataset.mobileLoader = "active";
     document.documentElement.style.overflow = "hidden";
@@ -142,6 +157,8 @@ export function MobileLoader() {
     <div
       className={`mobile-loader${leaving ? " is-leaving" : ""}`}
       data-variant={variant}
+      data-device={device}
+      data-gon="clean"
       role="status"
       aria-label="Loading Marco Serrano"
       onClick={skippable ? dismiss : undefined}

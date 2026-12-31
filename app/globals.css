@@ -5471,6 +5471,11 @@ html[data-intro="toggle"] .desktop .stage-toggle-wrap {
 .case-live-btn.is-magnetic:hover{transform:translate(var(--mag-x,0px),var(--mag-y,0px));transition:transform .12s ease-out,filter .14s ease}
 .case-live-btn.is-magnetic:active{transform:translate(var(--mag-x,0px),var(--mag-y,0px)) scale(.98)}
 @media (prefers-reduced-motion:reduce){.case-live-btn.is-magnetic,.case-live-btn.is-magnetic:hover,.case-live-btn.is-magnetic:active{transform:none}}
+/* Flagship proof live pill magnetic (Marco Dec 30): transform only */
+.bento-proof .project-live-pill.is-magnetic{transition:transform .35s cubic-bezier(.22,1.4,.36,1),background .15s ease,color .15s ease;will-change:transform}
+.bento-proof .project-live-pill.is-magnetic:hover{transform:translate(var(--mag-x,0px),var(--mag-y,0px));transition:transform .12s ease-out,background .15s ease,color .15s ease}
+.bento-proof .project-live-pill.is-magnetic:active{transform:translate(var(--mag-x,0px),var(--mag-y,0px)) scale(.98)}
+@media (prefers-reduced-motion:reduce){.bento-proof .project-live-pill.is-magnetic,.bento-proof .project-live-pill.is-magnetic:hover,.bento-proof .project-live-pill.is-magnetic:active{transform:none}}
 /* Proof: Concept label + Open demo share one baseline column, right
    aligned, same width every row so nothing stair-steps (Marco Dec 30) */
 .op-demo-actions{align-self:flex-start;flex-wrap:nowrap;margin-left:auto;justify-content:flex-end;min-width:210px}
@@ -5479,3 +5484,18 @@ html[data-intro="toggle"] .desktop .stage-toggle-wrap {
 @media (max-width:560px){.op-demo-actions{margin-left:0;justify-content:flex-start;min-width:0}.op-demo-label,.op-demo-link{justify-content:flex-start;text-align:left}}
 .consent-choice-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:12px}
 .consent-choice-button.is-decline{background:transparent;color:var(--text);border:1px solid var(--line)}
+
+/* Visible Mobile version return (Marco Dec 30): forced desktop on a
+   phone must always show the way back, not hide it inside Gon.
+   Sized in 1280-layout px so it reads phone-size when fit-scaled. */
+.mobile-version-return {
+  position: fixed; z-index: 90;
+  right: 36px; bottom: 132px;
+  min-height: 150px; padding: 0 64px;
+  border: 3px solid transparent; border-radius: 999px;
+  background: #d8f3a5; color: #10231b;
+  font: 700 46px/1 var(--font-sans), system-ui, sans-serif;
+  box-shadow: 0 18px 48px rgba(0,0,0,.35);
+  cursor: pointer; box-sizing: border-box;
+}
+.mobile-version-return:focus-visible { outline: none; box-shadow: inset 0 0 0 6px #10231b, 0 18px 48px rgba(0,0,0,.35); }

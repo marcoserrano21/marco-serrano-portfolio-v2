@@ -70,5 +70,26 @@ export function PortfolioShell() {
     );
   }
 
-  return <DesktopExperience />;
+  return (
+    <>
+      <DesktopExperience />
+      {desktopVersion && (
+        <button
+          type="button"
+          className="mobile-version-return"
+          onClick={() => {
+            try {
+              sessionStorage.setItem(VIEW_MODE_KEY, "mobile");
+            } catch {}
+            const url = new URL(window.location.href);
+            url.pathname = "/";
+            url.searchParams.set("view", "mobile");
+            window.location.assign(url.toString());
+          }}
+        >
+          Mobile version
+        </button>
+      )}
+    </>
+  );
 }

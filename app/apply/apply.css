@@ -859,6 +859,8 @@ html[data-theme="dark"]:has(.apply-shell) body {
 .apply-choice {
   display: flex;
   align-items: center;
+  justify-content: center;
+  text-align: center;
   gap: 10px;
   background: var(--apply-surface);
   font-size: 0.95rem;
@@ -920,6 +922,21 @@ html[data-theme="dark"]:has(.apply-shell) body {
 .apply-choice-text {
   min-width: 0;
   overflow-wrap: anywhere;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  line-height: 1.25;
+}
+
+/* Platform chips (step 3 social): one fixed icon column, text starts at the
+   same x on every chip including Other, icon and text center-aligned */
+.apply-choice--platform {
+  align-items: center;
+}
+
+.apply-choice--platform .apply-choice-text {
+  min-height: 22px;
 }
 
 /* Real checkbox indicator: rendered ONLY on "Other" choice tile */
@@ -1136,12 +1153,18 @@ html[data-theme="dark"]:has(.apply-shell) body {
   height: 22px;
   align-items: center;
   justify-content: center;
+  line-height: 0;
 }
 
 .apply-platform-icon svg {
   width: 20px;
   height: 20px;
   display: block;
+  flex: none;
+}
+
+.apply-platform-icon .apply-choice-indicator {
+  margin: 0 auto;
 }
 
 .apply-pick-hint {

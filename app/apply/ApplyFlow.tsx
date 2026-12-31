@@ -428,7 +428,10 @@ function ChoiceTile({
   const id = `${name}-${value.replace(/[^a-z0-9]+/gi, "-").toLowerCase()}`;
   const isOther = value === "Other";
   return (
-    <label className="apply-choice" htmlFor={id}>
+    <label
+      className={showPlatformIcon ? "apply-choice apply-choice--platform" : "apply-choice"}
+      htmlFor={id}
+    >
       <input
         type={type}
         id={id}
@@ -438,14 +441,20 @@ function ChoiceTile({
         onChange={onToggle}
         aria-label={value}
       />
-      {isOther ? (
+      {isOther && !showPlatformIcon ? (
         <span className="apply-choice-indicator" aria-hidden="true">
           <CheckIcon size={13} />
         </span>
       ) : null}
       {showPlatformIcon ? (
         <span className="apply-platform-icon" aria-hidden="true">
-          <PlatformIcon name={value} />
+          {isOther ? (
+            <span className="apply-choice-indicator">
+              <CheckIcon size={13} />
+            </span>
+          ) : (
+            <PlatformIcon name={value} />
+          )}
         </span>
       ) : null}
       <span className="apply-choice-text">{value}</span>

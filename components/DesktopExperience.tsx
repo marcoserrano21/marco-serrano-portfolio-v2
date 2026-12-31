@@ -1024,8 +1024,21 @@ export function DesktopExperience() {
                   href={flagshipProject.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="project-live-pill"
+                  className="project-live-pill is-magnetic"
                   aria-label="Open live Demo Drive Hub"
+                  onPointerMove={(event: ReactPointerEvent<HTMLAnchorElement>) => {
+                    if (event.pointerType !== "mouse") return;
+                    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+                    const rect = event.currentTarget.getBoundingClientRect();
+                    const x = ((event.clientX - rect.left) / rect.width - 0.5) * 10;
+                    const y = ((event.clientY - rect.top) / rect.height - 0.5) * 6;
+                    event.currentTarget.style.setProperty("--mag-x", `${x.toFixed(1)}px`);
+                    event.currentTarget.style.setProperty("--mag-y", `${y.toFixed(1)}px`);
+                  }}
+                  onPointerLeave={(event: ReactPointerEvent<HTMLAnchorElement>) => {
+                    event.currentTarget.style.setProperty("--mag-x", "0px");
+                    event.currentTarget.style.setProperty("--mag-y", "0px");
+                  }}
                 >
                   Demo Drive Hub live ↗
                 </a>

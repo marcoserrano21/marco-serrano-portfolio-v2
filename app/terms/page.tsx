@@ -85,7 +85,7 @@ export default function TermsPage() {
             There is no money-back guarantee on completed work. If a project ends early, work
             already completed is billed for the time and deliverables produced. After Launch, the
             optional Care Plan is $99/month via Stripe Subscription, cancel with 7 days notice, or
-            you may self-manage for $0 after handoff.
+            you may self-manage for $0 after handoff. Small changes outside a plan are $75 each.
           </p>
         </section>
 

@@ -4,7 +4,7 @@ import dynamic from "next/dynamic";
 import Link from "next/link";
 import { FormEvent, MouseEvent, PointerEvent, useEffect, useReducer, useRef, useState } from "react";
 import { conversation, type Choice, type Message, type NodeId, socialLinks, uiCopy } from "@/content/conversation";
-import { getProject, type Project } from "@/content/projects";
+import { getProject, projects, type Project } from "@/content/projects";
 import type { GonAnswer } from "@/lib/gonMatcher";
 import type { OnDeviceStatus } from "@/lib/gonOnDevice";
 import { pickTurnChoices } from "@/lib/gonSuggestions.mjs";
@@ -49,6 +49,7 @@ type TranscriptTurn = {
   key: string;
   userPrompt?: string;
   typing?: boolean;
+  pending?: boolean;
   nodeId?: NodeId;
   topic?: string;
   choiceSetKey?: string;
@@ -69,6 +70,12 @@ type State = {
 };
 
 const storageKey = "marco-portfolio-v1";
+// Gon conversation retention (Marco Dec 30): same-tab session only, so
+// returning from ANY page, link, browser back/forward, or external
+// same-tab navigation resumes where the visitor left off instead of
+// resetting. Cleared when the tab closes; never localStorage, so typed
+// questions do not outlive the tab.
+const transcriptKey = "gon-transcript-v1";
 
 // Returning-visitor memory (P2): non-PII only (visited, last topic,
 // service door). Declined consent or DNT/GPC means no read, no write,
@@ -251,10 +258,11 @@ function reducer(state: State, action: Action): State {
           ? {
               ...turn,
               typing: false,
+              pending: false,
               nodeId: action.answer.nodeId,
               topic: action.answer.topic,
               choiceSetKey: picked.setKey,
-              messages: picked.reset && picked.resetLine ? [...action.answer.messages, { kind: "text" as const, text: picked.resetLine }] : action.answer.messages,
+              messages: action.answer.nodeId === "work" ? conversation.work.messages : picked.reset && picked.resetLine ? [...action.answer.messages, { kind: "text" as const, text: picked.resetLine }] : action.answer.messages,
               choices: picked.choices,
               followUps: picked.followUps,
               showResume: action.answer.showResume,
@@ -317,6 +325,53 @@ export function Chat({
   const askedCountsRef = useRef<Map<string, number>>(new Map());
   const [aiStatus, setAiStatus] = useState<OnDeviceStatus>("unavailable");
   const [aiProgress, setAiProgress] = useState<number | null>(null);
+  const latestRef = useRef({ state, text });
+  latestRef.current = { state, text };
+  const restoredPendingRef = useRef<string | null>(null);
+
+  // Flush synchronously before any navigation can unmount Gon: link
+  // clicks (capture phase, before Next/router or the browser acts),
+  // pagehide, tab hide, and every state/draft change below. A turn
+  // Gon was still typing is saved as pending with its prompt, so the
+  // answer is finished on return instead of the turn vanishing.
+  function persistConversation() {
+    const { state: current, text: draft } = latestRef.current;
+    if (!current.ready) return;
+    try {
+      const prev = JSON.parse(sessionStorage.getItem(transcriptKey) || "{}");
+      sessionStorage.setItem(transcriptKey, JSON.stringify({
+        turns: current.turns.slice(-24).map((turn) =>
+          turn.typing ? { ...turn, typing: false, pending: true } : turn,
+        ),
+        scrollTop: scrollRef.current?.scrollTop ?? prev.scrollTop ?? 0,
+        draft,
+        lastTopic: lastTopic.current,
+        audience: current.audience,
+        lastProject: current.lastProject,
+        lastSeen: current.lastSeen,
+      }));
+    } catch {}
+  }
+  const persistRef = useRef(persistConversation);
+  persistRef.current = persistConversation;
+
+  useEffect(() => {
+    const flush = () => persistRef.current();
+    const onVisibility = () => { if (document.visibilityState === "hidden") flush(); };
+    const onClick = (event: globalThis.MouseEvent) => {
+      if ((event.target as HTMLElement | null)?.closest?.("a[href]")) flush();
+    };
+    window.addEventListener("pagehide", flush);
+    window.addEventListener("beforeunload", flush);
+    document.addEventListener("visibilitychange", onVisibility);
+    document.addEventListener("click", onClick, true);
+    return () => {
+      window.removeEventListener("pagehide", flush);
+      window.removeEventListener("beforeunload", flush);
+      document.removeEventListener("visibilitychange", onVisibility);
+      document.removeEventListener("click", onClick, true);
+    };
+  }, []);
 
   // Sync AI chip visibility to root attribute so mobile consent banner clears it.
   useEffect(() => {
@@ -353,7 +408,51 @@ export function Chat({
     if (ok) track("on_device_ai_enabled");
   }
 
+  const restoreScrollRef = useRef<number | null>(null);
+
   useEffect(() => {
+    try {
+      const saved = JSON.parse(sessionStorage.getItem(transcriptKey) || "null");
+      if (saved && Array.isArray(saved.turns) && saved.turns.length > 0 &&
+          (saved.turns.length > 1 || saved.draft) &&
+          saved.turns.every((t: TranscriptTurn) => Array.isArray(t.messages) && Array.isArray(t.choices))) {
+        turnCount.current = saved.turns.length + 1;
+        restoreScrollRef.current = typeof saved.scrollTop === "number" ? saved.scrollTop : null;
+        if (typeof saved.draft === "string") setText(saved.draft);
+        if (typeof saved.lastTopic === "string") lastTopic.current = saved.lastTopic;
+        dispatch({ type: "load", state: {
+          turns: saved.turns,
+          audience: typeof saved.audience === "string" ? saved.audience : undefined,
+          lastProject: typeof saved.lastProject === "string" ? saved.lastProject : undefined,
+          lastSeen: typeof saved.lastSeen === "string" ? saved.lastSeen : undefined,
+        } });
+        // Finish an answer Gon was typing when the visitor navigated away.
+        const pending: TranscriptTurn | undefined = [...saved.turns].reverse().find((t: TranscriptTurn) => t.pending);
+        if (pending && restoredPendingRef.current !== pending.key) {
+          restoredPendingRef.current = pending.key;
+          const finish = (answer: GonAnswer) => dispatch({
+            type: "resolve", key: pending.key, answer, mobile: !desktopFrame,
+          });
+          if (pending.nodeId && pending.topic === pending.nodeId && conversation[pending.nodeId]) {
+            const node = conversation[pending.nodeId];
+            window.setTimeout(() => finish({
+              nodeId: pending.nodeId, topic: pending.topic,
+              messages: node.messages, choices: node.choices,
+              followUps: node.followUps, showResume: pending.nodeId === "resume",
+            }), 350);
+          } else if (pending.userPrompt) {
+            void loadGonMatcher().then(({ matchGonQueryWithState }) => {
+              const answer = matchGonQueryWithState(pending.userPrompt!, lastTopic.current, {
+                turnIndex: turnCount.current, repeatCount: 0,
+              });
+              window.setTimeout(() => finish(answer), 350);
+            });
+          }
+        }
+        track("chat_start");
+        return;
+      }
+    } catch {}
     const visitor = readVisitor();
     const greeting = returningGreeting(visitor);
     const startTurn: TranscriptTurn = greeting
@@ -403,6 +502,10 @@ export function Chat({
   }, [state]);
 
   useEffect(() => {
+    persistRef.current();
+  }, [state, text]);
+
+  useEffect(() => {
     if (!menu) return;
     const dialog = dialogRef.current;
     const focusables = dialog?.querySelectorAll<HTMLElement>(
@@ -442,6 +545,12 @@ export function Chat({
   useEffect(() => {
     const container = scrollRef.current;
     if (!container) return;
+    if (restoreScrollRef.current !== null) {
+      const top = restoreScrollRef.current;
+      restoreScrollRef.current = null;
+      requestAnimationFrame(() => container.scrollTo({ top, behavior: "auto" }));
+      return;
+    }
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let raf2 = 0;
     const raf1 = requestAnimationFrame(() => {
@@ -487,7 +596,7 @@ export function Chat({
     dispatch({
       type: "append",
       mobile: !desktopFrame,
-      turn: { key: id, userPrompt, typing: true, messages: [], choices: [] },
+      turn: { key: id, userPrompt, typing: true, nodeId: answer.nodeId, topic: answer.topic, messages: [], choices: [] },
     });
     window.setTimeout(() => {
       dispatch({ type: "resolve", key: id, answer, mobile: !desktopFrame });
@@ -641,6 +750,14 @@ export function Chat({
       </p>
       <section
         ref={scrollRef}
+        onScroll={(e) => {
+          try {
+            const prev = JSON.parse(sessionStorage.getItem(transcriptKey) || "{}");
+            if (Array.isArray(prev.turns)) {
+              sessionStorage.setItem(transcriptKey, JSON.stringify({ ...prev, scrollTop: e.currentTarget.scrollTop }));
+            }
+          } catch {}
+        }}
         className="chat-scroll chat-column mx-auto flex min-h-0 w-full flex-1 flex-col gap-3 overflow-y-auto px-4 pt-5 pb-6 lg:px-6"
         aria-label="Conversation with Gon"
       >
@@ -681,6 +798,23 @@ export function Chat({
                     >
                       {message.label}
                     </a>
+                  );
+                if (message.kind === "projectList")
+                  return (
+                    <div key={i} className="gon-project-list" aria-label="Projects">
+                      {message.slugs.map((slug) => {
+                        const item = getProject(slug)!;
+                        return (
+                          <button type="button" key={slug} className="gon-project-row" onClick={() => visit(slug, item.title)}>
+                            <span className="gon-project-row-text">
+                              <strong>{item.title}</strong>
+                              <small>{item.metric}</small>
+                            </span>
+                            <span aria-hidden="true">›</span>
+                          </button>
+                        );
+                      })}
+                    </div>
                   );
                 const project = getProject(message.slug)!;
                 const caseAction = onOpenProject ? (
@@ -855,6 +989,24 @@ export function Chat({
                   className="everything-row"
                 >
                   <span>{label}</span>
+                  <span aria-hidden="true">›</span>
+                </button>
+              ))}
+            </div>
+
+            <p className="everything-label">All projects</p>
+            <div className="everything-group mb-4">
+              {projects.map((item) => (
+                <button
+                  type="button"
+                  key={item.slug}
+                  onClick={() => {
+                    setMenu(false);
+                    visit(item.slug, item.title);
+                  }}
+                  className="everything-row"
+                >
+                  <span>{item.title}</span>
                   <span aria-hidden="true">›</span>
                 </button>
               ))}

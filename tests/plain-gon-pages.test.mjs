@@ -100,11 +100,11 @@ test("Gon chains follow the last answer at any depth, never reset", () => {
     "See his coursework",
     "How can Marco help my business?",
   ]);
-  // Built chain: story, labeled concepts, help.
+  // Built chain (Marco Dec 30): top 4 list, then More? for the rest.
   assert.deepEqual(labels("work"), [
-    "Demo Drive Hub story",
-    "Concept demos (labeled)",
+    "More?",
     "How can Marco help my business?",
+    "What does it cost?",
   ]);
   // Help chain: doors first, each door to get/cost/proof, cost to
   // Discovery and guarantee. Marco approved Dec 29, 2026.

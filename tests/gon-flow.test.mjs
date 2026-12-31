@@ -25,7 +25,7 @@ test("each branch exactly 3, no repeats within set", () => {
 test("no reset after 2 steps: choices follow the last answer at any depth", () => {
   const r = pickTurnChoices({nodeId:"work",turnIndex:2});
   assert.notEqual(r.reset,true); assert.equal(r.resetLine,undefined);
-  assert.deepEqual(r.choices.map(c=>c.label), ["Demo Drive Hub story","Concept demos (labeled)","How can Marco help my business?"]);
+  assert.deepEqual(r.choices.map(c=>c.label), ["More?","How can Marco help my business?","What does it cost?"]);
   assert.equal(gonFlowChoices("personal",2).reset,false);
   assert.deepEqual(gonFlowChoices("personal",9).choices.map(c=>c.label), ["Tell me more about Marco","What is Marco studying?","What has Marco built?"]);
 });

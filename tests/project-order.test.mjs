@@ -48,20 +48,20 @@ test("Gon speaks the same order everywhere", () => {
   // not an 8-project wall. Order lives in the directory choices (next
   // test); the text names its projects once and keeps honesty labels.
   const conversation = read("content/conversation.ts");
-  const workBlock = conversation.slice(conversation.indexOf("  work: {"), conversation.indexOf("  services: {"));
+  const workBlock = conversation.slice(conversation.indexOf("  work: {"), conversation.indexOf("  \"work-more\": {"));
   const labels = [...workBlock.matchAll(/label: "([^"]+)"/g)].map((entry) => entry[1]);
-  assert.deepEqual(labels, ["Demo Drive Hub story","Concept demos (labeled)","How can Marco help my business?"]);
+  assert.deepEqual(labels, ["More?","How can Marco help my business?","What does it cost?"]);
   for (const path of ["content/conversation.ts", "lib/gonCorpus.ts"]) {
     const source = read(path);
     assert.match(source, /[Kk]illed concept/, `${path} keeps killed label`);
-    assert.match(source, /concepts, not clients/i, `${path} keeps concept label`);
+    assert.match(source, /(concepts|labeled), not clients/i, `${path} keeps concept label`);
   }
 });
 
 test("Gon shipped-work chips follow the same order", () => {
   const conversation = read("content/conversation.ts");
   const work = conversation.slice(conversation.indexOf("  work: {"));
-  const workBlock2 = work.slice(0, work.indexOf("  services: {"));
-  assert.match(workBlock2, /Demo Drive Hub story/);
-  assert.match(workBlock2, /Concept demos \(labeled\)/);
+  const workBlock2 = work.slice(0, work.indexOf("  \"work-more\": {"));
+  assert.match(workBlock2, /demo-drive-hub/);
+  assert.match(workBlock2, /spec-demos/);
 });

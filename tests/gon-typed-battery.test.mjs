@@ -584,7 +584,7 @@ test("typed audit regressions: who is Marco, girlfriend, show work, nonsense fal
   const work = composeGonAnswer("Show me his work", batteryCorpus);
   const workText = fullText(work);
   assert.match(workText, /Demo Drive Hub|Virtual Office|RealCost|Concept Demos/i);
-  assert.deepEqual(work.choices.map(c=>c.label), ["Demo Drive Hub story","Concept demos (labeled)","How can Marco help my business?"]);
+  assert.deepEqual(work.choices.map(c=>c.label), ["More?","How can Marco help my business?","What does it cost?"]);
 
   const nonsense = composeGonAnswer("asdf qwer zxcv", batteryCorpus, "pets");
   const nonsenseText = fullText(nonsense);

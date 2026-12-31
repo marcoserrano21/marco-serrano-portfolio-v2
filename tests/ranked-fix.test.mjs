@@ -198,12 +198,12 @@ test("item 3: no duplicate visible Live or Resume labels on the same screen", ()
 
 test("item 4: Gon work answer is capped and visible suggestions are exactly 3", () => {
   const workStart = conv.indexOf("  work: {");
-  const workBlock = conv.slice(workStart, conv.indexOf("  services: {", workStart));
+  const workBlock = conv.slice(workStart, conv.indexOf("  \"work-more\": {", workStart));
   const bubbles = [...workBlock.matchAll(/text\("([^"]+)"\)/g)].map((m) => m[1]);
   assert.ok(bubbles.length >= 1 && bubbles.length <= 3, `work bubbles ${bubbles.length}`);
   const convWords = bubbles.reduce((sum, b) => sum + wordCount(b), 0);
   assert.ok(convWords <= 55, `conversation.ts work answer must be <= 55 words, got ${convWords}`);
-  assert.match(workBlock, /Concept demos are labeled concepts, not clients/);
+  assert.match(workBlock, /Concepts are labeled, not clients/);
 
   const corpusWorkBlock = corpus.slice(corpus.indexOf('id: "work-overview"'), corpus.indexOf('id: "coursework-overview"'));
   const corpusWorkText = corpusWorkBlock.match(/text:\s*"([^"]+)"/)?.[1] ?? "";
@@ -222,7 +222,7 @@ test("item 4: Gon work answer is capped and visible suggestions are exactly 3", 
     assert.equal(w1.choices.length, 3);
     assert.equal(w2.choices.length, 3);
     assert.notEqual(w2.reset, true, "work choices never reset mid-chain");
-    assert.deepEqual(w2.choices.map((c) => c.label), ["Demo Drive Hub story", "Concept demos (labeled)", "How can Marco help my business?"]);
+    assert.deepEqual(w2.choices.map((c) => c.label), ["More?", "How can Marco help my business?", "What does it cost?"]);
     for (const nodeId of ["demo-drive-hub", "personal", "services", "unknown-x"]) {
       const r = pickTurnChoices({ nodeId, topic: nodeId, turnIndex: 3, mobile });
       assert.equal(r.choices.length, 3, `${nodeId} exactly 3 (mobile=${mobile})`);

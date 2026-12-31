@@ -66,14 +66,14 @@ test("Gon 'best work' asks route to shipped work/projects, not personal or fallb
     assert.match(text, /Demo Drive Hub/, `"${q}" must list shipped work`);
     assert.doesNotMatch(text, /Penny|Pixel|Spock/, `"${q}" must not answer with personal facts`);
     assert.doesNotMatch(text, /do not have|outside what I know|Blank on/i, `"${q}" must not fall back`);
-    assert.deepEqual(answer.choices.map((c) => c.label), ["Demo Drive Hub story","Concept demos (labeled)","How can Marco help my business?"]);
+    assert.deepEqual(answer.choices.map((c) => c.label), ["More?","How can Marco help my business?","What does it cost?"]);
     for (const mobile of [true, false]) {
       const first = pickTurnChoices({topic: answer.topic,nodeId: answer.nodeId,baseChoices: answer.choices,turnIndex: 1,mobile});
       const second = pickTurnChoices({topic: answer.topic,nodeId: answer.nodeId,baseChoices: answer.choices,previousChoiceSetKey: first.setKey,turnIndex: 2,mobile});
       assert.equal(first.choices.length, 3);
       assert.equal(second.choices.length, 3);
       assert.notEqual(second.reset, true);
-      assert.deepEqual(second.choices.map(c=>c.label), ["Demo Drive Hub story","Concept demos (labeled)","How can Marco help my business?"]);
+      assert.deepEqual(second.choices.map(c=>c.label), ["More?","How can Marco help my business?","What does it cost?"]);
     }
   }
   assert.equal(normalizeChoiceLabel("Show me Marco's best work"), "work");

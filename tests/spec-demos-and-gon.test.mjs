@@ -359,7 +359,7 @@ test("main stage stays minimal: plain-English hero, price-free Discovery tile, a
     stage.includes("I watch how people actually get work done, find the part that wastes everyone&apos;s time, and build the simpler version. Then I check if it actually worked."),
     "hero subtext updated to plain English",
   );
-  assert.ok(stage.includes("Manual whiteboard to shared booking in 30 to 60 seconds."));
+  assert.ok(stage.includes("Manual whiteboard to one shared booking schedule. Piloted for less than a month; no longer in use."));
   assert.ok(stage.includes("Start with Discovery"));
   assert.ok(stage.includes("We find the bottleneck first, before anyone builds the wrong thing."));
   assert.ok(stage.includes("See how it works"));

@@ -58,8 +58,9 @@ test("each flagship project has two labeled visuals that exist on disk", () => {
     assert.match(block, /Real screenshot of the live/i, "demo-drive-hub must label real screenshots");
     assert.doesNotMatch(block, /Illustrative diagram/i, "demo-drive-hub diagrams retired");
   }
-  assert.match(projects, /15 advisors/, "Demo Drive stays at Marco-confirmed 15 advisors");
-  assert.ok(!/12 advisors/.test(projects), "stale 12-advisor count must not return");
+  assert.match(projects, /less than a month/, "Demo Drive labeled short pilot");
+  assert.match(projects, /no longer in use/, "Demo Drive labeled ended");
+  assert.ok(!/15 advisors|147/.test(projects), "unverified Demo Drive numbers must not return");
 });
 
 test("case studies render visuals as lazy figures with reserved aspect ratio", () => {

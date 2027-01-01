@@ -10,12 +10,12 @@ const demoUrl =
 export const metadata: Metadata = {
   title: "Demo Drive Hub Case Study",
   description:
-    "Demo drives averaged 57 minutes, not the 30 everyone assumed. 147 drives, 15 advisors, one independent EV demo fleet app by Marco Serrano.",
+    "A shared demo-fleet booking app, briefly piloted at one Orlando location and no longer in use. Honest case study by Marco Serrano, outcome numbers pending verification.",
   alternates: { canonical: url },
   openGraph: {
     title: "Demo Drive Hub Case Study | Marco Serrano",
     description:
-      "The demo drive took 57 minutes. Everyone assumed 30. That gap was eating the showroom.",
+      "A whiteboard ran the demo fleet. Marco built a shared schedule, piloted it briefly, and labels the ending honestly.",
     url,
     type: "article",
     locale: "en_US",
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Demo Drive Hub Case Study | Marco Serrano",
-    description: "57 minutes actual vs 30 assumed. 147 drives. 15 advisors in 2 weeks.",
+    description: "Short pilot, less than a month, no longer in use. What was built, and what is not claimed.",
     images: [{ url: "/og.png", alt: "Demo Drive Hub case study" }],
   },
 };
@@ -40,11 +40,11 @@ const faqs = [
   },
   {
     q: "What did the pilot show?",
-    a: "147 demo drives logged in about 1.5 months, 15 advisors onboarded in 2 weeks, and an average demo of 57 minutes versus the 30 minutes everyone assumed. Admin time savings of about 50% are an estimate, not a measured in-app result.",
+    a: "It was a short pilot at one Orlando location. It ran for less than a month and is no longer in use. Outcome numbers were removed from this site until they can be verified from pilot records, so no adoption or time-saving result is claimed.",
   },
   {
-    q: "How long did it take to build?",
-    a: "About 5 to 6 weeks, designed and built by Marco Serrano, a UI/UX designer, product developer, and digital marketing strategist in Orlando, Florida.",
+    q: "Is it still in use?",
+    a: "No. The pilot ended in less than a month. The live link is a sample-data demo store, not a tool a team currently runs on.",
   },
   {
     q: "Can I try it?",
@@ -58,9 +58,9 @@ const jsonLd = {
     {
       "@type": "Article",
       "@id": `${url}#article`,
-      headline: "The demo drive took 57 minutes. Everyone assumed 30.",
+      headline: "A whiteboard ran the demo fleet. The pilot was short, and it ended.",
       description:
-        "Case study: an independent EV demo fleet app that replaced whiteboards and group chats with a 30-second check-in.",
+        "Case study: an independent EV demo fleet app built to replace a whiteboard with one shared schedule. Short pilot, ended, outcome numbers pending verification.",
       author: { "@type": "Person", name: "Marco Serrano", url: "https://marco-serrano.com/" },
       mainEntityOfPage: url,
       inLanguage: "en-US",
@@ -95,20 +95,21 @@ export default function DemoDriveHubCaseStudy() {
       <article className="mx-auto max-w-[880px] px-5 py-16">
         <p className="text-sm uppercase tracking-widest text-lime-300">Case study · Orlando, Florida</p>
         <h1 className="mt-4 text-4xl font-bold leading-tight sm:text-5xl">
-          The demo drive took 57 minutes. Everyone assumed 30. That gap was eating the showroom.
+          A whiteboard ran the demo fleet. I built a shared schedule. The pilot was short,
+          and it ended.
         </h1>
         <p className="mt-6 text-lg leading-relaxed text-neutral-300">
-          Demo Drive Hub is an independent showroom demo fleet app I designed and built in about
-          5 to 6 weeks. It replaced whiteboards, group chats, and memory with live availability
-          and a check-in that takes seconds, so advisors could answer one question fast: which
-          car is free right now?
+          Demo Drive Hub is an independent showroom demo fleet app I designed and built to
+          replace a whiteboard, group chats, and memory with live availability, so advisors
+          could answer one question fast: which car is free right now? It piloted at one
+          Orlando location for less than a month and is no longer in use.
         </p>
 
         <dl className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-3">
           {[
-            ["147", "demo drives logged in about 1.5 months"],
-            ["15", "advisors onboarded in 2 weeks"],
-            ["57 vs 30", "minutes actual vs assumed per demo"],
+            ["Short", "pilot, less than a month"],
+            ["Ended", "no longer in use"],
+            ["Sample", "live demo data only"],
           ].map(([value, label]) => (
             <div key={label} className="rounded-2xl bg-neutral-900 p-6">
               <dt className="sr-only">{label}</dt>
@@ -131,33 +132,32 @@ export default function DemoDriveHubCaseStudy() {
             data-analytics="lead_magnet_download"
             className="inline-flex min-h-11 items-center justify-center rounded-full bg-neutral-800 px-6 py-3 font-semibold text-white"
           >
-            Get the 27-Minute Leak Checklist
+            Get the hidden-leak checklist
           </Link>
         </div>
 
-        <h2 className="mt-16 text-2xl font-bold">The 25-minute moment</h2>
+        <h2 className="mt-16 text-2xl font-bold">The problem on the floor</h2>
         <p className="mt-4 leading-relaxed text-neutral-300">
-          One availability check took 25 minutes while a guest waited. Not because anyone was
-          slow, but because the answer lived in three places: a whiteboard, a group chat, and
-          whoever remembered last. That is not a UX problem. That is a trust problem, and it was
-          happening at the exact moment a customer was most excited.
+          The answer to a simple question, which car is free right now, lived in three places:
+          a whiteboard, a group chat, and whoever remembered last. That is not just a UX
+          problem. It is a trust problem, and it showed up at the exact moment a customer was
+          most excited.
         </p>
 
-        <h2 className="mt-12 text-2xl font-bold">The hidden leak</h2>
+        <h2 className="mt-12 text-2xl font-bold">What the pilot did not prove</h2>
         <p className="mt-4 leading-relaxed text-neutral-300">
-          Scheduling assumed every demo took 30 minutes. Pilot data showed 57. Those extra 27
-          minutes are where waits, double-bookings, and awkward apologies came from. You cannot
-          staff a floor on a number nobody measured. Measuring it was the first fix; the app
-          was the second.
+          A short pilot can prove a tool can be built and tried. It cannot prove lasting
+          adoption, time saved, or a result a business should buy on. This one ended in less
+          than a month, so this page does not claim those things. Earlier outcome numbers were
+          removed until they can be verified from pilot records.
         </p>
 
         <h2 className="mt-12 text-2xl font-bold">What I built</h2>
         <p className="mt-4 leading-relaxed text-neutral-300">
           Find, Start, Finish. One primary action per vehicle state, status readable at a
-          glance, mandatory check-in details that take under 30 seconds, issue flagging,
-          scheduling guardrails, and manager analytics on duration and demand. Advisors adopted
-          it in 2 weeks because speed is the feature: if a tool slows the floor down, the floor
-          routes around it.
+          glance, required check-in details, issue flagging, scheduling guardrails, and manager
+          views for duration and demand. The design bet was speed: if a tool slows the floor
+          down, the floor routes around it. The pilot was too short to prove that bet held.
         </p>
         <figure className="mt-8">
           <img
@@ -196,23 +196,23 @@ export default function DemoDriveHubCaseStudy() {
             height={750}
           />
           <figcaption className="mt-3 text-sm text-neutral-400">
-            Real checkout flow. Co-pilot, purpose, duration, confirm. Seconds, not minutes.
+            Real checkout flow. Co-pilot, purpose, duration, confirm. Sample data.
           </figcaption>
         </figure>
 
-        <h2 className="mt-12 text-2xl font-bold">Proof, with the method attached</h2>
+        <h2 className="mt-12 text-2xl font-bold">Status, plainly</h2>
         <p className="mt-4 leading-relaxed text-neutral-300">
-          Counted in the pilot over about 1.5 months: 147 drives logged, 15 advisors onboarded
-          in 2 weeks, 57-minute average demo versus 30 assumed. Estimated, not measured in-app:
-          about 50% less admin time per demo. I label the estimate because receipts matter more
-          than round numbers.
+          Built and briefly piloted at one Orlando location. Ran for less than a month. No
+          longer in use. No outcome numbers are claimed on this page until they can be verified
+          from pilot records. The live demo below the screenshots runs on sample data, and it
+          shows the product, not a current deployment.
         </p>
 
         <h2 className="mt-12 text-2xl font-bold">What this means for your business</h2>
         <p className="mt-4 leading-relaxed text-neutral-300">
-          Your booking flow probably has its own 27-minute leak: a step everyone assumes takes
-          five minutes that quietly takes twenty. Serrano Signal Discovery finds it, prices the
-          fix, and shows you the plan before you commit to a build. Founding Client Discovery is $400
+          Your booking flow probably has its own hidden leak: a step everyone assumes is quick
+          that quietly eats the day. Serrano Signal Discovery finds it, prices the fix, and
+          shows you the plan before you commit to a build. Founding Client Discovery is $400
           for the first 3 clients, then $600.
         </p>
         <Link

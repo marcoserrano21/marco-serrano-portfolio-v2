@@ -203,8 +203,8 @@ const batteryCorpus = [
     id: "demo-drive-hub-overview",
     topic: "demo-drive-hub",
     title: "Demo Drive Hub",
-    text: "Shared vehicle demo booking app replacing a whiteboard. 147 drives in about 6 weeks, 15 advisors, zero reported double-bookings, average drive 57 minutes vs assumed 30.",
-    keywords: ["demo drive", "whiteboard", "booking", "147", "15 advisors", "57", "double-booking"],
+    text: "Shared vehicle demo booking app built to replace a whiteboard. Short pilot at one Orlando location for less than a month; no longer in use. Outcome numbers are out until verified from records.",
+    keywords: ["demo drive", "whiteboard", "booking", "pilot", "double-booking"],
     facets: ["metrics"],
     slug: "demo-drive-hub",
   },
@@ -506,7 +506,7 @@ const cases = [
   { q: "how long does that take?", ctx: "sprint-design", check: (a, t) => assert.match(t, /14 to 21 days/i) },
   { q: "what about Discovery?", ctx: "sprint-design", check: (a, t) => assert.match(t, /Discovery/i) && assert.match(t, /7 to 10 days/i) },
   { q: "and his teams?", ctx: "pets", check: (a, t) => assert.match(t, /Lakers/i) && assert.match(t, /49ers/) && assert.match(t, /Paper Rex/i) },
-  { q: "how many drives did it log?", ctx: "demo-drive-hub", check: (a, t) => assert.match(t, /147/) && assert.match(t, /15 advisors/i) },
+  { q: "how many drives did it log?", ctx: "demo-drive-hub", check: (a, t) => assert.match(t, /less than a month|no longer in use/i) && assert.doesNotMatch(t, /147|15 advisors/i) },
 
   // Suite 7: Random unknown / off-topic (5)
   { q: "What is the capital of France?", check: (a, t) => assert.match(t, /I do not know that one/i) && assert.match(t, /message Marco/i) && assert.ok(a.choices.some((c) => c.next === "contact")) && assert.doesNotMatch(t, /Paris/i) },

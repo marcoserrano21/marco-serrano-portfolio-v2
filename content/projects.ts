@@ -77,10 +77,10 @@ export const projects: Project[] = [
     slug: "demo-drive-hub",
     title: "Demo Drive Hub",
     summary:
-      "Shared vehicle demo booking app. Replaced a floor whiteboard with one live schedule, piloted at one Orlando location and presented to two more.",
-    metric: "147 drives in about 6 weeks · 15 advisors · 0 reported double-bookings",
+      "Shared vehicle demo booking app built to replace a floor whiteboard with one live schedule. Short pilot at one Orlando location for less than a month; no longer in use.",
+    metric: "Short pilot, less than a month · no longer in use · outcome numbers pending verification",
     tags: ["Product", "Operations", "Booking", "Live app"],
-    status: "Piloted at 1 Orlando location, presented to 2 more",
+    status: "Short pilot at 1 Orlando location, ended",
     href: "https://demo-tracker-studio.vercel.app/",
     readMoreHref: "/case-study/demo-drive-hub/",
     readMoreLabel: "Read the case study",
@@ -90,7 +90,7 @@ export const projects: Project[] = [
         src: "/work/demo-drive-hub-real-fleet.webp",
         alt: "Real Demo Drive Hub fleet screen showing sample vehicles, availability, battery, and one overdue banner",
         caption:
-          "Real screenshot of the live Demo Drive Hub demo store. Sample vehicles and advisors; the pilot logged 147 drives with 15 advisors and 0 reported double-bookings.",
+          "Real screenshot of the live Demo Drive Hub demo store. Sample vehicles and advisors only; the real pilot was short and has ended.",
         width: 1200,
         height: 750,
       },
@@ -106,15 +106,14 @@ export const projects: Project[] = [
     story: {
       lede: "When vehicle checkouts live on a whiteboard, two advisors can accidentally promise the same car.",
       metrics: [
-        { value: "147", label: "Drives logged in about 6 weeks" },
-        { value: "15", label: "Advisors onboarded in 2 weeks" },
-        { value: "0", label: "Reported double-bookings" },
-        { value: "57 min", label: "Actual average drive, vs the assumed 30" },
+        { value: "Short", label: "Pilot, less than a month" },
+        { value: "Ended", label: "No longer in use" },
+        { value: "Sample", label: "Live demo data" },
       ],
       friction:
-        "In automotive retail operations, every demo booking took 3 to 5 minutes of updating markers on a dry-erase floor whiteboard and chasing down keys. The floor did not need a huge app, just one live schedule everyone could trust.",
+        "In automotive retail operations, demo bookings lived on a dry-erase floor whiteboard, with keys and availability tracked by memory and messages. The floor did not need a huge app, just one live schedule everyone could trust.",
       shipped:
-        "I designed a fast shared booking and vehicle checkout app with one flow, live vehicle availability, and a handoff log that works on a tablet. It piloted at one Orlando location, onboarded 15 advisors in 2 weeks, and was presented to two more locations.",
+        "I designed a shared booking and vehicle checkout app with one flow, live vehicle availability, and a handoff log that works on a tablet. It ran as a short pilot at one Orlando location for less than a month and is no longer in use.",
       decisions: [
         {
           title: "One job per screen",
@@ -125,13 +124,13 @@ export const projects: Project[] = [
           body: "If people still checked the physical board, the app failed. Speed had to make the screen the habit.",
         },
         {
-          title: "Measure the real drive",
-          body: "Drives actually averaged 57 minutes, not the assumed 30. The schedule had to fit the floor as it is, not as the plan imagined it.",
+          title: "Say what is not proven",
+          body: "The pilot ended before outcome numbers could be verified from records, so none are claimed here. A short pilot proves a build can ship; it does not prove lasting adoption.",
         },
       ],
       changed:
-        "Booking dropped from 3 to 5 minutes to 30 to 60 seconds, about a 50% cut in demo-drive admin time. 147 drives in about 6 weeks, 15 advisors, zero reported double-bookings.",
-      next: "Add vehicle readiness notes only if advisors ask, and keep the booking path under a minute.",
+        "The pilot ended in less than a month, and the tool is no longer in use. The honest lesson is continuity: building the fix is only half the work, and a team has to keep choosing it after the first push. Outcome numbers stay out until they can be verified from records.",
+      next: "Verify any pilot records before restoring outcome numbers. Until then, keep the claim at what is known: built, briefly piloted, ended.",
     },
   },
   {

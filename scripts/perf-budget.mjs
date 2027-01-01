@@ -66,6 +66,11 @@ export function measure(outDir = OUT) {
 
 export function checkBudgets(measured, budgets = BUDGETS) {
   const rows = [
+    // Missing decoded assets must fail, never pass as 0 bytes: run
+    // scripts/decode-og.mjs before building or og.png and the webp
+    // screenshots are absent from out/ and budgets look falsely green.
+    ["missing og.png (1 = decode step skipped)", measured.ogImageBytes > 0 ? 0 : 1, 0],
+    ["missing decoded images (1 = decode step skipped)", measured.largestImage.bytes > 10000 ? 0 : 1, 0],
     ["home HTML", measured.homeHtmlBytes, budgets.homeHtmlBytes],
     ["apply HTML", measured.applyHtmlBytes, budgets.applyHtmlBytes],
     ["total JS (gzip)", measured.totalJsGzipBytes, budgets.totalJsGzipBytes],

@@ -149,8 +149,8 @@ export function trackPageView(path: string) {
   if (typeof window === "undefined" || !hasAnalyticsConsent()) return;
   try {
     window.gtag?.("event", "page_view", {
-      page_path: path,
-      page_location: window.location.href,
+      page_path: safePage(path),
+      page_location: `${window.location.origin}${safePage(path)}`,
       page_title: document.title,
     });
   } catch {

@@ -153,8 +153,8 @@ test("P2 perf budgets: script budgets are finite and checkable", () => {
     totalJsGzipBytes: 1,
     totalCssGzipBytes: 1,
     largestChunk: { file: "x.js", bytes: 1 },
-    largestImage: { file: "x.webp", bytes: 1 },
-    ogImageBytes: 1,
+    largestImage: { file: "x.webp", bytes: 20000 },
+    ogImageBytes: 20000,
   });
   assert.ok(rows.every((row) => row.ok));
   const over = checkBudgets({
@@ -163,10 +163,10 @@ test("P2 perf budgets: script budgets are finite and checkable", () => {
     totalJsGzipBytes: 1,
     totalCssGzipBytes: 1,
     largestChunk: { file: "x.js", bytes: 1 },
-    largestImage: { file: "x.webp", bytes: 1 },
-    ogImageBytes: 1,
+    largestImage: { file: "x.webp", bytes: 20000 },
+    ogImageBytes: 20000,
   });
-  assert.equal(over[0].ok, false);
+  assert.equal(over.find((row) => row.label === "home HTML").ok, false);
   const doc = read("docs/PERFORMANCE-AND-MONITORING.md");
   assert.match(doc, /field data unavailable/i);
   assert.match(doc, /Marco approves before any signup/);

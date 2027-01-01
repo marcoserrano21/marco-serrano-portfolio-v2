@@ -6,7 +6,9 @@ import { founding, offer, scorecard, servicesWording } from "@/content/offer";
 import { ogImageFor, siteName, siteUrl, studioName } from "@/lib/site";
 
 const title = "Honest Scorecard: Zero Clients, In Writing | Serrano Signal";
-const description = `Serrano Signal numbers as of ${scorecard.asOfLabel}: 7 businesses contacted, 1 reply, 0 calls, 0 clients, $0 collected, 3 founding spots open. Updated weekly, never rounded up.`;
+const rowValue = (label: string) =>
+  scorecard.rows.find((row) => row.label === label)?.value ?? "";
+const description = `Serrano Signal numbers as of ${scorecard.asOfLabel}: ${rowValue("Businesses contacted")} businesses contacted, ${rowValue("Replies")} reply, ${rowValue("Calls booked")} calls, ${rowValue("Clients")} clients, ${rowValue("Collected")} collected, ${rowValue("Founding spots open")} founding spots open. Updated weekly, never rounded up.`;
 const url = `${siteUrl}/scorecard/`;
 
 const pageOg = ogImageFor("scorecard", "Serrano Signal honest scorecard: zero clients, in writing");

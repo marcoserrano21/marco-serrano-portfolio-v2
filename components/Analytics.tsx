@@ -27,7 +27,10 @@ function PageViews() {
 
   useEffect(() => {
     if (!pathname) return;
-    trackPageView(query ? `${pathname}?${query}` : pathname);
+    // Pathname only: query strings can carry tokens or typed text and
+    // must never reach analytics (privacy note promises no PII in events).
+    void query;
+    trackPageView(pathname);
     const work = pathname.match(/^\/work\/([^/]+)\/?$/);
     if (work) track("case_study_view", { project_slug: work[1] });
     if (/^\/resume\/?$/.test(pathname)) track("resume_view");

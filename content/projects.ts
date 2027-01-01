@@ -254,7 +254,7 @@ export const projects: Project[] = [
     slug: "locked-in",
     title: "Locked-In",
     summary: "A daily focus app with three views: Today, Proof, and Profile. It works offline and needs no account.",
-    metric: "Live app · Today / Proof / Profile · works offline",
+    metric: "Live app · Today / Train / Proof / Profile · works offline",
     tags: ["Product", "Focus", "Works offline", "Live app"],
     status: "Live app",
     href: "https://locked-in-marco.vercel.app/",

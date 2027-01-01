@@ -129,7 +129,7 @@ export const conversation: Record<NodeId, ConversationNode> = {
     id: "work",
     messages: [
       text("Oh, his builds? Got it. Top 4 first!"),
-      text("147 drives, 15 advisors, zero reported double-bookings. Concepts are labeled, not clients."),
+      text("Demo Drive Hub was a short pilot that ended. Concepts are labeled, not clients."),
       { kind: "projectList", slugs: ["demo-drive-hub", "virtual-office", "spec-demos", "realcost"] },
       text("Do you want to see more projects?"),
     ],
@@ -259,8 +259,8 @@ export const conversation: Record<NodeId, ConversationNode> = {
   proof: {
     id: "proof",
     messages: [
-      text("Proof? Yes! Real numbers first, concepts labeled."),
-      text("Demo Drive Hub: 147 drives, 15 advisors, zero reported double-bookings."),
+      text("Proof? Yes! Honest status first, concepts labeled."),
+      text("Demo Drive Hub: short pilot, less than a month, no longer in use. Outcome numbers are out until verified."),
       text("Seven concept demos show the work. They are not clients or results."),
     ],
     choices: [
@@ -272,9 +272,9 @@ export const conversation: Record<NodeId, ConversationNode> = {
   "demo-drive-hub": projectNode(
     "demo-drive-hub",
     [
-      "The whiteboard nobody trusted got replaced.",
-      "One shared booking app. Booking fell from 3 to 5 minutes to 30 to 60 seconds.",
-      "147 drives in about 6 weeks. 15 advisors. Zero reported double-bookings.",
+      "The whiteboard problem was real. So was the ending.",
+      "Marco built one shared booking app and piloted it at one Orlando location.",
+      "It ran for less than a month and is no longer in use. No outcome numbers until verified.",
     ],
     [
       { label: "Concept demos (labeled)", next: "spec-demos" },
@@ -636,7 +636,7 @@ export const desktopNotes: DesktopNote[] = [
       },
       {
         kind: "paragraph",
-        text: "When vehicle demo bookings kept stalling on a dry-erase whiteboard, I built Demo Drive Hub as one shared booking app. It piloted at one Orlando location and was presented to two more. Booking dropped from 3 to 5 minutes to 30 to 60 seconds: 147 drives in about 6 weeks, 15 advisors onboarded in 2 weeks, zero reported double-bookings, and drives that actually averaged 57 minutes vs the assumed 30.",
+        text: "When vehicle demo bookings kept stalling on a dry-erase whiteboard, I built Demo Drive Hub as one shared booking app. It piloted at one Orlando location for less than a month and is no longer in use. I removed the outcome numbers from this site until I can verify them from records, because a short pilot should be labeled as one.",
       },
       {
         kind: "paragraph",

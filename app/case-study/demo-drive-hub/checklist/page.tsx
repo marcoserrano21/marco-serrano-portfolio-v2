@@ -7,13 +7,13 @@ import Link from "next/link";
 const url = "https://marco-serrano.com/case-study/demo-drive-hub/checklist/";
 
 export const metadata: Metadata = {
-  title: "The 27-Minute Leak Checklist",
+  title: "The Hidden-Leak Checklist",
   description:
     "A one-page audit to find where time hides in your booking, demo, or appointment flow. Free, ungated, from Serrano Signal.",
   alternates: { canonical: url },
   openGraph: {
-    title: "The 27-Minute Leak Checklist | Marco Serrano",
-    description: "Find the step everyone assumes takes 5 minutes that quietly takes 20.",
+    title: "The Hidden-Leak Checklist | Marco Serrano",
+    description: "Find the step everyone assumes is quick that quietly eats the day.",
     url,
     type: "article",
     locale: "en_US",
@@ -72,11 +72,11 @@ export default function LeakChecklist() {
         <p className="text-sm uppercase tracking-widest text-lime-300 print:text-black">
           Serrano Signal · Free checklist
         </p>
-        <h1 className="mt-4 text-4xl font-bold leading-tight">The 27-Minute Leak Checklist</h1>
+        <h1 className="mt-4 text-4xl font-bold leading-tight">The Hidden-Leak Checklist</h1>
         <p className="mt-5 leading-relaxed text-neutral-300 print:text-black">
-          Demo drives were assumed to take 30 minutes. They took 57. That 27-minute gap ran the
-          whole schedule. This one-page audit finds the same gap in your booking, demo, or
-          appointment flow. Print it, run it for a week, keep the numbers honest.
+          Every flow has a step everyone assumes is quick. This one-page audit finds where that
+          assumption breaks in your booking, demo, or appointment flow. Print it, run it for a
+          week, keep the numbers honest.
         </p>
         <button
           type="button"
@@ -119,7 +119,7 @@ export default function LeakChecklist() {
             <Link href="/case-study/demo-drive-hub/" className="underline">
               the Demo Drive Hub case study
             </Link>
-            . Numbers there are pilot observations; the admin-time saving is labeled an estimate.
+            . That pilot was short and has ended, and its outcome numbers are out until verified.
           </p>
         </section>
       </article>

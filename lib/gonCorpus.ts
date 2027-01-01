@@ -104,8 +104,8 @@ function offerChunks(): GonChunk[] {
       standalone: true,
       title: "Proof",
       text: [
-        "Real numbers first. Concepts labeled clearly.",
-        "Demo Drive Hub: 147 drives, 15 advisors, zero reported double-bookings.",
+        "Honest status first. Concepts labeled clearly.",
+        "Demo Drive Hub: short pilot, less than a month, no longer in use. Outcome numbers are out until verified from records.",
         "Seven concept demos show the work. They are not clients or results.",
         "Maker and creator concept on the proof page, labeled concept, sample only.",
       ].join("\n\n"),

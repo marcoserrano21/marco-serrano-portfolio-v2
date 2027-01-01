@@ -1015,10 +1015,10 @@ export function DesktopExperience() {
             </div>
           </article>
 
-          {/* Tile 2 (5 col): Flagship Proof (Demo Drive Hub) */}
+          {/* Tile 2 (5 col): Demo Drive Hub short pilot */}
           <article className="bento-card bento-proof">
             <div className="bento-card-head">
-              <span className="bento-kicker">Flagship proof</span>
+              <span className="bento-kicker">Short pilot · ended</span>
               {flagshipProject.href ? (
                 <a
                   href={flagshipProject.href}
@@ -1046,20 +1046,20 @@ export function DesktopExperience() {
             </div>
             <div className="bento-proof-copy">
               <h2>{flagshipProject.title}</h2>
-              <p>Manual whiteboard to shared booking in 30 to 60 seconds.</p>
+              <p>Manual whiteboard to one shared booking schedule. Piloted for less than a month; no longer in use.</p>
             </div>
-            <div className="bento-proof-stats" aria-label="Measured outcomes">
+            <div className="bento-proof-stats" aria-label="Pilot status">
               <div>
-                <strong className="tabular-nums">147</strong>
-                <span>Drives</span>
+                <strong>Short</strong>
+                <span>Pilot</span>
               </div>
               <div>
-                <strong className="tabular-nums">15</strong>
-                <span>Advisors</span>
+                <strong>Ended</strong>
+                <span>No longer used</span>
               </div>
               <div>
-                <strong className="tabular-nums">0</strong>
-                <span>Clashes</span>
+                <strong>Sample</strong>
+                <span>Live demo</span>
               </div>
             </div>
             <div className="bento-proof-actions">

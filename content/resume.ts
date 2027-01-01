@@ -42,7 +42,7 @@ export const selectedWork: { title: string; detail: string; href?: string }[] = 
   {
     title: "Demo Drive Hub",
     detail:
-      "Shared vehicle demo booking app, piloted at one Orlando location and presented to two more. 147 drives in about 6 weeks, 15 advisors onboarded in 2 weeks, zero reported double-bookings, booking cut from 3 to 5 minutes to 30 to 60 seconds.",
+      "Shared vehicle demo booking app. Short pilot at one Orlando location for less than a month; no longer in use. Outcome numbers omitted pending verification from records.",
     href: "https://demo-tracker-studio.vercel.app/",
   },
   {
@@ -95,9 +95,9 @@ export const resume = {
       place: "Orlando, FL",
       dates: "Aug 2025 to present",
       points: [
-        "Designed and shipped Demo Drive Hub, a shared booking and vehicle checkout app that replaced a manual floor whiteboard.",
-        "Piloted it at one Orlando location, onboarded 15 advisors in 2 weeks, and presented it to two more locations.",
-        "Logged 147 demo drives in about six weeks with zero reported double-bookings. Booking fell from 3 to 5 minutes to 30 to 60 seconds, about a 50% cut in demo-drive admin time. Drives actually averaged 57 minutes vs the assumed 30.",
+        "Designed and shipped Demo Drive Hub, a shared booking and vehicle checkout app built to replace a manual floor whiteboard.",
+        "Piloted it at one Orlando location for less than a month; the pilot ended and the tool is no longer in use.",
+        "Outcome numbers are omitted until they can be verified from pilot records; the case study labels the pilot honestly instead of claiming lasting adoption.",
       ],
     },
     {
